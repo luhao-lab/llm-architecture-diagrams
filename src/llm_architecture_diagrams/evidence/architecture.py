@@ -32,7 +32,7 @@ def architecture_digest(spec):
 def make_review(config, spec, record, mode):
     if mode not in MODES:
         raise ValueError(f'Unknown architecture review mode: {mode}')
-    return {
+    review = {
         'version': 1,
         'mode': mode,
         'normalized_config_sha256': json_digest(config),
@@ -40,6 +40,9 @@ def make_review(config, spec, record, mode):
         'configuration_sha256': record['configuration']['sha256'],
         'source_sha256': record['source_snapshot']['sha256'],
     }
+    if record.get('bind_supplemental_sources'):
+        review['source_bundle_sha256']=json_digest([record['source_snapshot']]+record.get('supplemental_snapshots',[]))
+    return review
 
 
 def verify_review(spec, row, root, record):
@@ -77,9 +80,9 @@ def benchmark_binding(slug, root):
     spec = json.loads((folder / 'architecture.json').read_text())
     row = json.loads((folder / 'model.json').read_text())
     review = verify_review(spec, row, root, record)
-    for snapshot in (record['configuration'], record['source_snapshot']):
+    for snapshot in [record['configuration'],record['source_snapshot']]+record.get('supplemental_snapshots',[]):
         actual = hashlib.sha256((root / snapshot['path']).read_bytes()).hexdigest()
         if actual != snapshot['sha256']:
             raise SpecError(f'{slug}: benchmark snapshot identity mismatch')
-    return {key: review[key] for key in ('normalized_config_sha256', 'architecture_sha256',
-                                         'configuration_sha256', 'source_sha256')}
+    keys=('normalized_config_sha256','architecture_sha256','configuration_sha256','source_sha256','source_bundle_sha256')
+    return {key:review[key] for key in keys if key in review}

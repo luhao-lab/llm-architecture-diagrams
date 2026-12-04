@@ -1,6 +1,6 @@
 # Roadmap
 
-The current release supports 76 models across 27 families, including 63 full source-backed atlases and 13 architecture overviews. The [coverage audit](docs/coverage.md) documents the 30 upgraded backbones and remaining source readiness. Version 0.8 completes the five remaining exact-config models with checked-in forward snapshots, representing expanded versus compact MLA caches, independent Hyper-Connections, heterogeneous MoE geometry and partial LongRoPE. The release verifies 1,082 configuration facts and adds 15 independent reconstruction fixtures. Next work prioritizes evidence acquisition for the remaining reference-only models and a sustainable source admission workflow.
+The current release supports 76 models across 27 families, including 67 full source-backed atlases and nine architecture overviews. The [coverage audit](docs/coverage.md) documents 34 upgraded backbones. Version 0.9 adds Kimi Linear, SenseNova Loop 9B and DeepSeek V4 Flash/Pro with pinned MIT or Apache-2.0 source, including 15 independent reconstruction fixtures. The next source-ready model is DeepSeek V4.1 Flash, whose cross-layer KV/index reuse and Engram need separate review. The eight other overviews await exact configuration, model-specific forward or redistribution evidence.
 
 | Priority | Work | Acceptance |
 | --- | --- | --- |

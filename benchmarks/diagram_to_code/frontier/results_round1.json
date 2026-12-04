@@ -1,0 +1,171 @@
+{
+  "scope": "Frozen-image CPU reconstruction against pinned forward arithmetic. Compressor tests supply projected values and skip postpool norm/rotary/QAT. Inference-only router/dispatch tests exclude gradients.",
+  "torch": "2.6.0.dev20241112",
+  "oracle_sha256": "c65a65998f44c991ca6306646655992f0947738c850b59d65a18280178f23722",
+  "protocol_sha256": "2dffa439ab607181a88a14959359be2178f239d4fe19479ab8b8436f7903ad15",
+  "candidate_sha256": {
+    "kimi_router": "76d2949d1142204f5485955cefe48ba44a6292f70629e7b8338096d3c5377171",
+    "kimi_mla": "866e527f9c6e865aede22b282c2fb50f3b6b32145bdb9e071f49549bb8acf522",
+    "sense_mhc": "50987c44c9d5d8bd91ba247e3c8183f6dc4e81ee6e3a7c3c3debace3e69b4116",
+    "v4_compressor": "e790eb608230a68e5bb2ff09aa8fc691bb6d7d1b9a45ded98b46cbe0d4c96cca",
+    "v4_moe": "aa0fc1b424f2ec8062f35acce96a5bed420e51b8fb4698f58b4792b3b69f6841"
+  },
+  "bindings": {
+    "kimi_router": {
+      "normalized_config_sha256": "a6938842cb127d8a905f92a75dab9b1d8c998879ae34258816d2fc4ddd997ff8",
+      "architecture_sha256": "cf101d45806d2f236e28e22565f8ac19172f32ff1fbe3682a865937e70be857d",
+      "configuration_sha256": "732c453928a14df15ad7b7bf8c626a02236d10eee80ce63a36aa05df73bc17eb",
+      "source_sha256": "de8607248bb5fdcf1bc46bd5a7afc810bdb4bdadd3fa0198dcbb8598a1c5f9f5",
+      "source_bundle_sha256": "148ea5a306727aab0caac97016fc536b17a6f32a6904294331d625f788bad608"
+    },
+    "kimi_mla": {
+      "normalized_config_sha256": "a6938842cb127d8a905f92a75dab9b1d8c998879ae34258816d2fc4ddd997ff8",
+      "architecture_sha256": "cf101d45806d2f236e28e22565f8ac19172f32ff1fbe3682a865937e70be857d",
+      "configuration_sha256": "732c453928a14df15ad7b7bf8c626a02236d10eee80ce63a36aa05df73bc17eb",
+      "source_sha256": "de8607248bb5fdcf1bc46bd5a7afc810bdb4bdadd3fa0198dcbb8598a1c5f9f5",
+      "source_bundle_sha256": "148ea5a306727aab0caac97016fc536b17a6f32a6904294331d625f788bad608"
+    },
+    "sense_mhc": {
+      "normalized_config_sha256": "bd0ea0200b8369af5efb0e1dd1eb727b1c788a6b06382afee8ee0a36f09534b5",
+      "architecture_sha256": "49a694d0504ac3aa4d9218be47b2c5de014fdfe1bfb50c55ca4968cc8994abf4",
+      "configuration_sha256": "614dbd44b3a7fba8cd3adf5118b91ee40d51765b874de9dfadf67ea4e16ba68e",
+      "source_sha256": "26e11d3522aa730c0ba031340ce42632bc2834da8cc0b6804006bb207d979a5b",
+      "source_bundle_sha256": "9047c8b9fd97e7088047560614a136fbc46604b37f61b874fa481b46eff973d7"
+    },
+    "v4_compressor": {
+      "normalized_config_sha256": "f90f528121cd0be185c41789425702379c782fe9ebafd55a8b47a1a5c61e9cc3",
+      "architecture_sha256": "ca5577c057f76bea8ad0d916459eb1bf062646786b33a3fe4491a1c7cb489767",
+      "configuration_sha256": "b628e63398a645abc711d92207f8737dd8140f7a4ef1e0a5b3616019e0ddd818",
+      "source_sha256": "ce962f1face79d4f633d36436576214057a7e11443c9789935e1deb5c6cd1d71",
+      "source_bundle_sha256": "0e06cd5fc60ac7d06f05ba254cf7fb96de00c780041716618f580000f5c87e2a"
+    },
+    "v4_moe": {
+      "normalized_config_sha256": "f90f528121cd0be185c41789425702379c782fe9ebafd55a8b47a1a5c61e9cc3",
+      "architecture_sha256": "ca5577c057f76bea8ad0d916459eb1bf062646786b33a3fe4491a1c7cb489767",
+      "configuration_sha256": "b628e63398a645abc711d92207f8737dd8140f7a4ef1e0a5b3616019e0ddd818",
+      "source_sha256": "ce962f1face79d4f633d36436576214057a7e11443c9789935e1deb5c6cd1d71",
+      "source_bundle_sha256": "0e06cd5fc60ac7d06f05ba254cf7fb96de00c780041716618f580000f5c87e2a"
+    }
+  },
+  "cases": [
+    {
+      "mechanism": "kimi_router",
+      "case": "base",
+      "model": "kimi_linear",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "mechanism": "kimi_router",
+      "case": "corrected",
+      "model": "kimi_linear",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "mechanism": "kimi_router",
+      "case": "top1",
+      "model": "kimi_linear",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "mechanism": "kimi_mla",
+      "case": "prefill",
+      "model": "kimi_linear",
+      "passed": true,
+      "max_abs_error": 1.1920928955078125e-07,
+      "gradient_max_abs_error": 3.725290298461914e-08
+    },
+    {
+      "mechanism": "kimi_mla",
+      "case": "unequal_dims",
+      "model": "kimi_linear",
+      "passed": true,
+      "max_abs_error": 5.960464477539063e-08,
+      "gradient_max_abs_error": 1.4901161193847656e-08
+    },
+    {
+      "mechanism": "kimi_mla",
+      "case": "cached_decode",
+      "model": "kimi_linear",
+      "passed": true,
+      "max_abs_error": 2.9802322387695312e-08,
+      "gradient_max_abs_error": 2.0954757928848267e-09
+    },
+    {
+      "mechanism": "sense_mhc",
+      "case": "two_streams",
+      "model": "sensenova_loop_9b",
+      "passed": true,
+      "max_abs_error": 0.0,
+      "gradient_max_abs_error": 0.0
+    },
+    {
+      "mechanism": "sense_mhc",
+      "case": "four_streams",
+      "model": "sensenova_loop_9b",
+      "passed": true,
+      "max_abs_error": 0.0,
+      "gradient_max_abs_error": 0.0
+    },
+    {
+      "mechanism": "sense_mhc",
+      "case": "near_zero",
+      "model": "sensenova_loop_9b",
+      "passed": true,
+      "max_abs_error": 0.0,
+      "gradient_max_abs_error": 0.0
+    },
+    {
+      "mechanism": "v4_compressor",
+      "case": "overlap_with_tail",
+      "model": "deepseek_v4_flash",
+      "passed": true,
+      "max_abs_error": 0.0,
+      "completed_slots": 2,
+      "continuation_matches": true
+    },
+    {
+      "mechanism": "v4_compressor",
+      "case": "nonoverlap_continue",
+      "model": "deepseek_v4_pro",
+      "passed": true,
+      "max_abs_error": 0.0,
+      "completed_slots": 2,
+      "continuation_matches": true
+    },
+    {
+      "mechanism": "v4_compressor",
+      "case": "overlap_first_group",
+      "model": "deepseek_v4_pro",
+      "passed": true,
+      "max_abs_error": 0.0,
+      "completed_slots": 3,
+      "continuation_matches": true
+    },
+    {
+      "mechanism": "v4_moe",
+      "case": "hash",
+      "model": "deepseek_v4_flash",
+      "passed": true,
+      "max_abs_error": 5.960464477539063e-08
+    },
+    {
+      "mechanism": "v4_moe",
+      "case": "learned_topk",
+      "model": "deepseek_v4_pro",
+      "passed": true,
+      "max_abs_error": 2.384185791015625e-07
+    },
+    {
+      "mechanism": "v4_moe",
+      "case": "hash_clipping",
+      "model": "deepseek_v4_pro",
+      "passed": true,
+      "max_abs_error": 0.0
+    }
+  ],
+  "passed": 15,
+  "total": 15
+}

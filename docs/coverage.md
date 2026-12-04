@@ -1,6 +1,6 @@
 # Source-backed coverage
 
-The December 4, 2026 overview cohort is recorded in [coverage_audit.json](../data/coverage_audit.json). Of the original 43 overviews, 39 fixed source references were retrieved and parsed. 31 model records now specify a checked-in Apache-licensed implementation snapshot. Eight additional implementations have fixed URLs and observed digests and remain reference-only pending license confirmation. Four have no located model-specific forward in the reviewed material.
+The December 4, 2026 overview cohort is recorded in [coverage_audit.json](../data/coverage_audit.json). Of the original 43 overviews, 39 fixed source references were retrieved and parsed. 36 model records now specify a checked-in MIT or Apache-2.0 implementation snapshot. Three additional implementations have fixed URLs and observed digests and remain reference-only pending license confirmation. Four have no located model-specific forward in the reviewed material.
 
 ## What a full source-backed atlas covers
 
@@ -71,7 +71,7 @@ The [frozen-image reconstruction](../benchmarks/diagram_to_code/sharing/README.m
 
 The [frozen reconstruction](../benchmarks/diagram_to_code/recurrent/README.md) evaluates source-extracted mechanisms on reduced CPU tensors with independent writers. Model execution schedules now distinguish the parameter layer order and actual visits; separate execution slots handle the loop's persistent cache and convolution state. Pinned configuration and cache classes establish the legacy layer type mapping, fixed convolution storage and incomplete compressed index candidates. The GLM indexer is explicitly no-grad in the reviewed forward. The source scope is the text backbone and excludes multimodal encoders and auxiliary training heads.
 
-The following v0.8 cohort completes the five remaining exact-config candidates with checked-in forward snapshots. Of the remaining 13 overview models, one has a source snapshot but lacks the exact configuration, eleven have an exact configuration without a checked-in source, and one lacks both. A downloaded file establishes source identity; an upgrade requires review of the architecture and operator contracts.
+The v0.8 cohort completed the five remaining exact-config candidates with checked-in forward snapshots at that release. The v0.9 cohort subsequently recovered five additional source snapshots. A downloaded file establishes source identity; an upgrade requires review of the architecture and operator contracts.
 
 ## Visual review
 
@@ -106,3 +106,25 @@ Five exact-config text backbones have been promoted after adapter replay, source
 | [Phi-4-multimodal](https://huggingface.co/microsoft/Phi-4-multimodal-instruct/blob/93f923e1a7727d1c4f446756212d9d3e8fcc5d81/modeling_phi4mm.py) | Text path: fused QKV and gate/up projections, 96 of 128 rotary dimensions, per-frequency short/long LongRoPE factors selected at 4,096 positions. Existing cached keys have their original applied rotary transform. Vision/speech adapters require a separate scope. |
 
 The [frozen-image reconstruction](../benchmarks/diagram_to_code/variants/README.md) passes 15/15 reduced CPU cases in both rounds. The second round makes contiguous expert grouping explicit and clarifies the fused QKV slice labels. All five overview images and 18 mechanism views pass the [geometry review](../benchmarks/visual/variants_2026-12-04.json). Bolt expert arithmetic is derived from the exact block configuration. The base forward files and Apache-licensed configuration classes are checked in; additional source references with other or unconfirmed redistribution terms retain fixed URLs and observed digests.
+
+
+## Sixth coverage cohort · v0.9
+
+| Model | Reviewed architecture distinction |
+| --- | --- |
+| Kimi Linear | 20 KDA / 7 NoPE MLA layers and 26 MoE layers. Direct Q, expanded K/V cache with a shared unrotated K tail; the pinned router adds selection bias in place and gathers the corrected scores as weights. |
+| SenseNova Loop 9B | 32 independent weight layers, 56 execution visits; 4 Prelude / 24 shared core × 2 / 4 Coda. The core has two mHC wrappers per physical layer, with separate cache slots per visit. |
+| DeepSeek V4 Flash | 43 layers: 2 sliding-only, 21 CSA (ratio 4), 20 HCA (ratio 128). One shared K/V vector per raw or compressed slot; independent compressed index key bank. |
+| DeepSeek V4 Pro | 61 layers: 30 CSA, 31 HCA. First three FFNs use token-ID hash routing, later layers use learned Top-K; independent grouped output projections and clipped SwiGLU. |
+
+The [frozen-image reconstruction](../benchmarks/diagram_to_code/frontier/README.md) passes 15/15 CPU cases on five mechanisms, covering gate correction, expanded cache and gradient parity, mHC stream orientation and gradients, incremental compressed-slot state, and hash/learned routing. The [geometry report](../benchmarks/visual/frontier_2026-12-05.json) records the rendered-view checks. Kimi and DeepSeek's reviewed inference forwards do not establish a training implementation. DeepSeek logical storage counts completed slots and fixed pooling tails, excluding physical preallocation and quantization overhead.
+
+Remaining original overviews (9):
+
+| Evidence gap | Models |
+| --- | --- |
+| Exact config and source available; forward review pending | DeepSeek V4.1 Flash |
+| Source available; exact config unavailable | Muse Spark Open |
+| Both model-specific config and forward unavailable | MiniMax M4 |
+| Fixed source reference; redistribution terms pending | Kimi K3, Kimi K3.1 Pro, Step 5 Preview |
+| Exact config available; no reviewed model-specific forward located | ERNIE 5.5 Flash, LongCat 2.5, Hy4 Flash |

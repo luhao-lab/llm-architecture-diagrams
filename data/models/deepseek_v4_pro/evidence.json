@@ -7,9 +7,248 @@
     "status": "exact"
   },
   "module_scope": {
-    "csa": "context",
-    "hca": "context",
-    "moe": "context",
-    "mhc": "context"
+    "mqa": "module",
+    "compressor": "module",
+    "indexer": "module",
+    "mhc": "module",
+    "moe": "module"
+  },
+  "source_snapshot": {
+    "path": "data/upstream/sources/ce962f1face79d4f/model.py",
+    "sha256": "ce962f1face79d4f633d36436576214057a7e11443c9789935e1deb5c6cd1d71",
+    "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/b5968e9190ef611bbf34a7229255be88a0e937c1/inference/model.py",
+    "license": "MIT",
+    "license_path": "data/upstream/licenses/deepseek-mit/LICENSE",
+    "license_sha256": "f2c6c602815669d292889e5be8c802f2ed950653b77999b1584e8e6aed25d040",
+    "license_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/b5968e9190ef611bbf34a7229255be88a0e937c1/LICENSE"
+  },
+  "supplemental_snapshots": [
+    {
+      "path": "data/upstream/sources/59b325083d710397/kernel.py",
+      "sha256": "59b325083d7103975cba025bd0d60ea343bb82d8fff53088afb7c04bd380c0c2",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/b5968e9190ef611bbf34a7229255be88a0e937c1/inference/kernel.py",
+      "license": "MIT",
+      "license_path": "data/upstream/licenses/deepseek-mit/LICENSE",
+      "license_sha256": "f2c6c602815669d292889e5be8c802f2ed950653b77999b1584e8e6aed25d040",
+      "license_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/b5968e9190ef611bbf34a7229255be88a0e937c1/LICENSE"
+    },
+    {
+      "path": "data/upstream/sources/a6aded1806a2dbac/config.json",
+      "sha256": "a6aded1806a2dbacbbab89bae2380d0422a6d0dcc55c946b421c7f5e06ef6094",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/b5968e9190ef611bbf34a7229255be88a0e937c1/inference/config.json",
+      "license": "MIT",
+      "license_path": "data/upstream/licenses/deepseek-mit/LICENSE",
+      "license_sha256": "f2c6c602815669d292889e5be8c802f2ed950653b77999b1584e8e6aed25d040",
+      "license_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/b5968e9190ef611bbf34a7229255be88a0e937c1/LICENSE"
+    }
+  ],
+  "bind_supplemental_sources": true,
+  "claims": {
+    "mqa": [
+      {
+        "targets": [
+          "x",
+          "q",
+          "kv",
+          "compress",
+          "qrot",
+          "kvrot",
+          "window",
+          "pooled",
+          "ids",
+          "unrope",
+          "oa",
+          "ob",
+          "out"
+        ],
+        "statement": "Projection, shared KV, sliding/compressed selection and grouped output.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Attention.forward",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/b5968e9190ef611bbf34a7229255be88a0e937c1/inference/model.py",
+          "start": 484,
+          "end": 543,
+          "sha256": "ce962f1face79d4f633d36436576214057a7e11443c9789935e1deb5c6cd1d71"
+        }
+      },
+      {
+        "targets": [
+          "attn"
+        ],
+        "statement": "Selected indices gather the same K/V vectors; learned sink contributes softmax denominator.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "sparse_attn_kernel",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/b5968e9190ef611bbf34a7229255be88a0e937c1/inference/kernel.py",
+          "start": 277,
+          "end": 352,
+          "sha256": "59b325083d7103975cba025bd0d60ea343bb82d8fff53088afb7c04bd380c0c2"
+        }
+      }
+    ],
+    "compressor": [
+      {
+        "targets": [
+          "x",
+          "v",
+          "g",
+          "group",
+          "pool",
+          "norm",
+          "out"
+        ],
+        "statement": "Separate value/gate projections, featurewise overlapping or nonoverlapping pooling, complete-group cache.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Compressor.forward",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/b5968e9190ef611bbf34a7229255be88a0e937c1/inference/model.py",
+          "start": 316,
+          "end": 377,
+          "sha256": "ce962f1face79d4f633d36436576214057a7e11443c9789935e1deb5c6cd1d71"
+        }
+      }
+    ],
+    "indexer": [
+      {
+        "targets": [
+          "qr",
+          "x",
+          "q",
+          "pool",
+          "weight",
+          "qrot",
+          "cache",
+          "score",
+          "sum",
+          "topk",
+          "out"
+        ],
+        "statement": "Separate pooled index key, weighted ReLU score and causal compressed-slot Top-K.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Indexer.forward",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/b5968e9190ef611bbf34a7229255be88a0e937c1/inference/model.py",
+          "start": 402,
+          "end": 433,
+          "sha256": "ce962f1face79d4f633d36436576214057a7e11443c9789935e1deb5c6cd1d71"
+        }
+      }
+    ],
+    "mhc": [
+      {
+        "targets": [
+          "weights",
+          "pre",
+          "post",
+          "comb",
+          "collapse"
+        ],
+        "statement": "FP32 normalized stream projection and split gates.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Block.hc_pre",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/b5968e9190ef611bbf34a7229255be88a0e937c1/inference/model.py",
+          "start": 673,
+          "end": 681,
+          "sha256": "ce962f1face79d4f633d36436576214057a7e11443c9789935e1deb5c6cd1d71"
+        }
+      },
+      {
+        "targets": [
+          "block",
+          "expand",
+          "mix",
+          "sum",
+          "out"
+        ],
+        "statement": "Post-gated branch + comb-transposed original residual.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Block.hc_post",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/b5968e9190ef611bbf34a7229255be88a0e937c1/inference/model.py",
+          "start": 683,
+          "end": 686,
+          "sha256": "ce962f1face79d4f633d36436576214057a7e11443c9789935e1deb5c6cd1d71"
+        }
+      },
+      {
+        "targets": [
+          "pre",
+          "post",
+          "comb"
+        ],
+        "statement": "Scaled sigmoid gates and row softmax + epsilon, column normalize, then row/column iterations.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "hc_split_sinkhorn_kernel",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/b5968e9190ef611bbf34a7229255be88a0e937c1/inference/kernel.py",
+          "start": 372,
+          "end": 427,
+          "sha256": "59b325083d7103975cba025bd0d60ea343bb82d8fff53088afb7c04bd380c0c2"
+        }
+      }
+    ],
+    "moe": [
+      {
+        "targets": [
+          "logits",
+          "scores",
+          "select",
+          "weights",
+          "tid"
+        ],
+        "statement": "Hash ID table or biased Top-K selection, normalized original scores.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Gate.forward",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/b5968e9190ef611bbf34a7229255be88a0e937c1/inference/model.py",
+          "start": 564,
+          "end": 584,
+          "sha256": "ce962f1face79d4f633d36436576214057a7e11443c9789935e1deb5c6cd1d71"
+        }
+      },
+      {
+        "targets": [
+          "up",
+          "act",
+          "weight_act",
+          "down"
+        ],
+        "statement": "Clip, activate, scale by route weight before down-projection.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Expert.forward",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/b5968e9190ef611bbf34a7229255be88a0e937c1/inference/model.py",
+          "start": 596,
+          "end": 606,
+          "sha256": "ce962f1face79d4f633d36436576214057a7e11443c9789935e1deb5c6cd1d71"
+        }
+      },
+      {
+        "targets": [
+          "merge",
+          "sum",
+          "shared"
+        ],
+        "statement": "Sum routed experts and shared expert.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "MoE.forward",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/b5968e9190ef611bbf34a7229255be88a0e937c1/inference/model.py",
+          "start": 629,
+          "end": 644,
+          "sha256": "ce962f1face79d4f633d36436576214057a7e11443c9789935e1deb5c6cd1d71"
+        }
+      }
+    ]
+  },
+  "architecture_review": {
+    "version": 1,
+    "mode": "adapter-replay",
+    "normalized_config_sha256": "dd0a4645b6f0cc4f4d6d2e8e529d926c31beeb490aac8ab2d27341e422c58367",
+    "architecture_sha256": "55a4b4ec152b69dba51e897b7c68dd07b8e1b9d2a0ba91627c0b4623064f9c14",
+    "configuration_sha256": "5fe4568daee51c208cb8a79538eaeda090ae011ade1dee2c386aa95f569c810e",
+    "source_sha256": "ce962f1face79d4f633d36436576214057a7e11443c9789935e1deb5c6cd1d71",
+    "source_bundle_sha256": "cc94522e78b96a9cf254d98d36e16a7a412ffc369441e26c5020e302a9169684"
   }
 }

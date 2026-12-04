@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.0 — 2026-12-05
+
+- Promote Kimi Linear, SenseNova Loop 9B and DeepSeek V4 Flash/Pro; 67 full atlases, nine overviews, and 1,194 matched configuration facts.
+- Pin MIT and Apache-2.0 upstream license evidence, additional configuration and kernel source, and bind supplemental source identities to the architecture and numerical reports.
+- Distinguish expanded NoPE MLA cache, corrected-score Kimi routing, shared-loop execution versus parameter depth, mHC core-only scope, shared K=V vectors, overlapping featurewise KV compression, sparse compressed-slot indexing, groupwise output projection, and hash versus learned routing.
+- Count logical complete compressed slots, independent indexer banks and fixed FP32 pooling tails; document inference-only forward and last-token logits for DeepSeek V4.
+- Independently reconstruct five mechanism diagrams; all 15 reduced cases pass. Retain DeepSeek V4.1 Flash as an overview while its source-specific forward remains under review.
+
 ## 0.8.0 — 2026-12-04
 
 - Promote Hy4, Ling-3.1-flash, Ling-3.2-air, Nemotron-3.5-Bolt and Phi-4-multimodal-instruct text backbones. Coverage reaches 63 full atlases and 13 overviews with 1,082 matched configuration facts.

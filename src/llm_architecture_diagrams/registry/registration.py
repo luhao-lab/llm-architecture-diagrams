@@ -45,6 +45,8 @@ def register_variant(args, root=ROOT):
         raw=response.read()
     config=json.loads(raw)
     changed=validate_variant(template_raw,config)
+    if template_raw.get('model_type')=='deepseek_v4' and changed:
+        raise SpecError('DeepSeek V4 structural variants require a matching pinned inference configuration')
     config.pop('quantization_config',None)
     config['_diagram']={
         'name':args.title,'subtitle':'Text backbone · '+template['architecture'],
@@ -52,6 +54,9 @@ def register_variant(args, root=ROOT):
         'config_url':url,'source_label':reference['sources'][1]['label'],
         'source_url':reference['sources'][1]['url'],'source_sha256':snapshot['sha256'],
     }
+    template_meta=read_json(model_directory(template['id'],root)/'config.json').get('_diagram',{})
+    if template_meta.get('supplemental_sources'):
+        config['_diagram']['supplemental_sources']=template_meta['supplemental_sources']
     spec=from_config(config)
     for field in changed:
         # A changed dimension must be consumed by the adapter. Test it in the
@@ -85,6 +90,8 @@ def register_variant(args, root=ROOT):
             'source_snapshot':snapshot}
     if template_record.get('supplemental_snapshots'):
         record['supplemental_snapshots']=template_record['supplemental_snapshots']
+    if template_record.get('bind_supplemental_sources'):
+        record['bind_supplemental_sources']=True
     claims={module['id']:module.pop('claims') for module in spec['modules'] if module.get('claims')}
     if claims:
         record['claims']=claims
@@ -101,6 +108,10 @@ def register_variant(args, root=ROOT):
         for source_snapshot in [snapshot]+record.get('supplemental_snapshots',[]):
             target=staging/source_snapshot['path'];target.parent.mkdir(parents=True,exist_ok=True)
             shutil.copy2(root/source_snapshot['path'],target)
+            if source_snapshot.get('license_path'):
+                license_target=staging/source_snapshot['license_path']
+                license_target.parent.mkdir(parents=True,exist_ok=True)
+                shutil.copy2(root/source_snapshot['license_path'],license_target)
         enriched=load_model_spec(row,staging)
         manifest=publish_model(enriched,row,reference,staging/'rendered',render_environment())
         if not args.dry_run:

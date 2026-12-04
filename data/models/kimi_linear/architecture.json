@@ -1,237 +1,971 @@
 {
   "schema_version": 1,
-  "coverage": "overview",
   "title": "Kimi-Linear-48B-A3B",
-  "subtitle": "KDA + MLA + MoE",
+  "subtitle": "Text backbone · KDA + NoPE MLA + corrected-score MoE",
   "parameter_summary": "48B / 3B active",
-  "summary": "27 layers / blocks · D = 2,304",
+  "summary": "27 layers · D = 2,304",
   "main": {
+    "kind": "decoder",
     "hidden": 2304,
-    "vocab": 163840,
     "layers": 27,
+    "vocab": 163840,
     "context": 1048576,
     "tied_embeddings": false,
-    "kind": "decoder",
     "attention": {
       "label": "Hybrid attention",
-      "sub": "20 KDA · 7 MLA",
+      "sub": "20 KDA · 7 NoPE MLA",
       "kind": "attention",
       "refs": [
-        "linear",
+        "kda",
         "mla"
       ]
     },
     "ffn": {
-      "label": "Dense FFN or MoE",
-      "sub": "1 dense · 26 MoE · top 8/256",
+      "label": "SwiGLU FFN",
+      "sub": "1 dense · 26 MoE",
       "kind": "expert",
-      "refs": []
+      "refs": [
+        "moe",
+        "dense"
+      ]
     },
     "schedule": [
       "Layer pattern",
-      "20 KDA · 7 MLA"
+      "3 KDA → 1 NoPE MLA",
+      "6 repeats + 2 KDA → 1 MLA"
+    ],
+    "execution": {
+      "unit": "decoder layer",
+      "independent_parameter_layers": 27,
+      "executed_layers": 27,
+      "parameter_sharing": false,
+      "layer_types": [
+        "linear_attention",
+        "linear_attention",
+        "linear_attention",
+        "full_attention",
+        "linear_attention",
+        "linear_attention",
+        "linear_attention",
+        "full_attention",
+        "linear_attention",
+        "linear_attention",
+        "linear_attention",
+        "full_attention",
+        "linear_attention",
+        "linear_attention",
+        "linear_attention",
+        "full_attention",
+        "linear_attention",
+        "linear_attention",
+        "linear_attention",
+        "full_attention",
+        "linear_attention",
+        "linear_attention",
+        "linear_attention",
+        "full_attention",
+        "linear_attention",
+        "linear_attention",
+        "full_attention"
+      ],
+      "ffn_types": [
+        "dense",
+        "moe",
+        "moe",
+        "moe",
+        "moe",
+        "moe",
+        "moe",
+        "moe",
+        "moe",
+        "moe",
+        "moe",
+        "moe",
+        "moe",
+        "moe",
+        "moe",
+        "moe",
+        "moe",
+        "moe",
+        "moe",
+        "moe",
+        "moe",
+        "moe",
+        "moe",
+        "moe",
+        "moe",
+        "moe",
+        "moe"
+      ],
+      "embedding_head_shared": false
+    },
+    "evidence": [
+      {
+        "ref": "KimiDecoderLayer.forward",
+        "url": "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Base/blob/3b171c17bfc4ee348599b6781a2ca8715c21c8dc/modeling_kimi.py",
+        "start": 738,
+        "end": 797,
+        "sha256": "de8607248bb5fdcf1bc46bd5a7afc810bdb4bdadd3fa0198dcbb8598a1c5f9f5"
+      },
+      {
+        "ref": "KimiLinearModel.forward",
+        "url": "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Base/blob/3b171c17bfc4ee348599b6781a2ca8715c21c8dc/modeling_kimi.py",
+        "start": 867,
+        "end": 933,
+        "sha256": "de8607248bb5fdcf1bc46bd5a7afc810bdb4bdadd3fa0198dcbb8598a1c5f9f5"
+      },
+      {
+        "ref": "KimiLinearForCausalLM.forward",
+        "url": "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Base/blob/3b171c17bfc4ee348599b6781a2ca8715c21c8dc/modeling_kimi.py",
+        "start": 951,
+        "end": 1028,
+        "sha256": "de8607248bb5fdcf1bc46bd5a7afc810bdb4bdadd3fa0198dcbb8598a1c5f9f5"
+      }
     ]
   },
   "modules": [
     {
-      "id": "linear",
-      "title": "Kimi Delta Attention",
-      "kind": "recurrent",
+      "id": "mla",
+      "title": "NoPE MLA · expanded KV",
+      "kind": "attention",
+      "count": "7 layers",
       "graph": {
         "nodes": [
           {
             "id": "x",
-            "label": "Hidden states",
+            "label": "Hidden input",
             "rank": 0,
             "lane": 0.5,
-            "width": 0.65,
+            "width": 0.64,
             "role": "normal",
-            "shape": "text"
+            "shape": "text",
+            "sub": "[B,T,2,304]"
           },
           {
-            "id": "b0_0",
-            "label": "Q / K / V",
+            "id": "q",
+            "label": "Direct Q projection",
             "rank": 1,
-            "lane": 0.25,
-            "width": 0.44,
+            "lane": 0.2,
+            "width": 0.34,
             "role": "normal",
             "shape": "box",
-            "sub": "Q, K, V + gates"
+            "sub": "32 × 128+64"
           },
           {
-            "id": "b1_0",
-            "label": "Decay / write gates",
+            "id": "kv",
+            "label": "KV latent + shared K tail",
             "rank": 1,
-            "lane": 0.75,
-            "width": 0.44,
+            "lane": 0.68,
+            "width": 0.5,
             "role": "normal",
             "shape": "box",
-            "sub": "Input-dependent"
+            "sub": "512+64"
           },
           {
-            "id": "merge",
-            "label": "Gated delta state",
+            "id": "expand",
+            "label": "Latent RMSNorm → K/V up",
             "rank": 2,
-            "lane": 0.5,
-            "width": 0.78,
+            "lane": 0.68,
+            "width": 0.5,
+            "role": "normal",
+            "shape": "box",
+            "sub": "32 × (128+128)"
+          },
+          {
+            "id": "cache",
+            "label": "Expanded K/V cache",
+            "rank": 3,
+            "lane": 0.68,
+            "width": 0.5,
             "role": "key",
             "shape": "box",
-            "sub": "Update → read"
+            "sub": "K 32×192 · V 32×128"
+          },
+          {
+            "id": "attn",
+            "label": "Causal MLA · NoPE",
+            "rank": 4,
+            "lane": 0.45,
+            "width": 0.75,
+            "role": "key",
+            "shape": "box",
+            "sub": "QK scale 1/√192"
           },
           {
             "id": "out",
             "label": "Output projection",
-            "rank": 3,
-            "lane": 0.5,
-            "width": 0.72,
+            "rank": 5,
+            "lane": 0.45,
+            "width": 0.58,
             "role": "normal",
             "shape": "box",
-            "sub": "Back to hidden size"
+            "sub": "4,096 → 2,304"
           }
         ],
         "edges": [
           {
             "from": "x",
-            "to": "b0_0",
-            "from_frac": 0.25
-          },
-          {
-            "from": "b0_0",
-            "to": "merge",
-            "to_frac": 0.25
+            "to": "q",
+            "from_frac": 0.15,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  2304
+                ]
+              }
+            ]
           },
           {
             "from": "x",
-            "to": "b1_0",
-            "from_frac": 0.75
+            "to": "kv",
+            "from_frac": 0.85,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  2304
+                ]
+              }
+            ]
           },
           {
-            "from": "b1_0",
-            "to": "merge",
-            "to_frac": 0.75
+            "from": "kv",
+            "to": "expand",
+            "tensors": [
+              {
+                "name": "KV latent",
+                "shape": [
+                  "B",
+                  "T",
+                  512
+                ]
+              },
+              {
+                "name": "shared K tail",
+                "shape": [
+                  "B",
+                  "T",
+                  64
+                ]
+              }
+            ]
           },
           {
-            "from": "merge",
-            "to": "out"
+            "from": "expand",
+            "to": "cache",
+            "tensors": [
+              {
+                "name": "expanded K",
+                "shape": [
+                  "B",
+                  32,
+                  "T",
+                  192
+                ]
+              },
+              {
+                "name": "expanded V",
+                "shape": [
+                  "B",
+                  32,
+                  "T",
+                  128
+                ]
+              }
+            ]
+          },
+          {
+            "from": "q",
+            "to": "attn",
+            "to_frac": 0.18,
+            "tensors": [
+              {
+                "name": "Q",
+                "shape": [
+                  "B",
+                  32,
+                  "T",
+                  192
+                ]
+              }
+            ]
+          },
+          {
+            "from": "cache",
+            "to": "attn",
+            "to_frac": 0.82,
+            "tensors": [
+              {
+                "name": "K",
+                "shape": [
+                  "B",
+                  32,
+                  "S",
+                  192
+                ]
+              },
+              {
+                "name": "V",
+                "shape": [
+                  "B",
+                  32,
+                  "S",
+                  128
+                ]
+              }
+            ]
+          },
+          {
+            "from": "attn",
+            "to": "out",
+            "tensors": [
+              {
+                "name": "AV",
+                "shape": [
+                  "B",
+                  "T",
+                  4096
+                ]
+              }
+            ]
           }
         ]
       },
-      "overview_level": 2,
-      "overview": true,
-      "evidence": [
+      "states": [
         {
-          "ref": "Model overview",
-          "url": "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Base/blob/3b171c17bfc4ee348599b6781a2ca8715c21c8dc/README.md"
+          "id": "k",
+          "node": "cache",
+          "kind": "kv",
+          "shape": [
+            "B",
+            32,
+            "S",
+            192
+          ],
+          "dtype": "activation",
+          "capacity": "growing",
+          "count": 1
         },
         {
-          "ref": "KimiDecoderLayer.forward",
-          "url": "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Base/blob/3b171c17bfc4ee348599b6781a2ca8715c21c8dc/modeling_kimi.py",
-          "start": 738,
-          "end": 797
+          "id": "v",
+          "node": "cache",
+          "kind": "kv",
+          "shape": [
+            "B",
+            32,
+            "S",
+            128
+          ],
+          "dtype": "activation",
+          "capacity": "growing",
+          "count": 1
         }
       ],
-      "learning_detail": {
-        "title": "Published mechanism overview",
+      "cost": {
+        "kind": "mla",
+        "layers": 7,
+        "hidden": 2304,
+        "heads": 32,
+        "qrank": null,
+        "kvrank": 512,
+        "nope": 128,
+        "rope": 64,
+        "value_dim": 128,
+        "cache_layout": "expanded",
+        "no_position_encoding": true
+      },
+      "figure_detail": {
         "lines": [
-          "KDA uses a learned per-dimension decay gate and delta-state update."
+          "No rotary transform: the 64-dimensional K tail is shared across heads.",
+          "Cache stores K 192 and V 128 per head, after expansion."
         ]
-      }
+      },
+      "learning_detail": {
+        "title": "NoPE and expanded reference cache",
+        "lines": [
+          "Direct Q projection and reshape to 32 heads; use all 192 dimensions for scores.",
+          "Split KV linear output into 512 latent values and a 64-dimensional shared K tail. RMSNorm only the latent; expand to per-head K prefix and V.",
+          "RMSNorm(z) = gain × z / √(mean(z²)+ε); broadcast the shared K tail across heads and concatenate. No RoPE despite qk_rope_head_dim field name.",
+          "Cache expanded K and V separately before attention. Fused attention may pad V to QK width after the update; return original V width."
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "KimiMLAAttention.__init__",
+          "url": "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Base/blob/3b171c17bfc4ee348599b6781a2ca8715c21c8dc/modeling_kimi.py",
+          "start": 255,
+          "end": 302,
+          "sha256": "de8607248bb5fdcf1bc46bd5a7afc810bdb4bdadd3fa0198dcbb8598a1c5f9f5"
+        },
+        {
+          "ref": "KimiMLAAttention.forward",
+          "url": "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Base/blob/3b171c17bfc4ee348599b6781a2ca8715c21c8dc/modeling_kimi.py",
+          "start": 304,
+          "end": 365,
+          "sha256": "de8607248bb5fdcf1bc46bd5a7afc810bdb4bdadd3fa0198dcbb8598a1c5f9f5"
+        }
+      ]
     },
     {
-      "id": "mla",
-      "title": "MLA",
-      "kind": "attention",
+      "id": "kda",
+      "title": "Kimi Delta Attention (KDA)",
+      "kind": "recurrent",
+      "count": "20 layers",
+      "overview_level": 2,
       "graph": {
         "nodes": [
           {
             "id": "x",
-            "label": "Hidden states",
+            "label": "Normalized input x",
             "rank": 0,
             "lane": 0.5,
-            "width": 0.65,
+            "width": 0.7,
             "role": "normal",
-            "shape": "text"
+            "shape": "text",
+            "sub": "[B,T,2,304]"
           },
           {
-            "id": "b0_0",
-            "label": "Query projection",
+            "id": "qkv",
+            "label": "Q, K, V projections",
             "rank": 1,
-            "lane": 0.25,
-            "width": 0.44,
+            "lane": 0.16,
+            "width": 0.3,
             "role": "normal",
             "shape": "box",
-            "sub": "Query latent / heads"
+            "sub": "3 × 4,096"
           },
           {
-            "id": "b1_0",
-            "label": "Key / value path",
+            "id": "f",
+            "label": "Forget bottleneck",
             "rank": 1,
-            "lane": 0.75,
-            "width": 0.44,
+            "lane": 0.45,
+            "width": 0.26,
             "role": "normal",
             "shape": "box",
-            "sub": "Compressed KV latent"
+            "sub": "2,304 → 128 → 4,096"
           },
           {
-            "id": "merge",
-            "label": "MLA attention",
+            "id": "z",
+            "label": "Output bottleneck",
+            "rank": 1,
+            "lane": 0.89,
+            "width": 0.2,
+            "role": "normal",
+            "shape": "box",
+            "sub": "2,304 → 128 → 4,096"
+          },
+          {
+            "id": "conv",
+            "label": "Depthwise causal conv + SiLU",
             "rank": 2,
-            "lane": 0.5,
-            "width": 0.78,
+            "lane": 0.16,
+            "width": 0.3,
+            "role": "normal",
+            "shape": "box",
+            "sub": "Kernel 4 · Q/K/V"
+          },
+          {
+            "id": "decay",
+            "label": "Log decay g",
+            "rank": 2,
+            "lane": 0.45,
+            "width": 0.26,
             "role": "key",
             "shape": "box",
-            "sub": "Causal visibility"
+            "sub": "−exp(A_log)·softplus(f+dt)"
+          },
+          {
+            "id": "gate",
+            "label": "Sigmoid output gate",
+            "rank": 2,
+            "lane": 0.89,
+            "width": 0.2,
+            "role": "normal",
+            "shape": "box"
+          },
+          {
+            "id": "norm",
+            "label": "Q/K L2Norm + Q scale",
+            "rank": 3,
+            "lane": 0.16,
+            "width": 0.3,
+            "role": "normal",
+            "shape": "box",
+            "sub": "Q / √128 · V unchanged"
+          },
+          {
+            "id": "beta",
+            "label": "Write gate β",
+            "rank": 1,
+            "lane": 0.67,
+            "width": 0.17,
+            "role": "normal",
+            "shape": "box",
+            "sub": "σ(Wβx) · 32 heads"
+          },
+          {
+            "id": "state",
+            "label": "Kimi Delta Attention",
+            "rank": 4,
+            "lane": 0.4,
+            "width": 0.72,
+            "role": "key",
+            "shape": "box",
+            "sub": "Vector decay · 32 × 128 × 128 state"
+          },
+          {
+            "id": "readout",
+            "label": "Per-head RMSNorm",
+            "rank": 5,
+            "lane": 0.4,
+            "width": 0.47,
+            "role": "normal",
+            "shape": "box"
+          },
+          {
+            "id": "mul",
+            "label": "×",
+            "rank": 6,
+            "lane": 0.4,
+            "width": 0.65,
+            "role": "normal",
+            "shape": "op"
           },
           {
             "id": "out",
             "label": "Output projection",
-            "rank": 3,
-            "lane": 0.5,
-            "width": 0.72,
+            "rank": 7,
+            "lane": 0.4,
+            "width": 0.6,
             "role": "normal",
             "shape": "box",
-            "sub": "Back to hidden size"
+            "sub": "4,096 → 2,304"
           }
         ],
         "edges": [
           {
             "from": "x",
-            "to": "b0_0",
-            "from_frac": 0.25
-          },
-          {
-            "from": "b0_0",
-            "to": "merge",
-            "to_frac": 0.25
+            "to": "qkv",
+            "from_frac": 0.15,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  2304
+                ]
+              }
+            ]
           },
           {
             "from": "x",
-            "to": "b1_0",
-            "from_frac": 0.75
+            "to": "f",
+            "from_frac": 0.43,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  2304
+                ]
+              }
+            ]
           },
           {
-            "from": "b1_0",
-            "to": "merge",
-            "to_frac": 0.75
+            "from": "x",
+            "to": "z",
+            "from_frac": 0.9,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  2304
+                ]
+              }
+            ]
           },
           {
-            "from": "merge",
-            "to": "out"
+            "from": "qkv",
+            "to": "conv",
+            "tensors": [
+              {
+                "name": "projected QKV",
+                "shape": [
+                  "B",
+                  "T",
+                  12288
+                ]
+              }
+            ]
+          },
+          {
+            "from": "f",
+            "to": "decay",
+            "tensors": [
+              {
+                "name": "heads",
+                "shape": [
+                  "B",
+                  "T",
+                  32,
+                  128
+                ]
+              }
+            ]
+          },
+          {
+            "from": "z",
+            "to": "gate",
+            "tensors": [
+              {
+                "name": "heads",
+                "shape": [
+                  "B",
+                  "T",
+                  32,
+                  128
+                ]
+              }
+            ]
+          },
+          {
+            "from": "conv",
+            "to": "norm",
+            "tensors": [
+              {
+                "name": "Q",
+                "shape": [
+                  "B",
+                  "T",
+                  32,
+                  128
+                ]
+              },
+              {
+                "name": "K",
+                "shape": [
+                  "B",
+                  "T",
+                  32,
+                  128
+                ]
+              },
+              {
+                "name": "V",
+                "shape": [
+                  "B",
+                  "T",
+                  32,
+                  128
+                ]
+              }
+            ]
+          },
+          {
+            "from": "x",
+            "to": "beta",
+            "from_frac": 0.69,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  2304
+                ]
+              }
+            ]
+          },
+          {
+            "from": "norm",
+            "to": "state",
+            "to_frac": 0.2,
+            "tensors": [
+              {
+                "name": "Q",
+                "shape": [
+                  "B",
+                  "T",
+                  32,
+                  128
+                ]
+              },
+              {
+                "name": "K",
+                "shape": [
+                  "B",
+                  "T",
+                  32,
+                  128
+                ]
+              },
+              {
+                "name": "V",
+                "shape": [
+                  "B",
+                  "T",
+                  32,
+                  128
+                ]
+              }
+            ]
+          },
+          {
+            "from": "decay",
+            "to": "state",
+            "to_frac": 0.68,
+            "tensors": [
+              {
+                "name": "g",
+                "shape": [
+                  "B",
+                  "T",
+                  32,
+                  128
+                ]
+              }
+            ]
+          },
+          {
+            "from": "beta",
+            "to": "state",
+            "to_frac": 0.88,
+            "tensors": [
+              {
+                "name": "beta",
+                "shape": [
+                  "B",
+                  "T",
+                  32
+                ]
+              }
+            ]
+          },
+          {
+            "from": "state",
+            "to": "readout",
+            "tensors": [
+              {
+                "name": "heads",
+                "shape": [
+                  "B",
+                  "T",
+                  32,
+                  128
+                ]
+              }
+            ]
+          },
+          {
+            "from": "readout",
+            "to": "mul",
+            "tensors": [
+              {
+                "name": "heads",
+                "shape": [
+                  "B",
+                  "T",
+                  32,
+                  128
+                ]
+              }
+            ]
+          },
+          {
+            "from": "gate",
+            "to": "mul",
+            "from_port": "top",
+            "to_port": "right",
+            "tensors": [
+              {
+                "name": "heads",
+                "shape": [
+                  "B",
+                  "T",
+                  32,
+                  128
+                ]
+              }
+            ]
+          },
+          {
+            "from": "mul",
+            "to": "out",
+            "tensors": [
+              {
+                "name": "heads",
+                "shape": [
+                  "B",
+                  "T",
+                  32,
+                  128
+                ]
+              }
+            ]
           }
         ]
       },
-      "overview_level": 2,
-      "overview": true,
-      "evidence": [
+      "states": [
         {
-          "ref": "Model overview",
-          "url": "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Base/blob/3b171c17bfc4ee348599b6781a2ca8715c21c8dc/README.md"
+          "id": "qkv_conv",
+          "node": "conv",
+          "kind": "conv",
+          "count": 3,
+          "shape": [
+            "B",
+            4096,
+            4
+          ],
+          "dtype": "activation",
+          "capacity": "fixed"
         },
         {
-          "ref": "KimiDecoderLayer.forward",
+          "id": "recurrent",
+          "node": "state",
+          "kind": "recurrent",
+          "shape": [
+            "B",
+            32,
+            128,
+            128
+          ],
+          "dtype": "fp32_reference",
+          "capacity": "fixed",
+          "count": 1,
+          "logical": true
+        }
+      ],
+      "cost": {
+        "kind": "kda",
+        "layers": 20,
+        "hidden": 2304,
+        "heads": 32,
+        "head_dim": 128,
+        "kernel": 4
+      },
+      "figure_detail": {
+        "lines": [
+          "KDA decay is per key coordinate; β is per head."
+        ],
+        "equations": [
+          {
+            "label": "Decay",
+            "formula": "S′ₜ = diag(exp(gₜ)) Sₜ₋₁"
+          },
+          {
+            "label": "Correct + write",
+            "formula": "Sₜ = S′ₜ + βₜ kₜ(vₜ − S′ₜᵀ kₜ)ᵀ"
+          },
+          {
+            "label": "Read",
+            "formula": "yₜ = Sₜᵀ qₜ"
+          }
+        ]
+      },
+      "learning_detail": {
+        "title": "Recurrent reference equation",
+        "equations": [
+          {
+            "label": "Normalize",
+            "formula": "q = q_raw / √(Σ q_raw² + 10⁻⁶) / √d; k = k_raw / √(Σ k_raw² + 10⁻⁶)"
+          },
+          {
+            "label": "Decay",
+            "formula": "S′ₜ = diag(exp(gₜ)) Sₜ₋₁"
+          },
+          {
+            "label": "Correct",
+            "formula": "δₜ = βₜ (vₜ − S′ₜᵀ kₜ)"
+          },
+          {
+            "label": "Write",
+            "formula": "Sₜ = S′ₜ + kₜ δₜᵀ"
+          },
+          {
+            "label": "Read",
+            "formula": "yₜ = Sₜᵀ qₜ"
+          }
+        ],
+        "lines": [
+          "Q/K/V use separate short causal convolutions with SiLU. Forget/readout use independent two-linear bottlenecks.",
+          "Unbounded log-decay g = −exp(A_log) × softplus(f + dt_bias); one A_log per head and one dt_bias per key coordinate.",
+          "The wrapper delegates gate, recurrence and output norm to FLA; the installed FLA revision is unspecified. Equations describe the logical recurrent reference.",
+          "The source accepts a 2-D padding mask, unpads via indices/cu_seqlens, and pads output back. T ≤ 64 selects recurrent mode; training requires chunk mode.",
+          "Keep three convolution histories and one recurrent matrix per KDA layer; per-head RMSNorm × sigmoid of the output bottleneck before projection."
+        ]
+      },
+      "abstraction": {
+        "groups": [
+          {
+            "id": "qkvprep",
+            "members": [
+              "qkv",
+              "conv",
+              "norm"
+            ],
+            "label": "Q/K/V + convolution",
+            "sub": "Kernel 4 · L2 Q/K · scaled Q",
+            "lane": 0.16,
+            "width": 0.3
+          },
+          {
+            "id": "fdecay",
+            "members": [
+              "f",
+              "decay"
+            ],
+            "label": "Vector forget gate",
+            "sub": "D → 128 → 4,096",
+            "lane": 0.45,
+            "width": 0.26,
+            "role": "key"
+          },
+          {
+            "id": "zgate",
+            "members": [
+              "z",
+              "gate"
+            ],
+            "label": "Output gate",
+            "sub": "D → 128 → 4,096 · sigmoid",
+            "lane": 0.89,
+            "width": 0.2
+          },
+          {
+            "id": "readout",
+            "members": [
+              "readout",
+              "mul"
+            ],
+            "label": "RMSNorm × sigmoid gate",
+            "lane": 0.4,
+            "width": 0.6
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "KimiDeltaAttention.__init__",
           "url": "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Base/blob/3b171c17bfc4ee348599b6781a2ca8715c21c8dc/modeling_kimi.py",
-          "start": 738,
-          "end": 797
+          "start": 369,
+          "end": 427,
+          "sha256": "de8607248bb5fdcf1bc46bd5a7afc810bdb4bdadd3fa0198dcbb8598a1c5f9f5"
+        },
+        {
+          "ref": "KimiDeltaAttention.forward",
+          "url": "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Base/blob/3b171c17bfc4ee348599b6781a2ca8715c21c8dc/modeling_kimi.py",
+          "start": 429,
+          "end": 529,
+          "sha256": "de8607248bb5fdcf1bc46bd5a7afc810bdb4bdadd3fa0198dcbb8598a1c5f9f5"
         }
       ]
     },
@@ -239,11 +973,12 @@
       "id": "moe",
       "title": "Sparse Mixture of Experts",
       "kind": "expert",
+      "count": "26 layers",
       "graph": {
         "nodes": [
           {
             "id": "x",
-            "label": "Hidden states",
+            "label": "x  [B, T, 2,304]",
             "rank": 0,
             "lane": 0.5,
             "width": 0.65,
@@ -251,59 +986,534 @@
             "shape": "text"
           },
           {
-            "id": "router",
-            "label": "Router",
+            "id": "logits",
+            "label": "Router logits",
             "rank": 1,
-            "lane": 0.18,
-            "width": 0.3,
+            "lane": 0.2,
+            "width": 0.27,
             "role": "normal",
             "shape": "box",
-            "sub": "8 / 256 selected"
+            "sub": "2,304 → 256"
           },
           {
-            "id": "routed",
-            "label": "Routed experts",
-            "rank": 2,
+            "id": "expert_in",
+            "label": "Select routed expert inputs",
+            "rank": 4,
             "lane": 0.54,
-            "width": 0.35,
+            "width": 0.29,
             "role": "normal",
             "shape": "box",
-            "sub": "SwiGLU"
+            "sub": "Top 8 / 256"
+          },
+          {
+            "id": "up",
+            "label": "Gate / up projection",
+            "rank": 5,
+            "lane": 0.54,
+            "width": 0.29,
+            "role": "normal",
+            "shape": "box",
+            "sub": "2,304 → 2 × 1,024"
+          },
+          {
+            "id": "act",
+            "label": "SwiGLU",
+            "rank": 6,
+            "lane": 0.54,
+            "width": 0.29,
+            "role": "normal",
+            "shape": "box",
+            "sub": "SiLU(gate) × up"
+          },
+          {
+            "id": "down",
+            "label": "Down projection",
+            "rank": 7,
+            "lane": 0.54,
+            "width": 0.29,
+            "role": "normal",
+            "shape": "box",
+            "sub": "1,024 → 2,304"
           },
           {
             "id": "merge",
             "label": "Weighted expert sum",
-            "rank": 3,
+            "rank": 8,
             "lane": 0.54,
-            "width": 0.4,
+            "width": 0.32,
             "role": "key",
-            "shape": "box"
+            "shape": "box",
+            "sub": "Σ pⱼ Eⱼ(x)"
+          },
+          {
+            "id": "scores",
+            "label": "Sigmoid + correction bias",
+            "rank": 2,
+            "lane": 0.2,
+            "width": 0.27,
+            "role": "normal",
+            "shape": "box",
+            "sub": "In-place update · FP32"
+          },
+          {
+            "id": "select",
+            "label": "Top-8 corrected scores",
+            "rank": 3,
+            "lane": 0.2,
+            "width": 0.27,
+            "role": "normal",
+            "shape": "box",
+            "sub": "Single expert group"
+          },
+          {
+            "id": "weights",
+            "label": "Gather corrected scores",
+            "rank": 4,
+            "lane": 0.2,
+            "width": 0.27,
+            "role": "normal",
+            "shape": "box",
+            "sub": "Normalize × 2.446"
           },
           {
             "id": "shared",
             "label": "Shared expert",
             "rank": 2,
             "lane": 0.88,
-            "width": 0.24,
-            "role": "normal",
+            "width": 0.23,
+            "role": "key",
             "shape": "box",
-            "sub": "Shared experts"
+            "sub": "width 1,024"
           },
           {
-            "id": "add",
+            "id": "sum",
             "label": "+",
-            "rank": 4,
-            "lane": 0.54,
+            "rank": 9,
+            "lane": 0.63,
             "width": 0.65,
             "role": "normal",
             "shape": "op"
           },
           {
             "id": "out",
-            "label": "FFN output",
+            "label": "MoE output",
+            "rank": 10,
+            "lane": 0.63,
+            "width": 0.55,
+            "role": "normal",
+            "shape": "text",
+            "sub": "[B,T,2,304]"
+          }
+        ],
+        "edges": [
+          {
+            "from": "x",
+            "to": "logits",
+            "from_frac": 0.15,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  2304
+                ]
+              }
+            ]
+          },
+          {
+            "from": "x",
+            "to": "expert_in",
+            "from_frac": 0.65,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  2304
+                ]
+              }
+            ]
+          },
+          {
+            "from": "expert_in",
+            "to": "up",
+            "tensors": [
+              {
+                "name": "routed",
+                "shape": [
+                  "B",
+                  "T",
+                  8,
+                  2304
+                ]
+              }
+            ]
+          },
+          {
+            "from": "up",
+            "to": "act",
+            "tensors": [
+              {
+                "name": "gate/up",
+                "shape": [
+                  "B",
+                  "T",
+                  8,
+                  2048
+                ]
+              }
+            ]
+          },
+          {
+            "from": "act",
+            "to": "down",
+            "tensors": [
+              {
+                "name": "activated",
+                "shape": [
+                  "B",
+                  "T",
+                  8,
+                  1024
+                ]
+              }
+            ]
+          },
+          {
+            "from": "down",
+            "to": "merge",
+            "tensors": [
+              {
+                "name": "experts",
+                "shape": [
+                  "B",
+                  "T",
+                  8,
+                  2304
+                ]
+              }
+            ]
+          },
+          {
+            "from": "logits",
+            "to": "scores",
+            "tensors": [
+              {
+                "name": "logits",
+                "shape": [
+                  "B",
+                  "T",
+                  256
+                ]
+              }
+            ]
+          },
+          {
+            "from": "scores",
+            "to": "select",
+            "tensors": [
+              {
+                "name": "scores",
+                "shape": [
+                  "B",
+                  "T",
+                  256
+                ]
+              }
+            ]
+          },
+          {
+            "from": "select",
+            "to": "weights",
+            "tensors": [
+              {
+                "name": "selected",
+                "shape": [
+                  "B",
+                  "T",
+                  8
+                ]
+              }
+            ]
+          },
+          {
+            "from": "scores",
+            "to": "weights",
+            "route": "left",
+            "from_port": "left",
+            "to_port": "left",
+            "tensors": [
+              {
+                "name": "scores",
+                "shape": [
+                  "B",
+                  "T",
+                  256
+                ]
+              }
+            ]
+          },
+          {
+            "from": "select",
+            "to": "expert_in",
+            "kind": "control",
+            "label": "IDs",
+            "tensors": [
+              {
+                "name": "expert IDs",
+                "shape": [
+                  "B",
+                  "T",
+                  8
+                ],
+                "dtype": "int64"
+              }
+            ]
+          },
+          {
+            "from": "weights",
+            "to": "merge",
+            "label": "pⱼ",
+            "from_port": "top",
+            "to_port": "left",
+            "route": "auto",
+            "tensors": [
+              {
+                "name": "routing weights",
+                "shape": [
+                  "B",
+                  "T",
+                  8
+                ]
+              }
+            ]
+          },
+          {
+            "from": "x",
+            "to": "shared",
+            "from_frac": 0.94,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  2304
+                ]
+              }
+            ]
+          },
+          {
+            "from": "merge",
+            "to": "sum",
+            "to_port": "left",
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  2304
+                ]
+              }
+            ]
+          },
+          {
+            "from": "shared",
+            "to": "sum",
+            "route": "right",
+            "to_port": "right",
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  2304
+                ]
+              }
+            ]
+          },
+          {
+            "from": "sum",
+            "to": "out",
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  2304
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "abstraction": {
+        "groups": [
+          {
+            "id": "router",
+            "members": [
+              "logits",
+              "scores",
+              "select",
+              "weights"
+            ],
+            "label": "Router · Top 8/256",
+            "sub": "Sigmoid · in-place score bias",
+            "lane": 0.16,
+            "width": 0.29
+          },
+          {
+            "id": "routed",
+            "members": [
+              "expert_in",
+              "up",
+              "act",
+              "down",
+              "merge"
+            ],
+            "label": "8 routed SwiGLU experts",
+            "sub": "width 1,024 · weighted sum",
+            "lane": 0.55,
+            "width": 0.38,
+            "role": "key"
+          }
+        ]
+      },
+      "states": [],
+      "cost": {
+        "kind": "moe",
+        "layers": 26,
+        "hidden": 2304,
+        "experts": 256,
+        "topk": 8,
+        "width": 1024,
+        "shared_width": 1024,
+        "shared_gate": false,
+        "projections": 3
+      },
+      "figure_detail": {
+        "title": "Expert routing",
+        "lines": [
+          "Corrected scores used for both expert selection and weights in this pinned implementation.",
+          "8 / 256 routed · always-on shared expert"
+        ]
+      },
+      "learning_detail": {
+        "title": "Routing and expert mathematics",
+        "lines": [
+          "Compute sigmoid scores in FP32. scores_for_choice is a view of scores: += e_score_correction_bias updates the original tensor in-place.",
+          "Select Top-K corrected scores in the single configured expert group; gather weights from the same corrected scores. Normalize if K > 1 using sum + 1e−20, then multiply by route scale.",
+          "Routed and shared expert = W_down[SiLU(W_gate x) × W_up x]. No clipping.",
+          "The pinned router asserts evaluation mode and routed dispatch is no-grad. Source training implementation is not supplied."
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "KimiMoEGate.forward",
+          "url": "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Base/blob/3b171c17bfc4ee348599b6781a2ca8715c21c8dc/modeling_kimi.py",
+          "start": 569,
+          "end": 622,
+          "sha256": "de8607248bb5fdcf1bc46bd5a7afc810bdb4bdadd3fa0198dcbb8598a1c5f9f5"
+        },
+        {
+          "ref": "KimiBlockSparseMLP.forward",
+          "url": "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Base/blob/3b171c17bfc4ee348599b6781a2ca8715c21c8dc/modeling_kimi.py",
+          "start": 182,
+          "end": 186,
+          "sha256": "de8607248bb5fdcf1bc46bd5a7afc810bdb4bdadd3fa0198dcbb8598a1c5f9f5"
+        },
+        {
+          "ref": "KimiSparseMoeBlock.forward",
+          "url": "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Base/blob/3b171c17bfc4ee348599b6781a2ca8715c21c8dc/modeling_kimi.py",
+          "start": 657,
+          "end": 671,
+          "sha256": "de8607248bb5fdcf1bc46bd5a7afc810bdb4bdadd3fa0198dcbb8598a1c5f9f5"
+        },
+        {
+          "ref": "KimiSparseMoeBlock.moe_infer",
+          "url": "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Base/blob/3b171c17bfc4ee348599b6781a2ca8715c21c8dc/modeling_kimi.py",
+          "start": 674,
+          "end": 707,
+          "sha256": "de8607248bb5fdcf1bc46bd5a7afc810bdb4bdadd3fa0198dcbb8598a1c5f9f5"
+        }
+      ]
+    },
+    {
+      "id": "dense",
+      "title": "Dense SwiGLU FFN",
+      "kind": "dense",
+      "count": "1 layers",
+      "expand": false,
+      "graph": {
+        "nodes": [
+          {
+            "id": "x",
+            "label": "x  [B, T, 2,304]",
+            "rank": 0,
+            "lane": 0.5,
+            "width": 0.65,
+            "role": "normal",
+            "shape": "text"
+          },
+          {
+            "id": "gate",
+            "label": "Gate projection",
+            "rank": 1,
+            "lane": 0.25,
+            "width": 0.4,
+            "role": "key",
+            "shape": "box",
+            "sub": "2,304 → 9,216"
+          },
+          {
+            "id": "up",
+            "label": "Up projection",
+            "rank": 1,
+            "lane": 0.75,
+            "width": 0.4,
+            "role": "key",
+            "shape": "box",
+            "sub": "2,304 → 9,216"
+          },
+          {
+            "id": "silu",
+            "label": "SiLU(gate)",
+            "rank": 2,
+            "lane": 0.25,
+            "width": 0.4,
+            "role": "normal",
+            "shape": "box"
+          },
+          {
+            "id": "multiply",
+            "label": "×",
+            "rank": 3,
+            "lane": 0.5,
+            "width": 0.65,
+            "role": "normal",
+            "shape": "op"
+          },
+          {
+            "id": "down",
+            "label": "Down projection",
+            "rank": 4,
+            "lane": 0.5,
+            "width": 0.7,
+            "role": "key",
+            "shape": "box",
+            "sub": "9,216 → 2,304"
+          },
+          {
+            "id": "out",
+            "label": "Output  [2,304]",
             "rank": 5,
-            "lane": 0.54,
-            "width": 0.6,
+            "lane": 0.5,
+            "width": 0.65,
             "role": "normal",
             "shape": "text"
           }
@@ -311,66 +1521,137 @@
         "edges": [
           {
             "from": "x",
-            "to": "router",
-            "from_frac": 0.2
+            "to": "gate",
+            "from_frac": 0.1,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  2304
+                ]
+              }
+            ]
           },
           {
             "from": "x",
-            "to": "routed",
-            "from_frac": 0.55
+            "to": "up",
+            "from_frac": 0.9,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  2304
+                ]
+              }
+            ]
           },
           {
-            "from": "router",
-            "to": "routed",
-            "kind": "control",
+            "from": "gate",
+            "to": "silu",
+            "tensors": [
+              {
+                "name": "intermediate",
+                "shape": [
+                  "B",
+                  "T",
+                  9216
+                ]
+              }
+            ]
+          },
+          {
+            "from": "silu",
+            "to": "multiply",
             "to_port": "left",
-            "from_port": "top"
+            "tensors": [
+              {
+                "name": "intermediate",
+                "shape": [
+                  "B",
+                  "T",
+                  9216
+                ]
+              }
+            ]
           },
           {
-            "from": "routed",
-            "to": "merge"
+            "from": "up",
+            "to": "multiply",
+            "to_port": "right",
+            "route": "auto",
+            "tensors": [
+              {
+                "name": "intermediate",
+                "shape": [
+                  "B",
+                  "T",
+                  9216
+                ]
+              }
+            ]
           },
           {
-            "from": "router",
-            "to": "merge",
-            "label": "weights",
-            "route": "left",
-            "from_port": "left",
-            "to_port": "left"
+            "from": "multiply",
+            "to": "down",
+            "tensors": [
+              {
+                "name": "intermediate",
+                "shape": [
+                  "B",
+                  "T",
+                  9216
+                ]
+              }
+            ]
           },
           {
-            "from": "x",
-            "to": "shared",
-            "from_frac": 0.9
-          },
-          {
-            "from": "merge",
-            "to": "add"
-          },
-          {
-            "from": "shared",
-            "to": "add",
-            "route": "right",
-            "to_port": "right"
-          },
-          {
-            "from": "add",
-            "to": "out"
+            "from": "down",
+            "to": "out",
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  2304
+                ]
+              }
+            ]
           }
         ]
       },
-      "overview_level": 2,
-      "overview": false,
+      "cost": {
+        "kind": "ffn",
+        "layers": 1,
+        "hidden": 2304,
+        "width": 9216,
+        "projections": 3
+      },
+      "detail": {
+        "title": "FFN parameter count",
+        "expand": false,
+        "metrics": [
+          {
+            "label": "Linear weights / FFN",
+            "value": "63.70M"
+          }
+        ],
+        "notes": [
+          "3 × 2,304 × 9,216 linear weights (bias excluded).",
+          "Gate and up project independently to 9,216; down returns to 2,304."
+        ]
+      },
       "evidence": [
         {
-          "ref": "Model overview",
-          "url": "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Base/blob/3b171c17bfc4ee348599b6781a2ca8715c21c8dc/README.md"
-        },
-        {
-          "ref": "KimiDecoderLayer.forward",
+          "ref": "KimiMLP.forward",
           "url": "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Base/blob/3b171c17bfc4ee348599b6781a2ca8715c21c8dc/modeling_kimi.py",
-          "start": 738,
-          "end": 797
+          "start": 203,
+          "end": 206,
+          "sha256": "de8607248bb5fdcf1bc46bd5a7afc810bdb4bdadd3fa0198dcbb8598a1c5f9f5"
         }
       ]
     }
@@ -378,8 +1659,17 @@
   "sources": [
     {
       "label": "Model config",
-      "url": "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Base/blob/3b171c17bfc4ee348599b6781a2ca8715c21c8dc/config.json",
-      "sha256": "732c453928a14df15ad7b7bf8c626a02236d10eee80ce63a36aa05df73bc17eb"
+      "url": "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Base/blob/3b171c17bfc4ee348599b6781a2ca8715c21c8dc/config.json"
+    },
+    {
+      "label": "Pinned reference forward",
+      "url": "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Base/blob/3b171c17bfc4ee348599b6781a2ca8715c21c8dc/modeling_kimi.py",
+      "sha256": "de8607248bb5fdcf1bc46bd5a7afc810bdb4bdadd3fa0198dcbb8598a1c5f9f5"
+    },
+    {
+      "label": "Pinned configuration_kimi.py",
+      "url": "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Base/blob/3b171c17bfc4ee348599b6781a2ca8715c21c8dc/configuration_kimi.py",
+      "sha256": "79422aca3ee6c89d201e0c15c4c9a6db517ba83d87ecdc4e41fa0f71297238d9"
     },
     {
       "label": "Model overview",
@@ -387,10 +1677,14 @@
       "sha256": "49edd7069a066c665582cecc51d4028df51ccb64da4301a4ede5017873a2ca8b"
     },
     {
-      "label": "Reference forward",
-      "url": "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Base/blob/3b171c17bfc4ee348599b6781a2ca8715c21c8dc/modeling_kimi.py",
-      "sha256": "de8607248bb5fdcf1bc46bd5a7afc810bdb4bdadd3fa0198dcbb8598a1c5f9f5"
+      "label": "Upstream source license",
+      "url": "https://github.com/MoonshotAI/Kimi-Linear/blob/8c1d85eb6b5f8fcefb15758691b0ce50b0827ce3/LICENSE",
+      "sha256": "20f48681e4fb70b2787b752fd6fb887be60332731441818458ed0baf09d8264b"
+    },
+    {
+      "label": "Independent FLA gate reference (installed revision unspecified)",
+      "url": "https://github.com/fla-org/flash-linear-attention/blob/faa3c8a3ccbba777c98a2de5d7db4d2e628510dd/fla/ops/kda/gate.py"
     }
   ],
-  "footnote": "Architecture overview · operator and execution contracts are pending"
+  "footnote": "Reviewed text backbone and declared logical execution. Hardware kernels, multimodal encoders and auxiliary prediction heads are outside the tested scope."
 }

@@ -5,6 +5,20 @@ import re
 
 
 ZH = {
+    'NoPE MLA · expanded KV': '无位置编码 MLA · 展开式 KV 缓存',
+    'Gated grouped-query attention': '门控分组查询注意力',
+    'Loop-core mHC': '循环共享层 mHC',
+    'Shared Loop execution': '共享循环层执行过程',
+    'Window + compressed shared K/V attention': '滑动窗口与压缩共享 K/V 注意力',
+    'Learned KV compression': '可学习 KV 压缩',
+    'CSA learned compressed-slot indexer': 'CSA 可学习压缩槽索引器',
+    'CSA': 'CSA（压缩稀疏注意力）',
+    'HCA': 'HCA（高度压缩注意力）',
+    'KDA + NoPE MLA + corrected-score MoE': 'KDA + 无位置编码 MLA + 校正分数 MoE',
+    'Shared Loop + mHC + GDN/GQA': '共享循环层 + mHC + GDN/GQA',
+    'mHC + compressed shared K/V + Hash MoE': 'mHC + 压缩共享 K/V + Hash MoE',
+    'Reviewed pinned inference-only text backbone. Training implementation, multimodal encoders, auxiliary heads and serving kernels are outside this scope.': '已审阅固定版本文本推理主干。训练实现、多模态编码器、辅助头和服务端算子不在此范围内。',
+
     'iHC + sparse gated MLA + MoE': 'iHC + 门控稀疏 MLA + MoE',
     'KDA + head-gated MLA + MoE': 'KDA + 按头门控 MLA + MoE',
     'Mamba-2 + GQA + heterogeneous latent MoE': 'Mamba-2 + GQA + 异构潜在 MoE',

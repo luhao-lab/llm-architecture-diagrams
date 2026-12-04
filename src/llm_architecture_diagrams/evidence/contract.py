@@ -21,6 +21,9 @@ CONFIG_FIELDS = {'hidden': 'hidden_size', 'layers': 'num_hidden_layers',
 # total shared-expert width or number of recurrent layers) are reviewed via
 # adapter replay or the explicit specification rather than guessed aliases.
 COST_FIELDS = {
+    'shared_mqa': {'heads':('num_attention_heads',),'head_dim':('head_dim',),'qrank':('q_lora_rank',),'output_groups':('o_groups',),'output_rank':('o_lora_rank',),'window':('sliding_window',),'index_topk':('index_topk',)},
+    'kv_compressor': {'head_dim':('head_dim',)},
+    'v4_indexer': {'qrank':('q_lora_rank',),'index_heads':('index_n_heads',),'index_head_dim':('index_head_dim',),'topk':('index_topk',)},
     'ihc': {'streams': ('hc_mult',)},
     'mhc': {'streams': ('hc_mult',), 'sinkhorn_steps': ('hc_sinkhorn_iters',)},
     'compressed_dsa_indexer': {'qrank': ('q_lora_rank',), 'index_heads': ('index_n_heads',), 'index_head_dim': ('index_head_dim',), 'group_size': ('index_kpool',)},
@@ -80,6 +83,7 @@ def operator_facts(spec, raw, status):
                 fields.update(heads=('swa_num_attention_heads',),kv_heads=('swa_num_key_value_heads',),head_dim=('swa_head_dim',))
         if model_kind=='glm5_next_text' and cost.get('kind')=='moe':
             fields['width']=('moe_intermediate_size',)
+        if model_kind=='kimi_linear' and cost.get('kind')=='moe':fields['topk']=('num_experts_per_token',)
         if model_kind=='minimax_m3_vl':
             if cost.get('kind')=='ffn':fields['width']=('dense_intermediate_size',)
             if cost.get('kind')=='moe':
@@ -105,7 +109,7 @@ def operator_facts(spec, raw, status):
                           'config_path': prefix + matches[0] if matches else None})
         derived = []
         layer_types = config.get('layer_types', [])
-        if layer_types and set(layer_types) <= {'linear_attention', 'full_attention'}:
+        if layer_types and set(layer_types) <= {'linear_attention', 'full_attention'} and raw.get('model_type')!='sensenova_loop':
             kind = cost.get('kind')
             layer_type = 'linear_attention' if kind == 'gdn' else 'full_attention' if kind in {'gqa', 'grouped_index_attention'} else None
             if layer_type:
@@ -113,6 +117,27 @@ def operator_facts(spec, raw, status):
         if layer_types and module['id'] in {'local_gqa','global_gqa'}:
             layer_type='sliding_attention' if module['id']=='local_gqa' else 'full_attention'
             derived.append(('layers',layer_types.count(layer_type),'layer_types',f'count({layer_type})'))
+        if model_kind=='kimi_linear':
+            linear=config['linear_attn_config'];l=config['num_hidden_layers'];first=config['first_k_dense_replace']
+            if cost.get('kind')=='kda':
+                derived.extend([('layers',len(linear['kda_layers']),'linear_attn_config.kda_layers','count KDA layers'),('heads',linear['num_heads'],'linear_attn_config.num_heads','KDA head count'),('head_dim',linear['head_dim'],'linear_attn_config.head_dim','KDA head width'),('kernel',linear['short_conv_kernel_size'],'linear_attn_config.short_conv_kernel_size','short convolution')])
+            if cost.get('kind')=='mla':derived.append(('layers',len(linear['full_attn_layers']),'linear_attn_config.full_attn_layers','count MLA layers'))
+            if cost.get('kind') in {'moe','ffn'}:derived.append(('layers',l-first if cost['kind']=='moe' else first,'first_k_dense_replace','count FFN types'))
+        if raw.get('model_type')=='sensenova_loop':
+            loop=raw['loop_settings'];mhc=raw['mhc'];l=config['num_hidden_layers'];start,end,repeat=(loop[k] for k in ('start','end','eval_count'))
+            order=list(range(start))+list(range(start,end))*repeat+list(range(end,l))
+            if cost.get('kind') in {'gdn','gqa'}:
+                typ='linear_attention' if cost['kind']=='gdn' else 'full_attention'
+                derived.extend([('layers',sum(layer_types[i]==typ for i in order),'layer_types','count executed visits'),('parameter_layers',layer_types.count(typ),'layer_types','count physical layers')])
+            if cost.get('kind')=='ffn':derived.extend([('layers',len(order),'num_hidden_layers','count executed visits'),('parameter_layers',l,'num_hidden_layers','count physical layers')])
+            if cost.get('kind')=='mhc':derived.extend([('layers',2*(end-start)*repeat,'num_hidden_layers','two wrappers per core visit'),('parameter_layers',2*(end-start),'num_hidden_layers','two wrappers per physical core layer'),('streams',mhc['streams'],'num_hidden_layers','top-level mhc.streams')])
+        if model_kind=='deepseek_v4':
+            from collections import Counter
+            counts=Counter(config['compress_ratios'][:config['num_hidden_layers']])
+            if cost.get('kind')=='shared_mqa':derived.append(('layer_groups',[{'layers':n,'ratio':r,'compressed':bool(r)} for r,n in sorted(counts.items())],'compress_ratios','count exact text-layer ratios'))
+            if cost.get('kind')=='kv_compressor':derived.append(('layer_groups',[{'layers':n,'ratio':r,'coff':2 if r==4 else 1} for r,n in sorted(counts.items()) if r],'compress_ratios','complete compressed layers and overlap widths'))
+            if cost.get('kind')=='v4_indexer':derived.append(('layers',counts[4],'compress_ratios','count ratio-4 layers'))
+            if cost.get('kind')=='mhc':derived.append(('layers',2*config['num_hidden_layers'],'num_hidden_layers','two wrappers per layer'))
         if model_kind=='bailing_hybrid':
             l,group,first=config['num_hidden_layers'],config['layer_group_size'],config['first_k_dense_replace']
             full=sum((i+1)%group==0 or i>=l//group*group for i in range(l))
@@ -222,6 +247,10 @@ def checked_snapshot(root, record, slug):
     path=root/record['path']
     if not path.is_file() or digest(path)!=record['sha256']:
         raise ValueError(f'{slug}: snapshot identity mismatch for {record["path"]}')
+    if record.get('license_path'):
+        license_path=root/record['license_path']
+        if not license_path.is_file() or digest(license_path)!=record['license_sha256']:
+            raise ValueError(f'{slug}: upstream license identity mismatch')
     return path
 
 
@@ -295,20 +324,27 @@ def annotate_evidence(spec, row, root, record):
             if '/blob/main/' in url and 'github.com/huggingface/transformers/' in url:
                 replacements[url]=snapshot['url']
     replace_source_links(spec,replacements)
+    source_indexes = {}
     if source_path:
-        for item in spec['sources']:
-            if item.get('url') == snapshot['url']:
-                item['sha256'] = snapshot['sha256']
-                item['snapshot_path'] = snapshot['path']
-        source_lines = source_path.read_text().splitlines()
-        symbols = {}
-        for entry in ast.parse('\n'.join(source_lines)).body:
-            if isinstance(entry, ast.FunctionDef):
-                symbols[entry.name] = (entry.lineno, entry.end_lineno)
-            if isinstance(entry, ast.ClassDef):
-                for method in entry.body:
-                    if isinstance(method, (ast.FunctionDef, ast.AsyncFunctionDef)):
-                        symbols[f'{entry.name}.{method.name}'] = (method.lineno, method.end_lineno)
+        # A wrapper can delegate individual mechanisms to another pinned file.
+        for entry in [snapshot]+record.get('supplemental_snapshots',[]):
+            path=checked_snapshot(root,entry,slug)
+            for item in spec['sources']:
+                if item.get('url') == entry['url']:
+                    item['sha256'] = entry['sha256']
+                    item['snapshot_path'] = entry['path']
+            if path.suffix != '.py':
+                continue
+            source_lines=path.read_text().splitlines()
+            symbols={}
+            for symbol in ast.parse('\n'.join(source_lines)).body:
+                if isinstance(symbol, ast.FunctionDef):
+                    symbols[symbol.name]=(symbol.lineno,symbol.end_lineno)
+                if isinstance(symbol, ast.ClassDef):
+                    for method in symbol.body:
+                        if isinstance(method,(ast.FunctionDef,ast.AsyncFunctionDef)):
+                            symbols[f'{symbol.name}.{method.name}']=(method.lineno,method.end_lineno)
+            source_indexes[entry['sha256']]=(len(source_lines),symbols,entry['url'])
     source=spec['sources'][1] if not overview and len(spec['sources'])>1 else None
     scopes=record.get('module_scope',{})
     claims_by_module=record.get('claims',{})
@@ -328,10 +364,13 @@ def annotate_evidence(spec, row, root, record):
                     raise ValueError(f'{slug}/{mid}: invalid claim target')
                 if source_path:
                     cited=claim['evidence']
-                    if cited['sha256']!=snapshot['sha256']:
+                    if cited['sha256'] not in source_indexes:
                         raise ValueError(f'{slug}/{mid}: claim source identity differs')
+                    line_count,symbols,url=source_indexes[cited['sha256']]
+                    if cited.get('url')!=url:
+                        raise ValueError(f'{slug}/{mid}: claim source URL differs')
                     start,end=cited['start'],cited['end']
-                    if not 1<=start<=end<=len(source_lines):
+                    if not 1<=start<=end<=line_count:
                         raise ValueError(f'{slug}/{mid}: claim line range outside snapshot')
                     if cited.get('ref') and symbols.get(cited['ref'])!=(start,end):
                         raise ValueError(f'{slug}/{mid}: claim symbol and line range disagree')

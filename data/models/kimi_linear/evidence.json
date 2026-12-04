@@ -7,8 +7,162 @@
     "status": "exact"
   },
   "module_scope": {
-    "linear": "context",
-    "mla": "context",
-    "moe": "context"
+    "mla": "module",
+    "kda": "module",
+    "moe": "module",
+    "dense": "module"
+  },
+  "source_snapshot": {
+    "path": "data/upstream/sources/de8607248bb5fdcf/modeling_kimi.py",
+    "sha256": "de8607248bb5fdcf1bc46bd5a7afc810bdb4bdadd3fa0198dcbb8598a1c5f9f5",
+    "url": "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Base/blob/3b171c17bfc4ee348599b6781a2ca8715c21c8dc/modeling_kimi.py",
+    "license": "MIT",
+    "license_path": "data/upstream/licenses/moonshot-kimi-linear-mit/LICENSE",
+    "license_sha256": "20f48681e4fb70b2787b752fd6fb887be60332731441818458ed0baf09d8264b",
+    "license_url": "https://github.com/MoonshotAI/Kimi-Linear/blob/8c1d85eb6b5f8fcefb15758691b0ce50b0827ce3/LICENSE"
+  },
+  "supplemental_snapshots": [
+    {
+      "path": "data/upstream/sources/79422aca3ee6c89d/configuration_kimi.py",
+      "sha256": "79422aca3ee6c89d201e0c15c4c9a6db517ba83d87ecdc4e41fa0f71297238d9",
+      "url": "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Base/blob/3b171c17bfc4ee348599b6781a2ca8715c21c8dc/configuration_kimi.py",
+      "license": "MIT",
+      "license_path": "data/upstream/licenses/moonshot-kimi-linear-mit/LICENSE",
+      "license_sha256": "20f48681e4fb70b2787b752fd6fb887be60332731441818458ed0baf09d8264b",
+      "license_url": "https://github.com/MoonshotAI/Kimi-Linear/blob/8c1d85eb6b5f8fcefb15758691b0ce50b0827ce3/LICENSE"
+    }
+  ],
+  "bind_supplemental_sources": true,
+  "claims": {
+    "mla": [
+      {
+        "targets": [
+          "x",
+          "q",
+          "kv",
+          "expand",
+          "cache",
+          "attn",
+          "out"
+        ],
+        "statement": "Direct Q, NoPE, expanded reference K/V cache and output projection.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "KimiMLAAttention.forward",
+          "url": "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Base/blob/3b171c17bfc4ee348599b6781a2ca8715c21c8dc/modeling_kimi.py",
+          "start": 304,
+          "end": 365,
+          "sha256": "de8607248bb5fdcf1bc46bd5a7afc810bdb4bdadd3fa0198dcbb8598a1c5f9f5"
+        }
+      }
+    ],
+    "kda": [
+      {
+        "targets": [
+          "x",
+          "qkv",
+          "f",
+          "z",
+          "conv",
+          "decay",
+          "gate",
+          "norm",
+          "beta",
+          "state",
+          "readout",
+          "mul",
+          "out"
+        ],
+        "statement": "KDA projection, state, two-linear gates, and delegated FLA recurrence.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "KimiDeltaAttention.forward",
+          "url": "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Base/blob/3b171c17bfc4ee348599b6781a2ca8715c21c8dc/modeling_kimi.py",
+          "start": 429,
+          "end": 529,
+          "sha256": "de8607248bb5fdcf1bc46bd5a7afc810bdb4bdadd3fa0198dcbb8598a1c5f9f5"
+        }
+      }
+    ],
+    "moe": [
+      {
+        "targets": [
+          "logits",
+          "scores",
+          "select",
+          "weights"
+        ],
+        "statement": "In-place bias mutates the scores used to gather weights.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "KimiMoEGate.forward",
+          "url": "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Base/blob/3b171c17bfc4ee348599b6781a2ca8715c21c8dc/modeling_kimi.py",
+          "start": 569,
+          "end": 622,
+          "sha256": "de8607248bb5fdcf1bc46bd5a7afc810bdb4bdadd3fa0198dcbb8598a1c5f9f5"
+        }
+      },
+      {
+        "targets": [
+          "up",
+          "act",
+          "down"
+        ],
+        "statement": "Unclipped routed SwiGLU.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "KimiBlockSparseMLP.forward",
+          "url": "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Base/blob/3b171c17bfc4ee348599b6781a2ca8715c21c8dc/modeling_kimi.py",
+          "start": 182,
+          "end": 186,
+          "sha256": "de8607248bb5fdcf1bc46bd5a7afc810bdb4bdadd3fa0198dcbb8598a1c5f9f5"
+        }
+      },
+      {
+        "targets": [
+          "merge",
+          "shared",
+          "sum"
+        ],
+        "statement": "Weighted routed outputs plus shared expert.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "KimiSparseMoeBlock.forward",
+          "url": "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Base/blob/3b171c17bfc4ee348599b6781a2ca8715c21c8dc/modeling_kimi.py",
+          "start": 657,
+          "end": 671,
+          "sha256": "de8607248bb5fdcf1bc46bd5a7afc810bdb4bdadd3fa0198dcbb8598a1c5f9f5"
+        }
+      }
+    ],
+    "dense": [
+      {
+        "targets": [
+          "gate",
+          "up",
+          "silu",
+          "multiply",
+          "down"
+        ],
+        "statement": "Dense SwiGLU.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "KimiMLP.forward",
+          "url": "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Base/blob/3b171c17bfc4ee348599b6781a2ca8715c21c8dc/modeling_kimi.py",
+          "start": 203,
+          "end": 206,
+          "sha256": "de8607248bb5fdcf1bc46bd5a7afc810bdb4bdadd3fa0198dcbb8598a1c5f9f5"
+        }
+      }
+    ]
+  },
+  "architecture_review": {
+    "version": 1,
+    "mode": "adapter-replay",
+    "normalized_config_sha256": "a6938842cb127d8a905f92a75dab9b1d8c998879ae34258816d2fc4ddd997ff8",
+    "architecture_sha256": "cf101d45806d2f236e28e22565f8ac19172f32ff1fbe3682a865937e70be857d",
+    "configuration_sha256": "732c453928a14df15ad7b7bf8c626a02236d10eee80ce63a36aa05df73bc17eb",
+    "source_sha256": "de8607248bb5fdcf1bc46bd5a7afc810bdb4bdadd3fa0198dcbb8598a1c5f9f5",
+    "source_bundle_sha256": "148ea5a306727aab0caac97016fc536b17a6f32a6904294331d625f788bad608"
   }
 }

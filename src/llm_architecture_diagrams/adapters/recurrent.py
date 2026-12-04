@@ -437,6 +437,8 @@ def glm_mhc(c,source,layers):
     m['abstraction']={'groups':[
         {'id':'core','members':['collapse','block'],'label':'Collapse + core','sub':f'{h}D → D · norm + attention/FFN','lane':.23,'width':.42,'role':'key'},
         {'id':'updated','members':['expand','mix','sum'],'label':'Expand + residual mix','sub':'post ⊙ core + combᵀ @ x','lane':.50,'width':.75,'role':'key'}]}
+    if source is None:
+        return m
     return attach(m,source,['Glm5NextTextHyperConnection.forward','Glm5NextTextDecoderLayer.forward','Glm5NextTextHyperHead.forward','Glm5NextTextModel.forward'],[
         (['weights','pre','post','comb','collapse'],'Project normalized streams; pre/post gates and Sinkhorn residual matrix.','Glm5NextTextHyperConnection.forward'),
         (['block','expand','mix','sum','out'],'Expand core output with post and add comb-transposed residual.','Glm5NextTextDecoderLayer.forward')])

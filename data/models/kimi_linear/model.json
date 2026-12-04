@@ -3,20 +3,25 @@
   "family": "Moonshot AI",
   "name": "Kimi-Linear-48B-A3B",
   "parameters": "48B / 3B active",
-  "architecture": "KDA + MLA + MoE",
-  "architecture_zh": "KDA、MLA 与 MoE",
+  "architecture": "KDA + NoPE MLA + corrected-score MoE",
+  "architecture_zh": "KDA + NoPE MLA + 校正分数 MoE",
   "mechanisms": [
+    "KDA",
     "MLA",
-    "MoE",
-    "KDA"
+    "MoE"
   ],
   "model_id": "moonshotai/Kimi-Linear-48B-A3B-Base",
   "config_revision": "3b171c17bfc4ee348599b6781a2ca8715c21c8dc",
-  "status": "overview-reviewed",
-  "scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
-  "notes": "",
+  "status": "source-reviewed",
+  "scope": "Reviewed pinned inference-only text backbone. Training implementation, multimodal encoders, auxiliary heads and serving kernels are outside this scope.",
   "repository_created": "2025-10-30",
   "repository_date_source": "https://huggingface.co/api/models/moonshotai/Kimi-Linear-48B-A3B-Base",
   "model_repository": "moonshotai/Kimi-Linear-48B-A3B-Base",
-  "coverage": "overview"
+  "coverage": "full",
+  "source_file": "data/upstream/sources/de8607248bb5fdcf/modeling_kimi.py",
+  "source_sha256": "de8607248bb5fdcf1bc46bd5a7afc810bdb4bdadd3fa0198dcbb8598a1c5f9f5",
+  "source_url": "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Base/blob/3b171c17bfc4ee348599b6781a2ca8715c21c8dc/modeling_kimi.py",
+  "reference": "ling_3_1_flash",
+  "config_origin": "public checkpoint snapshot",
+  "config_url": "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Base/blob/3b171c17bfc4ee348599b6781a2ca8715c21c8dc/config.json"
 }

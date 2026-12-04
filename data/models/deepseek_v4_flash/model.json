@@ -3,21 +3,26 @@
   "family": "DeepSeek",
   "name": "DeepSeek-V4-Flash",
   "parameters": "284B / 13B active",
-  "architecture": "CSA / HCA + mHC + MoE",
-  "architecture_zh": "CSA/HCA 混合注意力、mHC 与 MoE",
+  "architecture": "mHC + compressed shared K/V + Hash MoE",
+  "architecture_zh": "mHC + 压缩共享 K/V + Hash MoE",
   "mechanisms": [
-    "MoE",
     "mHC",
     "CSA",
-    "HCA"
+    "HCA",
+    "MoE"
   ],
   "model_id": "deepseek-ai/DeepSeek-V4-Flash",
   "config_revision": "60d8d70770c6776ff598c94bb586a859a38244f1",
-  "status": "overview-reviewed",
-  "scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
-  "notes": "",
+  "status": "source-reviewed",
+  "scope": "Reviewed pinned inference-only text backbone. Training implementation, multimodal encoders, auxiliary heads and serving kernels are outside this scope.",
   "repository_created": "2026-04-22",
   "repository_date_source": "https://huggingface.co/api/models/deepseek-ai/DeepSeek-V4-Flash",
   "model_repository": "deepseek-ai/DeepSeek-V4-Flash",
-  "coverage": "overview"
+  "coverage": "full",
+  "source_file": "data/upstream/sources/ce962f1face79d4f/model.py",
+  "source_sha256": "ce962f1face79d4f633d36436576214057a7e11443c9789935e1deb5c6cd1d71",
+  "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/blob/60d8d70770c6776ff598c94bb586a859a38244f1/inference/model.py",
+  "reference": "deepseek_v4_pro",
+  "config_origin": "public checkpoint snapshot",
+  "config_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/blob/60d8d70770c6776ff598c94bb586a859a38244f1/config.json"
 }

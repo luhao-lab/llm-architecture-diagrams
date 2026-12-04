@@ -3,21 +3,26 @@
   "family": "SenseTime",
   "name": "SenseNova-Loop-9B",
   "parameters": "9B",
-  "architecture": "Loop + mHC + GDN/GQA",
-  "architecture_zh": "循环共享层、mHC 与 GDN/GQA",
+  "architecture": "Shared Loop + mHC + GDN/GQA",
+  "architecture_zh": "共享循环 + mHC + GDN/GQA",
   "mechanisms": [
-    "GQA",
-    "Gated DeltaNet",
+    "Loop Transformer",
     "mHC",
-    "Loop Transformer"
+    "GDN",
+    "GQA"
   ],
   "model_id": "sensenova/SenseNova-Loop-9B",
   "config_revision": "ca05fa026b14e19a897afaa0c38d07809e84aabb",
-  "status": "overview-reviewed",
-  "scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
-  "notes": "",
+  "status": "source-reviewed",
+  "scope": "Reviewed text-backbone forward with exact checkpoint config and fixed source snapshots. Multimodal encoders, auxiliary training heads and serving kernels are outside this scope.",
   "repository_created": "2026-11-17",
   "repository_date_source": "https://huggingface.co/api/models/sensenova/SenseNova-Loop-9B",
   "model_repository": "sensenova/SenseNova-Loop-9B",
-  "coverage": "overview"
+  "coverage": "full",
+  "source_file": "data/upstream/sources/26e11d3522aa730c/modeling_sensenova_loop.py",
+  "source_sha256": "26e11d3522aa730c0ba031340ce42632bc2834da8cc0b6804006bb207d979a5b",
+  "source_url": "https://huggingface.co/sensenova/SenseNova-Loop-9B/blob/ca05fa026b14e19a897afaa0c38d07809e84aabb/modeling_sensenova_loop.py",
+  "reference": "inkling_2_mini",
+  "config_origin": "public checkpoint snapshot",
+  "config_url": "https://huggingface.co/sensenova/SenseNova-Loop-9B/blob/ca05fa026b14e19a897afaa0c38d07809e84aabb/config.json"
 }

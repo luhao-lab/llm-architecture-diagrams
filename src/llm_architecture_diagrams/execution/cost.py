@@ -65,6 +65,17 @@ def grouped_attention_pairs(tokens, past, group_size, topk_groups):
     return groups,selected
 
 
+def compressed_group_pairs(tokens,past,ratio,topk=None):
+    """Count visible complete compressed slots for every current query."""
+    if min(tokens,ratio)<1 or past<0 or (topk is not None and topk<1):
+        raise SpecError('Invalid compressed attention dimensions')
+    def prefix(length):
+        end=min(length,ratio*topk-1) if topk is not None else length
+        q,r=divmod(end,ratio)
+        return ratio*q*(q-1)//2+q*(r+1)+(length-end)*(topk or 0)
+    return prefix(past+tokens)-prefix(past)
+
+
 def module_compute(module,batch,tokens,past,phase):
     cost=module.get("cost")
     if not cost:
@@ -113,6 +124,29 @@ def module_compute(module,batch,tokens,past,phase):
             notes.append("Selected blocks include the causal current block; count selected token pairs in unpadded sequences.")
         if kind=="indexed_attention":
             notes.append("At most Top-K selected keys per query; indexer and gather traffic excluded.")
+    elif kind=="shared_mqa":
+        h,hd,qr,g,r=(cost[k] for k in ('heads','head_dim','qrank','output_groups','output_rank'))
+        weight_params=d*qr+qr*h*hd+d*hd+h*hd*r+g*r*d
+        groups=cost['layer_groups']
+        if sum(group['layers'] for group in groups)!=layers:
+            raise SpecError('Shared MQA groups must cover all layers')
+        raw_pairs=causal_pairs(tokens,past,cost['window'])
+        pairs=sum(group['layers']*(raw_pairs+(compressed_group_pairs(tokens,past,group['ratio'],cost['index_topk'] if group['ratio']==4 else None) if group['ratio'] else 0)) for group in groups)
+        core=4*batch*h*hd*pairs
+        notes.append('One shared K=V vector per slot. Count window slots plus selected complete pooled slots (even if their raw tokens overlap). Grouped O weights are independent.')
+        notes.append('Compression and indexing counted separately. Sink, rotary transforms, grouping, quantization and memory traffic are excluded.')
+    elif kind=="kv_compressor":
+        groups=cost['layer_groups']
+        if sum(group['layers'] for group in groups)!=layers:
+            raise SpecError('Compressor group count mismatch')
+        weight_params=2*d*cost['head_dim']
+        extra_params=sum(group['layers']*(group['coff']-1)*weight_params for group in groups)
+        notes.append('Two FP32 value/gate linear projections; ratio-4 overlap doubles projected width. Featurewise softmax, APE, RMSNorm and RoPE excluded.')
+    elif kind=="v4_indexer":
+        h,hd,qr=cost['index_heads'],cost['index_head_dim'],cost['qrank']
+        weight_params=qr*h*hd+d*h+4*d*hd
+        core=2*batch*layers*h*(hd+1)*compressed_group_pairs(tokens,past,cost['group_size'])
+        notes.append('Includes independent overlapping compressor projections, all complete-group score pairs and head aggregation. Quantization, Hadamard and Top-K excluded.')
     elif kind=="grouped_index_attention":
         h,k,dim=cost["heads"],cost["kv_heads"],cost["head_dim"]
         ih,idim=cost["index_heads"],cost["index_head_dim"]
@@ -148,6 +182,8 @@ def module_compute(module,batch,tokens,past,phase):
     elif kind=="mhc":
         streams=cost["streams"]
         weight_params=(2+streams)*streams*(streams*d)
+        if cost.get("final_hc_head"):
+            extra_params=streams*streams*d
         core=2*batch*tokens*layers*d*(streams+streams*streams)
         notes.append("Pre-collapse and residual matrix mixing. Post gates, Sinkhorn normalization, activation and communication excluded.")
     elif kind=="compressed_dsa_indexer":
@@ -376,6 +412,17 @@ def phase_report(spec,phase,prompt_tokens=4096,batch=1,activation_bytes=2):
             for symbol,key in (("E","experts"),("W","width")):
                 if key in variant:
                     values[symbol]=variant[key]
+            cost_decl=module.get('cost',{})
+            if cost_decl.get('kind') in {'shared_mqa','kv_compressor'}:
+                ratio=variant.get('ratio',0)
+                values['window']=min(context_length,cost_decl.get('window',context_length))
+                if ratio:
+                    values['G']=context_length//ratio
+                    values['CR']=variant.get('coff',1)*ratio
+                    values['CD']=variant.get('coff',1)*cost_decl['head_dim']
+                values['N']=values['window']+(min(values['G'],cost_decl.get('index_topk',values['G'])) if ratio==4 else values.get('G',0))
+            if cost_decl.get('kind')=='v4_indexer':
+                values['N']=min(context_length//cost_decl['group_size'],cost_decl['topk'])
             if module.get('cost',{}).get('group_size'):
                 size=module['cost']['group_size']
                 values['G']=(context_length+size-1)//size if module['cost'].get('group_rounding')=='ceil' else context_length//size
@@ -399,8 +446,9 @@ def phase_report(spec,phase,prompt_tokens=4096,batch=1,activation_bytes=2):
                                   "tensor_contracts":contracts,"tensor_coverage":tensor_coverage(graph)})
     result["known_module_flops"]=sum(m["compute"].get("known_forward_flops",0) for m in result["modules"])
     main=spec["main"]
-    result["lm_head_flops"]=2*batch*tokens*main["hidden"]*main.get("logits_vocab",main["vocab"]) if main.get("hidden") and main.get("vocab") else None
-    result["logits_policy"]="All current tokens; serving may compute only selected logits"
+    head_tokens=1 if main.get('logits_policy')=='last_token' else tokens
+    result["lm_head_flops"]=2*batch*head_tokens*main["hidden"]*main.get("logits_vocab",main["vocab"]) if main.get("hidden") and main.get("vocab") else None
+    result["logits_policy"]="Pinned inference reference computes final token only; training loss path unspecified" if main.get('logits_policy')=='last_token' else "All current tokens; serving may compute only selected logits"
     result["known_forward_flops"]=result["known_module_flops"]+(result["lm_head_flops"] or 0)
     unknown_states=[{"module":m["id"],"reason":m["state_coverage"]["reason"]}
                     for m in result["modules"] if m["state_coverage"]["status"] in {"unknown","partial"}]

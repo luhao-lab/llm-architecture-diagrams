@@ -95,7 +95,7 @@ class ExpandedCoverageTests(unittest.TestCase):
     def test_browser_state_calculator_matches_python(self):
         tests=[]
         expected=[]
-        for slug in ('qwen4_35b_a3b','qwen3_8_max','gemma4_31b','olmicro_2_7b','lfm3_1_7b','nemotron_3_nano','gpt_oss_20b','command_a_plus'):
+        for slug in ('qwen4_35b_a3b','qwen3_8_max','gemma4_31b','olmicro_2_7b','lfm3_1_7b','nemotron_3_nano','gpt_oss_20b','command_a_plus','kimi_linear','sensenova_loop_9b','deepseek_v4_flash','deepseek_v4_pro'):
             spec=self.specs[slug];scenario=state_scenario(spec)
             for prompt,batch,dtype in ((1,1,2),(4096,3,2),(min(scenario['max_prompt'],65536),2,1)):
                 tests.append({'scenario':scenario,'prompt':prompt,'batch':batch,'dtype':dtype})

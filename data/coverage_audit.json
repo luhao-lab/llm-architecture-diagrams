@@ -41,22 +41,26 @@
     {
       "id": "deepseek_v4_1_flash",
       "config_status": "exact",
-      "status": "source_read_reference_only",
+      "status": "source_snapshotted",
       "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/08c8657f02291e11b6f6b63e0e16014f8e748518/inference/model.py",
       "sha256": "e5decd76fe70fd56ef2f10124d245c6f64fb6a0003cc9068a1d3182a168b8d2d",
       "bytes": 61669,
       "forward_review": "pending",
-      "note": "Pinned source bytes were retrieved and parsed. Redistribution license has not been confirmed for this entire file."
+      "path": "data/upstream/sources/e5decd76fe70fd56/model.py",
+      "license": "MIT",
+      "license_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/08c8657f02291e11b6f6b63e0e16014f8e748518/LICENSE"
     },
     {
       "id": "deepseek_v4_pro",
       "config_status": "exact",
-      "status": "source_read_reference_only",
+      "status": "source_snapshotted",
       "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/b5968e9190ef611bbf34a7229255be88a0e937c1/inference/model.py",
       "sha256": "ce962f1face79d4f633d36436576214057a7e11443c9789935e1deb5c6cd1d71",
       "bytes": 38632,
-      "forward_review": "pending",
-      "note": "Pinned source bytes were retrieved and parsed. Redistribution license has not been confirmed for this entire file."
+      "forward_review": "full_text_backbone",
+      "path": "data/upstream/sources/ce962f1face79d4f/model.py",
+      "license": "MIT",
+      "license_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/b5968e9190ef611bbf34a7229255be88a0e937c1/LICENSE"
     },
     {
       "id": "kimi_k3_1_pro",
@@ -91,12 +95,14 @@
     {
       "id": "sensenova_loop_9b",
       "config_status": "exact",
-      "status": "source_read_reference_only",
+      "status": "source_snapshotted",
       "source_url": "https://huggingface.co/sensenova/SenseNova-Loop-9B/blob/ca05fa026b14e19a897afaa0c38d07809e84aabb/modeling_sensenova_loop.py",
       "sha256": "26e11d3522aa730c0ba031340ce42632bc2834da8cc0b6804006bb207d979a5b",
       "bytes": 18968,
-      "forward_review": "pending",
-      "note": "Pinned source bytes were retrieved and parsed. Redistribution license has not been confirmed for this entire file."
+      "forward_review": "full_text_backbone",
+      "path": "data/upstream/sources/26e11d3522aa730c/modeling_sensenova_loop.py",
+      "license": "Apache-2.0",
+      "license_url": "https://github.com/OpenSenseNova/SenseNova-Loop/blob/a963b79552457b0a14bccddb2571842b632ff421/LICENSE"
     },
     {
       "id": "hy4",
@@ -195,12 +201,14 @@
     {
       "id": "deepseek_v4_flash",
       "config_status": "exact",
-      "status": "source_read_reference_only",
+      "status": "source_snapshotted",
       "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/blob/60d8d70770c6776ff598c94bb586a859a38244f1/inference/model.py",
       "sha256": "ce962f1face79d4f633d36436576214057a7e11443c9789935e1deb5c6cd1d71",
       "bytes": 38632,
-      "forward_review": "pending",
-      "note": "Pinned source bytes were retrieved and parsed. Redistribution license has not been confirmed for this entire file."
+      "forward_review": "full_text_backbone",
+      "path": "data/upstream/sources/ce962f1face79d4f/model.py",
+      "license": "MIT",
+      "license_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/blob/60d8d70770c6776ff598c94bb586a859a38244f1/LICENSE"
     },
     {
       "id": "kimi_k3",
@@ -215,12 +223,14 @@
     {
       "id": "kimi_linear",
       "config_status": "exact",
-      "status": "source_read_reference_only",
+      "status": "source_snapshotted",
       "source_url": "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Base/blob/3b171c17bfc4ee348599b6781a2ca8715c21c8dc/modeling_kimi.py",
       "sha256": "de8607248bb5fdcf1bc46bd5a7afc810bdb4bdadd3fa0198dcbb8598a1c5f9f5",
       "bytes": 40793,
-      "forward_review": "pending",
-      "note": "Pinned source bytes were retrieved and parsed. Redistribution license has not been confirmed for this entire file."
+      "forward_review": "full_text_backbone",
+      "path": "data/upstream/sources/de8607248bb5fdcf/modeling_kimi.py",
+      "license": "MIT",
+      "license_url": "https://github.com/MoonshotAI/Kimi-Linear/blob/8c1d85eb6b5f8fcefb15758691b0ce50b0827ce3/LICENSE"
     },
     {
       "id": "minimax_m3",

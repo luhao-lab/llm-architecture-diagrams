@@ -1,3 +1,4 @@
 # Evidence hashes refer to the original byte stream, including line endings.
 data/upstream/sources/** -text
+data/upstream/licenses/** -text whitespace=cr-at-eol
 data/models/**/config.raw.json -text

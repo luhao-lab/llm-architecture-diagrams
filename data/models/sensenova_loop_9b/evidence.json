@@ -7,8 +7,173 @@
     "status": "exact"
   },
   "module_scope": {
-    "loop": "context",
-    "linear": "context",
-    "gqa": "context"
+    "gqa": "module",
+    "gdn": "module",
+    "dense": "module",
+    "mhc": "module",
+    "loop": "module"
+  },
+  "source_snapshot": {
+    "path": "data/upstream/sources/26e11d3522aa730c/modeling_sensenova_loop.py",
+    "sha256": "26e11d3522aa730c0ba031340ce42632bc2834da8cc0b6804006bb207d979a5b",
+    "url": "https://huggingface.co/sensenova/SenseNova-Loop-9B/blob/ca05fa026b14e19a897afaa0c38d07809e84aabb/modeling_sensenova_loop.py",
+    "license": "Apache-2.0",
+    "license_path": "data/upstream/licenses/opensensenova-apache-2.0/LICENSE",
+    "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "license_url": "https://github.com/OpenSenseNova/SenseNova-Loop/blob/a963b79552457b0a14bccddb2571842b632ff421/LICENSE"
+  },
+  "supplemental_snapshots": [
+    {
+      "path": "data/upstream/sources/d0c8561d91e31e50/modeling_qwen3_5.py",
+      "sha256": "d0c8561d91e31e50d9a57b74196c5a7ad023e42ebe9f84004d0a535310879939",
+      "url": "https://github.com/huggingface/transformers/blob/a906d3c4b65095f2308b6a6a193e934d03b8eb5d/src/transformers/models/qwen3_5/modeling_qwen3_5.py",
+      "license": "Apache-2.0"
+    },
+    {
+      "path": "data/upstream/sources/2f26c4bb911772d4/configuration_qwen3_5.py",
+      "sha256": "2f26c4bb911772d42a5f16e82bdea4b9ba1ac07872df527ec228622d35f3c30e",
+      "url": "https://github.com/huggingface/transformers/blob/a906d3c4b65095f2308b6a6a193e934d03b8eb5d/src/transformers/models/qwen3_5/configuration_qwen3_5.py",
+      "license": "Apache-2.0"
+    }
+  ],
+  "bind_supplemental_sources": true,
+  "claims": {
+    "gqa": [
+      {
+        "targets": [
+          "qproj",
+          "kproj",
+          "vproj",
+          "qnorm",
+          "knorm",
+          "rope",
+          "cache",
+          "attn",
+          "sigmoid",
+          "mul",
+          "out"
+        ],
+        "statement": "Base Qwen attention and gate; loop cache writes are redirected to execution slots.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Qwen3_5Attention.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a906d3c4b65095f2308b6a6a193e934d03b8eb5d/src/transformers/models/qwen3_5/modeling_qwen3_5.py",
+          "start": 775,
+          "end": 820,
+          "sha256": "d0c8561d91e31e50d9a57b74196c5a7ad023e42ebe9f84004d0a535310879939"
+        }
+      }
+    ],
+    "gdn": [
+      {
+        "targets": [
+          "qkv",
+          "pre",
+          "qk",
+          "v",
+          "abproj",
+          "ab",
+          "delta",
+          "norm",
+          "mul",
+          "out"
+        ],
+        "statement": "Base Qwen Gated DeltaNet and recurrent state.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Qwen3_5GatedDeltaNet.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a906d3c4b65095f2308b6a6a193e934d03b8eb5d/src/transformers/models/qwen3_5/modeling_qwen3_5.py",
+          "start": 549,
+          "end": 662,
+          "sha256": "d0c8561d91e31e50d9a57b74196c5a7ad023e42ebe9f84004d0a535310879939"
+        }
+      }
+    ],
+    "dense": [
+      {
+        "targets": [
+          "gate",
+          "up",
+          "silu",
+          "multiply",
+          "down"
+        ],
+        "statement": "Shared per-physical-layer FFN weights.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Qwen3_5MLP.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a906d3c4b65095f2308b6a6a193e934d03b8eb5d/src/transformers/models/qwen3_5/modeling_qwen3_5.py",
+          "start": 834,
+          "end": 836,
+          "sha256": "d0c8561d91e31e50d9a57b74196c5a7ad023e42ebe9f84004d0a535310879939"
+        }
+      }
+    ],
+    "mhc": [
+      {
+        "targets": [
+          "weights",
+          "pre",
+          "post",
+          "comb",
+          "collapse"
+        ],
+        "statement": "FP32 affine, independent pre/post logits and log-space row/column Sinkhorn.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "MHCRouter.forward",
+          "url": "https://huggingface.co/sensenova/SenseNova-Loop-9B/blob/ca05fa026b14e19a897afaa0c38d07809e84aabb/modeling_sensenova_loop.py",
+          "start": 116,
+          "end": 135,
+          "sha256": "26e11d3522aa730c0ba031340ce42632bc2834da8cc0b6804006bb207d979a5b"
+        }
+      },
+      {
+        "targets": [
+          "mix",
+          "expand",
+          "sum",
+          "out"
+        ],
+        "statement": " mix @ residual plus post-gated branch.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "MHCRouter.merge",
+          "url": "https://huggingface.co/sensenova/SenseNova-Loop-9B/blob/ca05fa026b14e19a897afaa0c38d07809e84aabb/modeling_sensenova_loop.py",
+          "start": 138,
+          "end": 143,
+          "sha256": "26e11d3522aa730c0ba031340ce42632bc2834da8cc0b6804006bb207d979a5b"
+        }
+      }
+    ],
+    "loop": [
+      {
+        "targets": [
+          "prelude",
+          "enter",
+          "core",
+          "mean",
+          "coda"
+        ],
+        "statement": "Repeated core visits with stream reset and independent execution cache slots.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "SenseNovaLoopTextModel.forward",
+          "url": "https://huggingface.co/sensenova/SenseNova-Loop-9B/blob/ca05fa026b14e19a897afaa0c38d07809e84aabb/modeling_sensenova_loop.py",
+          "start": 208,
+          "end": 329,
+          "sha256": "26e11d3522aa730c0ba031340ce42632bc2834da8cc0b6804006bb207d979a5b"
+        }
+      }
+    ]
+  },
+  "architecture_review": {
+    "version": 1,
+    "mode": "adapter-replay",
+    "normalized_config_sha256": "bd0ea0200b8369af5efb0e1dd1eb727b1c788a6b06382afee8ee0a36f09534b5",
+    "architecture_sha256": "49a694d0504ac3aa4d9218be47b2c5de014fdfe1bfb50c55ca4968cc8994abf4",
+    "configuration_sha256": "614dbd44b3a7fba8cd3adf5118b91ee40d51765b874de9dfadf67ea4e16ba68e",
+    "source_sha256": "26e11d3522aa730c0ba031340ce42632bc2834da8cc0b6804006bb207d979a5b",
+    "source_bundle_sha256": "9047c8b9fd97e7088047560614a136fbc46604b37f61b874fa481b46eff973d7"
   }
 }
