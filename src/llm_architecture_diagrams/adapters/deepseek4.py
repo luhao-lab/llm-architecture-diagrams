@@ -112,14 +112,17 @@ def v4_mhc(c,source,kernel):
     return m
 
 
-def v4_moe(c,source):
+def v4_moe(c,source,hash_routing=True):
     d,l,e_count,k,w,scale,cap=(c[x] for x in ('hidden_size','num_hidden_layers','n_routed_experts','num_experts_per_tok','moe_intermediate_size','routed_scaling_factor','swiglu_limit'))
     m=routed_moe(d,l,e_count,k,w,w,'sigmoid_bias',scale=scale)
     node(m,'scores').update(label='Sqrt-softplus scores',sub='s = √softplus(logits)')
-    node(m,'select').update(label='Hash IDs or Top-K',sub=f'First {c["num_hash_layers"]} hash · rest s+b')
-    m['graph']['nodes'].extend([n('tokens','Token IDs',0,.08,.15,shape='text'),n('tid','Hash table',2,.08,.15,f'{c["vocab_size"]:,} × {k}')])
-    m['graph']['edges'].append(e('tokens','tid',tensors=[tensor('Token IDs','B','T')]))
-    m['graph']['edges'].append(e('tid','select',kind='control',from_port='right',to_port='left',tensors=[dict(tensor('expert IDs','B','T',k),dtype='int32')]))
+    if hash_routing:
+        node(m,'select').update(label='Hash IDs or Top-K',sub=f'First {c["num_hash_layers"]} hash · rest s+b')
+        m['graph']['nodes'].extend([n('tokens','Token IDs',0,.08,.15,shape='text'),n('tid','Hash table',2,.08,.15,f'{c["vocab_size"]:,} × {k}')])
+        m['graph']['edges'].append(e('tokens','tid',tensors=[tensor('Token IDs','B','T')]))
+        m['graph']['edges'].append(e('tid','select',kind='control',from_port='right',to_port='left',tensors=[dict(tensor('expert IDs','B','T',k),dtype='int32')]))
+    else:
+        node(m,'select').update(label=f'Top-{k} by s + bias',sub='Bias selects only')
     for identifier in ('logits','scores','select','weights'):
         node(m,identifier).update(lane=.30,width=.25)
     for edge in m['graph']['edges']:
@@ -137,15 +140,24 @@ def v4_moe(c,source):
     ns.append(n('weight_act','Apply routing weight',r+1,.60,.27,'pⱼ × activated features'))
     es[:]=[edge for edge in es if (edge['from'],edge['to']) not in {('act','down'),('weights','merge')}]
     es.extend([e('act','weight_act',tensors=[tensor('activated','B','T',k,w)]),e('weights','weight_act',from_port='top',to_port='left',label='pⱼ',tensors=[tensor('routing weights','B','T',k)]),e('weight_act','down',tensors=[tensor('weighted intermediate','B','T',k,w)])])
-    m['abstraction']['groups'][0]['members'].append('tid');m['abstraction']['groups'][0]['sub']='Hash table or √softplus + bias';m['abstraction']['groups'][1]['members'].append('weight_act');m['abstraction']['groups'][1]['label']=f'{k} routed clipped SwiGLU experts'
-    m['figure_detail']['lines']=[f'First {c["num_hash_layers"]} layers: token ID → fixed expert ID table. Remaining layers use corrected Top-K.',f'Weights use original √softplus scores × {scale:g}; apply before down-projection.']
-    m['learning_detail']['lines']=['FP32 router logits → sqrt(softplus). First hash layers look up fixed expert IDs by input token ID. Other layers select Top-K from s + learned correction bias.',
-         'Gather original scores for selected experts. Normalize by selected sum (no epsilon in source), then multiply by route scale.',
-         f'Routed and shared SwiGLU: clamp raw gate only above at {cap:g}; clamp up symmetrically to ±{cap:g}; then SiLU(gate) × up.',
-         'For routed experts multiply by routing weight before down-projecting, cast intermediate to input dtype, and sum in FP32. Shared expert is always active, with same clipping but no router weight.',
-         'TP/EP distribution and FP4/FP8 kernels are excluded from logical arithmetic.']
+    if hash_routing:
+        m['abstraction']['groups'][0]['members'].append('tid');m['abstraction']['groups'][0]['sub']='Hash table or √softplus + bias'
+    else:
+        m['abstraction']['groups'][0]['sub']='√softplus + selection bias'
+    m['abstraction']['groups'][1]['members'].append('weight_act');m['abstraction']['groups'][1]['label']=f'{k} routed clipped SwiGLU experts'
+    if hash_routing:
+        m['figure_detail']['lines']=[f'First {c["num_hash_layers"]} layers: token ID → fixed expert ID table. Remaining layers use corrected Top-K.',f'Weights use original √softplus scores × {scale:g}; apply before down-projection.']
+        m['learning_detail']['lines']=['FP32 router logits → sqrt(softplus). First hash layers look up fixed expert IDs by input token ID. Other layers select Top-K from s + learned correction bias.',
+             'Gather original scores for selected experts. Normalize by selected sum (no epsilon in source), then multiply by route scale.',
+             f'Routed and shared SwiGLU: clamp raw gate only above at {cap:g}; clamp up symmetrically to ±{cap:g}; then SiLU(gate) × up.',
+             'For routed experts multiply by routing weight before down-projecting, cast intermediate to input dtype, and sum in FP32. Shared expert is always active, with same clipping but no router weight.',
+             'TP/EP distribution and FP4/FP8 kernels are excluded from logical arithmetic.']
+    else:
+        m['overview']=False
+        m['figure_detail']['lines']=[f'All {l} layers use learned Top-{k} selection. Text/image correction biases are separate.',f'Gather original √softplus scores; normalize + 1e−20; multiply by {scale:g} and apply before down projection.']
+        m['learning_detail']['lines']=['FP32 router logits / gate temperature (default 1), then sqrt(softplus). Select Top-K using original score plus correction bias for text or image.', 'Gather original scores; when K>1, normalize by selected sum + 1e−20, then multiply by routing scale.', f'Clip raw gate above at {cap:g}; clip up symmetrically to ±{cap:g}. Apply SiLU(gate) × up, and multiply each routed intermediate by its weight before down projection.', 'Sum routed outputs in FP32 and add one always-on shared expert with the same clipping.']
     return attach(m,source,['Gate.forward','Gate.__init__','Expert.forward','MoE.forward'],[
-        (['logits','scores','select','weights','tid'],'Hash ID table or biased Top-K selection, normalized original scores.','Gate.forward'),(['up','act','weight_act','down'],'Clip, activate, scale by route weight before down-projection.','Expert.forward'),(['merge','sum','shared'],'Sum routed experts and shared expert.','MoE.forward')])
+        (['logits','scores','select','weights']+(['tid'] if hash_routing else []),'Hash ID table or biased Top-K selection, normalized original scores.' if hash_routing else 'Learned biased Top-K selection and normalized original scores.','Gate.forward'),(['up','act','weight_act','down'],'Clip, activate, scale by route weight before down-projection.','Expert.forward'),(['merge','sum','shared'],'Sum routed experts and shared expert.','MoE.forward')])
 
 
 def v4_main(c,source,counts):

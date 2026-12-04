@@ -15,10 +15,13 @@
   "config_revision": "028544b2ffceea189b2d8768ed2b9d09b06f2343",
   "status": "overview-reviewed",
   "scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
-  "notes": "Official model card and configuration support the hybrid schedule. Residual and detailed operator contracts await source review. Exact forward implementation has not been matched.",
-  "notes_zh": "官方模型卡和配置确认混合注意力层数。残差连接与底层算子仍需源码核对。",
+  "notes": "Exact configuration and official Apache-2.0 vLLM-ERNIE source snapshots are available. Review inherited attention/cache paths and source-specific Multi-Router MoE before full atlas promotion.",
+  "notes_zh": "已取得精确配置和官方 Apache-2.0 vLLM-ERNIE 源码快照。完整图册升级前核对继承的注意力与缓存逻辑、Multi-Router MoE。",
   "repository_created": "2026-10-21",
   "repository_date_source": "https://huggingface.co/api/models/baidu/ERNIE-5.5-Flash-Base",
   "model_repository": "baidu/ERNIE-5.5-Flash-Base",
-  "coverage": "overview"
+  "coverage": "overview",
+  "source_file": "data/upstream/sources/5ed1b6d243472f75/model.py",
+  "source_sha256": "5ed1b6d243472f75cc13154a84f89a61e8db79ef875f49312812e69f40fe4473",
+  "source_url": "https://github.com/baidu/vLLM-ERNIE/blob/ba322a5634f91d3e6f96ae711df72ddaf3c38b6e/src/vllm_ernie/models/ernie5_5/nvidia/model.py"
 }

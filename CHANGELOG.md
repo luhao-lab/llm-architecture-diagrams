@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.10.0 — 2026-12-05
+
+- Promote DeepSeek V4.1 Flash-1017; 68 full source-backed atlases, eight overviews, and 1,232 matched configuration facts.
+- Resolve 40 independent local KV rings, four Full-mode global KV/index K owners, four additional Reindex sources, 30 Reuse layers, and the hierarchical candidate mask. Include distinct ratio-one and ratio-two compressor costs.
+- Model Single-Pass mHC's previous-sublayer pre-gate and final collapse, Engram's boundary-aware compressed-token history, prime-bucket hash and gated residual write, and all-layer learned MoE routing.
+- Separate the pinned 40-layer inference reference from the reported CED optimized prefill and bounded replay policy. Keep logical slot counts separate from packed FP4 storage.
+- Independently reconstruct five mechanism contracts: 12/15 first-round cases, 15/15 after explicitly adding Engram mask polarity and dead-token semantics to the diagram.
+- Pin eight official Baidu vLLM-ERNIE Python snapshots and the Apache-2.0 notice for the following ERNIE 5.5 Flash coverage work.
+
 ## 0.9.0 — 2026-12-05
 
 - Promote Kimi Linear, SenseNova Loop 9B and DeepSeek V4 Flash/Pro; 67 full atlases, nine overviews, and 1,194 matched configuration facts.

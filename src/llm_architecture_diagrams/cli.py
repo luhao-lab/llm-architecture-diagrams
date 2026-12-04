@@ -36,7 +36,7 @@ def main():
     registration.add_argument('--parameters',default='')
     registration.add_argument('--dry-run',action='store_true')
     benchmark=commands.add_parser('benchmark',help='Run reduced reference checks')
-    benchmark.add_argument('--suite',choices=('cross-family','backbone','qwen4','expanded','heldout','contracts','advanced','sharing','recurrent','variants','frontier','runtime','all'),default='cross-family')
+    benchmark.add_argument('--suite',choices=('cross-family','backbone','qwen4','expanded','heldout','contracts','advanced','sharing','recurrent','variants','frontier','v41','runtime','all'),default='cross-family')
     benchmark.add_argument('--output',type=Path,help='Directory for newly generated reports')
     args=parser.parse_args()
     if args.repo:
@@ -101,9 +101,10 @@ def main():
                 'recurrent':['heldout_recurrent','--output',str(output/'recurrent.json')],
                 'variants':['heldout_variants','--output',str(output/'variants.json')],
                 'frontier':['heldout_frontier','--output',str(output/'frontier.json')],
+                'v41':['heldout_v41','--output',str(output/'v41.json')],
                 'runtime':['runtime_evidence','--output',str(output/'runtime.json')],
             }
-            suites=('cross-family','backbone','qwen4','expanded','heldout','contracts','advanced','sharing','recurrent','variants','frontier') if args.suite=='all' else (args.suite,)
+            suites=('cross-family','backbone','qwen4','expanded','heldout','contracts','advanced','sharing','recurrent','variants','frontier','v41') if args.suite=='all' else (args.suite,)
             for suite in suites:
                 name,*options=tasks[suite]
                 subprocess.run([sys.executable,'-m',module+name,*options],check=True)

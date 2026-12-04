@@ -5,6 +5,15 @@ import re
 
 
 ZH = {
+    'CED + CSA2 + Single-Pass mHC + Engram': '因果 Encoder-Decoder + CSA2 + Single-Pass mHC + Engram',
+    'CSA2': 'CSA2（压缩稀疏注意力 2）',
+    'CSA2 cross-layer reuse': 'CSA2 跨层复用',
+    'CSA2 shared K/V attention': 'CSA2 共享 K/V 注意力',
+    'Nonoverlapping global KV compression': '非重叠全局 KV 压缩',
+    'Hierarchical sparse indexer': '分层稀疏索引器',
+    'Single-Pass mHC': 'Single-Pass mHC（单次混合）',
+    'Engram conditional memory': 'Engram 条件记忆',
+
     'NoPE MLA · expanded KV': '无位置编码 MLA · 展开式 KV 缓存',
     'Gated grouped-query attention': '门控分组查询注意力',
     'Loop-core mHC': '循环共享层 mHC',
@@ -270,7 +279,7 @@ def zh(text):
 
 
 def parameter_zh(text):
-    return re.sub(r'\bclass\b', '级', text).replace(' total', ' 总计').replace(' active', ' 激活')
+    return re.sub(r'\bclass\b', '级', text).replace(' total', ' 总计').replace(' active', ' 激活').replace('official ', '官方披露 ').replace(' backbone', ' 主干')
 
 
 def source_zh(text):

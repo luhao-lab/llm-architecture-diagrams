@@ -1,6 +1,6 @@
 # Roadmap
 
-The current release supports 76 models across 27 families, including 67 full source-backed atlases and nine architecture overviews. The [coverage audit](docs/coverage.md) documents 34 upgraded backbones. Version 0.9 adds Kimi Linear, SenseNova Loop 9B and DeepSeek V4 Flash/Pro with pinned MIT or Apache-2.0 source, including 15 independent reconstruction fixtures. The next source-ready model is DeepSeek V4.1 Flash, whose cross-layer KV/index reuse and Engram need separate review. The eight other overviews await exact configuration, model-specific forward or redistribution evidence.
+The current release supports 76 models across 27 families, including 68 full source-backed atlases and eight architecture overviews. The [coverage audit](docs/coverage.md) documents 35 upgraded backbones. Version 0.10 adds DeepSeek V4.1 Flash-1017: CSA2 bank/index reuse, Single-Pass mHC and Engram, with independent image reconstruction improving from 12/15 to 15/15. The official Apache-2.0 Baidu vLLM-ERNIE implementation is now pinned for ERNIE 5.5 Flash; review its inherited attention/serving paths and source-specific routing next. The remaining seven overviews await exact configuration, model-specific forward or redistribution evidence.
 
 | Priority | Work | Acceptance |
 | --- | --- | --- |

@@ -153,6 +153,9 @@ def build(config,name=None):
         base=next(s for s in supplemental if s['url'].endswith('/modeling_qwen3_5.py'))
         main,modules=sense(config,primary,base)
     elif c['model_type']=='kimi_linear':main,modules=kimi(c,primary)
+    elif c['model_type']=='deepseek_v41_text':
+        from llm_architecture_diagrams.adapters.deepseek41 import build as deepseek_v41
+        main,modules=deepseek_v41(c,primary,next(s for s in supplemental if s['url'].endswith('/kernel.py')),next(s for s in supplemental if s['url'].endswith('/engram.py')))
     else:
         from llm_architecture_diagrams.adapters.deepseek4 import deepseek_v4
         main,modules=deepseek_v4(c,primary,next(s for s in supplemental if s['url'].endswith('/kernel.py')))

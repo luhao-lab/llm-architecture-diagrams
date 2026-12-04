@@ -23,6 +23,8 @@ CONFIG_FIELDS = {'hidden': 'hidden_size', 'layers': 'num_hidden_layers',
 COST_FIELDS = {
     'shared_mqa': {'heads':('num_attention_heads',),'head_dim':('head_dim',),'qrank':('q_lora_rank',),'output_groups':('o_groups',),'output_rank':('o_lora_rank',),'window':('sliding_window',),'index_topk':('index_topk',)},
     'kv_compressor': {'head_dim':('head_dim',)},
+    'engram': {'streams':('hc_mult',),'embedding_dim':('engram_head_dim',)},
+    'v41_indexer': {'qrank':('q_lora_rank',),'index_heads':('index_n_heads',),'index_head_dim':('index_head_dim',),'main_head_dim':('head_dim',),'topk':('index_topk',)},
     'v4_indexer': {'qrank':('q_lora_rank',),'index_heads':('index_n_heads',),'index_head_dim':('index_head_dim',),'topk':('index_topk',)},
     'ihc': {'streams': ('hc_mult',)},
     'mhc': {'streams': ('hc_mult',), 'sinkhorn_steps': ('hc_sinkhorn_iters',)},
@@ -138,6 +140,18 @@ def operator_facts(spec, raw, status):
             if cost.get('kind')=='kv_compressor':derived.append(('layer_groups',[{'layers':n,'ratio':r,'coff':2 if r==4 else 1} for r,n in sorted(counts.items()) if r],'compress_ratios','complete compressed layers and overlap widths'))
             if cost.get('kind')=='v4_indexer':derived.append(('layers',counts[4],'compress_ratios','count ratio-4 layers'))
             if cost.get('kind')=='mhc':derived.append(('layers',2*config['num_hidden_layers'],'num_hidden_layers','two wrappers per layer'))
+        if model_kind=='deepseek_v41_text':
+            from collections import Counter
+            l=config['num_hidden_layers'];ratios=config['compress_ratios'][:l];kv=config['kv_source_layer_ids'];idx=config['index_source_layer_ids']
+            counts=Counter(ratios)
+            if cost.get('kind')=='shared_mqa':derived.append(('layer_groups',[{'layers':n,'ratio':r,'compressed':bool(r),'indexed':bool(r)} for r,n in sorted(counts.items())],'compress_ratios','count exact local/global modes'))
+            if cost.get('kind')=='kv_compressor':
+                derived.append(('layer_groups',[{'layers':n,'ratio':r,'coff':1,'projections':1 if r==1 else 2} for r,n in sorted(Counter(ratios[i] for i in kv).items())],'kv_source_layer_ids','global bank owners by ratio'))
+            if cost.get('kind')=='v41_indexer':
+                groups=Counter((ratios[i],i in kv) for i in idx)
+                derived.append(('layer_groups',[{'layers':n,'ratio':r,'owns_k':own,'candidate_source':r==1 and own,'uses_candidates':r==1 and not own} for (r,own),n in sorted(groups.items())],'index_source_layer_ids','index sources and key ownership'))
+            if cost.get('kind')=='mhc':derived.append(('layers',2*l,'num_hidden_layers','two wrappers per layer'))
+            if cost.get('kind')=='engram':derived.extend([('layers',len(config['engram_layer_ids']),'engram_layer_ids','count memory layers'),('hash_columns',(config['engram_max_ngram_size']-1)*config['engram_n_heads'],'engram_max_ngram_size','n-gram sizes × heads'),('table_rows',sum(config['engram_num_embeddings']),'engram_num_embeddings','sum independent table rows')])
         if model_kind=='bailing_hybrid':
             l,group,first=config['num_hidden_layers'],config['layer_group_size'],config['first_k_dense_replace']
             full=sum((i+1)%group==0 or i>=l//group*group for i in range(l))

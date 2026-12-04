@@ -45,7 +45,7 @@ def register_variant(args, root=ROOT):
         raw=response.read()
     config=json.loads(raw)
     changed=validate_variant(template_raw,config)
-    if template_raw.get('model_type')=='deepseek_v4' and changed:
+    if template_raw.get('model_type') in {'deepseek_v4','deepseek_v41'} and changed:
         raise SpecError('DeepSeek V4 structural variants require a matching pinned inference configuration')
     config.pop('quantization_config',None)
     config['_diagram']={

@@ -1,0 +1,177 @@
+{
+  "scope": "Reduced image-only CPU reconstruction. Preprojected floating tensors isolate index and compressor arithmetic; kernel Sinkhorn is CPU mathematical replacement; Engram reads predequantized rows.",
+  "torch": "2.6.0.dev20241112",
+  "oracle_sha256": "65d606513e675a1625fe18214628479cf5019a534fa29a2f2391386bf15f971f",
+  "protocol_sha256": "7131491ce39c412969a14ca81cca9717a0bd55bb9fe220712e55e46bc3990944",
+  "candidate_sha256": {
+    "engram_hash": "06d7c077537d1ab492ab2ab0a0b19ff344fc83f9871f7e1bddde70f10afcd4de",
+    "engram_write": "f4e7c4c51e1cecbd0a44237b10f927851ea7e3312f7ee0883f6cbf8b96dc50f0",
+    "single_pass_mhc": "fbeca8422c2bc14f15eed709ca4a757848e5e8260e8edd2dee8ed7db9dcf0353",
+    "hierarchical_indexer": "a25ffc2c6ce1e79e98ebb6f7617c8f15a53a036e76e46fac3d205f631a37ac06",
+    "compressor": "95097760628a9e91f7f02860aa71f1acf1f04a495090962b99f61816d221f069"
+  },
+  "bindings": {
+    "engram_hash": {
+      "normalized_config_sha256": "fb9b6658d4fae790dff4934e9ed2b317f2f6bd99598c95a7d2a47ceb75358e9f",
+      "architecture_sha256": "888aa96705005009c0dcfe048d05aae57302cdca4ac106d2fd43a8630aa009f1",
+      "configuration_sha256": "8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879",
+      "source_sha256": "e5decd76fe70fd56ef2f10124d245c6f64fb6a0003cc9068a1d3182a168b8d2d",
+      "source_bundle_sha256": "ac8a96536cdaf2539e0770753b13d4ff100e9cdb897773abb8b11e261415f5f1"
+    },
+    "engram_write": {
+      "normalized_config_sha256": "fb9b6658d4fae790dff4934e9ed2b317f2f6bd99598c95a7d2a47ceb75358e9f",
+      "architecture_sha256": "888aa96705005009c0dcfe048d05aae57302cdca4ac106d2fd43a8630aa009f1",
+      "configuration_sha256": "8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879",
+      "source_sha256": "e5decd76fe70fd56ef2f10124d245c6f64fb6a0003cc9068a1d3182a168b8d2d",
+      "source_bundle_sha256": "ac8a96536cdaf2539e0770753b13d4ff100e9cdb897773abb8b11e261415f5f1"
+    },
+    "single_pass_mhc": {
+      "normalized_config_sha256": "fb9b6658d4fae790dff4934e9ed2b317f2f6bd99598c95a7d2a47ceb75358e9f",
+      "architecture_sha256": "888aa96705005009c0dcfe048d05aae57302cdca4ac106d2fd43a8630aa009f1",
+      "configuration_sha256": "8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879",
+      "source_sha256": "e5decd76fe70fd56ef2f10124d245c6f64fb6a0003cc9068a1d3182a168b8d2d",
+      "source_bundle_sha256": "ac8a96536cdaf2539e0770753b13d4ff100e9cdb897773abb8b11e261415f5f1"
+    },
+    "hierarchical_indexer": {
+      "normalized_config_sha256": "fb9b6658d4fae790dff4934e9ed2b317f2f6bd99598c95a7d2a47ceb75358e9f",
+      "architecture_sha256": "888aa96705005009c0dcfe048d05aae57302cdca4ac106d2fd43a8630aa009f1",
+      "configuration_sha256": "8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879",
+      "source_sha256": "e5decd76fe70fd56ef2f10124d245c6f64fb6a0003cc9068a1d3182a168b8d2d",
+      "source_bundle_sha256": "ac8a96536cdaf2539e0770753b13d4ff100e9cdb897773abb8b11e261415f5f1"
+    },
+    "compressor": {
+      "normalized_config_sha256": "fb9b6658d4fae790dff4934e9ed2b317f2f6bd99598c95a7d2a47ceb75358e9f",
+      "architecture_sha256": "888aa96705005009c0dcfe048d05aae57302cdca4ac106d2fd43a8630aa009f1",
+      "configuration_sha256": "8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879",
+      "source_sha256": "e5decd76fe70fd56ef2f10124d245c6f64fb6a0003cc9068a1d3182a168b8d2d",
+      "source_bundle_sha256": "ac8a96536cdaf2539e0770753b13d4ff100e9cdb897773abb8b11e261415f5f1"
+    }
+  },
+  "cases": [
+    {
+      "model": "deepseek_v4_1_flash",
+      "mechanism": "engram_hash",
+      "case": "prefill",
+      "passed": true,
+      "history_matches": true,
+      "positions": 8,
+      "hash_columns": 9
+    },
+    {
+      "model": "deepseek_v4_1_flash",
+      "mechanism": "engram_hash",
+      "case": "boundary_mask",
+      "passed": true,
+      "history_matches": true,
+      "positions": 7,
+      "hash_columns": 6
+    },
+    {
+      "model": "deepseek_v4_1_flash",
+      "mechanism": "engram_hash",
+      "case": "single_prefix",
+      "passed": true,
+      "history_matches": true,
+      "positions": 6,
+      "hash_columns": 8
+    },
+    {
+      "model": "deepseek_v4_1_flash",
+      "mechanism": "engram_write",
+      "case": "base",
+      "passed": true,
+      "max_abs_error": 1.1920928955078125e-07,
+      "gradient_max_abs_error": 1.1175870895385742e-08
+    },
+    {
+      "model": "deepseek_v4_1_flash",
+      "mechanism": "engram_write",
+      "case": "masked",
+      "passed": true,
+      "max_abs_error": 2.384185791015625e-07,
+      "gradient_max_abs_error": 4.470348358154297e-08
+    },
+    {
+      "model": "deepseek_v4_1_flash",
+      "mechanism": "engram_write",
+      "case": "near_zero",
+      "passed": true,
+      "max_abs_error": 2.384185791015625e-07,
+      "gradient_max_abs_error": 2.0
+    },
+    {
+      "model": "deepseek_v4_1_flash",
+      "mechanism": "single_pass_mhc",
+      "case": "first_block",
+      "passed": true,
+      "max_abs_error": 4.76837158203125e-07,
+      "gradient_max_abs_error": 2.9802322387695312e-08
+    },
+    {
+      "model": "deepseek_v4_1_flash",
+      "mechanism": "single_pass_mhc",
+      "case": "later_block",
+      "passed": true,
+      "max_abs_error": 5.960464477539063e-08,
+      "gradient_max_abs_error": 1.4901161193847656e-08
+    },
+    {
+      "model": "deepseek_v4_1_flash",
+      "mechanism": "single_pass_mhc",
+      "case": "near_zero",
+      "passed": true,
+      "max_abs_error": 2.220446049250313e-16,
+      "gradient_max_abs_error": 8.0
+    },
+    {
+      "model": "deepseek_v4_1_flash",
+      "mechanism": "hierarchical_indexer",
+      "case": "source_prefill",
+      "passed": true,
+      "indices_match": true,
+      "candidate_mask_matches": true
+    },
+    {
+      "model": "deepseek_v4_1_flash",
+      "mechanism": "hierarchical_indexer",
+      "case": "reindex_decode",
+      "passed": true,
+      "indices_match": true,
+      "candidate_mask_matches": true
+    },
+    {
+      "model": "deepseek_v4_1_flash",
+      "mechanism": "hierarchical_indexer",
+      "case": "encoder_pair",
+      "passed": true,
+      "indices_match": true,
+      "candidate_mask_matches": true
+    },
+    {
+      "model": "deepseek_v4_1_flash",
+      "mechanism": "compressor",
+      "case": "pair_prefill_tail",
+      "passed": true,
+      "max_abs_error": 0.0,
+      "continuation_matches": true
+    },
+    {
+      "model": "deepseek_v4_1_flash",
+      "mechanism": "compressor",
+      "case": "pair_single_first",
+      "passed": true,
+      "max_abs_error": 0.0,
+      "continuation_matches": true
+    },
+    {
+      "model": "deepseek_v4_1_flash",
+      "mechanism": "compressor",
+      "case": "uncompressed",
+      "passed": true,
+      "max_abs_error": 0.0,
+      "continuation_matches": true
+    }
+  ],
+  "passed": 15,
+  "total": 15
+}

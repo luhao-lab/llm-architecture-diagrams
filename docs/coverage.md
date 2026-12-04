@@ -1,6 +1,6 @@
 # Source-backed coverage
 
-The December 4, 2026 overview cohort is recorded in [coverage_audit.json](../data/coverage_audit.json). Of the original 43 overviews, 39 fixed source references were retrieved and parsed. 36 model records now specify a checked-in MIT or Apache-2.0 implementation snapshot. Three additional implementations have fixed URLs and observed digests and remain reference-only pending license confirmation. Four have no located model-specific forward in the reviewed material.
+The December 4, 2026 overview cohort is recorded in [coverage_audit.json](../data/coverage_audit.json). Of the original 43 overviews, 40 model records have fixed source references, including a related-family K3 reference for K3.1. 37 model records now specify a checked-in MIT or Apache-2.0 implementation snapshot. Three additional implementations have fixed URLs and observed digests and remain reference-only pending license confirmation. Three have no located model-specific forward in the reviewed material.
 
 ## What a full source-backed atlas covers
 
@@ -119,12 +119,32 @@ The [frozen-image reconstruction](../benchmarks/diagram_to_code/variants/README.
 
 The [frozen-image reconstruction](../benchmarks/diagram_to_code/frontier/README.md) passes 15/15 CPU cases on five mechanisms, covering gate correction, expanded cache and gradient parity, mHC stream orientation and gradients, incremental compressed-slot state, and hash/learned routing. The [geometry report](../benchmarks/visual/frontier_2026-12-05.json) records the rendered-view checks. Kimi and DeepSeek's reviewed inference forwards do not establish a training implementation. DeepSeek logical storage counts completed slots and fixed pooling tails, excluding physical preallocation and quantization overhead.
 
-Remaining original overviews (9):
+## Seventh coverage cohort · v0.10
+
+[DeepSeek V4.1 Flash-1017](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/08c8657f02291e11b6f6b63e0e16014f8e748518/inference/model.py) is promoted with exact text configuration and four pinned source files. Its architecture is reviewed against the reference, with the [official V4.1 model overview](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/db668511de6a0c67975fcb9e07787b8d9a2ada63/README.md) for the production context.
+
+| Mechanism | Reviewed distinction |
+| --- | --- |
+| CED and CSA2 | 20 encoder + 20 decoder; 2 SWA / 4 Full / 4 Reindex / 30 Reuse. Four global KV and index K owners (zero-based L2,8,14,20). Every layer owns its local ring. |
+| Global compression | Ratio 2 pools disjoint token pairs; ratio 1 uses a single projection; index K comes from the unrotated latent before main global KV RoPE. |
+| Hierarchical index | Eight index sources; decoder L20 publishes block candidates and later Reindex sources use them. Pinned reference forms dense scores before masking. |
+| Single-Pass mHC | One-hot initial pre-gate; current sublayer consumes prior pre and supplies the next. Final collapse uses last FFN pre. |
+| Engram | Two tables (196.61385B row elements) at L1 and L14; 24 row IDs per token per memory layer, independent stream keys, shared value. Image/dead history prevents n-grams crossing masked positions. |
+| MoE | All 40 layers use learned √softplus Top-6 with correction bias for expert selection only, clipped SwiGLU, one shared expert. |
+
+The official overview reports 8B/16B active prefill/decode and 890 bytes global KV per token. The pinned simple reference executes all 40 layers for both stages. The reported packed global footprint follows from 3 ratio-2 plus 1 ratio-1 bank: `(3/2 + 1) × [(512/2 + 512/16) + (128/2 + 128/32)] = 890` bytes/token, using packed FP4 values with one-byte scales. The atlas's activation-width logical storage is separate, as are local SWA rings, runtime preallocation, Engram ID history and actual device memory. The released reference simulates quantization and does not establish the production CED replay throughput.
+
+The [five clean-room reconstruction tasks](../benchmarks/diagram_to_code/v41/README.md) pass 15/15 after clarifying Engram mask polarity (first-round 12/15). The [geometry report](../benchmarks/visual/v41_2026-12-05.json) covers the revised overview. The scope excludes the training implementation, vision and DSpark drafting path.
+
+Remaining original overviews (8):
 
 | Evidence gap | Models |
 | --- | --- |
-| Exact config and source available; forward review pending | DeepSeek V4.1 Flash |
+| Exact config and official source available; forward review pending | ERNIE 5.5 Flash ([official vLLM plugin](https://github.com/baidu/vLLM-ERNIE/tree/ba322a5634f91d3e6f96ae711df72ddaf3c38b6e)) |
 | Source available; exact config unavailable | Muse Spark Open |
 | Both model-specific config and forward unavailable | MiniMax M4 |
-| Fixed source reference; redistribution terms pending | Kimi K3, Kimi K3.1 Pro, Step 5 Preview |
-| Exact config available; no reviewed model-specific forward located | ERNIE 5.5 Flash, LongCat 2.5, Hy4 Flash |
+| Fixed model-specific source reference; redistribution terms pending | Kimi K3, Step 5 Preview |
+| Related-family reference; exact Gated DSA forward pending | Kimi K3.1 Pro |
+| Exact config available; no reviewed model-specific forward located | LongCat 2.5, Hy4 Flash |
+
+The December 5 source recheck found the official ERNIE plugin under Apache-2.0 and checked in eight fixed Python files. The Muse BF16 and NVFP4 repositories remain gated, LongCat's configured `auto_map` points to an absent model file, and Hy4 Flash's repository contains training wrappers and patches. Kimi K3.1's checkpoint has configuration and processing code but no model-specific forward. These evidence gaps are recorded in the audit.

@@ -6,7 +6,7 @@
       "config_status": "unavailable",
       "status": "reference_unavailable",
       "forward_review": "pending",
-      "note": "No fixed model implementation was located in the reviewed materials. HF checkpoint root listing contained no Python files when applicable."
+      "note": "2026-12-05: public model-specific checkpoint config and forward could not be located; candidate HF API returned 401."
     },
     {
       "id": "amazon_ergo",
@@ -45,7 +45,7 @@
       "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/08c8657f02291e11b6f6b63e0e16014f8e748518/inference/model.py",
       "sha256": "e5decd76fe70fd56ef2f10124d245c6f64fb6a0003cc9068a1d3182a168b8d2d",
       "bytes": 61669,
-      "forward_review": "pending",
+      "forward_review": "full_text_backbone",
       "path": "data/upstream/sources/e5decd76fe70fd56/model.py",
       "license": "MIT",
       "license_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/08c8657f02291e11b6f6b63e0e16014f8e748518/LICENSE"
@@ -70,7 +70,7 @@
       "sha256": "9e3564c70ac21854ce5a090cc946c5dc76b70d1050ef50840449181a20fff44a",
       "bytes": 51506,
       "forward_review": "pending",
-      "note": "Pinned source retrieved and parsed. File header identifies mixed Apache and Kimi K3-specific licensing; retained only as external reference and digest."
+      "note": "Pinned K3 file is a related-family reference, not a K3.1 Gated DSA implementation. On 2026-12-05 the K3.1 checkpoint still had no model forward file; custom Kimi K3.1 license."
     },
     {
       "id": "glm_5_3_flash",
@@ -142,7 +142,8 @@
       "sha256": "ddaa24bdf430072dc59ec42b788ec786fa4705ce78b50b41152239e36cf808fa",
       "bytes": 74987,
       "path": "data/upstream/sources/ddaa24bdf430072d/modeling_muse_spark.py",
-      "forward_review": "pending"
+      "forward_review": "pending",
+      "note": "2026-12-05: BF16 and NVFP4 official checkpoints both require approval; exact config not retrieved."
     },
     {
       "id": "mistral_large_4",
@@ -167,9 +168,15 @@
     {
       "id": "ernie_5_5_flash",
       "config_status": "exact",
-      "status": "reference_unavailable",
+      "status": "source_snapshotted",
       "forward_review": "pending",
-      "note": "No fixed model implementation was located in the reviewed materials. HF checkpoint root listing contained no Python files when applicable."
+      "note": "2026-12-05: official vLLM-ERNIE model-specific implementation found; eight pinned Python sources with Apache-2.0 headers parsed. Inherited vLLM attention and cache paths require separate review.",
+      "source_url": "https://github.com/baidu/vLLM-ERNIE/blob/ba322a5634f91d3e6f96ae711df72ddaf3c38b6e/src/vllm_ernie/models/ernie5_5/nvidia/model.py",
+      "sha256": "5ed1b6d243472f75cc13154a84f89a61e8db79ef875f49312812e69f40fe4473",
+      "bytes": 34077,
+      "path": "data/upstream/sources/5ed1b6d243472f75/model.py",
+      "license": "Apache-2.0",
+      "license_url": "https://github.com/baidu/vLLM-ERNIE/blob/ba322a5634f91d3e6f96ae711df72ddaf3c38b6e/LICENSE"
     },
     {
       "id": "step_5_preview",
@@ -186,7 +193,7 @@
       "config_status": "exact",
       "status": "reference_unavailable",
       "forward_review": "pending",
-      "note": "No fixed model implementation was located in the reviewed materials. HF checkpoint root listing contained no Python files when applicable."
+      "note": "2026-12-05: official checkpoint has config and license but no Python forward; auto_map refers to absent modeling_longcat_oe file."
     },
     {
       "id": "ling_3_2_air",
@@ -257,7 +264,7 @@
       "config_status": "exact",
       "status": "reference_unavailable",
       "forward_review": "pending",
-      "note": "No fixed model implementation was located in the reviewed materials. HF checkpoint root listing contained no Python files when applicable."
+      "note": "2026-12-05: official checkpoint lists training wrappers and framework patches, not a model forward. HYV4Flash architecture differs from the pinned Hy4 implementation."
     },
     {
       "id": "mimo_v2_6_flash",

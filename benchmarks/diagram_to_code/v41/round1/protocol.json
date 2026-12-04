@@ -1,0 +1,293 @@
+{
+  "scope": "Clean-room image and tensor interface only. Reduced source arithmetic with explicit boundary.",
+  "oracle_sha256": "65d606513e675a1625fe18214628479cf5019a534fa29a2f2391386bf15f971f",
+  "cases": {
+    "engram_hash": {
+      "model": "deepseek_v4_1_flash",
+      "mechanism": "engram",
+      "image": "engram.png",
+      "image_sha256": "b3d671a2ceea7ed1d3175b91d1371e2e45b1cb09fe18bdf43b474fcbd64a760b",
+      "binding": {
+        "normalized_config_sha256": "60ee06f5868448d74f1a5411ac88b51acb06a352f1c942476d4ec6ef19d8d152",
+        "architecture_sha256": "d34ffc6c62164254741b14b62e142d4e575a2fefa02c8d35cf9aeacfdf585286",
+        "configuration_sha256": "8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879",
+        "source_sha256": "e5decd76fe70fd56ef2f10124d245c6f64fb6a0003cc9068a1d3182a168b8d2d",
+        "source_bundle_sha256": "ac8a96536cdaf2539e0770753b13d4ff100e9cdb897773abb8b11e261415f5f1"
+      },
+      "interface": "forward(ids,token_map,mult,primes,offsets,pad,history,start,mask)->(hash_ids,updated_history). ids [B,T] int64, token_map [V], mult [L,N], primes [L,N-1,H], offsets [L,(N-1)*H], pad compressed ID, history [B,total] int64 with prior compressed IDs; start absolute position; mask None or bool [B,T]. hash_ids [B,T,L,(N-1)*H]. Precomputed hash parameters, no tokenizer/RNG. Use synthetic CPU tensors.",
+      "tests": [
+        {
+          "label": "prefill",
+          "dims": [
+            2,
+            8,
+            4,
+            3,
+            2
+          ],
+          "prefix": 8,
+          "masked": false,
+          "seed": 1401
+        },
+        {
+          "label": "boundary_mask",
+          "dims": [
+            2,
+            7,
+            4,
+            2,
+            2
+          ],
+          "prefix": 4,
+          "masked": true,
+          "seed": 1402
+        },
+        {
+          "label": "single_prefix",
+          "dims": [
+            1,
+            6,
+            3,
+            4,
+            2
+          ],
+          "prefix": 1,
+          "masked": true,
+          "seed": 1403
+        }
+      ]
+    },
+    "engram_write": {
+      "model": "deepseek_v4_1_flash",
+      "mechanism": "engram",
+      "image": "engram.png",
+      "image_sha256": "b3d671a2ceea7ed1d3175b91d1371e2e45b1cb09fe18bdf43b474fcbd64a760b",
+      "binding": {
+        "normalized_config_sha256": "60ee06f5868448d74f1a5411ac88b51acb06a352f1c942476d4ec6ef19d8d152",
+        "architecture_sha256": "d34ffc6c62164254741b14b62e142d4e575a2fefa02c8d35cf9aeacfdf585286",
+        "configuration_sha256": "8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879",
+        "source_sha256": "e5decd76fe70fd56ef2f10124d245c6f64fb6a0003cc9068a1d3182a168b8d2d",
+        "source_bundle_sha256": "ac8a96536cdaf2539e0770753b13d4ff100e9cdb897773abb8b11e261415f5f1"
+      },
+      "interface": "forward(x,ids,table,w,qg,kg,eps,mask)->y. x [B,T,N,D], ids [B,T,C] int64, table [V,E] dequantized, w [(N+1)*D,C*E], qg/ kg [N,D], eps float, mask None or [B,T] bool. y [B,T,N,D], FP32 CPU. One Engram layer.",
+      "tests": [
+        {
+          "label": "base",
+          "dims": [
+            2,
+            3,
+            4,
+            6,
+            4,
+            5
+          ],
+          "scale": 1.0,
+          "masked": false,
+          "seed": 1411
+        },
+        {
+          "label": "masked",
+          "dims": [
+            1,
+            5,
+            3,
+            7,
+            6,
+            3
+          ],
+          "scale": 0.5,
+          "masked": true,
+          "seed": 1412
+        },
+        {
+          "label": "near_zero",
+          "dims": [
+            1,
+            2,
+            2,
+            5,
+            4,
+            7
+          ],
+          "scale": 1e-08,
+          "masked": false,
+          "seed": 1413
+        }
+      ]
+    },
+    "single_pass_mhc": {
+      "model": "deepseek_v4_1_flash",
+      "mechanism": "mhc",
+      "image": "mhc.png",
+      "image_sha256": "161ebcce7223801ceec022af71b9fb89923e96dea7e091d78591c66aecfdaa78",
+      "binding": {
+        "normalized_config_sha256": "60ee06f5868448d74f1a5411ac88b51acb06a352f1c942476d4ec6ef19d8d152",
+        "architecture_sha256": "d34ffc6c62164254741b14b62e142d4e575a2fefa02c8d35cf9aeacfdf585286",
+        "configuration_sha256": "8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879",
+        "source_sha256": "e5decd76fe70fd56ef2f10124d245c6f64fb6a0003cc9068a1d3182a168b8d2d",
+        "source_bundle_sha256": "ac8a96536cdaf2539e0770753b13d4ff100e9cdb897773abb8b11e261415f5f1"
+      },
+      "interface": "forward(x,prev,wa,sa,ba,wf,sf,bf,steps,norm_eps,hc_eps,attn,ffn)->(y,next_pre). x [B,T,N,D], prev [B,T,N], wa/wf [(2+N)*N,N*D], sa/sf [3], ba/bf [(2+N)*N]. attn/ffn are D-wide callables including normalization. Implement one full block (attention, then FFN) with the depicted wrapper. y [B,T,N,D], next_pre [B,T,N], FP32 CPU.",
+      "tests": [
+        {
+          "label": "first_block",
+          "dims": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "steps": 20,
+          "scale": 1.0,
+          "nonidentity": false,
+          "seed": 1421
+        },
+        {
+          "label": "later_block",
+          "dims": [
+            1,
+            4,
+            3,
+            6
+          ],
+          "steps": 4,
+          "scale": 0.3,
+          "nonidentity": true,
+          "seed": 1422
+        },
+        {
+          "label": "near_zero",
+          "dims": [
+            1,
+            2,
+            2,
+            7
+          ],
+          "steps": 1,
+          "scale": 1e-09,
+          "nonidentity": true,
+          "seed": 1423
+        }
+      ]
+    },
+    "hierarchical_indexer": {
+      "model": "deepseek_v4_1_flash",
+      "mechanism": "indexer",
+      "image": "indexer.png",
+      "image_sha256": "76152464ae16a77b9fe0554c8d5d5a7fca395ec1446e6d68e5cee9b1862115b5",
+      "binding": {
+        "normalized_config_sha256": "60ee06f5868448d74f1a5411ac88b51acb06a352f1c942476d4ec6ef19d8d152",
+        "architecture_sha256": "d34ffc6c62164254741b14b62e142d4e575a2fefa02c8d35cf9aeacfdf585286",
+        "configuration_sha256": "8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879",
+        "source_sha256": "e5decd76fe70fd56ef2f10124d245c6f64fb6a0003cc9068a1d3182a168b8d2d",
+        "source_bundle_sha256": "ac8a96536cdaf2539e0770753b13d4ff100e9cdb897773abb8b11e261415f5f1"
+      },
+      "interface": "forward(q,key,w,ratio,start,k,offset,block,top_blocks,mode,candidate_mask)->(ids,mask). q [B,T,H,D] and key [B,G,D] already projected/rotated, G=floor((start+T)/ratio), w [B,T,H] raw unscaled weights. start=absolute pos, 0 prefill or T=1 decode. mode source constructs and publishes candidate mask; reindex reads existing candidate_mask; encoder has neither. Return int32 IDs [B,T,min(k,G)], mask None or Boolean [B,T,G] (source publishes, reindex returns unchanged). Synthetic FP32 CPU.",
+      "tests": [
+        {
+          "label": "source_prefill",
+          "dims": [
+            2,
+            13,
+            3,
+            5,
+            1,
+            0,
+            3,
+            4,
+            2
+          ],
+          "offset": 13,
+          "mode": "source",
+          "seed": 1431
+        },
+        {
+          "label": "reindex_decode",
+          "dims": [
+            1,
+            1,
+            4,
+            6,
+            1,
+            27,
+            4,
+            4,
+            3
+          ],
+          "offset": 8,
+          "mode": "reindex",
+          "seed": 1432
+        },
+        {
+          "label": "encoder_pair",
+          "dims": [
+            1,
+            9,
+            2,
+            7,
+            2,
+            0,
+            4,
+            4,
+            2
+          ],
+          "offset": 9,
+          "mode": "encoder",
+          "seed": 1433
+        }
+      ]
+    },
+    "compressor": {
+      "model": "deepseek_v4_1_flash",
+      "mechanism": "compressor",
+      "image": "compressor.png",
+      "image_sha256": "0514cda41dd2aa008005774584b6e0aa0c5c08c576ca39448bc21054bdc9c787",
+      "binding": {
+        "normalized_config_sha256": "60ee06f5868448d74f1a5411ac88b51acb06a352f1c942476d4ec6ef19d8d152",
+        "architecture_sha256": "d34ffc6c62164254741b14b62e142d4e575a2fefa02c8d35cf9aeacfdf585286",
+        "configuration_sha256": "8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879",
+        "source_sha256": "e5decd76fe70fd56ef2f10124d245c6f64fb6a0003cc9068a1d3182a168b8d2d",
+        "source_bundle_sha256": "ac8a96536cdaf2539e0770753b13d4ff100e9cdb897773abb8b11e261415f5f1"
+      },
+      "interface": "forward(values,logits,r,kv_state,score_state,start,gain,eps)->(latent,new_kv_state,new_score_state). values and logits [B,T,D] preprojected, logits None if r=1. State None for ratio1, else [B,r,D] zero/\u2212inf initial. start=0 prefill any T; later T=1. gain[D], RMSNorm epsilon. latent [B,new_complete_groups,D] normalized before RoPE or None if no completed group. FP32 CPU; compare live incomplete suffix.",
+      "tests": [
+        {
+          "label": "pair_prefill_tail",
+          "dims": [
+            2,
+            9,
+            5,
+            2
+          ],
+          "prefix": 5,
+          "scale": 1.0,
+          "seed": 1441
+        },
+        {
+          "label": "pair_single_first",
+          "dims": [
+            1,
+            8,
+            7,
+            2
+          ],
+          "prefix": 1,
+          "scale": 5.0,
+          "seed": 1442
+        },
+        {
+          "label": "uncompressed",
+          "dims": [
+            2,
+            5,
+            6,
+            1
+          ],
+          "prefix": 3,
+          "scale": 1.0,
+          "seed": 1443
+        }
+      ]
+    }
+  }
+}

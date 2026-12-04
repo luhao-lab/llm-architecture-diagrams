@@ -131,7 +131,7 @@ def module_compute(module,batch,tokens,past,phase):
         if sum(group['layers'] for group in groups)!=layers:
             raise SpecError('Shared MQA groups must cover all layers')
         raw_pairs=causal_pairs(tokens,past,cost['window'])
-        pairs=sum(group['layers']*(raw_pairs+(compressed_group_pairs(tokens,past,group['ratio'],cost['index_topk'] if group['ratio']==4 else None) if group['ratio'] else 0)) for group in groups)
+        pairs=sum(group['layers']*(raw_pairs+(compressed_group_pairs(tokens,past,group['ratio'],cost['index_topk'] if group.get('indexed',group['ratio']==4) else None) if group['ratio'] else 0)) for group in groups)
         core=4*batch*h*hd*pairs
         notes.append('One shared K=V vector per slot. Count window slots plus selected complete pooled slots (even if their raw tokens overlap). Grouped O weights are independent.')
         notes.append('Compression and indexing counted separately. Sink, rotary transforms, grouping, quantization and memory traffic are excluded.')
@@ -140,13 +140,30 @@ def module_compute(module,batch,tokens,past,phase):
         if sum(group['layers'] for group in groups)!=layers:
             raise SpecError('Compressor group count mismatch')
         weight_params=2*d*cost['head_dim']
-        extra_params=sum(group['layers']*(group['coff']-1)*weight_params for group in groups)
-        notes.append('Two FP32 value/gate linear projections; ratio-4 overlap doubles projected width. Featurewise softmax, APE, RMSNorm and RoPE excluded.')
+        extra_params=sum(group['layers']*(group['coff']*group.get('projections',2)-2)*d*cost['head_dim'] for group in groups)
+        notes.append('Ratio 1 uses a single projection, ratio 2 uses two nonoverlapping projections.' if any('projections' in group for group in groups) else 'Two FP32 value/gate linear projections; ratio-4 overlap doubles projected width.')
+        notes.append('Featurewise pooling, position bias, RMSNorm and RoPE excluded.')
     elif kind=="v4_indexer":
         h,hd,qr=cost['index_heads'],cost['index_head_dim'],cost['qrank']
         weight_params=qr*h*hd+d*h+4*d*hd
         core=2*batch*layers*h*(hd+1)*compressed_group_pairs(tokens,past,cost['group_size'])
         notes.append('Includes independent overlapping compressor projections, all complete-group score pairs and head aggregation. Quantization, Hadamard and Top-K excluded.')
+    elif kind=="v41_indexer":
+        h, hd, qr = (cost[k] for k in ('index_heads','index_head_dim','qrank'))
+        groups=cost['layer_groups']
+        if sum(group['layers'] for group in groups)!=layers:
+            raise SpecError('CSA2 indexer groups must cover all index sources')
+        weight_params=qr*h*hd+d*h
+        extra_params=sum(group['layers']*cost['main_head_dim']*hd for group in groups if group['owns_k'])
+        core=2*batch*h*(hd+1)*sum(group['layers']*compressed_group_pairs(tokens,past,group['ratio']) for group in groups)
+        notes.append('Only Full sources own index K projection. All index sources own Q and weights; estimate logical causal score pairs before candidate masking.')
+        notes.append('Pinned reference computes dense index scores before masking. Production sparse candidate compute, Top-K, quantization, and communication excluded.')
+    elif kind=="engram":
+        streams=cost['streams']
+        weight_params=cost['hash_columns']*cost['embedding_dim']*(streams+1)*d
+        core=2*batch*tokens*layers*streams*d
+        notes.append(f"{cost['table_rows']*cost['embedding_dim']:,} table parameters accessed sparsely; table storage and lookup traffic are separate from linear matmuls.")
+        notes.append('Counts joint K/V projection and per-stream dot products; hashing, dequantization, normalization and gated residual arithmetic excluded.')
     elif kind=="grouped_index_attention":
         h,k,dim=cost["heads"],cost["kv_heads"],cost["head_dim"]
         ih,idim=cost["index_heads"],cost["index_head_dim"]
@@ -184,7 +201,7 @@ def module_compute(module,batch,tokens,past,phase):
         weight_params=(2+streams)*streams*(streams*d)
         if cost.get("final_hc_head"):
             extra_params=streams*streams*d
-        core=2*batch*tokens*layers*d*(streams+streams*streams)
+        core=2*batch*tokens*d*(layers*(streams+streams*streams)+(streams if cost.get("final_pre_collapse") else 0))
         notes.append("Pre-collapse and residual matrix mixing. Post gates, Sinkhorn normalization, activation and communication excluded.")
     elif kind=="compressed_dsa_indexer":
         h,hd,qr,g=(cost[key] for key in ("index_heads","index_head_dim","qrank","group_size"))
@@ -413,14 +430,19 @@ def phase_report(spec,phase,prompt_tokens=4096,batch=1,activation_bytes=2):
                 if key in variant:
                     values[symbol]=variant[key]
             cost_decl=module.get('cost',{})
-            if cost_decl.get('kind') in {'shared_mqa','kv_compressor'}:
+            if cost_decl.get('kind') in {'shared_mqa','kv_compressor','v41_indexer'} or (cost_decl.get('kind')=='structural' and 'ratio' in variant):
                 ratio=variant.get('ratio',0)
                 values['window']=min(context_length,cost_decl.get('window',context_length))
                 if ratio:
                     values['G']=context_length//ratio
                     values['CR']=variant.get('coff',1)*ratio
-                    values['CD']=variant.get('coff',1)*cost_decl['head_dim']
-                values['N']=values['window']+(min(values['G'],cost_decl.get('index_topk',values['G'])) if ratio==4 else values.get('G',0))
+                    if 'head_dim' in cost_decl:
+                        values['CD']=variant.get('coff',1)*cost_decl['head_dim']
+                values['N']=values['window']+(min(values['G'],cost_decl.get('index_topk',values['G'])) if ratio and variant.get('indexed',ratio==4) else values.get('G',0))
+                if cost_decl.get('kind') in {'v41_indexer','structural'}:
+                    values['N']=min(values['G'],cost_decl['topk'])
+                elif cost_decl.get('kind')=='shared_mqa' and variant.get('indexed'):
+                    values['N']=min(values['G'],cost_decl['index_topk'])
             if cost_decl.get('kind')=='v4_indexer':
                 values['N']=min(context_length//cost_decl['group_size'],cost_decl['topk'])
             if module.get('cost',{}).get('group_size'):

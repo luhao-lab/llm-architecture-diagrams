@@ -2,22 +2,27 @@
   "id": "deepseek_v4_1_flash",
   "family": "DeepSeek",
   "name": "DeepSeek-V4.1-Flash-1017",
-  "parameters": "552B backbone / 8B prefill / 16B decode active",
-  "architecture": "Causal encoder–decoder + shared KV + mHC",
-  "architecture_zh": "因果 Encoder-Decoder、KV 共享与 mHC",
+  "parameters": "552B backbone / official 8B prefill / 16B decode active",
+  "architecture": "CED + CSA2 + Single-Pass mHC + Engram",
+  "architecture_zh": "因果 Encoder-Decoder + CSA2 + Single-Pass mHC + Engram",
   "mechanisms": [
-    "mHC"
+    "CSA2",
+    "mHC",
+    "Engram",
+    "MoE"
   ],
   "model_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
   "config_revision": "08c8657f02291e11b6f6b63e0e16014f8e748518",
-  "status": "overview-reviewed",
-  "scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
-  "notes": "",
+  "status": "source-reviewed",
+  "scope": "Reviewed pinned inference-only text backbone. Training implementation, multimodal encoders, auxiliary heads and serving kernels are outside this scope.",
   "repository_created": "2026-10-17",
   "repository_date_source": "https://huggingface.co/api/models/deepseek-ai/DeepSeek-V4.1-Flash-1017",
   "model_repository": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
-  "coverage": "overview",
+  "coverage": "full",
   "source_file": "data/upstream/sources/e5decd76fe70fd56/model.py",
   "source_sha256": "e5decd76fe70fd56ef2f10124d245c6f64fb6a0003cc9068a1d3182a168b8d2d",
-  "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/08c8657f02291e11b6f6b63e0e16014f8e748518/inference/model.py"
+  "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/08c8657f02291e11b6f6b63e0e16014f8e748518/inference/model.py",
+  "reference": "deepseek_v4_flash",
+  "config_origin": "public checkpoint snapshot",
+  "config_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/08c8657f02291e11b6f6b63e0e16014f8e748518/config.json"
 }

@@ -12,7 +12,7 @@
 - **机制子图**：逐步展开关键计算，标注数学算子、状态、缓存与源码证据。
 - **执行与对比**：训练、Prefill、Decode，逻辑状态容量、已建模计算量和相关模型比较。
 
-当前覆盖 **27 个模型家族、76 个模型**，其中 67 个完整源码图册，9 个架构概览。概览明确标注机制和执行证据的覆盖范围。每个模型均提供 SVG、统一页幅矢量 PDF 和 canonical IR。[完整源码图册覆盖标准](docs/coverage.md#what-a-full-source-backed-atlas-covers)。
+当前覆盖 **27 个模型家族、76 个模型**，其中 68 个完整源码图册，8 个架构概览。概览明确标注机制和执行证据的覆盖范围。每个模型均提供 SVG、统一页幅矢量 PDF 和 canonical IR。[完整源码图册覆盖标准](docs/coverage.md#what-a-full-source-backed-atlas-covers)。
 
 [所有模型](https://luhao-lab.github.io/llm-architecture-diagrams/?lang=zh) · [机制索引](https://luhao-lab.github.io/llm-architecture-diagrams/mechanisms.html?lang=zh) · [模型数据目录](data/catalog.json)
 
@@ -50,7 +50,7 @@ python -m http.server 8000 --directory dist
 
 ## 实现与验证
 
-[绘图引擎](src/llm_architecture_diagrams/) 分为架构语义、模型适配、源码分析、证据、渲染、执行分析和网站生成。67 个完整图册均绑定架构、配置与源码版本，其中 63 个通过适配器重建，4 个固定人工审阅的源码规范，共核对 1,194 项配置事实（1,080 项来自精确配置，114 项来自适配快照）。小规模测试的版本与当前架构一致时才展示对应验证状态，早期看图写代码结果保留为历史证据。每个模型的数据集中放在 [data/models](data/models/)，共用的固定源码存于 [data/upstream](data/upstream/)。
+[绘图引擎](src/llm_architecture_diagrams/) 分为架构语义、模型适配、源码分析、证据、渲染、执行分析和网站生成。68 个完整图册均绑定架构、配置与源码版本，其中 64 个通过适配器重建，4 个固定人工审阅的源码规范，共核对 1,232 项配置事实（1,118 项来自精确配置，114 项来自适配快照）。小规模测试的版本与当前架构一致时才展示对应验证状态，早期看图写代码结果保留为历史证据。每个模型的数据集中放在 [data/models](data/models/)，共用的固定源码存于 [data/upstream](data/upstream/)。
 
 | 核验 | 已记录结果 |
 | --- | --- |
@@ -64,6 +64,7 @@ python -m http.server 8000 --directory dist
 | 循环共享层、AttnRes、KDA、mHC 与压缩 DSA 独立看图写代码 | [18/18 个精简场景](benchmarks/diagram_to_code/recurrent/results_round2.json) |
 | iHC、按头门控 MLA、分组裁剪 MoE、异构潜在 MoE 与 LongRoPE 独立看图写代码 | [15/15 个精简场景](benchmarks/diagram_to_code/variants/results_round2.json) |
 | Kimi Linear 路由与 NoPE MLA、共享循环 mHC、DeepSeek V4 压缩与 Hash MoE | [15/15 个精简场景](benchmarks/diagram_to_code/frontier/results_round1.json) |
+| DeepSeek V4.1 CSA2、Single-Pass mHC 与 Engram 独立看图写代码 | [12/15 → 15/15 个精简场景](benchmarks/diagram_to_code/v41/results_round2.json) |
 | 新机制源码数值对照 | [9/9 项检查](benchmarks/expanded/report.json) |
 | 随机权重小规模 Transformers 执行 | [11 个通过，1 个不可用](benchmarks/runtime/report.json) |
 
