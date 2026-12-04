@@ -8,6 +8,38 @@ ZH = {
     'LLM Architecture Diagrams': '大模型架构图谱',
     'Model gallery': '模型图库',
     'Model Preview': '模型预览',
+    'Architecture overview': '架构概览',
+    'Technical report overview': '技术报告概览',
+    'Text-backbone technical-report overview. Operator-level validation and execution costs are pending.': '依据技术报告绘制的架构概览。算子级验证和执行成本分析待补。',
+    'Loop message gate': '循环消息门控',
+    'Reported context': '官方披露上下文长度',
+    'Filter by diagram coverage': '筛选图册覆盖范围',
+    'Loop Transformer': 'Loop Transformer（共享循环层）',
+    'Attention Residual': 'Attention Residual（注意力残差）',
+    'KDA': 'KDA（Kimi Delta Attention）',
+    'Engram': 'Engram（条件记忆）',
+    'MSA': 'MSA（MiniMax 稀疏注意力）',
+    'MSA2': 'MSA2（MiniMax 稀疏注意力 2）',
+    'Download overview PDF': '下载架构概览 PDF',
+    'Release watch': '新模型追踪',
+    'Waiting for model-specific architecture sources.': '等待该版本的架构资料与实现。',
+    'Loop Transformer; public implementation pending': 'Loop Transformer，等待公开实现',
+    'Flagship model; public implementation pending': '旗舰模型，等待公开实现',
+    'Coverage roadmap': '模型覆盖路线图',
+    'Reference forward': '参考 Forward 源码',
+    'Public mirror config': '公开镜像配置',
+    'Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.': '依据公开配置和模型资料绘制的架构概览。算子级验证和执行成本分析待补。',
+    'Gated GQA + Gated DeltaNet + SwiGLU': '门控 GQA、Gated DeltaNet 与 SwiGLU',
+    'Moonshot AI': '月之暗面',
+    'Tencent': '腾讯',
+    'Xiaomi': '小米',
+    'SenseTime': '商汤',
+    'Baidu': '百度',
+    'StepFun': '阶跃星辰',
+    'Meituan': '美团',
+    'Ant / inclusionAI': '蚂蚁 / inclusionAI',
+    'ByteDance': '字节跳动',
+    'OpenBMB': 'OpenBMB（面壁智能）',
     'Overview': '整机概览',
     'Key mechanisms': '关键机制',
     'Additional scopes': '附加模块',
@@ -164,7 +196,7 @@ def localize_model(model):
     """Serialize the Chinese display fields used by both gallery and comparison."""
     row=dict(model)
     for key in ('family','architecture','runtime_label','scope','state_coverage'):
-        row[f'{key}_zh']=zh(row[key])
+        row[f'{key}_zh']=row.get('architecture_zh',zh(row[key])) if key=='architecture' and row.get('coverage')=='overview' else zh(row[key])
     row['parameters_zh']=parameter_zh(row['parameters'])
     row['mechanism_text_zh']=' · '.join(zh(mechanism) for mechanism in row['mechanisms'])
     return row

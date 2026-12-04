@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="904" height="591" viewBox="0 0 904 591">
+<rect x="0" y="0" width="904" height="591" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="42" y="49" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="700" fill="#235A5F" text-anchor="start">MiniMax Sparse Attention (MSA)</text>
+<text x="42" y="78" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="500" fill="#51666D" text-anchor="start">MiniMax-M3.1-Flash</text>
+<polyline points="42,95 862,95" fill="none" stroke="#BBC8C8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="42" y="136" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#4C6494" text-anchor="start">Module dataflow · disclosed operations</text>
+<rect x="42" y="150" width="820" height="377" rx="9" fill="#FAFCFC" stroke="#BBC8C8" stroke-width="1"/>
+<polyline points="409.173,442 494.827,442" fill="none" stroke="#30383C" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="409.173,442 409.173,426.5 190,426.5 190,411" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="190,411 185.95,420 194.05,420" fill="#25383F"/>
+<polyline points="247.64,367 247.64,283" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="247.64,283 243.59,292 251.69,292" fill="#25383F"/>
+<polyline points="452,442 452,411" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="452,411 447.95,420 456.05,420" fill="#25383F"/>
+<polyline points="452,367 452,283" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="452,283 447.95,292 456.05,292" fill="#25383F"/>
+<polyline points="494.827,442 494.827,426.5 714,426.5 714,411" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="714,411 709.95,420 718.05,420" fill="#25383F"/>
+<polyline points="714,367 714,347" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="714,347 709.95,356 718.05,356" fill="#25383F"/>
+<polyline points="656.36,303 656.36,283" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="656.36,283 652.31,292 660.41,292" fill="#25383F"/>
+<polyline points="452,239 452,219" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="452,219 447.95,228 456.05,228" fill="#25383F"/>
+<text x="452" y="457" font-family="Arial,Helvetica,sans-serif" font-size="13.5" font-weight="600" fill="#617075" text-anchor="middle">Hidden states</text>
+<rect x="74.72" y="367" width="230.56" height="44" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="190" y="388" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">Query projection</text>
+<text x="190" y="403" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">64 Q heads</text>
+<rect x="336.72" y="367" width="230.56" height="44" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="452" y="388" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">Key / value path</text>
+<text x="452" y="403" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">4 KV heads · D=128</text>
+<rect x="598.72" y="367" width="230.56" height="44" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="714" y="388" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">Index features</text>
+<text x="714" y="403" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">4 index heads · D=128</text>
+<rect x="598.72" y="303" width="230.56" height="44" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="714" y="324" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">Select positions</text>
+<text x="714" y="339" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">16 blocks × 128 tokens</text>
+<rect x="145.46" y="239" width="613.08" height="44" rx="6" fill="#C8D8F1" stroke="#4C6494" stroke-width="1.25"/>
+<text x="452" y="260" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="600" fill="#30383C" text-anchor="middle">Block-sparse GQA</text>
+<text x="452" y="275" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">Causal visibility</text>
+<rect x="169.04" y="175" width="565.92" height="44" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="452" y="196" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">Output projection</text>
+<text x="452" y="211" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">Back to hidden size</text>
+<polyline points="59,490 845,490" fill="none" stroke="#BBC8C8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="508" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="start">Indexer selects blocks; main attention reads uncompressed K/V for those blocks.</text>
+<polyline points="42,542 862,542" fill="none" stroke="#BBC8C8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="42" y="562" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="400" fill="#51666D" text-anchor="start">Sources: Model config @ce7f4df [sha:df6a366] · Model overview @ce7f4df [sha:c49a7cc] · Reference forward @a800713 [sha:1a2a6d1]</text>
+<text x="42" y="579" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="400" fill="#51666D" text-anchor="start">Disclosed module dependencies; operator-level validation pending.</text>
+</svg>

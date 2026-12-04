@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1464" height="997" viewBox="0 0 1464 997">
+<rect x="0" y="0" width="1464" height="997" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="42" y="49" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="700" fill="#235A5F" text-anchor="start">Gated DeltaNet</text>
+<text x="42" y="78" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="500" fill="#51666D" text-anchor="start">Qwen3.8-27B  ·  48 layers</text>
+<polyline points="42,95 1422,95" fill="none" stroke="#BBC8C8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="42" y="136" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#956921" text-anchor="start">Calculation graph · mathematical operations</text>
+<rect x="42" y="150" width="760" height="783" rx="9" fill="#FAFCFC" stroke="#BBC8C8" stroke-width="1"/>
+<polyline points="362.963,755 490.358,755" fill="none" stroke="#30383C" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="362.963,755 362.963,724" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="362.963,724 358.913,733 367.013,733" fill="#25383F"/>
+<polyline points="445.304,755 445.304,724" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="445.304,724 441.254,733 449.354,733" fill="#25383F"/>
+<polyline points="490.358,755 490.358,739.5 683.36,739.5 683.36,724" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="683.36,724 679.31,733 687.41,733" fill="#25383F"/>
+<polyline points="247.76,680 247.76,660" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="247.76,660 243.71,669 251.81,669" fill="#25383F"/>
+<polyline points="516.38,680 516.38,660" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="516.38,660 512.33,669 520.43,669" fill="#25383F"/>
+<polyline points="683.36,680 683.36,655" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="683.36,655 679.31,664 687.41,664" fill="#25383F"/>
+<polyline points="192.003,616 192.003,596" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="192.003,596 187.953,605 196.053,605" fill="#25383F"/>
+<polyline points="380.182,616 385.7,585" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="385.7,585 380.136,593.151 388.11,594.57" fill="#25383F"/>
+<polyline points="206.233,552 206.233,532" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="206.233,532 202.183,541 210.283,541" fill="#25383F"/>
+<polyline points="385.7,563 368.276,532" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="368.276,532 369.155,541.83 376.216,537.861" fill="#25383F"/>
+<polyline points="514.638,616 514.638,532" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="514.638,532 510.588,541 518.688,541" fill="#25383F"/>
+<polyline points="342.14,488 342.14,463" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="342.14,463 338.09,472 346.19,472" fill="#25383F"/>
+<polyline points="342.14,429 342.14,397" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="342.14,397 338.09,406 346.19,406" fill="#25383F"/>
+<polyline points="683.36,621 683.36,382 357.14,382" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="357.14,382 366.14,386.05 366.14,377.95" fill="#25383F"/>
+<polyline points="342.14,367 342.14,340" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="342.14,340 338.09,349 346.19,349" fill="#25383F"/>
+<text x="422" y="770" font-family="Arial,Helvetica,sans-serif" font-size="13.5" font-weight="600" fill="#617075" text-anchor="middle">x  [B, T, 5,120]</text>
+<rect x="73.52" y="680" width="348.48" height="44" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="247.76" y="701" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">QKV projection</text>
+<text x="247.76" y="716" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">5,120 → 10,240</text>
+<rect x="436.52" y="680" width="159.72" height="44" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="516.38" y="701" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">a / b proj.</text>
+<text x="516.38" y="716" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">48 each</text>
+<rect x="610.76" y="680" width="145.2" height="44" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="683.36" y="701" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">z projection</text>
+<text x="683.36" y="716" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">6,144</text>
+<rect x="73.52" y="616" width="348.48" height="44" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="247.76" y="637" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">Causal Depthwise Conv1d + SiLU</text>
+<text x="247.76" y="652" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">kernel 4 · QKV split</text>
+<rect x="436.52" y="616" width="159.72" height="44" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="516.38" y="637" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">Decay / write</text>
+<text x="516.38" y="652" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">λ = exp(g), β = σ(b)</text>
+<rect x="610.76" y="621" width="145.2" height="34" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="683.36" y="643.27" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">SiLU(z)</text>
+<rect x="73.52" y="552" width="261.36" height="44" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="204.2" y="573" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">Q/K L2 norm</text>
+<text x="204.2" y="588" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">16 × 128 · Q / √128</text>
+<text x="385.7" y="578" font-family="Arial,Helvetica,sans-serif" font-size="13.5" font-weight="600" fill="#617075" text-anchor="middle">V</text>
+<rect x="80.78" y="488" width="522.72" height="44" rx="6" fill="#F0D49D" stroke="#956921" stroke-width="1.25"/>
+<text x="342.14" y="509" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="600" fill="#30383C" text-anchor="middle">Gated Delta Rule</text>
+<text x="342.14" y="524" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">16 Q/K → 48 V heads · ×3</text>
+<rect x="171.53" y="429" width="341.22" height="34" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="342.14" y="451.27" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">Per-head RMSNorm</text>
+<circle cx="342.14" cy="382" r="15" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="342.14" y="387" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="600" fill="#30383C" text-anchor="middle">×</text>
+<rect x="138.86" y="296" width="406.56" height="44" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="342.14" y="317" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">Output projection</text>
+<text x="342.14" y="332" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">6,144 → 5,120</text>
+<rect x="842" y="150" width="580" height="783" rx="9" fill="#FFFFFF" stroke="#BBC8C8" stroke-width="1"/>
+<text x="862" y="182" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="700" fill="#235A5F" text-anchor="start">One-token state update</text>
+<text x="862" y="206" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="400" fill="#51666D" text-anchor="start">State per layer: 48 × 128 × 128 · one head shown</text>
+<text x="943" y="242" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="600" fill="#25383F" text-anchor="middle">Sₜ₋₁</text>
+<rect x="898" y="253" width="43.5" height="43.5" rx="2" fill="#F0D49D" stroke="#956921" stroke-width="1"/>
+<text x="920.5" y="282.25" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="600" fill="#25383F" text-anchor="middle">1</text>
+<rect x="943" y="253" width="43.5" height="43.5" rx="2" fill="#F0D49D" stroke="#956921" stroke-width="1"/>
+<text x="965.5" y="282.25" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="600" fill="#25383F" text-anchor="middle">2</text>
+<rect x="898" y="298" width="43.5" height="43.5" rx="2" fill="#F0D49D" stroke="#956921" stroke-width="1"/>
+<text x="920.5" y="327.25" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="600" fill="#25383F" text-anchor="middle">3</text>
+<rect x="943" y="298" width="43.5" height="43.5" rx="2" fill="#F0D49D" stroke="#956921" stroke-width="1"/>
+<text x="965.5" y="327.25" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="600" fill="#25383F" text-anchor="middle">4</text>
+<text x="1132" y="242" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="600" fill="#25383F" text-anchor="middle">S′ = λSₜ₋₁</text>
+<rect x="1087" y="253" width="43.5" height="43.5" rx="2" fill="#F0D49D" stroke="#956921" stroke-width="1"/>
+<text x="1109.5" y="282.25" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="600" fill="#25383F" text-anchor="middle">0.5</text>
+<rect x="1132" y="253" width="43.5" height="43.5" rx="2" fill="#F0D49D" stroke="#956921" stroke-width="1"/>
+<text x="1154.5" y="282.25" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="600" fill="#25383F" text-anchor="middle">1</text>
+<rect x="1087" y="298" width="43.5" height="43.5" rx="2" fill="#F0D49D" stroke="#956921" stroke-width="1"/>
+<text x="1109.5" y="327.25" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="600" fill="#25383F" text-anchor="middle">1.5</text>
+<rect x="1132" y="298" width="43.5" height="43.5" rx="2" fill="#F0D49D" stroke="#956921" stroke-width="1"/>
+<text x="1154.5" y="327.25" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="600" fill="#25383F" text-anchor="middle">2</text>
+<text x="1321" y="242" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="600" fill="#25383F" text-anchor="middle">Sₜ</text>
+<rect x="1276" y="253" width="43.5" height="43.5" rx="2" fill="#F0D49D" stroke="#956921" stroke-width="1"/>
+<text x="1298.5" y="282.25" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="600" fill="#25383F" text-anchor="middle">1.25</text>
+<rect x="1321" y="253" width="43.5" height="43.5" rx="2" fill="#F0D49D" stroke="#956921" stroke-width="1"/>
+<text x="1343.5" y="282.25" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="600" fill="#25383F" text-anchor="middle">1</text>
+<rect x="1276" y="298" width="43.5" height="43.5" rx="2" fill="#F0D49D" stroke="#956921" stroke-width="1"/>
+<text x="1298.5" y="327.25" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="600" fill="#25383F" text-anchor="middle">1.5</text>
+<rect x="1321" y="298" width="43.5" height="43.5" rx="2" fill="#F0D49D" stroke="#956921" stroke-width="1"/>
+<text x="1343.5" y="327.25" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="600" fill="#25383F" text-anchor="middle">2</text>
+<polyline points="992,298 1083,298" fill="none" stroke="#25383F" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1083,298 1074,293.95 1074,302.05" fill="#25383F"/>
+<text x="1037.5" y="287" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="600" fill="#30383C" text-anchor="middle">λ=0.5</text>
+<polyline points="1181,298 1272,298" fill="none" stroke="#25383F" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1272,298 1263,293.95 1263,302.05" fill="#25383F"/>
+<text x="1226.5" y="287" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="600" fill="#30383C" text-anchor="middle">+ Δ</text>
+<text x="862" y="396" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="700" fill="#235A5F" text-anchor="start">Correct the memory at key k = (1, 0)</text>
+<text x="862" y="422" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="500" fill="#25383F" text-anchor="start">v = (2, 1)    β = 0.5</text>
+<text x="862" y="445" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="500" fill="#25383F" text-anchor="start">β(v − S′ᵀk) = (0.75, 0)</text>
+<text x="1283.2" y="413" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="600" fill="#25383F" text-anchor="middle">Δ = k ⊗ correction</text>
+<rect x="1238.2" y="424" width="43.5" height="43.5" rx="2" fill="#C9E5DB" stroke="#317C72" stroke-width="1"/>
+<text x="1260.7" y="453.25" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="600" fill="#25383F" text-anchor="middle">0.75</text>
+<rect x="1283.2" y="424" width="43.5" height="43.5" rx="2" fill="#E9EEEE" stroke="#BBC8C8" stroke-width="1"/>
+<text x="1305.7" y="453.25" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="600" fill="#25383F" text-anchor="middle">0</text>
+<rect x="1238.2" y="469" width="43.5" height="43.5" rx="2" fill="#E9EEEE" stroke="#BBC8C8" stroke-width="1"/>
+<text x="1260.7" y="498.25" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="600" fill="#25383F" text-anchor="middle">0</text>
+<rect x="1283.2" y="469" width="43.5" height="43.5" rx="2" fill="#E9EEEE" stroke="#BBC8C8" stroke-width="1"/>
+<text x="1305.7" y="498.25" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="600" fill="#25383F" text-anchor="middle">0</text>
+<text x="862" y="499" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="600" fill="#235A5F" text-anchor="start">Only row 1 receives a correction.</text>
+<text x="862" y="546" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="700" fill="#235A5F" text-anchor="start">Read:  q = (1/√2, 0),  y = Sₜᵀq</text>
+<text x="862" y="572" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="500" fill="#25383F" text-anchor="start">y ≈ (0.884, 0.707)</text>
+<text x="862" y="598" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="400" fill="#51666D" text-anchor="start">2×2 state and fixed example numbers; q is the effective scaled query.</text>
+<polyline points="859,726 1405,726" fill="none" stroke="#BBC8C8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="862" y="745" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" fill="#956921" text-anchor="start">Delta rule · one value head</text>
+<text x="862" y="768" font-family="Arial,Helvetica,sans-serif" font-size="11.5" font-weight="500" fill="#617075" text-anchor="start">Decay</text>
+<text x="972" y="768" font-family="Times New Roman,serif" font-size="17" font-weight="500" fill="#30383C" text-anchor="start">S′ₜ = λₜ Sₜ₋₁</text>
+<text x="862" y="791" font-family="Arial,Helvetica,sans-serif" font-size="11.5" font-weight="500" fill="#617075" text-anchor="start">Correct &amp; write</text>
+<text x="972" y="791" font-family="Times New Roman,serif" font-size="17" font-weight="500" fill="#30383C" text-anchor="start">Sₜ = S′ₜ + βₜ kₜ(vₜ − S′ₜᵀ kₜ)ᵀ</text>
+<text x="862" y="814" font-family="Arial,Helvetica,sans-serif" font-size="11.5" font-weight="500" fill="#617075" text-anchor="start">Read</text>
+<text x="972" y="814" font-family="Times New Roman,serif" font-size="17" font-weight="500" fill="#30383C" text-anchor="start">yₜ = Sₜᵀ qₜ</text>
+<text x="862" y="840" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="500" fill="#617075" text-anchor="start">Q/K and V dimensions</text>
+<text x="1402" y="840" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="700" fill="#956921" text-anchor="end">16 × 128 each → 48 × 128</text>
+<text x="862" y="863" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="500" fill="#617075" text-anchor="start">Fixed state / layer / batch</text>
+<text x="1402" y="863" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="700" fill="#956921" text-anchor="end">48 × 128 × 128</text>
+<text x="862" y="883" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="start">Per V head: gₜ = −exp(A_log) · softplus(aₜ + dt_bias)</text>
+<text x="862" y="901" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="start">λₜ = exp(gₜ) · βₜ = σ(bₜ) · A_log and dt_bias learned</text>
+<polyline points="42,948 1422,948" fill="none" stroke="#BBC8C8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="42" y="968" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="400" fill="#51666D" text-anchor="start">Sources: Qwen/Qwen3.8-27B config (37561816) · Reviewed Transformers forward @a800713 [sha:80ae053] · Model overview</text>
+<text x="42" y="985" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="400" fill="#51666D" text-anchor="start">Right-panel examples use schematic inputs or reduced shapes. Model dimensions are from the source specification.</text>
+</svg>

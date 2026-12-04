@@ -6,22 +6,33 @@ An open-source, source-backed architecture learning tool. Start with a single di
 
 ## Model coverage
 
-The first public release covers 28 reviewed model configurations across 10 families. Each catalog entry carries its scope and links to checkpoint configuration and source code. The source snapshot is recorded by SHA-256; newly added models have full commit-pinned source links. Some gated model configurations use explicitly labeled public mirrors.
+The atlas now covers 76 model configurations across 27 families: 33 full source-backed atlases and 43 architecture overviews, including MiniMax M4 from its technical report. The overviews show the main dataflow and disclosed mechanisms with pinned evidence; operator-level execution and cost validation remain pending. Each catalog entry carries its scope and links to available checkpoint configuration, reports and source code. The source snapshot is recorded by SHA-256; newly added models have full commit-pinned source links. Some gated model configurations use explicitly labeled public mirrors.
 
-| Family | Representative models | Mechanisms |
+| Family | Recent representative models | Mechanisms |
 | --- | --- | --- |
-| Qwen | Qwen3-4B/8B/14B, 30B-A3B, 235B-A22B, Qwen3.8, Qwen4-35B-A3B | GQA, GDN, QSA, PLE, gated residual, MoE |
-| DeepSeek | V3, V3.1, V3.2 | MLA, grouped MoE, DSA |
-| OpenAI | gpt-oss-20b/120b | Alternating sliding/global GQA, attention sinks, clipped SwiGLU MoE |
-| Z.ai | GLM-4.5, GLM-4.5-Air, GLM-4.7, GLM-5 | Partial RoPE, sigmoid routing, MLA/DSA |
-| MiniMax | M2, M2.5 | Cross-feature Q/K normalization, sparse MoE |
-| NVIDIA | Nemotron 3 Nano | Mamba-2, GQA, MoE |
-| Meta | Llama 3.1 8B, Llama 3.2 3B | Dense GQA |
-| Google | Gemma 2 9B, Gemma 3 4B (text) | Local/global attention, GeGLU, pre/post normalization |
-| Mistral | Mistral 7B, Mixtral 8×7B/8×22B | GQA and token-choice MoE |
-| Microsoft | Phi-4 | Fused QKV, fused FFN |
+| Qwen | Qwen4-35B-A3B, Qwen3.8-Max, Qwen3.8-27B, Qwen3.5/3.6 | GDN, QSA, PLE, gated residual, MoE |
+| DeepSeek | V4.1-Flash-1017, V4-Pro / Flash, V3.2 | CED, CSA/HCA, mHC, DSA, MoE |
+| Moonshot AI | Kimi K3.1 Pro, K3, Kimi Linear | KDA, gated DSA, AttnRes, Latent MoE |
+| Z.ai | GLM-5.3-Flash, GLM-5.3, GLM-5 | KDA, DSA, mHC |
+| MiniMax | M4 (report), M3.1-Flash, M3, M2.5 | MSA2, MSA, MoE |
+| Thinking Machines | Inkling 2 Mini / Small | Loop Transformer, message gates, AttnRes |
+| SenseTime | SenseNova-Loop-9B | Shared loop layers, mHC |
+| NVIDIA | Nemotron 3.5 Super VL / Lightning / Bolt, Nemotron 3 Ultra | Mamba-2, heterogeneous blocks, LatentMoE |
+| Tencent | Hy4, Hy4-flash | Gated DSA, index reuse, Engram |
+| Xiaomi | MiMo-V2.6-Pro / Flash | Local/global GQA, MoE |
+| Meta | Muse Spark Open, Muse Glimmer, Llama 4 Maverick | Local/global attention, gated residual, MoE |
+| Google | Gemma 4 26B-A4B / 12B / 31B / E4B | Local/global attention, GeGLU, per-layer inputs |
+| Mistral | Large 4, Small 4 | MLA, DSA, cross-layer KV reuse |
+| OpenAI | gpt-oss-120b / 20b | Sliding GQA, attention sinks, MoE |
+| Amazon FMR | Ergo | Gated residual, local/global attention, ReLU² experts |
+| Baidu | ERNIE 5.5 Flash | HCA, MLA/DSA, Multi-Router LatentMoE |
+| StepFun | Step 5 Preview | Sliding-window and compressed sparse GQA |
+| Ai2 | Olmicro 2.7B | Gated DeltaNet, GQA, peri-norm |
+| Meituan | LongCat 2.5 | MLA, sparse MoE |
+| Ant / inclusionAI | Ling 3.2 Air, Ling 3.1 Flash | KDA, gated MLA |
+| Additional families | Liquid AI, Cohere, IBM, Arcee, ByteDance, OpenBMB, Microsoft | Short convolution, dense and sparse decoders, multimodal adapters |
 
-The machine-readable catalog is [`examples/catalog.json`](examples/catalog.json). The site contains only the public model configurations, original diagrams, and reference-source evidence. Model weights are not distributed. Full multimodal training, auxiliary MTP, distributed runtime and other unverified paths are explicitly scoped out where applicable.
+The full-atlas catalog is [`examples/catalog.json`](examples/catalog.json), and the overview intake is [`examples/overview_catalog.json`](examples/overview_catalog.json). The combined website catalog is [`docs/catalog.json`](docs/catalog.json). The site contains only the public model configurations, original diagrams, and reference-source evidence. Model weights are not distributed. Full multimodal training, auxiliary MTP, distributed runtime and other unverified paths are explicitly scoped out where applicable.
 
 ## Run locally
 
@@ -37,7 +48,7 @@ python verify_site.py
 python -m http.server 8000 --directory docs
 ```
 
-Open `http://localhost:8000` for the site. The build is deterministic with respect to the reviewed specs and checked-in source/config snapshots, and can operate without model downloads or LLM credentials. Each model contains SVG diagrams, a uniform-page-size vector PDF, canonical IR and machine-readable execution reports. GitHub Pages publishes the generated `docs/` tree.
+Open `http://localhost:8000` for the site. The build is deterministic with respect to the reviewed specs and checked-in source/config snapshots, and can operate without model downloads or LLM credentials. Each model contains SVG diagrams, a uniform-page-size vector PDF and canonical IR. Full atlases additionally contain machine-readable execution reports. GitHub Pages publishes the generated `docs/` tree.
 
 ## How it works
 

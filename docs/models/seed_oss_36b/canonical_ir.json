@@ -1,0 +1,794 @@
+{
+  "ir_version": 1,
+  "title": "Seed-OSS-36B-Instruct",
+  "sources": [
+    {
+      "label": "Model config",
+      "url": "https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct/blob/497f1dca95ebdec98e41d517b9f060ee753c902f/config.json",
+      "sha256": "09f91799169531b687cbd15e6338aee6105fcbb058193c04faa7ae0344506132"
+    },
+    {
+      "label": "Model overview",
+      "url": "https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct/blob/497f1dca95ebdec98e41d517b9f060ee753c902f/README.md",
+      "sha256": "a8b639d3654d3453bed9037cd1470ea6bc43289b1058a71840f8e11a99a6ca49"
+    },
+    {
+      "label": "Reference forward",
+      "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/seed_oss/modeling_seed_oss.py",
+      "sha256": "ed84b1377162f471d367654933fd8cefbcaba79ae6532c337fa83a375c9cac2f"
+    }
+  ],
+  "main": {
+    "nodes": [
+      {
+        "id": "tokens",
+        "label": "Token IDs [B, T]",
+        "rank": 0,
+        "lane": 0.5,
+        "width": 0.68,
+        "evidence": []
+      },
+      {
+        "id": "embed",
+        "label": "Token embedding",
+        "rank": 1,
+        "lane": 0.5,
+        "width": 0.68,
+        "evidence": []
+      },
+      {
+        "id": "norm1",
+        "label": "RMSNorm",
+        "rank": 2,
+        "lane": 0.5,
+        "width": 0.68,
+        "evidence": []
+      },
+      {
+        "id": "attention",
+        "label": "Grouped-query attention",
+        "rank": 3,
+        "lane": 0.5,
+        "width": 0.68,
+        "evidence": [],
+        "sub": "80 Q / 8 KV heads",
+        "kind": "attention",
+        "refs": [
+          "gqa"
+        ],
+        "role": "strong"
+      },
+      {
+        "id": "sum1",
+        "label": "+",
+        "rank": 4,
+        "lane": 0.5,
+        "width": 0.68,
+        "evidence": [],
+        "shape": "op"
+      },
+      {
+        "id": "norm2",
+        "label": "RMSNorm",
+        "rank": 5,
+        "lane": 0.5,
+        "width": 0.68,
+        "evidence": []
+      },
+      {
+        "id": "ffn",
+        "label": "SwiGLU FFN",
+        "rank": 6,
+        "lane": 0.5,
+        "width": 0.68,
+        "evidence": [],
+        "sub": "27,648 wide",
+        "kind": "dense",
+        "refs": [],
+        "role": "key"
+      },
+      {
+        "id": "sum2",
+        "label": "+",
+        "rank": 7,
+        "lane": 0.5,
+        "width": 0.68,
+        "evidence": [],
+        "shape": "op"
+      },
+      {
+        "id": "final",
+        "label": "Final RMSNorm",
+        "rank": 8,
+        "lane": 0.5,
+        "width": 0.68,
+        "evidence": []
+      },
+      {
+        "id": "head",
+        "label": "LM head",
+        "rank": 9,
+        "lane": 0.5,
+        "width": 0.68,
+        "evidence": []
+      },
+      {
+        "id": "logits",
+        "label": "Logits  [B, T, 155,136]",
+        "rank": 10,
+        "lane": 0.5,
+        "width": 0.68,
+        "evidence": [],
+        "shape": "text"
+      }
+    ],
+    "edges": [
+      {
+        "from": "tokens",
+        "to": "embed",
+        "tensors": [
+          {
+            "name": "token_ids",
+            "shape": [
+              "B",
+              "T"
+            ]
+          }
+        ],
+        "evidence": [],
+        "id": "tokens->embed",
+        "kind": "data"
+      },
+      {
+        "from": "embed",
+        "to": "norm1",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              5120
+            ]
+          }
+        ],
+        "evidence": [],
+        "id": "embed->norm1",
+        "kind": "data"
+      },
+      {
+        "from": "norm1",
+        "to": "attention",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              5120
+            ]
+          }
+        ],
+        "evidence": [],
+        "id": "norm1->attention",
+        "kind": "data"
+      },
+      {
+        "from": "attention",
+        "to": "sum1",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              5120
+            ]
+          }
+        ],
+        "evidence": [],
+        "id": "attention->sum1",
+        "kind": "data"
+      },
+      {
+        "from": "sum1",
+        "to": "norm2",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              5120
+            ]
+          }
+        ],
+        "evidence": [],
+        "id": "sum1->norm2",
+        "kind": "data"
+      },
+      {
+        "from": "norm2",
+        "to": "ffn",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              5120
+            ]
+          }
+        ],
+        "evidence": [],
+        "id": "norm2->ffn",
+        "kind": "data"
+      },
+      {
+        "from": "ffn",
+        "to": "sum2",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              5120
+            ]
+          }
+        ],
+        "evidence": [],
+        "id": "ffn->sum2",
+        "kind": "data"
+      },
+      {
+        "from": "sum2",
+        "to": "final",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              5120
+            ]
+          }
+        ],
+        "evidence": [],
+        "id": "sum2->final",
+        "kind": "data"
+      },
+      {
+        "from": "final",
+        "to": "head",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              5120
+            ]
+          }
+        ],
+        "evidence": [],
+        "id": "final->head",
+        "kind": "data"
+      },
+      {
+        "from": "head",
+        "to": "logits",
+        "tensors": [
+          {
+            "name": "logits",
+            "shape": [
+              "B",
+              "T",
+              155136
+            ]
+          }
+        ],
+        "evidence": [],
+        "id": "head->logits",
+        "kind": "data"
+      },
+      {
+        "from": "embed",
+        "to": "sum1",
+        "residual": true,
+        "tensors": [
+          {
+            "name": "residual",
+            "shape": [
+              "B",
+              "T",
+              5120
+            ]
+          }
+        ],
+        "route": "right",
+        "from_port": "top",
+        "to_port": "right",
+        "evidence": [],
+        "id": "embed->sum1",
+        "kind": "residual"
+      },
+      {
+        "from": "sum1",
+        "to": "sum2",
+        "residual": true,
+        "tensors": [
+          {
+            "name": "residual",
+            "shape": [
+              "B",
+              "T",
+              5120
+            ]
+          }
+        ],
+        "route": "right",
+        "from_port": "top",
+        "to_port": "right",
+        "evidence": [],
+        "id": "sum1->sum2",
+        "kind": "residual"
+      }
+    ],
+    "inputs": [
+      "tokens"
+    ],
+    "outputs": [
+      "logits"
+    ],
+    "groups": [
+      {
+        "nodes": [
+          "norm1",
+          "attention",
+          "sum1",
+          "norm2",
+          "ffn",
+          "sum2"
+        ],
+        "label": "64 independent layers",
+        "repeat": 64,
+        "parameter_sharing": false
+      }
+    ]
+  },
+  "execution": {
+    "unit": "decoder layer",
+    "independent_parameter_layers": 64,
+    "executed_layers": 64,
+    "motif": null,
+    "parameter_sharing": false,
+    "embedding_head_shared": false
+  },
+  "training": null,
+  "modules": [
+    {
+      "id": "gqa",
+      "title": "Grouped-query attention",
+      "kind": "attention",
+      "graph": {
+        "nodes": [
+          {
+            "id": "x",
+            "label": "Hidden states",
+            "rank": 0,
+            "lane": 0.5,
+            "width": 0.65,
+            "role": "normal",
+            "shape": "text"
+          },
+          {
+            "id": "b0_0",
+            "label": "Query projection",
+            "rank": 1,
+            "lane": 0.25,
+            "width": 0.44,
+            "role": "normal",
+            "shape": "box",
+            "sub": "80 Q heads"
+          },
+          {
+            "id": "b1_0",
+            "label": "Key / value path",
+            "rank": 1,
+            "lane": 0.75,
+            "width": 0.44,
+            "role": "normal",
+            "shape": "box",
+            "sub": "8 KV heads"
+          },
+          {
+            "id": "merge",
+            "label": "Causal attention",
+            "rank": 2,
+            "lane": 0.5,
+            "width": 0.78,
+            "role": "key",
+            "shape": "box",
+            "sub": "Causal visibility"
+          },
+          {
+            "id": "out",
+            "label": "Output projection",
+            "rank": 3,
+            "lane": 0.5,
+            "width": 0.72,
+            "role": "normal",
+            "shape": "box",
+            "sub": "Back to hidden size"
+          }
+        ],
+        "edges": [
+          {
+            "from": "x",
+            "to": "b0_0",
+            "from_frac": 0.25,
+            "id": "x->b0_0",
+            "kind": "data"
+          },
+          {
+            "from": "b0_0",
+            "to": "merge",
+            "to_frac": 0.25,
+            "id": "b0_0->merge",
+            "kind": "data"
+          },
+          {
+            "from": "x",
+            "to": "b1_0",
+            "from_frac": 0.75,
+            "id": "x->b1_0",
+            "kind": "data"
+          },
+          {
+            "from": "b1_0",
+            "to": "merge",
+            "to_frac": 0.75,
+            "id": "b1_0->merge",
+            "kind": "data"
+          },
+          {
+            "from": "merge",
+            "to": "out",
+            "id": "merge->out",
+            "kind": "data"
+          }
+        ],
+        "inputs": [
+          "x"
+        ],
+        "outputs": [
+          "out"
+        ],
+        "state_ports": []
+      },
+      "abstraction": {},
+      "views": {
+        "L1": {
+          "nodes": [
+            {
+              "id": "__module__",
+              "label": "Grouped-query attention",
+              "rank": 1,
+              "lane": 0.5,
+              "width": 0.75,
+              "role": "key",
+              "shape": "box",
+              "sub": "Internal dataflow",
+              "evidence": [],
+              "canonical_nodes": [
+                "b0_0",
+                "b1_0",
+                "merge"
+              ],
+              "internal_edges": [
+                "b0_0->merge",
+                "b1_0->merge"
+              ],
+              "boundary_inputs": [
+                "x->b0_0",
+                "x->b1_0"
+              ],
+              "boundary_outputs": [
+                "merge->out"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "x",
+              "label": "Hidden states",
+              "rank": 0,
+              "lane": 0.5,
+              "width": 0.65,
+              "role": "normal",
+              "shape": "text",
+              "canonical_nodes": [
+                "x"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [],
+              "boundary_outputs": [
+                "x->b0_0",
+                "x->b1_0"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "out",
+              "label": "Output projection",
+              "rank": 2,
+              "lane": 0.5,
+              "width": 0.72,
+              "role": "normal",
+              "shape": "box",
+              "sub": "Back to hidden size",
+              "canonical_nodes": [
+                "out"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "merge->out"
+              ],
+              "boundary_outputs": [],
+              "input_tensors": [],
+              "output_tensors": []
+            }
+          ],
+          "edges": [
+            {
+              "from": "x",
+              "to": "__module__",
+              "from_frac": 0.25,
+              "id": "x->b0_0",
+              "kind": "data",
+              "canonical_edges": [
+                "x->b0_0"
+              ],
+              "tensors": [],
+              "evidence": []
+            },
+            {
+              "from": "x",
+              "to": "__module__",
+              "from_frac": 0.75,
+              "id": "x->b1_0",
+              "kind": "data",
+              "canonical_edges": [
+                "x->b1_0"
+              ],
+              "tensors": [],
+              "evidence": []
+            },
+            {
+              "from": "__module__",
+              "to": "out",
+              "id": "merge->out",
+              "kind": "data",
+              "canonical_edges": [
+                "merge->out"
+              ],
+              "tensors": [],
+              "evidence": []
+            }
+          ],
+          "inputs": [
+            "x"
+          ],
+          "outputs": [
+            "out"
+          ],
+          "canonical_partition": {
+            "x": "x",
+            "b0_0": "__module__",
+            "b1_0": "__module__",
+            "merge": "__module__",
+            "out": "out"
+          },
+          "state_ports": []
+        },
+        "L2": {
+          "nodes": [
+            {
+              "id": "x",
+              "label": "Hidden states",
+              "rank": 0,
+              "lane": 0.5,
+              "width": 0.65,
+              "role": "normal",
+              "shape": "text",
+              "canonical_nodes": [
+                "x"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [],
+              "boundary_outputs": [
+                "x->b0_0",
+                "x->b1_0"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "b0_0",
+              "label": "Query projection",
+              "rank": 1,
+              "lane": 0.25,
+              "width": 0.44,
+              "role": "normal",
+              "shape": "box",
+              "sub": "80 Q heads",
+              "canonical_nodes": [
+                "b0_0"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "x->b0_0"
+              ],
+              "boundary_outputs": [
+                "b0_0->merge"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "b1_0",
+              "label": "Key / value path",
+              "rank": 1,
+              "lane": 0.75,
+              "width": 0.44,
+              "role": "normal",
+              "shape": "box",
+              "sub": "8 KV heads",
+              "canonical_nodes": [
+                "b1_0"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "x->b1_0"
+              ],
+              "boundary_outputs": [
+                "b1_0->merge"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "merge",
+              "label": "Causal attention",
+              "rank": 2,
+              "lane": 0.5,
+              "width": 0.78,
+              "role": "key",
+              "shape": "box",
+              "sub": "Causal visibility",
+              "canonical_nodes": [
+                "merge"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "b0_0->merge",
+                "b1_0->merge"
+              ],
+              "boundary_outputs": [
+                "merge->out"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "out",
+              "label": "Output projection",
+              "rank": 3,
+              "lane": 0.5,
+              "width": 0.72,
+              "role": "normal",
+              "shape": "box",
+              "sub": "Back to hidden size",
+              "canonical_nodes": [
+                "out"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "merge->out"
+              ],
+              "boundary_outputs": [],
+              "input_tensors": [],
+              "output_tensors": []
+            }
+          ],
+          "edges": [
+            {
+              "from": "x",
+              "to": "b0_0",
+              "from_frac": 0.25,
+              "id": "x->b0_0",
+              "kind": "data",
+              "canonical_edges": [
+                "x->b0_0"
+              ],
+              "tensors": [],
+              "evidence": []
+            },
+            {
+              "from": "b0_0",
+              "to": "merge",
+              "to_frac": 0.25,
+              "id": "b0_0->merge",
+              "kind": "data",
+              "canonical_edges": [
+                "b0_0->merge"
+              ],
+              "tensors": [],
+              "evidence": []
+            },
+            {
+              "from": "x",
+              "to": "b1_0",
+              "from_frac": 0.75,
+              "id": "x->b1_0",
+              "kind": "data",
+              "canonical_edges": [
+                "x->b1_0"
+              ],
+              "tensors": [],
+              "evidence": []
+            },
+            {
+              "from": "b1_0",
+              "to": "merge",
+              "to_frac": 0.75,
+              "id": "b1_0->merge",
+              "kind": "data",
+              "canonical_edges": [
+                "b1_0->merge"
+              ],
+              "tensors": [],
+              "evidence": []
+            },
+            {
+              "from": "merge",
+              "to": "out",
+              "id": "merge->out",
+              "kind": "data",
+              "canonical_edges": [
+                "merge->out"
+              ],
+              "tensors": [],
+              "evidence": []
+            }
+          ],
+          "inputs": [
+            "x"
+          ],
+          "outputs": [
+            "out"
+          ],
+          "canonical_partition": {
+            "x": "x",
+            "b0_0": "b0_0",
+            "b1_0": "b1_0",
+            "merge": "merge",
+            "out": "out"
+          },
+          "state_ports": []
+        }
+      },
+      "states": [],
+      "cost": null,
+      "execution": null,
+      "runtime_path": null,
+      "operator_detail": null,
+      "learning_detail": null,
+      "detail_anchor": null,
+      "learning_illustration": null
+    }
+  ],
+  "coverage": "overview"
+}

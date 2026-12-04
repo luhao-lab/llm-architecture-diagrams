@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="904" height="889" viewBox="0 0 904 889">
+<rect x="0" y="0" width="904" height="889" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="42" y="49" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="700" fill="#235A5F" text-anchor="start">Shared decoder layer</text>
+<text x="42" y="78" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="500" fill="#51666D" text-anchor="start">Inkling 2 Mini</text>
+<polyline points="42,95 862,95" fill="none" stroke="#BBC8C8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="42" y="136" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#4C6494" text-anchor="start">Module dataflow · disclosed operations</text>
+<rect x="42" y="150" width="820" height="675" rx="9" fill="#FAFCFC" stroke="#BBC8C8" stroke-width="1"/>
+<polyline points="452,724 452,692" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="452,692 447.95,701 456.05,701" fill="#25383F"/>
+<polyline points="452,658 452,637" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="452,637 447.95,646 456.05,646" fill="#25383F"/>
+<polyline points="452,593 452,572" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="452,572 447.95,581 456.05,581" fill="#25383F"/>
+<polyline points="452,538 452,510" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="452,510 447.95,519 456.05,519" fill="#25383F"/>
+<polyline points="452,480 452,452" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="452,452 447.95,461 456.05,461" fill="#25383F"/>
+<polyline points="452,418 452,397" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="452,397 447.95,406 456.05,406" fill="#25383F"/>
+<polyline points="452,353 452,332" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="452,332 447.95,341 456.05,341" fill="#25383F"/>
+<polyline points="452,298 452,270" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="452,270 447.95,279 456.05,279" fill="#25383F"/>
+<polyline points="452,240 452,206" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="452,206 447.95,215 456.05,215" fill="#25383F"/>
+<polyline points="452,724 452,714 842,714 842,495 467,495" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="467,495 476,499.05 476,490.95" fill="#25383F"/>
+<polyline points="452,480 452,470 842,470 842,255 467,255" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="467,255 476,259.05 476,250.95" fill="#25383F"/>
+<text x="452" y="739" font-family="Arial,Helvetica,sans-serif" font-size="13.5" font-weight="600" fill="#617075" text-anchor="middle">Activation / block history</text>
+<rect x="180.83" y="658" width="542.34" height="34" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="452" y="680.27" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">Attention Residual read</text>
+<rect x="180.83" y="593" width="542.34" height="44" rx="6" fill="#C8D8F1" stroke="#4C6494" stroke-width="1.25"/>
+<text x="452" y="614" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="600" fill="#30383C" text-anchor="middle">Local or global attention</text>
+<text x="452" y="629" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">Q/K/V receive gated messages</text>
+<rect x="180.83" y="538" width="542.34" height="34" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="452" y="560.27" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">Post-attention convolution</text>
+<circle cx="452" cy="495" r="15" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="452" y="500" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="600" fill="#30383C" text-anchor="middle">+</text>
+<rect x="180.83" y="418" width="542.34" height="34" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="452" y="440.27" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">Attention Residual read</text>
+<rect x="180.83" y="353" width="542.34" height="44" rx="6" fill="#C8D8F1" stroke="#4C6494" stroke-width="1.25"/>
+<text x="452" y="374" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="600" fill="#30383C" text-anchor="middle">Sparse MoE</text>
+<text x="452" y="389" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">Top 8/128 experts</text>
+<rect x="180.83" y="298" width="542.34" height="34" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="452" y="320.27" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">Post-FFN convolution</text>
+<circle cx="452" cy="255" r="15" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="452" y="260" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="600" fill="#30383C" text-anchor="middle">+</text>
+<text x="452" y="199" font-family="Arial,Helvetica,sans-serif" font-size="13.5" font-weight="600" fill="#617075" text-anchor="middle">Next state</text>
+<polyline points="59,770 845,770" fill="none" stroke="#BBC8C8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="788" font-family="Arial,Helvetica,sans-serif" font-size="10.4582" font-weight="400" fill="#617075" text-anchor="start">The two residual branches are conditioned by block attention over depth. Each layer applies its own post-attention and post-MLP convolution.</text>
+<text x="62" y="806" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="start">The loop core uses the same parameter layer at each visit; messages are applied to Q/K/V and MLP inputs.</text>
+<polyline points="42,840 862,840" fill="none" stroke="#BBC8C8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="42" y="860" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="400" fill="#51666D" text-anchor="start">Sources: Model config @fcd43a4 [sha:a7a3496] · Model overview @fcd43a4 [sha:275cf59] · Reference forward @a800713 [sha:ce9e839]</text>
+<text x="42" y="877" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="400" fill="#51666D" text-anchor="start">Disclosed module dependencies; operator-level validation pending.</text>
+</svg>

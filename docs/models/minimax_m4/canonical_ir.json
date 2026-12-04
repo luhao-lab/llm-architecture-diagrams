@@ -1,0 +1,1965 @@
+{
+  "ir_version": 1,
+  "title": "MiniMax M4",
+  "sources": [
+    {
+      "label": "MiniMax M4 technical report §2.1, §4.2",
+      "url": "https://github.com/MiniMax-AI/MiniMax-M4/blob/d9eb072eccf724f68ad96c53d0a57cd887d4843c/docs/MiniMax_M4_Technical_Report.pdf",
+      "sha256": "8d14062842a6b46df5cb45d5a0488183210a3e52f0ac52277183ff4cc72a8e3e"
+    }
+  ],
+  "main": {
+    "nodes": [
+      {
+        "id": "tokens",
+        "label": "Token IDs [B,T]",
+        "rank": 0,
+        "lane": 0.5,
+        "width": 0.76,
+        "role": "normal",
+        "shape": "text"
+      },
+      {
+        "id": "embedding",
+        "label": "Token embedding",
+        "rank": 1,
+        "lane": 0.5,
+        "width": 0.76,
+        "role": "normal",
+        "shape": "box",
+        "sub": "D = 7,168"
+      },
+      {
+        "id": "anorm",
+        "label": "RMSNorm",
+        "rank": 2,
+        "lane": 0.5,
+        "width": 0.76,
+        "role": "normal",
+        "shape": "box"
+      },
+      {
+        "id": "attention",
+        "label": "MSA2 sparse attention",
+        "rank": 3,
+        "lane": 0.5,
+        "width": 0.76,
+        "role": "strong",
+        "shape": "box",
+        "sub": "68 layers · 128 Q / 1 shared KV",
+        "kind": "attention",
+        "refs": [
+          "msa2"
+        ]
+      },
+      {
+        "id": "sum1",
+        "label": "+",
+        "rank": 4,
+        "lane": 0.5,
+        "width": 0.76,
+        "role": "normal",
+        "shape": "op"
+      },
+      {
+        "id": "fnorm",
+        "label": "RMSNorm",
+        "rank": 5,
+        "lane": 0.5,
+        "width": 0.76,
+        "role": "normal",
+        "shape": "box"
+      },
+      {
+        "id": "ffn",
+        "label": "Dense FFN or MoE",
+        "rank": 6,
+        "lane": 0.5,
+        "width": 0.76,
+        "role": "strong",
+        "shape": "box",
+        "sub": "4 dense · 64 MoE",
+        "kind": "expert",
+        "refs": [
+          "moe"
+        ]
+      },
+      {
+        "id": "sum2",
+        "label": "+",
+        "rank": 7,
+        "lane": 0.5,
+        "width": 0.76,
+        "role": "normal",
+        "shape": "op"
+      },
+      {
+        "id": "final",
+        "label": "Final RMSNorm",
+        "rank": 8,
+        "lane": 0.5,
+        "width": 0.76,
+        "role": "normal",
+        "shape": "box"
+      },
+      {
+        "id": "head",
+        "label": "LM head",
+        "rank": 9,
+        "lane": 0.5,
+        "width": 0.76,
+        "role": "normal",
+        "shape": "box",
+        "sub": "Vocabulary projection"
+      },
+      {
+        "id": "logits",
+        "label": "Vocabulary logits",
+        "rank": 10,
+        "lane": 0.5,
+        "width": 0.76,
+        "role": "normal",
+        "shape": "text"
+      }
+    ],
+    "edges": [
+      {
+        "from": "tokens",
+        "to": "embedding",
+        "id": "tokens->embedding",
+        "kind": "data"
+      },
+      {
+        "from": "embedding",
+        "to": "anorm",
+        "id": "embedding->anorm",
+        "kind": "data"
+      },
+      {
+        "from": "anorm",
+        "to": "attention",
+        "id": "anorm->attention",
+        "kind": "data"
+      },
+      {
+        "from": "attention",
+        "to": "sum1",
+        "id": "attention->sum1",
+        "kind": "data"
+      },
+      {
+        "from": "sum1",
+        "to": "fnorm",
+        "id": "sum1->fnorm",
+        "kind": "data"
+      },
+      {
+        "from": "fnorm",
+        "to": "ffn",
+        "id": "fnorm->ffn",
+        "kind": "data"
+      },
+      {
+        "from": "ffn",
+        "to": "sum2",
+        "id": "ffn->sum2",
+        "kind": "data"
+      },
+      {
+        "from": "sum2",
+        "to": "final",
+        "id": "sum2->final",
+        "kind": "data"
+      },
+      {
+        "from": "final",
+        "to": "head",
+        "id": "final->head",
+        "kind": "data"
+      },
+      {
+        "from": "head",
+        "to": "logits",
+        "id": "head->logits",
+        "kind": "data"
+      },
+      {
+        "from": "embedding",
+        "to": "sum1",
+        "residual": true,
+        "route": "right",
+        "to_port": "right",
+        "id": "embedding->sum1",
+        "kind": "residual"
+      },
+      {
+        "from": "sum1",
+        "to": "sum2",
+        "residual": true,
+        "route": "right",
+        "to_port": "right",
+        "id": "sum1->sum2",
+        "kind": "residual"
+      }
+    ],
+    "spine": [
+      "tokens",
+      "embedding",
+      "anorm",
+      "attention",
+      "sum1",
+      "fnorm",
+      "ffn",
+      "sum2",
+      "final",
+      "head",
+      "logits"
+    ],
+    "groups": [
+      {
+        "nodes": [
+          "anorm",
+          "attention",
+          "sum1",
+          "fnorm",
+          "ffn",
+          "sum2"
+        ],
+        "label": "68 layers",
+        "label_right": "68 MSA2 · first 4 dense FFN"
+      }
+    ],
+    "inputs": [
+      "tokens"
+    ],
+    "outputs": [
+      "logits"
+    ]
+  },
+  "execution": {
+    "unit": "unspecified",
+    "independent_parameter_layers": null,
+    "executed_layers": null
+  },
+  "training": null,
+  "modules": [
+    {
+      "id": "msa2",
+      "title": "MiniMax Sparse Attention 2",
+      "kind": "attention",
+      "graph": {
+        "nodes": [
+          {
+            "id": "x",
+            "label": "Layer n input",
+            "rank": 0,
+            "lane": 0.28,
+            "width": 0.5,
+            "role": "normal",
+            "shape": "text"
+          },
+          {
+            "id": "look",
+            "label": "Indexer input",
+            "rank": 0,
+            "lane": 0.8,
+            "width": 0.34,
+            "role": "normal",
+            "shape": "box",
+            "sub": "x′ from n−2"
+          },
+          {
+            "id": "q",
+            "label": "Linear → Q",
+            "rank": 1,
+            "lane": 0.15,
+            "width": 0.26,
+            "role": "normal",
+            "shape": "box",
+            "sub": "128 × 256"
+          },
+          {
+            "id": "c",
+            "label": "Linear → c",
+            "rank": 1,
+            "lane": 0.43,
+            "width": 0.26,
+            "role": "normal",
+            "shape": "box",
+            "sub": "Shared 256"
+          },
+          {
+            "id": "iqk",
+            "label": "Index Q / K",
+            "rank": 1,
+            "lane": 0.8,
+            "width": 0.34,
+            "role": "normal",
+            "shape": "box",
+            "sub": "16 Q / 1 K · dim 128"
+          },
+          {
+            "id": "qn",
+            "label": "Q RMSNorm + RoPE",
+            "rank": 2,
+            "lane": 0.15,
+            "width": 0.26,
+            "role": "normal",
+            "shape": "box",
+            "sub": "64 / 256"
+          },
+          {
+            "id": "cn",
+            "label": "K RMSNorm + RoPE",
+            "rank": 2,
+            "lane": 0.43,
+            "width": 0.28,
+            "role": "normal",
+            "shape": "box",
+            "sub": "V: rotary-free 192"
+          },
+          {
+            "id": "pool",
+            "label": "Pool index keys",
+            "rank": 2,
+            "lane": 0.8,
+            "width": 0.34,
+            "role": "normal",
+            "shape": "box",
+            "sub": "4 keys → 1"
+          },
+          {
+            "id": "score",
+            "label": "Block max score",
+            "rank": 3,
+            "lane": 0.8,
+            "width": 0.34,
+            "role": "normal",
+            "shape": "box",
+            "sub": "Over heads and pooled keys"
+          },
+          {
+            "id": "top",
+            "label": "Select 128 blocks",
+            "rank": 4,
+            "lane": 0.8,
+            "width": 0.34,
+            "role": "key",
+            "shape": "box",
+            "sub": "16 tokens / block"
+          },
+          {
+            "id": "attn",
+            "label": "Block-sparse attention",
+            "rank": 5,
+            "lane": 0.4,
+            "width": 0.72,
+            "role": "key",
+            "shape": "box",
+            "sub": "2,048 selected tokens"
+          },
+          {
+            "id": "out",
+            "label": "Output projection",
+            "rank": 6,
+            "lane": 0.4,
+            "width": 0.61,
+            "role": "normal",
+            "shape": "box",
+            "sub": "128 × 192 → 7,168"
+          }
+        ],
+        "edges": [
+          {
+            "from": "x",
+            "to": "q",
+            "from_frac": 0.2,
+            "id": "x->q",
+            "kind": "data"
+          },
+          {
+            "from": "x",
+            "to": "c",
+            "from_frac": 0.8,
+            "id": "x->c",
+            "kind": "data"
+          },
+          {
+            "from": "look",
+            "to": "iqk",
+            "id": "look->iqk",
+            "kind": "data"
+          },
+          {
+            "from": "q",
+            "to": "qn",
+            "id": "q->qn",
+            "kind": "data"
+          },
+          {
+            "from": "c",
+            "to": "cn",
+            "id": "c->cn",
+            "kind": "data"
+          },
+          {
+            "from": "iqk",
+            "to": "pool",
+            "id": "iqk->pool",
+            "kind": "data"
+          },
+          {
+            "from": "pool",
+            "to": "score",
+            "id": "pool->score",
+            "kind": "data"
+          },
+          {
+            "from": "score",
+            "to": "top",
+            "id": "score->top",
+            "kind": "data"
+          },
+          {
+            "from": "qn",
+            "to": "attn",
+            "to_frac": 0.18,
+            "id": "qn->attn",
+            "kind": "data"
+          },
+          {
+            "from": "cn",
+            "to": "attn",
+            "to_frac": 0.52,
+            "id": "cn->attn",
+            "kind": "data"
+          },
+          {
+            "from": "top",
+            "to": "attn",
+            "kind": "control",
+            "to_port": "right",
+            "from_port": "top",
+            "id": "top->attn"
+          },
+          {
+            "from": "attn",
+            "to": "out",
+            "id": "attn->out",
+            "kind": "data"
+          },
+          {
+            "from": "iqk",
+            "to": "score",
+            "route": "right",
+            "from_port": "right",
+            "to_port": "right",
+            "label": "Q",
+            "id": "iqk->score",
+            "kind": "data"
+          }
+        ],
+        "inputs": [
+          "x",
+          "look"
+        ],
+        "outputs": [
+          "out"
+        ],
+        "state_ports": []
+      },
+      "abstraction": {},
+      "views": {
+        "L1": {
+          "nodes": [
+            {
+              "id": "__module__",
+              "label": "MiniMax Sparse Attention 2",
+              "rank": 1,
+              "lane": 0.5,
+              "width": 0.75,
+              "role": "key",
+              "shape": "box",
+              "sub": "Internal dataflow",
+              "evidence": [],
+              "canonical_nodes": [
+                "q",
+                "c",
+                "iqk",
+                "qn",
+                "cn",
+                "pool",
+                "score",
+                "top",
+                "attn"
+              ],
+              "internal_edges": [
+                "q->qn",
+                "c->cn",
+                "iqk->pool",
+                "pool->score",
+                "score->top",
+                "qn->attn",
+                "cn->attn",
+                "top->attn",
+                "iqk->score"
+              ],
+              "boundary_inputs": [
+                "x->q",
+                "x->c",
+                "look->iqk"
+              ],
+              "boundary_outputs": [
+                "attn->out"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "x",
+              "label": "Layer n input",
+              "rank": 0,
+              "lane": 0.28,
+              "width": 0.5,
+              "role": "normal",
+              "shape": "text",
+              "canonical_nodes": [
+                "x"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [],
+              "boundary_outputs": [
+                "x->q",
+                "x->c"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "look",
+              "label": "Indexer input",
+              "rank": 0,
+              "lane": 0.8,
+              "width": 0.34,
+              "role": "normal",
+              "shape": "box",
+              "sub": "x′ from n−2",
+              "canonical_nodes": [
+                "look"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [],
+              "boundary_outputs": [
+                "look->iqk"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "out",
+              "label": "Output projection",
+              "rank": 2,
+              "lane": 0.4,
+              "width": 0.61,
+              "role": "normal",
+              "shape": "box",
+              "sub": "128 × 192 → 7,168",
+              "canonical_nodes": [
+                "out"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "attn->out"
+              ],
+              "boundary_outputs": [],
+              "input_tensors": [],
+              "output_tensors": []
+            }
+          ],
+          "edges": [
+            {
+              "from": "x",
+              "to": "__module__",
+              "from_frac": 0.2,
+              "id": "x->q",
+              "kind": "data",
+              "canonical_edges": [
+                "x->q"
+              ],
+              "tensors": [],
+              "evidence": []
+            },
+            {
+              "from": "x",
+              "to": "__module__",
+              "from_frac": 0.8,
+              "id": "x->c",
+              "kind": "data",
+              "canonical_edges": [
+                "x->c"
+              ],
+              "tensors": [],
+              "evidence": []
+            },
+            {
+              "from": "look",
+              "to": "__module__",
+              "id": "look->iqk",
+              "kind": "data",
+              "canonical_edges": [
+                "look->iqk"
+              ],
+              "tensors": [],
+              "evidence": []
+            },
+            {
+              "from": "__module__",
+              "to": "out",
+              "id": "attn->out",
+              "kind": "data",
+              "canonical_edges": [
+                "attn->out"
+              ],
+              "tensors": [],
+              "evidence": []
+            }
+          ],
+          "inputs": [
+            "x",
+            "look"
+          ],
+          "outputs": [
+            "out"
+          ],
+          "canonical_partition": {
+            "x": "x",
+            "look": "look",
+            "q": "__module__",
+            "c": "__module__",
+            "iqk": "__module__",
+            "qn": "__module__",
+            "cn": "__module__",
+            "pool": "__module__",
+            "score": "__module__",
+            "top": "__module__",
+            "attn": "__module__",
+            "out": "out"
+          },
+          "state_ports": []
+        },
+        "L2": {
+          "nodes": [
+            {
+              "id": "x",
+              "label": "Layer n input",
+              "rank": 0,
+              "lane": 0.28,
+              "width": 0.5,
+              "role": "normal",
+              "shape": "text",
+              "canonical_nodes": [
+                "x"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [],
+              "boundary_outputs": [
+                "x->q",
+                "x->c"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "look",
+              "label": "Indexer input",
+              "rank": 0,
+              "lane": 0.8,
+              "width": 0.34,
+              "role": "normal",
+              "shape": "box",
+              "sub": "x′ from n−2",
+              "canonical_nodes": [
+                "look"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [],
+              "boundary_outputs": [
+                "look->iqk"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "q",
+              "label": "Linear → Q",
+              "rank": 1,
+              "lane": 0.15,
+              "width": 0.26,
+              "role": "normal",
+              "shape": "box",
+              "sub": "128 × 256",
+              "canonical_nodes": [
+                "q"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "x->q"
+              ],
+              "boundary_outputs": [
+                "q->qn"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "c",
+              "label": "Linear → c",
+              "rank": 1,
+              "lane": 0.43,
+              "width": 0.26,
+              "role": "normal",
+              "shape": "box",
+              "sub": "Shared 256",
+              "canonical_nodes": [
+                "c"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "x->c"
+              ],
+              "boundary_outputs": [
+                "c->cn"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "iqk",
+              "label": "Index Q / K",
+              "rank": 1,
+              "lane": 0.8,
+              "width": 0.34,
+              "role": "normal",
+              "shape": "box",
+              "sub": "16 Q / 1 K · dim 128",
+              "canonical_nodes": [
+                "iqk"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "look->iqk"
+              ],
+              "boundary_outputs": [
+                "iqk->pool",
+                "iqk->score"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "qn",
+              "label": "Q RMSNorm + RoPE",
+              "rank": 2,
+              "lane": 0.15,
+              "width": 0.26,
+              "role": "normal",
+              "shape": "box",
+              "sub": "64 / 256",
+              "canonical_nodes": [
+                "qn"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "q->qn"
+              ],
+              "boundary_outputs": [
+                "qn->attn"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "cn",
+              "label": "K RMSNorm + RoPE",
+              "rank": 2,
+              "lane": 0.43,
+              "width": 0.28,
+              "role": "normal",
+              "shape": "box",
+              "sub": "V: rotary-free 192",
+              "canonical_nodes": [
+                "cn"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "c->cn"
+              ],
+              "boundary_outputs": [
+                "cn->attn"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "pool",
+              "label": "Pool index keys",
+              "rank": 2,
+              "lane": 0.8,
+              "width": 0.34,
+              "role": "normal",
+              "shape": "box",
+              "sub": "4 keys → 1",
+              "canonical_nodes": [
+                "pool"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "iqk->pool"
+              ],
+              "boundary_outputs": [
+                "pool->score"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "score",
+              "label": "Block max score",
+              "rank": 3,
+              "lane": 0.8,
+              "width": 0.34,
+              "role": "normal",
+              "shape": "box",
+              "sub": "Over heads and pooled keys",
+              "canonical_nodes": [
+                "score"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "pool->score",
+                "iqk->score"
+              ],
+              "boundary_outputs": [
+                "score->top"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "top",
+              "label": "Select 128 blocks",
+              "rank": 4,
+              "lane": 0.8,
+              "width": 0.34,
+              "role": "key",
+              "shape": "box",
+              "sub": "16 tokens / block",
+              "canonical_nodes": [
+                "top"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "score->top"
+              ],
+              "boundary_outputs": [
+                "top->attn"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "attn",
+              "label": "Block-sparse attention",
+              "rank": 5,
+              "lane": 0.4,
+              "width": 0.72,
+              "role": "key",
+              "shape": "box",
+              "sub": "2,048 selected tokens",
+              "canonical_nodes": [
+                "attn"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "qn->attn",
+                "cn->attn",
+                "top->attn"
+              ],
+              "boundary_outputs": [
+                "attn->out"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "out",
+              "label": "Output projection",
+              "rank": 6,
+              "lane": 0.4,
+              "width": 0.61,
+              "role": "normal",
+              "shape": "box",
+              "sub": "128 × 192 → 7,168",
+              "canonical_nodes": [
+                "out"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "attn->out"
+              ],
+              "boundary_outputs": [],
+              "input_tensors": [],
+              "output_tensors": []
+            }
+          ],
+          "edges": [
+            {
+              "from": "x",
+              "to": "q",
+              "from_frac": 0.2,
+              "id": "x->q",
+              "kind": "data",
+              "canonical_edges": [
+                "x->q"
+              ],
+              "tensors": [],
+              "evidence": []
+            },
+            {
+              "from": "x",
+              "to": "c",
+              "from_frac": 0.8,
+              "id": "x->c",
+              "kind": "data",
+              "canonical_edges": [
+                "x->c"
+              ],
+              "tensors": [],
+              "evidence": []
+            },
+            {
+              "from": "look",
+              "to": "iqk",
+              "id": "look->iqk",
+              "kind": "data",
+              "canonical_edges": [
+                "look->iqk"
+              ],
+              "tensors": [],
+              "evidence": []
+            },
+            {
+              "from": "q",
+              "to": "qn",
+              "id": "q->qn",
+              "kind": "data",
+              "canonical_edges": [
+                "q->qn"
+              ],
+              "tensors": [],
+              "evidence": []
+            },
+            {
+              "from": "c",
+              "to": "cn",
+              "id": "c->cn",
+              "kind": "data",
+              "canonical_edges": [
+                "c->cn"
+              ],
+              "tensors": [],
+              "evidence": []
+            },
+            {
+              "from": "iqk",
+              "to": "pool",
+              "id": "iqk->pool",
+              "kind": "data",
+              "canonical_edges": [
+                "iqk->pool"
+              ],
+              "tensors": [],
+              "evidence": []
+            },
+            {
+              "from": "pool",
+              "to": "score",
+              "id": "pool->score",
+              "kind": "data",
+              "canonical_edges": [
+                "pool->score"
+              ],
+              "tensors": [],
+              "evidence": []
+            },
+            {
+              "from": "score",
+              "to": "top",
+              "id": "score->top",
+              "kind": "data",
+              "canonical_edges": [
+                "score->top"
+              ],
+              "tensors": [],
+              "evidence": []
+            },
+            {
+              "from": "qn",
+              "to": "attn",
+              "to_frac": 0.18,
+              "id": "qn->attn",
+              "kind": "data",
+              "canonical_edges": [
+                "qn->attn"
+              ],
+              "tensors": [],
+              "evidence": []
+            },
+            {
+              "from": "cn",
+              "to": "attn",
+              "to_frac": 0.52,
+              "id": "cn->attn",
+              "kind": "data",
+              "canonical_edges": [
+                "cn->attn"
+              ],
+              "tensors": [],
+              "evidence": []
+            },
+            {
+              "from": "top",
+              "to": "attn",
+              "kind": "control",
+              "to_port": "right",
+              "from_port": "top",
+              "id": "top->attn",
+              "canonical_edges": [
+                "top->attn"
+              ],
+              "tensors": [],
+              "evidence": []
+            },
+            {
+              "from": "attn",
+              "to": "out",
+              "id": "attn->out",
+              "kind": "data",
+              "canonical_edges": [
+                "attn->out"
+              ],
+              "tensors": [],
+              "evidence": []
+            },
+            {
+              "from": "iqk",
+              "to": "score",
+              "route": "right",
+              "from_port": "right",
+              "to_port": "right",
+              "label": "Q",
+              "id": "iqk->score",
+              "kind": "data",
+              "canonical_edges": [
+                "iqk->score"
+              ],
+              "tensors": [],
+              "evidence": []
+            }
+          ],
+          "inputs": [
+            "x",
+            "look"
+          ],
+          "outputs": [
+            "out"
+          ],
+          "canonical_partition": {
+            "x": "x",
+            "look": "look",
+            "q": "q",
+            "c": "c",
+            "iqk": "iqk",
+            "qn": "qn",
+            "cn": "cn",
+            "pool": "pool",
+            "score": "score",
+            "top": "top",
+            "attn": "attn",
+            "out": "out"
+          },
+          "state_ports": []
+        }
+      },
+      "states": [],
+      "cost": null,
+      "execution": null,
+      "runtime_path": null,
+      "operator_detail": null,
+      "learning_detail": {
+        "title": "Published mechanism overview",
+        "lines": [
+          "Layers 0–1 use their own attention input. For n≥2 the indexer reads the residual after attention at layer n−2.",
+          "The first and local blocks are included in the selected set. Main attention uses the shared uncompressed c vector.",
+          "The indexer is detached from the backbone and trained with a KL objective."
+        ]
+      },
+      "detail_anchor": null,
+      "learning_illustration": null
+    },
+    {
+      "id": "moe",
+      "title": "Sparse Mixture of Experts",
+      "kind": "expert",
+      "graph": {
+        "nodes": [
+          {
+            "id": "x",
+            "label": "Pre-norm input",
+            "rank": 0,
+            "lane": 0.53,
+            "width": 0.68,
+            "role": "normal",
+            "shape": "text"
+          },
+          {
+            "id": "logits",
+            "label": "Linear",
+            "rank": 1,
+            "lane": 0.18,
+            "width": 0.3,
+            "role": "normal",
+            "shape": "box",
+            "sub": "7,168 → 384"
+          },
+          {
+            "id": "s",
+            "label": "Sigmoid affinities",
+            "rank": 2,
+            "lane": 0.18,
+            "width": 0.3,
+            "role": "normal",
+            "shape": "box",
+            "sub": "s"
+          },
+          {
+            "id": "top",
+            "label": "Top-4 by s + bias",
+            "rank": 3,
+            "lane": 0.18,
+            "width": 0.3,
+            "role": "normal",
+            "shape": "box"
+          },
+          {
+            "id": "weights",
+            "label": "Renormalize s",
+            "rank": 4,
+            "lane": 0.18,
+            "width": 0.3,
+            "role": "normal",
+            "shape": "box",
+            "sub": "× router scale"
+          },
+          {
+            "id": "up",
+            "label": "Gate / up projection",
+            "rank": 4,
+            "lane": 0.54,
+            "width": 0.34,
+            "role": "normal",
+            "shape": "box",
+            "sub": "7,168 → 2 × 5,120"
+          },
+          {
+            "id": "act",
+            "label": "SiLU(gate) × up",
+            "rank": 5,
+            "lane": 0.54,
+            "width": 0.34,
+            "role": "normal",
+            "shape": "box"
+          },
+          {
+            "id": "down",
+            "label": "Down projection",
+            "rank": 6,
+            "lane": 0.54,
+            "width": 0.34,
+            "role": "normal",
+            "shape": "box",
+            "sub": "5,120 → 7,168"
+          },
+          {
+            "id": "shared",
+            "label": "Shared SwiGLU",
+            "rank": 2,
+            "lane": 0.88,
+            "width": 0.23,
+            "role": "normal",
+            "shape": "box",
+            "sub": "Always active"
+          },
+          {
+            "id": "sum",
+            "label": "Weighted expert sum",
+            "rank": 7,
+            "lane": 0.54,
+            "width": 0.43,
+            "role": "key",
+            "shape": "box"
+          },
+          {
+            "id": "add",
+            "label": "+",
+            "rank": 8,
+            "lane": 0.54,
+            "width": 0.72,
+            "role": "normal",
+            "shape": "op"
+          },
+          {
+            "id": "out",
+            "label": "FFN output",
+            "rank": 9,
+            "lane": 0.54,
+            "width": 0.6,
+            "role": "normal",
+            "shape": "text"
+          }
+        ],
+        "edges": [
+          {
+            "from": "x",
+            "to": "logits",
+            "from_frac": 0.18,
+            "id": "x->logits",
+            "kind": "data"
+          },
+          {
+            "from": "logits",
+            "to": "s",
+            "id": "logits->s",
+            "kind": "data"
+          },
+          {
+            "from": "s",
+            "to": "top",
+            "id": "s->top",
+            "kind": "data"
+          },
+          {
+            "from": "top",
+            "to": "weights",
+            "id": "top->weights",
+            "kind": "data"
+          },
+          {
+            "from": "x",
+            "to": "up",
+            "from_frac": 0.52,
+            "id": "x->up",
+            "kind": "data"
+          },
+          {
+            "from": "up",
+            "to": "act",
+            "id": "up->act",
+            "kind": "data"
+          },
+          {
+            "from": "act",
+            "to": "down",
+            "id": "act->down",
+            "kind": "data"
+          },
+          {
+            "from": "top",
+            "to": "up",
+            "kind": "control",
+            "to_port": "left",
+            "from_port": "right",
+            "route": "direct",
+            "id": "top->up"
+          },
+          {
+            "from": "weights",
+            "to": "sum",
+            "to_port": "left",
+            "label": "weights",
+            "id": "weights->sum",
+            "kind": "data"
+          },
+          {
+            "from": "down",
+            "to": "sum",
+            "id": "down->sum",
+            "kind": "data"
+          },
+          {
+            "from": "x",
+            "to": "shared",
+            "from_frac": 0.88,
+            "id": "x->shared",
+            "kind": "data"
+          },
+          {
+            "from": "shared",
+            "to": "add",
+            "route": "right",
+            "to_port": "right",
+            "id": "shared->add",
+            "kind": "data"
+          },
+          {
+            "from": "sum",
+            "to": "add",
+            "id": "sum->add",
+            "kind": "data"
+          },
+          {
+            "from": "add",
+            "to": "out",
+            "id": "add->out",
+            "kind": "data"
+          }
+        ],
+        "inputs": [
+          "x"
+        ],
+        "outputs": [
+          "out"
+        ],
+        "state_ports": []
+      },
+      "abstraction": {},
+      "views": {
+        "L1": {
+          "nodes": [
+            {
+              "id": "__module__",
+              "label": "Sparse Mixture of Experts",
+              "rank": 1,
+              "lane": 0.5,
+              "width": 0.75,
+              "role": "key",
+              "shape": "box",
+              "sub": "Internal dataflow",
+              "evidence": [],
+              "canonical_nodes": [
+                "logits",
+                "s",
+                "top",
+                "weights",
+                "up",
+                "act",
+                "down",
+                "shared",
+                "sum",
+                "add"
+              ],
+              "internal_edges": [
+                "logits->s",
+                "s->top",
+                "top->weights",
+                "up->act",
+                "act->down",
+                "top->up",
+                "weights->sum",
+                "down->sum",
+                "shared->add",
+                "sum->add"
+              ],
+              "boundary_inputs": [
+                "x->logits",
+                "x->up",
+                "x->shared"
+              ],
+              "boundary_outputs": [
+                "add->out"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "x",
+              "label": "Pre-norm input",
+              "rank": 0,
+              "lane": 0.53,
+              "width": 0.68,
+              "role": "normal",
+              "shape": "text",
+              "canonical_nodes": [
+                "x"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [],
+              "boundary_outputs": [
+                "x->logits",
+                "x->up",
+                "x->shared"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "out",
+              "label": "FFN output",
+              "rank": 2,
+              "lane": 0.54,
+              "width": 0.6,
+              "role": "normal",
+              "shape": "text",
+              "canonical_nodes": [
+                "out"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "add->out"
+              ],
+              "boundary_outputs": [],
+              "input_tensors": [],
+              "output_tensors": []
+            }
+          ],
+          "edges": [
+            {
+              "from": "x",
+              "to": "__module__",
+              "from_frac": 0.18,
+              "id": "x->logits",
+              "kind": "data",
+              "canonical_edges": [
+                "x->logits"
+              ],
+              "tensors": [],
+              "evidence": []
+            },
+            {
+              "from": "x",
+              "to": "__module__",
+              "from_frac": 0.52,
+              "id": "x->up",
+              "kind": "data",
+              "canonical_edges": [
+                "x->up"
+              ],
+              "tensors": [],
+              "evidence": []
+            },
+            {
+              "from": "x",
+              "to": "__module__",
+              "from_frac": 0.88,
+              "id": "x->shared",
+              "kind": "data",
+              "canonical_edges": [
+                "x->shared"
+              ],
+              "tensors": [],
+              "evidence": []
+            },
+            {
+              "from": "__module__",
+              "to": "out",
+              "id": "add->out",
+              "kind": "data",
+              "canonical_edges": [
+                "add->out"
+              ],
+              "tensors": [],
+              "evidence": []
+            }
+          ],
+          "inputs": [
+            "x"
+          ],
+          "outputs": [
+            "out"
+          ],
+          "canonical_partition": {
+            "x": "x",
+            "logits": "__module__",
+            "s": "__module__",
+            "top": "__module__",
+            "weights": "__module__",
+            "up": "__module__",
+            "act": "__module__",
+            "down": "__module__",
+            "shared": "__module__",
+            "sum": "__module__",
+            "add": "__module__",
+            "out": "out"
+          },
+          "state_ports": []
+        },
+        "L2": {
+          "nodes": [
+            {
+              "id": "x",
+              "label": "Pre-norm input",
+              "rank": 0,
+              "lane": 0.53,
+              "width": 0.68,
+              "role": "normal",
+              "shape": "text",
+              "canonical_nodes": [
+                "x"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [],
+              "boundary_outputs": [
+                "x->logits",
+                "x->up",
+                "x->shared"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "logits",
+              "label": "Linear",
+              "rank": 1,
+              "lane": 0.18,
+              "width": 0.3,
+              "role": "normal",
+              "shape": "box",
+              "sub": "7,168 → 384",
+              "canonical_nodes": [
+                "logits"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "x->logits"
+              ],
+              "boundary_outputs": [
+                "logits->s"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "s",
+              "label": "Sigmoid affinities",
+              "rank": 2,
+              "lane": 0.18,
+              "width": 0.3,
+              "role": "normal",
+              "shape": "box",
+              "sub": "s",
+              "canonical_nodes": [
+                "s"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "logits->s"
+              ],
+              "boundary_outputs": [
+                "s->top"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "top",
+              "label": "Top-4 by s + bias",
+              "rank": 3,
+              "lane": 0.18,
+              "width": 0.3,
+              "role": "normal",
+              "shape": "box",
+              "canonical_nodes": [
+                "top"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "s->top"
+              ],
+              "boundary_outputs": [
+                "top->weights",
+                "top->up"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "weights",
+              "label": "Renormalize s",
+              "rank": 4,
+              "lane": 0.18,
+              "width": 0.3,
+              "role": "normal",
+              "shape": "box",
+              "sub": "× router scale",
+              "canonical_nodes": [
+                "weights"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "top->weights"
+              ],
+              "boundary_outputs": [
+                "weights->sum"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "up",
+              "label": "Gate / up projection",
+              "rank": 4,
+              "lane": 0.54,
+              "width": 0.34,
+              "role": "normal",
+              "shape": "box",
+              "sub": "7,168 → 2 × 5,120",
+              "canonical_nodes": [
+                "up"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "x->up",
+                "top->up"
+              ],
+              "boundary_outputs": [
+                "up->act"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "act",
+              "label": "SiLU(gate) × up",
+              "rank": 5,
+              "lane": 0.54,
+              "width": 0.34,
+              "role": "normal",
+              "shape": "box",
+              "canonical_nodes": [
+                "act"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "up->act"
+              ],
+              "boundary_outputs": [
+                "act->down"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "down",
+              "label": "Down projection",
+              "rank": 6,
+              "lane": 0.54,
+              "width": 0.34,
+              "role": "normal",
+              "shape": "box",
+              "sub": "5,120 → 7,168",
+              "canonical_nodes": [
+                "down"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "act->down"
+              ],
+              "boundary_outputs": [
+                "down->sum"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "shared",
+              "label": "Shared SwiGLU",
+              "rank": 2,
+              "lane": 0.88,
+              "width": 0.23,
+              "role": "normal",
+              "shape": "box",
+              "sub": "Always active",
+              "canonical_nodes": [
+                "shared"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "x->shared"
+              ],
+              "boundary_outputs": [
+                "shared->add"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "sum",
+              "label": "Weighted expert sum",
+              "rank": 7,
+              "lane": 0.54,
+              "width": 0.43,
+              "role": "key",
+              "shape": "box",
+              "canonical_nodes": [
+                "sum"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "weights->sum",
+                "down->sum"
+              ],
+              "boundary_outputs": [
+                "sum->add"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "add",
+              "label": "+",
+              "rank": 8,
+              "lane": 0.54,
+              "width": 0.72,
+              "role": "normal",
+              "shape": "op",
+              "canonical_nodes": [
+                "add"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "shared->add",
+                "sum->add"
+              ],
+              "boundary_outputs": [
+                "add->out"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "out",
+              "label": "FFN output",
+              "rank": 9,
+              "lane": 0.54,
+              "width": 0.6,
+              "role": "normal",
+              "shape": "text",
+              "canonical_nodes": [
+                "out"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "add->out"
+              ],
+              "boundary_outputs": [],
+              "input_tensors": [],
+              "output_tensors": []
+            }
+          ],
+          "edges": [
+            {
+              "from": "x",
+              "to": "logits",
+              "from_frac": 0.18,
+              "id": "x->logits",
+              "kind": "data",
+              "canonical_edges": [
+                "x->logits"
+              ],
+              "tensors": [],
+              "evidence": []
+            },
+            {
+              "from": "logits",
+              "to": "s",
+              "id": "logits->s",
+              "kind": "data",
+              "canonical_edges": [
+                "logits->s"
+              ],
+              "tensors": [],
+              "evidence": []
+            },
+            {
+              "from": "s",
+              "to": "top",
+              "id": "s->top",
+              "kind": "data",
+              "canonical_edges": [
+                "s->top"
+              ],
+              "tensors": [],
+              "evidence": []
+            },
+            {
+              "from": "top",
+              "to": "weights",
+              "id": "top->weights",
+              "kind": "data",
+              "canonical_edges": [
+                "top->weights"
+              ],
+              "tensors": [],
+              "evidence": []
+            },
+            {
+              "from": "x",
+              "to": "up",
+              "from_frac": 0.52,
+              "id": "x->up",
+              "kind": "data",
+              "canonical_edges": [
+                "x->up"
+              ],
+              "tensors": [],
+              "evidence": []
+            },
+            {
+              "from": "up",
+              "to": "act",
+              "id": "up->act",
+              "kind": "data",
+              "canonical_edges": [
+                "up->act"
+              ],
+              "tensors": [],
+              "evidence": []
+            },
+            {
+              "from": "act",
+              "to": "down",
+              "id": "act->down",
+              "kind": "data",
+              "canonical_edges": [
+                "act->down"
+              ],
+              "tensors": [],
+              "evidence": []
+            },
+            {
+              "from": "top",
+              "to": "up",
+              "kind": "control",
+              "to_port": "left",
+              "from_port": "right",
+              "route": "direct",
+              "id": "top->up",
+              "canonical_edges": [
+                "top->up"
+              ],
+              "tensors": [],
+              "evidence": []
+            },
+            {
+              "from": "weights",
+              "to": "sum",
+              "to_port": "left",
+              "label": "weights",
+              "id": "weights->sum",
+              "kind": "data",
+              "canonical_edges": [
+                "weights->sum"
+              ],
+              "tensors": [],
+              "evidence": []
+            },
+            {
+              "from": "down",
+              "to": "sum",
+              "id": "down->sum",
+              "kind": "data",
+              "canonical_edges": [
+                "down->sum"
+              ],
+              "tensors": [],
+              "evidence": []
+            },
+            {
+              "from": "x",
+              "to": "shared",
+              "from_frac": 0.88,
+              "id": "x->shared",
+              "kind": "data",
+              "canonical_edges": [
+                "x->shared"
+              ],
+              "tensors": [],
+              "evidence": []
+            },
+            {
+              "from": "shared",
+              "to": "add",
+              "route": "right",
+              "to_port": "right",
+              "id": "shared->add",
+              "kind": "data",
+              "canonical_edges": [
+                "shared->add"
+              ],
+              "tensors": [],
+              "evidence": []
+            },
+            {
+              "from": "sum",
+              "to": "add",
+              "id": "sum->add",
+              "kind": "data",
+              "canonical_edges": [
+                "sum->add"
+              ],
+              "tensors": [],
+              "evidence": []
+            },
+            {
+              "from": "add",
+              "to": "out",
+              "id": "add->out",
+              "kind": "data",
+              "canonical_edges": [
+                "add->out"
+              ],
+              "tensors": [],
+              "evidence": []
+            }
+          ],
+          "inputs": [
+            "x"
+          ],
+          "outputs": [
+            "out"
+          ],
+          "canonical_partition": {
+            "x": "x",
+            "logits": "logits",
+            "s": "s",
+            "top": "top",
+            "weights": "weights",
+            "up": "up",
+            "act": "act",
+            "down": "down",
+            "shared": "shared",
+            "sum": "sum",
+            "add": "add",
+            "out": "out"
+          },
+          "state_ports": []
+        }
+      },
+      "states": [],
+      "cost": null,
+      "execution": null,
+      "runtime_path": null,
+      "operator_detail": null,
+      "learning_detail": {
+        "title": "Published mechanism overview",
+        "lines": [
+          "The selection bias changes which experts execute; original affinities determine expert weights.",
+          "Visual tokens use a block-wise expert-choice route. The shared expert output is added to the routed sum."
+        ]
+      },
+      "detail_anchor": null,
+      "learning_illustration": null
+    }
+  ],
+  "coverage": "overview"
+}

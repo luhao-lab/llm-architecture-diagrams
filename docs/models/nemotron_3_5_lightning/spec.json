@@ -1,0 +1,596 @@
+{
+  "schema_version": 1,
+  "coverage": "overview",
+  "title": "Nemotron-3.5-Lightning",
+  "subtitle": "Mamba-2 + GQA + MoE",
+  "parameter_summary": "30B / 3B active",
+  "summary": "52 layers / blocks · D = 2,688",
+  "main": {
+    "hidden": 2688,
+    "vocab": 131072,
+    "layers": 52,
+    "context": 262144,
+    "tied_embeddings": false,
+    "kind": "graph",
+    "layer_segments": [
+      {
+        "label": "1–35",
+        "motif": "MEMEM*E",
+        "repeat": 5
+      },
+      {
+        "label": "36–44",
+        "motif": "MEMEMEM*E",
+        "repeat": 1
+      },
+      {
+        "label": "45–52",
+        "motif": "ME",
+        "repeat": 4
+      }
+    ],
+    "execution": {
+      "unit": "block",
+      "independent_parameter_layers": 52,
+      "executed_layers": 52,
+      "motif": "MEMEM*EMEMEM*EMEMEM*EMEMEM*EMEMEM*EMEMEMEM*EMEMEMEME",
+      "parameter_sharing": false
+    },
+    "graph": {
+      "nodes": [
+        {
+          "id": "tokens",
+          "label": "Token IDs [B,T]",
+          "rank": 0,
+          "lane": 0.5,
+          "width": 0.65,
+          "role": "normal",
+          "shape": "text"
+        },
+        {
+          "id": "embedding",
+          "label": "Token embedding",
+          "rank": 1,
+          "lane": 0.5,
+          "width": 0.72,
+          "role": "normal",
+          "shape": "box",
+          "sub": "D = 2,688"
+        },
+        {
+          "id": "stage0",
+          "label": "Blocks 1–35",
+          "rank": 2,
+          "lane": 0.5,
+          "width": 0.86,
+          "role": "normal",
+          "shape": "sequence",
+          "pattern_repeat": 5,
+          "pattern_rows": [
+            {
+              "repeat": 2,
+              "items": [
+                {
+                  "label": "Mamba-2",
+                  "kind": "recurrent",
+                  "code": "M"
+                },
+                {
+                  "label": "MoE",
+                  "kind": "expert",
+                  "code": "E"
+                }
+              ]
+            },
+            {
+              "repeat": 1,
+              "items": [
+                {
+                  "label": "Mamba-2",
+                  "kind": "recurrent",
+                  "code": "M"
+                },
+                {
+                  "label": "GQA",
+                  "kind": "attention",
+                  "code": "*"
+                },
+                {
+                  "label": "MoE",
+                  "kind": "expert",
+                  "code": "E"
+                }
+              ]
+            }
+          ],
+          "refs": [
+            "moe"
+          ]
+        },
+        {
+          "id": "stage1",
+          "label": "Blocks 36–44",
+          "rank": 3,
+          "lane": 0.5,
+          "width": 0.86,
+          "role": "normal",
+          "shape": "sequence",
+          "pattern_repeat": 1,
+          "pattern_rows": [
+            {
+              "repeat": 3,
+              "items": [
+                {
+                  "label": "Mamba-2",
+                  "kind": "recurrent",
+                  "code": "M"
+                },
+                {
+                  "label": "MoE",
+                  "kind": "expert",
+                  "code": "E"
+                }
+              ]
+            },
+            {
+              "repeat": 1,
+              "items": [
+                {
+                  "label": "Mamba-2",
+                  "kind": "recurrent",
+                  "code": "M"
+                },
+                {
+                  "label": "GQA",
+                  "kind": "attention",
+                  "code": "*"
+                },
+                {
+                  "label": "MoE",
+                  "kind": "expert",
+                  "code": "E"
+                }
+              ]
+            }
+          ],
+          "refs": [
+            "gqa"
+          ]
+        },
+        {
+          "id": "stage2",
+          "label": "Blocks 45–52",
+          "rank": 4,
+          "lane": 0.5,
+          "width": 0.86,
+          "role": "normal",
+          "shape": "sequence",
+          "pattern_repeat": 1,
+          "pattern_rows": [
+            {
+              "repeat": 4,
+              "items": [
+                {
+                  "label": "Mamba-2",
+                  "kind": "recurrent",
+                  "code": "M"
+                },
+                {
+                  "label": "MoE",
+                  "kind": "expert",
+                  "code": "E"
+                }
+              ]
+            }
+          ],
+          "refs": [
+            "mamba"
+          ]
+        },
+        {
+          "id": "final",
+          "label": "Final RMSNorm",
+          "rank": 5,
+          "lane": 0.5,
+          "width": 0.65,
+          "role": "normal",
+          "shape": "box"
+        },
+        {
+          "id": "head",
+          "label": "LM head",
+          "rank": 6,
+          "lane": 0.5,
+          "width": 0.72,
+          "role": "normal",
+          "shape": "box",
+          "sub": "2,688 → 131,072"
+        },
+        {
+          "id": "logits",
+          "label": "Logits [B,T,131,072]",
+          "rank": 7,
+          "lane": 0.5,
+          "width": 0.65,
+          "role": "normal",
+          "shape": "text"
+        }
+      ],
+      "edges": [
+        {
+          "from": "tokens",
+          "to": "embedding"
+        },
+        {
+          "from": "embedding",
+          "to": "stage0"
+        },
+        {
+          "from": "stage0",
+          "to": "stage1"
+        },
+        {
+          "from": "stage1",
+          "to": "stage2"
+        },
+        {
+          "from": "stage2",
+          "to": "final"
+        },
+        {
+          "from": "final",
+          "to": "head"
+        },
+        {
+          "from": "head",
+          "to": "logits"
+        }
+      ],
+      "spine": [
+        "tokens",
+        "embedding",
+        "stage0",
+        "stage1",
+        "stage2",
+        "final",
+        "head",
+        "logits"
+      ],
+      "groups": [
+        {
+          "nodes": [
+            "stage0",
+            "stage1",
+            "stage2"
+          ],
+          "label": "52 independent blocks",
+          "label_right": "x + Op(RMSNorm(x))"
+        }
+      ]
+    }
+  },
+  "modules": [
+    {
+      "id": "mamba",
+      "title": "Mamba-2 state-space block",
+      "kind": "recurrent",
+      "graph": {
+        "nodes": [
+          {
+            "id": "n0",
+            "label": "Hidden states",
+            "rank": 0,
+            "lane": 0.5,
+            "width": 0.76,
+            "role": "normal",
+            "shape": "box",
+            "kind": "other"
+          },
+          {
+            "id": "n1",
+            "label": "Projection + short convolution",
+            "rank": 1,
+            "lane": 0.5,
+            "width": 0.76,
+            "role": "key",
+            "shape": "box",
+            "sub": "Input, B/C, time step",
+            "kind": "recurrent"
+          },
+          {
+            "id": "n2",
+            "label": "Selective state-space scan",
+            "rank": 2,
+            "lane": 0.5,
+            "width": 0.76,
+            "role": "key",
+            "shape": "box",
+            "sub": "State update and read",
+            "kind": "recurrent"
+          },
+          {
+            "id": "n3",
+            "label": "Gated output projection",
+            "rank": 3,
+            "lane": 0.5,
+            "width": 0.76,
+            "role": "normal",
+            "shape": "box",
+            "kind": "other"
+          }
+        ],
+        "edges": [
+          {
+            "from": "n0",
+            "to": "n1"
+          },
+          {
+            "from": "n1",
+            "to": "n2"
+          },
+          {
+            "from": "n2",
+            "to": "n3"
+          }
+        ],
+        "spine": [
+          "n0",
+          "n1",
+          "n2",
+          "n3"
+        ]
+      },
+      "overview_level": 2,
+      "overview": true,
+      "evidence": [
+        {
+          "ref": "Model overview",
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-Base-BF16/blob/434456c9a6753f29d24e23c95d622aaf17111b3b/README.md"
+        }
+      ]
+    },
+    {
+      "id": "gqa",
+      "title": "Grouped-query attention · NoPE",
+      "kind": "attention",
+      "graph": {
+        "nodes": [
+          {
+            "id": "x",
+            "label": "Hidden states",
+            "rank": 0,
+            "lane": 0.5,
+            "width": 0.65,
+            "role": "normal",
+            "shape": "text"
+          },
+          {
+            "id": "b0_0",
+            "label": "Query projection",
+            "rank": 1,
+            "lane": 0.25,
+            "width": 0.44,
+            "role": "normal",
+            "shape": "box",
+            "sub": "Q heads"
+          },
+          {
+            "id": "b1_0",
+            "label": "Key / value path",
+            "rank": 1,
+            "lane": 0.75,
+            "width": 0.44,
+            "role": "normal",
+            "shape": "box",
+            "sub": "KV heads"
+          },
+          {
+            "id": "merge",
+            "label": "Causal attention",
+            "rank": 2,
+            "lane": 0.5,
+            "width": 0.78,
+            "role": "key",
+            "shape": "box",
+            "sub": "Causal visibility"
+          },
+          {
+            "id": "out",
+            "label": "Output projection",
+            "rank": 3,
+            "lane": 0.5,
+            "width": 0.72,
+            "role": "normal",
+            "shape": "box",
+            "sub": "Back to hidden size"
+          }
+        ],
+        "edges": [
+          {
+            "from": "x",
+            "to": "b0_0",
+            "from_frac": 0.25
+          },
+          {
+            "from": "b0_0",
+            "to": "merge",
+            "to_frac": 0.25
+          },
+          {
+            "from": "x",
+            "to": "b1_0",
+            "from_frac": 0.75
+          },
+          {
+            "from": "b1_0",
+            "to": "merge",
+            "to_frac": 0.75
+          },
+          {
+            "from": "merge",
+            "to": "out"
+          }
+        ]
+      },
+      "overview_level": 2,
+      "overview": true,
+      "evidence": [
+        {
+          "ref": "Model overview",
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-Base-BF16/blob/434456c9a6753f29d24e23c95d622aaf17111b3b/README.md"
+        }
+      ]
+    },
+    {
+      "id": "moe",
+      "title": "Sparse Mixture of Experts",
+      "kind": "expert",
+      "graph": {
+        "nodes": [
+          {
+            "id": "x",
+            "label": "Hidden states",
+            "rank": 0,
+            "lane": 0.5,
+            "width": 0.65,
+            "role": "normal",
+            "shape": "text"
+          },
+          {
+            "id": "router",
+            "label": "Router",
+            "rank": 1,
+            "lane": 0.18,
+            "width": 0.3,
+            "role": "normal",
+            "shape": "box",
+            "sub": "6 / 128 selected"
+          },
+          {
+            "id": "routed",
+            "label": "Routed experts",
+            "rank": 2,
+            "lane": 0.54,
+            "width": 0.35,
+            "role": "normal",
+            "shape": "box",
+            "sub": "Selected expert FFN"
+          },
+          {
+            "id": "merge",
+            "label": "Weighted expert sum",
+            "rank": 3,
+            "lane": 0.54,
+            "width": 0.4,
+            "role": "key",
+            "shape": "box"
+          },
+          {
+            "id": "shared",
+            "label": "Shared expert",
+            "rank": 2,
+            "lane": 0.88,
+            "width": 0.24,
+            "role": "normal",
+            "shape": "box",
+            "sub": "1 shared"
+          },
+          {
+            "id": "add",
+            "label": "+",
+            "rank": 4,
+            "lane": 0.54,
+            "width": 0.65,
+            "role": "normal",
+            "shape": "op"
+          },
+          {
+            "id": "out",
+            "label": "FFN output",
+            "rank": 5,
+            "lane": 0.54,
+            "width": 0.6,
+            "role": "normal",
+            "shape": "text"
+          }
+        ],
+        "edges": [
+          {
+            "from": "x",
+            "to": "router",
+            "from_frac": 0.2
+          },
+          {
+            "from": "x",
+            "to": "routed",
+            "from_frac": 0.55
+          },
+          {
+            "from": "router",
+            "to": "routed",
+            "kind": "control",
+            "to_port": "left",
+            "from_port": "top"
+          },
+          {
+            "from": "routed",
+            "to": "merge"
+          },
+          {
+            "from": "router",
+            "to": "merge",
+            "label": "weights",
+            "route": "left",
+            "from_port": "left",
+            "to_port": "left"
+          },
+          {
+            "from": "x",
+            "to": "shared",
+            "from_frac": 0.9
+          },
+          {
+            "from": "merge",
+            "to": "add"
+          },
+          {
+            "from": "shared",
+            "to": "add",
+            "route": "right",
+            "to_port": "right"
+          },
+          {
+            "from": "add",
+            "to": "out"
+          }
+        ]
+      },
+      "overview_level": 2,
+      "overview": true,
+      "evidence": [
+        {
+          "ref": "Model overview",
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-Base-BF16/blob/434456c9a6753f29d24e23c95d622aaf17111b3b/README.md"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Model config",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-Base-BF16/blob/434456c9a6753f29d24e23c95d622aaf17111b3b/config.json",
+      "sha256": "a3827a0f5e311547b40943dc081e3ff2f8a277466e8c1a3df2291e8db8a7617c"
+    },
+    {
+      "label": "Model overview",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-Base-BF16/blob/434456c9a6753f29d24e23c95d622aaf17111b3b/README.md",
+      "sha256": "5730edec3853e586254f0da60e373123fd939f3512127480465fee121505d5c6"
+    },
+    {
+      "label": "Reference forward",
+      "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/nemotron_h/modeling_nemotron_h.py",
+      "sha256": "a49ac88809f5935d2a25224e0f38c808dfb82a7d5129a8f5e41e6866b3d0a133"
+    }
+  ],
+  "footnote": "Architecture overview · operator and execution contracts are pending"
+}

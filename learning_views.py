@@ -66,7 +66,7 @@ def render_mechanism(spec,module):
     c.panel="module:"+module["id"]
     x,y=MARGIN,120
     accent,tint,_=palette(module.get("kind"))
-    c.text(x,y+16,"Calculation graph · mathematical operations",18,700,accent,"start")
+    c.text(x,y+16,"Module dataflow · disclosed operations" if spec.get("coverage")=="overview" else "Calculation graph · mathematical operations",18,700,accent,"start")
     c.rect(x,y+30,left_w,body-16,"#FAFCFC",LINE,1,9)
     spare=body-(gh+45+(0 if illustration else dh))
     graph_top=y+45+spare/2
@@ -88,7 +88,7 @@ def render_mechanism(spec,module):
             dy=ry+illustration_h+6
             c.wire([(rx+17,dy),(rx+right_w-17,dy)],LINE,1,False)
             draw_compact_detail(c,detail,Box(rx+20,dy+5,right_w-40,dh),palette(module.get("kind")))
-    footer(c,spec,"Right-panel examples use schematic inputs or reduced shapes. Model dimensions are from the source specification." if illustration else "Operator dependencies are from the model specification.")
+    footer(c,spec,"Right-panel examples use schematic inputs or reduced shapes. Model dimensions are from the source specification." if illustration else "Disclosed module dependencies; operator-level validation pending." if spec.get("coverage")=="overview" else "Operator dependencies are from the model specification.")
     return c.svg(),geometry,illustration
 
 

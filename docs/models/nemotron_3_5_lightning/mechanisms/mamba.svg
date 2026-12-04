@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="904" height="499" viewBox="0 0 904 499">
+<rect x="0" y="0" width="904" height="499" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="42" y="49" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="700" fill="#235A5F" text-anchor="start">Mamba-2 state-space block</text>
+<text x="42" y="78" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="500" fill="#51666D" text-anchor="start">Nemotron-3.5-Lightning</text>
+<polyline points="42,95 862,95" fill="none" stroke="#BBC8C8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="42" y="136" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#956921" text-anchor="start">Module dataflow · disclosed operations</text>
+<rect x="42" y="150" width="820" height="285" rx="9" fill="#FAFCFC" stroke="#BBC8C8" stroke-width="1"/>
+<polyline points="452,372 452,347" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="452,347 447.95,356 456.05,356" fill="#25383F"/>
+<polyline points="452,303 452,283" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="452,283 447.95,292 456.05,292" fill="#25383F"/>
+<polyline points="452,239 452,214" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="452,214 447.95,223 456.05,223" fill="#25383F"/>
+<rect x="153.32" y="372" width="597.36" height="34" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="452" y="394.27" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">Hidden states</text>
+<rect x="153.32" y="303" width="597.36" height="44" rx="6" fill="#F0D49D" stroke="#956921" stroke-width="1.25"/>
+<text x="452" y="324" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="600" fill="#30383C" text-anchor="middle">Projection + short convolution</text>
+<text x="452" y="339" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">Input, B/C, time step</text>
+<rect x="153.32" y="239" width="597.36" height="44" rx="6" fill="#F0D49D" stroke="#956921" stroke-width="1.25"/>
+<text x="452" y="260" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="600" fill="#30383C" text-anchor="middle">Selective state-space scan</text>
+<text x="452" y="275" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">State update and read</text>
+<rect x="153.32" y="180" width="597.36" height="34" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="452" y="202.27" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">Gated output projection</text>
+<polyline points="42,450 862,450" fill="none" stroke="#BBC8C8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="42" y="470" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="400" fill="#51666D" text-anchor="start">Sources: Model config @434456c [sha:a3827a0] · Model overview @434456c [sha:5730ede] · Reference forward @a800713 [sha:a49ac88]</text>
+<text x="42" y="487" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="400" fill="#51666D" text-anchor="start">Disclosed module dependencies; operator-level validation pending.</text>
+</svg>

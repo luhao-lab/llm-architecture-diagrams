@@ -33,7 +33,10 @@ class SiteI18nTests(unittest.TestCase):
             with self.subTest(model=model['id']):
                 expected = localize_model(model)
                 for key in ('architecture','scope','runtime_label','state_coverage'):
-                    self.assertIn(model[key], ZH)
+                    if key=='architecture' and model.get('coverage')=='overview':
+                        self.assertTrue(model['architecture_zh'])
+                    else:
+                        self.assertIn(model[key], ZH)
                     self.assertEqual(model[f'{key}_zh'], expected[f'{key}_zh'])
                 self.assertEqual(model['mechanism_text_zh'], expected['mechanism_text_zh'])
                 self.assertEqual(model['parameters_zh'], expected['parameters_zh'])
@@ -115,7 +118,27 @@ class SiteI18nTests(unittest.TestCase):
                 targets.append('#sources')
                 self.assertEqual(parser.chapter_links,targets)
                 self.assertEqual(parser.selected,['#model-preview'])
-                self.assertEqual(parser.group_count,5 if manifest['views'].get('additional scopes') else 4)
+                self.assertEqual(parser.group_count,2+sum(bool(manifest['views'].get(k)) for k in ('mechanisms','additional scopes','execution')))
 
+    def test_overview_evidence_boundary(self):
+        published=json.loads((ROOT/'docs/catalog.json').read_text())
+        source=json.loads((ROOT/'examples/overview_catalog.json').read_text())
+        full=json.loads((ROOT/'examples/catalog.json').read_text())
+        self.assertEqual(len(published),len({r['id'] for r in source+full}))
+        for row in published:
+            if row.get('coverage')!='overview':continue
+            with self.subTest(model=row['id']):
+                folder=ROOT/'docs/models'/row['id']
+                manifest=json.loads((folder/'manifest.json').read_text())
+                spec=json.loads((folder/'spec.json').read_text())
+                self.assertEqual(spec['coverage'],'overview')
+                self.assertEqual(manifest['coverage'],'overview')
+                self.assertIsNone(row['state_mib'])
+                self.assertIsNone(row['decode_gflops'])
+                self.assertEqual(row['state_coverage'],'unavailable')
+                self.assertNotIn('execution',manifest['views'])
+                self.assertNotIn('comparison',manifest['views'])
+                self.assertFalse((folder/'execution.json').is_file())
+                self.assertTrue(spec['sources'])
 
 if __name__=='__main__':unittest.main()

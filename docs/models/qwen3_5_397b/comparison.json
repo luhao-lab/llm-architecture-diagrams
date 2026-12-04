@@ -1,0 +1,388 @@
+{
+  "scenario": {
+    "batch": 1,
+    "prompt_tokens": 4096,
+    "activation_bytes": 2
+  },
+  "state_series": [
+    {
+      "context": 128,
+      "capacity_bytes": {
+        "growing": 3932160,
+        "fixed": 193167360
+      },
+      "known_bytes": 197099520,
+      "complete": true
+    },
+    {
+      "context": 512,
+      "capacity_bytes": {
+        "growing": 15728640,
+        "fixed": 193167360
+      },
+      "known_bytes": 208896000,
+      "complete": true
+    },
+    {
+      "context": 2048,
+      "capacity_bytes": {
+        "growing": 62914560,
+        "fixed": 193167360
+      },
+      "known_bytes": 256081920,
+      "complete": true
+    },
+    {
+      "context": 4097,
+      "capacity_bytes": {
+        "growing": 125859840,
+        "fixed": 193167360
+      },
+      "known_bytes": 319027200,
+      "complete": true
+    },
+    {
+      "context": 8192,
+      "capacity_bytes": {
+        "growing": 251658240,
+        "fixed": 193167360
+      },
+      "known_bytes": 444825600,
+      "complete": true
+    },
+    {
+      "context": 32768,
+      "capacity_bytes": {
+        "growing": 1006632960,
+        "fixed": 193167360
+      },
+      "known_bytes": 1199800320,
+      "complete": true
+    },
+    {
+      "context": 131072,
+      "capacity_bytes": {
+        "growing": 4026531840,
+        "fixed": 193167360
+      },
+      "known_bytes": 4219699200,
+      "complete": true
+    },
+    {
+      "context": 262144,
+      "capacity_bytes": {
+        "growing": 8053063680,
+        "fixed": 193167360
+      },
+      "known_bytes": 8246231040,
+      "complete": true
+    }
+  ],
+  "coverage": {
+    "persistent_state": {
+      "status": "declared",
+      "declared_modules": [
+        "moe",
+        "gqa",
+        "gdn"
+      ],
+      "unknown_modules": []
+    },
+    "forward_cost": {
+      "status": "partial",
+      "modeled_modules": [
+        "moe",
+        "gqa",
+        "gdn"
+      ],
+      "unknown_modules": [],
+      "complete_forward": false
+    },
+    "tensors": {
+      "main": {
+        "total_edges": 12,
+        "annotated_edges": 12,
+        "missing_edges": []
+      },
+      "modules": {
+        "moe": {
+          "total_edges": 7,
+          "annotated_edges": 7,
+          "missing_edges": []
+        },
+        "gqa": {
+          "total_edges": 15,
+          "annotated_edges": 15,
+          "missing_edges": []
+        },
+        "gdn": {
+          "total_edges": 15,
+          "annotated_edges": 15,
+          "missing_edges": []
+        }
+      }
+    }
+  },
+  "scope": "Logical declared state; forward FLOPs are modeled portions only.",
+  "compute": [
+    {
+      "phase": "train",
+      "tokens": 4096,
+      "known_forward_flops": 139266998927360,
+      "flops_per_current_token": 34000732160.0,
+      "modeled_modules": [
+        "moe",
+        "gqa",
+        "gdn"
+      ]
+    },
+    {
+      "phase": "prefill",
+      "tokens": 4096,
+      "known_forward_flops": 139266998927360,
+      "flops_per_current_token": 34000732160.0,
+      "modeled_modules": [
+        "moe",
+        "gqa",
+        "gdn"
+      ]
+    },
+    {
+      "phase": "decode",
+      "tokens": 1,
+      "known_forward_flops": 35007610880,
+      "flops_per_current_token": 35007610880.0,
+      "modeled_modules": [
+        "moe",
+        "gqa",
+        "gdn"
+      ]
+    }
+  ],
+  "module_rows": [
+    {
+      "id": "moe",
+      "title": "Sparse Mixture of Experts",
+      "modeled_flops_per_token": {
+        "train": 16861593600.0,
+        "prefill": 16861593600.0,
+        "decode": 16861593600.0
+      },
+      "state_bytes": 0,
+      "state_status": "stateless",
+      "interpretation": "10 of 512 routed experts plus shared branch; dispatch traffic depends on placement."
+    },
+    {
+      "id": "gqa",
+      "title": "Gated GQA",
+      "modeled_flops_per_token": {
+        "train": 4152606720.0,
+        "prefill": 4152606720.0,
+        "decode": 5159485440.0
+      },
+      "state_bytes": 125859840,
+      "state_status": "declared",
+      "interpretation": "Attention pair count and declared K/V representation determine logical work and state."
+    },
+    {
+      "id": "gdn",
+      "title": "Gated DeltaNet",
+      "modeled_flops_per_token": {
+        "train": 10952294400.0,
+        "prefill": 10952294400.0,
+        "decode": 10952294400.0
+      },
+      "state_bytes": 193167360,
+      "state_status": "declared",
+      "interpretation": "Fixed FP32 reference state and convolution history; recurrence-equivalent work per token."
+    },
+    {
+      "id": "lm_head",
+      "title": "LM head",
+      "modeled_flops_per_token": {
+        "train": 2034237440.0,
+        "prefill": 2034237440.0,
+        "decode": 2034237440.0
+      },
+      "state_bytes": 0,
+      "state_status": "stateless",
+      "interpretation": "Vocabulary projection; serving may compute selected logits only."
+    }
+  ],
+  "structure": {
+    "reference": "Qwen3.8-Max",
+    "method": "Canonical node/edge and state topology comparison",
+    "modules": {
+      "moe": "resized",
+      "gqa": "resized",
+      "gdn": "resized"
+    },
+    "removed": [],
+    "current_execution": {
+      "unit": "decoder layer",
+      "independent_parameter_layers": 60,
+      "executed_layers": 60,
+      "motif": {
+        "runs": [
+          {
+            "label": "GDN",
+            "count": 3,
+            "kind": "recurrent"
+          },
+          {
+            "label": "GQA",
+            "count": 1,
+            "kind": "attention"
+          }
+        ],
+        "repeats": 15,
+        "summary": "45 GDN · 15 GQA layers",
+        "annotation": [
+          "Cache types",
+          "GDN state · GQA KV cache"
+        ]
+      },
+      "parameter_sharing": false,
+      "embedding_head_shared": false
+    },
+    "reference_execution": {
+      "unit": "decoder layer",
+      "independent_parameter_layers": 92,
+      "executed_layers": 92,
+      "motif": {
+        "runs": [
+          {
+            "label": "GDN",
+            "kind": "recurrent",
+            "count": 3
+          },
+          {
+            "label": "GQA",
+            "kind": "attention",
+            "count": 1
+          }
+        ],
+        "repeats": 23,
+        "summary": "69 GDN · 23 GQA"
+      },
+      "parameter_sharing": false,
+      "embedding_head_shared": false
+    }
+  },
+  "reference_sources": [
+    {
+      "label": "Model config",
+      "url": "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B/blob/b15b863/config.json",
+      "sha256": "ff23aa675b6f34f6a21935eb167c65566a14dbef9f2c26010181672943cc6d1b"
+    },
+    {
+      "label": "modeling_qwen3_5_moe",
+      "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+      "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+    }
+  ],
+  "module_titles": {
+    "moe": "Sparse Mixture of Experts",
+    "gqa": "Gated GQA",
+    "gdn": "Gated DeltaNet"
+  },
+  "models": [
+    {
+      "name": "Qwen3.8-Max",
+      "declared_state_bytes": 976089088,
+      "state_complete": true,
+      "modeled_forward_flops": 193694859264,
+      "modeled_modules": [
+        "moe",
+        "gqa",
+        "gdn"
+      ]
+    },
+    {
+      "name": "Qwen3.5-397B-A17B",
+      "declared_state_bytes": 319027200,
+      "state_complete": true,
+      "modeled_forward_flops": 35007610880,
+      "modeled_modules": [
+        "moe",
+        "gqa",
+        "gdn"
+      ]
+    }
+  ],
+  "dimension_changes": [
+    {
+      "id": "moe",
+      "title": "Sparse Mixture of Experts",
+      "changes": [
+        {
+          "label": "D",
+          "before": 8192,
+          "after": 4096
+        },
+        {
+          "label": "expert width",
+          "before": 2048,
+          "after": 1024
+        },
+        {
+          "label": "shared width",
+          "before": 2048,
+          "after": 1024
+        },
+        {
+          "label": "instances",
+          "before": 92,
+          "after": 60
+        }
+      ]
+    },
+    {
+      "id": "gqa",
+      "title": "Gated GQA",
+      "changes": [
+        {
+          "label": "D",
+          "before": 8192,
+          "after": 4096
+        },
+        {
+          "label": "Q heads",
+          "before": 64,
+          "after": 32
+        },
+        {
+          "label": "KV heads",
+          "before": 4,
+          "after": 2
+        },
+        {
+          "label": "instances",
+          "before": 23,
+          "after": 15
+        }
+      ]
+    },
+    {
+      "id": "gdn",
+      "title": "Gated DeltaNet",
+      "changes": [
+        {
+          "label": "D",
+          "before": 8192,
+          "after": 4096
+        },
+        {
+          "label": "V heads",
+          "before": 128,
+          "after": 64
+        },
+        {
+          "label": "instances",
+          "before": 69,
+          "after": 45
+        }
+      ]
+    }
+  ]
+}

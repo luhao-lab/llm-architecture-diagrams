@@ -1,0 +1,83 @@
+{
+  "title": "Hy4",
+  "views": {
+    "architecture": [
+      {
+        "label": "Model dataflow",
+        "file": "architecture.svg"
+      }
+    ],
+    "mechanisms": [
+      {
+        "label": "Gated DeepSeek Sparse Attention",
+        "file": "mechanisms/dsa.svg"
+      },
+      {
+        "label": "Sparse Mixture of Experts",
+        "file": "mechanisms/moe.svg"
+      }
+    ]
+  },
+  "reviews": {
+    "architecture.svg": {
+      "quality": "passed",
+      "metrics": {
+        "score": 90.453,
+        "width": 1223.0,
+        "height": 965.0,
+        "aspect_ratio": 1.267,
+        "column_balance": 0.494,
+        "main_content_span_ratio": 0.765,
+        "main_node_area_share": 0.738,
+        "reading_column_node_area_share": 0.738,
+        "backbone_height": 745,
+        "backbone_node_height_coverage": 0.573,
+        "backbone_stretch": 1.0,
+        "backbone_full_height_ratio": 1.0,
+        "module_columns": 1,
+        "inset_module": null,
+        "main_width_share": 0.519,
+        "panel_coverage": 0.756,
+        "composition": "single-focus",
+        "body_dark_pixel_fraction": 0.0768,
+        "module_active_row_fraction": 0.1505,
+        "module_largest_blank_band": 0.3844,
+        "font_p10_at_1200": 10.3,
+        "tiny_text_fraction": 0.0,
+        "core_font_p10_at_1200": 11.77,
+        "core_tiny_text_fraction": 0.0,
+        "defects": {
+          "text_outside_canvas": 0,
+          "text_collisions": 0,
+          "wire_node_intrusions": 0,
+          "ambiguous_shared_rails": 0
+        },
+        "outside_text": [],
+        "overlapping_text": [],
+        "crossed_nodes": [],
+        "shared_rails": []
+      }
+    },
+    "mechanisms/dsa.svg": {
+      "svg": "dsa.svg",
+      "quality": "passed",
+      "defects": {
+        "text_outside_canvas": [],
+        "text_collisions": [],
+        "wire_node_intrusions": [],
+        "ambiguous_shared_rails": []
+      }
+    },
+    "mechanisms/moe.svg": {
+      "svg": "moe.svg",
+      "quality": "passed",
+      "defects": {
+        "text_outside_canvas": [],
+        "text_collisions": [],
+        "wire_node_intrusions": [],
+        "ambiguous_shared_rails": []
+      }
+    }
+  },
+  "coverage": "overview"
+}

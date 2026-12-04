@@ -1,0 +1,3818 @@
+{
+  "train": {
+    "phase": "train",
+    "batch": 1,
+    "tokens": 4096,
+    "past_tokens": 0,
+    "activation_bytes": 2,
+    "execution": {
+      "unit": "decoder layer",
+      "independent_parameter_layers": 78,
+      "executed_layers": 78,
+      "motif": null,
+      "parameter_sharing": false,
+      "embedding_head_shared": false
+    },
+    "modules": [
+      {
+        "id": "mla",
+        "title": "MLA with DeepSeek Sparse Attention",
+        "compute": {
+          "known": true,
+          "kind": "mla",
+          "layers": 78,
+          "execution_variant": null,
+          "linear_weight_parameters": 12871532544,
+          "active_linear_weights_per_token": 12871532544,
+          "linear_flops": 105443594600448,
+          "conv_flops": 0,
+          "core_flops": 32165949603840,
+          "known_forward_flops": 137609544204288,
+          "complete_forward": false,
+          "estimate_scope": "Forward arithmetic, two FLOPs per multiply-accumulate",
+          "notes": [
+            "Expanded-K/V logical reference; latent-cache kernel and history expansion costs depend on implementation.",
+            "Selected-token sparse attention arithmetic; dense fallback and index selection can perform extra work."
+          ]
+        },
+        "states": [
+          {
+            "id": "latent",
+            "label": "latent",
+            "node": "cache",
+            "kind": "kv",
+            "layers": 78,
+            "capacity": "growing",
+            "window": null,
+            "mode": "off",
+            "tensor_count": 1,
+            "dtype": "activation",
+            "bytes_per_element": 2,
+            "shape_before": null,
+            "shape_after": null,
+            "bytes_before": 0,
+            "bytes_after": 0,
+            "logical_upper_bound": true,
+            "evidence": []
+          }
+        ],
+        "state_coverage": {
+          "status": "declared",
+          "reason": "State bytes estimated from declared buffers"
+        },
+        "state_edges": [],
+        "tensor_contracts": [
+          {
+            "layer_group": {
+              "layers": 78
+            },
+            "shape_scope": "Logical tensor contracts; backend allocation may differ",
+            "edges": [
+              {
+                "canonical_edge": "x->q",
+                "tensors": [
+                  {
+                    "name": "hidden",
+                    "shape": [
+                      1,
+                      4096,
+                      6144
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "x->kv",
+                "tensors": [
+                  {
+                    "name": "hidden",
+                    "shape": [
+                      1,
+                      4096,
+                      6144
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "q->qexpand",
+                "tensors": [
+                  {
+                    "name": "Q latent",
+                    "shape": [
+                      1,
+                      4096,
+                      2048
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "kv->cache",
+                "tensors": [
+                  {
+                    "name": "KV latent",
+                    "shape": [
+                      1,
+                      4096,
+                      512
+                    ]
+                  },
+                  {
+                    "name": "RoPE key",
+                    "shape": [
+                      1,
+                      4096,
+                      64
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "qexpand->qrot",
+                "tensors": [
+                  {
+                    "name": "Q",
+                    "shape": [
+                      1,
+                      4096,
+                      64,
+                      256
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "cache->expand",
+                "tensors": [
+                  {
+                    "name": "KV latent",
+                    "shape": [
+                      1,
+                      4096,
+                      512
+                    ]
+                  },
+                  {
+                    "name": "RoPE key",
+                    "shape": [
+                      1,
+                      4096,
+                      64
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "qrot->attn",
+                "tensors": [
+                  {
+                    "name": "Q",
+                    "shape": [
+                      1,
+                      64,
+                      4096,
+                      256
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "expand->attn",
+                "tensors": [
+                  {
+                    "name": "K",
+                    "shape": [
+                      1,
+                      64,
+                      4096,
+                      256
+                    ]
+                  },
+                  {
+                    "name": "V",
+                    "shape": [
+                      1,
+                      64,
+                      4096,
+                      256
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "attn->out",
+                "tensors": [
+                  {
+                    "name": "attention output",
+                    "shape": [
+                      1,
+                      4096,
+                      16384
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "indices->attn",
+                "tensors": [
+                  {
+                    "name": "token indices",
+                    "shape": [
+                      1,
+                      4096,
+                      2048
+                    ],
+                    "dtype": "int32"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "tensor_coverage": {
+          "total_edges": 10,
+          "annotated_edges": 10,
+          "missing_edges": []
+        }
+      },
+      {
+        "id": "indexer",
+        "title": "DSA token indexer",
+        "compute": {
+          "known": true,
+          "kind": "dsa_indexer",
+          "layers": 21,
+          "execution_variant": null,
+          "linear_weight_parameters": 196804608,
+          "active_linear_weights_per_token": 196804608,
+          "linear_flops": 1612223348736,
+          "conv_flops": 0,
+          "core_flops": 1454738374656,
+          "known_forward_flops": 3066961723392,
+          "complete_forward": false,
+          "estimate_scope": "Forward arithmetic, two FLOPs per multiply-accumulate",
+          "notes": [
+            "Dense causal index scores and head-weighted reduction; selection, masking and gather excluded."
+          ]
+        },
+        "states": [
+          {
+            "id": "index_keys",
+            "label": "Indexer key bank",
+            "node": "keys",
+            "kind": "kv",
+            "layers": 21,
+            "capacity": "growing",
+            "window": null,
+            "mode": "off",
+            "tensor_count": 1,
+            "dtype": "activation",
+            "bytes_per_element": 2,
+            "shape_before": null,
+            "shape_after": null,
+            "bytes_before": 0,
+            "bytes_after": 0,
+            "logical_upper_bound": false,
+            "evidence": []
+          }
+        ],
+        "state_coverage": {
+          "status": "declared",
+          "reason": "State bytes estimated from declared buffers"
+        },
+        "state_edges": [],
+        "tensor_contracts": [
+          {
+            "layer_group": {
+              "layers": 21
+            },
+            "shape_scope": "Logical tensor contracts; backend allocation may differ",
+            "edges": [
+              {
+                "canonical_edge": "qr->iq",
+                "tensors": [
+                  {
+                    "name": "Q latent",
+                    "shape": [
+                      1,
+                      4096,
+                      2048
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "x->ik",
+                "tensors": [
+                  {
+                    "name": "hidden",
+                    "shape": [
+                      1,
+                      4096,
+                      6144
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "x->w",
+                "tensors": [
+                  {
+                    "name": "hidden",
+                    "shape": [
+                      1,
+                      4096,
+                      6144
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "iq->iqr",
+                "tensors": [
+                  {
+                    "name": "index Q",
+                    "shape": [
+                      1,
+                      4096,
+                      32,
+                      128
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "ik->ikr",
+                "tensors": [
+                  {
+                    "name": "index K",
+                    "shape": [
+                      1,
+                      4096,
+                      128
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "w->scale",
+                "tensors": [
+                  {
+                    "name": "head weights",
+                    "shape": [
+                      1,
+                      4096,
+                      32
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "ikr->keys",
+                "tensors": [
+                  {
+                    "name": "index K",
+                    "shape": [
+                      1,
+                      4096,
+                      128
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "iqr->score",
+                "tensors": [
+                  {
+                    "name": "index Q",
+                    "shape": [
+                      1,
+                      4096,
+                      32,
+                      128
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "keys->score",
+                "tensors": [
+                  {
+                    "name": "index K",
+                    "shape": [
+                      1,
+                      4096,
+                      128
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "score->weighted",
+                "tensors": [
+                  {
+                    "name": "head scores",
+                    "shape": [
+                      1,
+                      4096,
+                      32,
+                      4096
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "scale->weighted",
+                "tensors": [
+                  {
+                    "name": "head weights",
+                    "shape": [
+                      1,
+                      4096,
+                      32
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "weighted->topk",
+                "tensors": [
+                  {
+                    "name": "scores",
+                    "shape": [
+                      1,
+                      4096,
+                      4096
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "topk->out",
+                "tensors": [
+                  {
+                    "name": "selected IDs",
+                    "shape": [
+                      1,
+                      4096,
+                      2048
+                    ],
+                    "dtype": "int32"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "tensor_coverage": {
+          "total_edges": 13,
+          "annotated_edges": 13,
+          "missing_edges": []
+        }
+      },
+      {
+        "id": "moe",
+        "title": "Sparse Mixture of Experts",
+        "compute": {
+          "known": true,
+          "kind": "moe",
+          "layers": 75,
+          "execution_variant": null,
+          "linear_weight_parameters": 727724851200,
+          "active_linear_weights_per_token": 25598361600,
+          "linear_flops": 209701778227200,
+          "conv_flops": 0,
+          "core_flops": 0,
+          "known_forward_flops": 209701778227200,
+          "complete_forward": false,
+          "estimate_scope": "Forward arithmetic, two FLOPs per multiply-accumulate",
+          "notes": [
+            "Per-token active expert and router linear arithmetic; dispatch, activation and communication excluded."
+          ]
+        },
+        "states": [],
+        "state_coverage": {
+          "status": "stateless",
+          "reason": "Explicit empty state declaration"
+        },
+        "state_edges": [],
+        "tensor_contracts": [
+          {
+            "layer_group": {
+              "layers": 75
+            },
+            "shape_scope": "Logical tensor contracts; backend allocation may differ",
+            "edges": [
+              {
+                "canonical_edge": "x->logits",
+                "tensors": [
+                  {
+                    "name": "hidden",
+                    "shape": [
+                      1,
+                      4096,
+                      6144
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "x->expert_in",
+                "tensors": [
+                  {
+                    "name": "hidden",
+                    "shape": [
+                      1,
+                      4096,
+                      6144
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "expert_in->up",
+                "tensors": [
+                  {
+                    "name": "routed",
+                    "shape": [
+                      1,
+                      4096,
+                      8,
+                      6144
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "up->act",
+                "tensors": [
+                  {
+                    "name": "gate/up",
+                    "shape": [
+                      1,
+                      4096,
+                      8,
+                      4096
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "act->down",
+                "tensors": [
+                  {
+                    "name": "activated",
+                    "shape": [
+                      1,
+                      4096,
+                      8,
+                      2048
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "down->merge",
+                "tensors": [
+                  {
+                    "name": "experts",
+                    "shape": [
+                      1,
+                      4096,
+                      8,
+                      6144
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "logits->scores",
+                "tensors": [
+                  {
+                    "name": "logits",
+                    "shape": [
+                      1,
+                      4096,
+                      256
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "scores->select",
+                "tensors": [
+                  {
+                    "name": "scores",
+                    "shape": [
+                      1,
+                      4096,
+                      256
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "select->weights",
+                "tensors": [
+                  {
+                    "name": "selected",
+                    "shape": [
+                      1,
+                      4096,
+                      8
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "scores->weights",
+                "tensors": [
+                  {
+                    "name": "scores",
+                    "shape": [
+                      1,
+                      4096,
+                      256
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "select->expert_in",
+                "tensors": [
+                  {
+                    "name": "expert IDs",
+                    "shape": [
+                      1,
+                      4096,
+                      8
+                    ],
+                    "dtype": "int64"
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "weights->merge",
+                "tensors": [
+                  {
+                    "name": "routing weights",
+                    "shape": [
+                      1,
+                      4096,
+                      8
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "x->shared",
+                "tensors": [
+                  {
+                    "name": "hidden",
+                    "shape": [
+                      1,
+                      4096,
+                      6144
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "merge->sum",
+                "tensors": [
+                  {
+                    "name": "hidden",
+                    "shape": [
+                      1,
+                      4096,
+                      6144
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "shared->sum",
+                "tensors": [
+                  {
+                    "name": "hidden",
+                    "shape": [
+                      1,
+                      4096,
+                      6144
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "sum->out",
+                "tensors": [
+                  {
+                    "name": "hidden",
+                    "shape": [
+                      1,
+                      4096,
+                      6144
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "tensor_coverage": {
+          "total_edges": 16,
+          "annotated_edges": 16,
+          "missing_edges": []
+        }
+      },
+      {
+        "id": "dense",
+        "title": "Dense SwiGLU FFN",
+        "compute": {
+          "known": true,
+          "kind": "ffn",
+          "layers": 3,
+          "execution_variant": null,
+          "linear_weight_parameters": 679477248,
+          "active_linear_weights_per_token": 679477248,
+          "linear_flops": 5566277615616,
+          "conv_flops": 0,
+          "core_flops": 0,
+          "known_forward_flops": 5566277615616,
+          "complete_forward": false,
+          "estimate_scope": "Forward arithmetic, two FLOPs per multiply-accumulate",
+          "notes": []
+        },
+        "states": [],
+        "state_coverage": {
+          "status": "stateless",
+          "reason": "Feed-forward template has no sequence cache"
+        },
+        "state_edges": [],
+        "tensor_contracts": [
+          {
+            "layer_group": {
+              "layers": 3
+            },
+            "shape_scope": "Logical tensor contracts; backend allocation may differ",
+            "edges": [
+              {
+                "canonical_edge": "x->gate",
+                "tensors": [
+                  {
+                    "name": "hidden",
+                    "shape": [
+                      1,
+                      4096,
+                      6144
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "x->up",
+                "tensors": [
+                  {
+                    "name": "hidden",
+                    "shape": [
+                      1,
+                      4096,
+                      6144
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "gate->silu",
+                "tensors": [
+                  {
+                    "name": "intermediate",
+                    "shape": [
+                      1,
+                      4096,
+                      12288
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "silu->multiply",
+                "tensors": [
+                  {
+                    "name": "intermediate",
+                    "shape": [
+                      1,
+                      4096,
+                      12288
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "up->multiply",
+                "tensors": [
+                  {
+                    "name": "intermediate",
+                    "shape": [
+                      1,
+                      4096,
+                      12288
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "multiply->down",
+                "tensors": [
+                  {
+                    "name": "intermediate",
+                    "shape": [
+                      1,
+                      4096,
+                      12288
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "down->out",
+                "tensors": [
+                  {
+                    "name": "hidden",
+                    "shape": [
+                      1,
+                      4096,
+                      6144
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "tensor_coverage": {
+          "total_edges": 7,
+          "annotated_edges": 7,
+          "missing_edges": []
+        }
+      }
+    ],
+    "scope": "Logical forward cost and declared persistent buffer estimates; actual allocation, activation, backward, communication and latency are excluded.",
+    "known_module_flops": 355944561770496,
+    "lm_head_flops": 7795365642240,
+    "logits_policy": "All current tokens; serving may compute only selected logits",
+    "known_forward_flops": 363739927412736,
+    "unresolved_state_access": [],
+    "known_persistent_state_bytes_before": 0,
+    "persistent_state_bytes_before": 0,
+    "known_persistent_state_bytes_after": 0,
+    "persistent_state_bytes_after": 0,
+    "coverage": {
+      "persistent_state": {
+        "status": "declared",
+        "declared_modules": [
+          "mla",
+          "indexer",
+          "moe",
+          "dense"
+        ],
+        "unknown_modules": []
+      },
+      "forward_cost": {
+        "status": "partial",
+        "modeled_modules": [
+          "mla",
+          "indexer",
+          "moe",
+          "dense"
+        ],
+        "unknown_modules": [],
+        "complete_forward": false
+      },
+      "tensors": {
+        "main": {
+          "total_edges": 12,
+          "annotated_edges": 12,
+          "missing_edges": []
+        },
+        "modules": {
+          "mla": {
+            "total_edges": 10,
+            "annotated_edges": 10,
+            "missing_edges": []
+          },
+          "indexer": {
+            "total_edges": 13,
+            "annotated_edges": 13,
+            "missing_edges": []
+          },
+          "moe": {
+            "total_edges": 16,
+            "annotated_edges": 16,
+            "missing_edges": []
+          },
+          "dense": {
+            "total_edges": 7,
+            "annotated_edges": 7,
+            "missing_edges": []
+          }
+        }
+      }
+    },
+    "training": null,
+    "backward_dependencies": [
+      {
+        "scope": "main",
+        "from": "norm1",
+        "to": "embed",
+        "canonical_edge": "embed->norm1",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              6144
+            ]
+          }
+        ],
+        "status": "potential_adjoint"
+      },
+      {
+        "scope": "main",
+        "from": "attention",
+        "to": "norm1",
+        "canonical_edge": "norm1->attention",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              6144
+            ]
+          }
+        ],
+        "status": "potential_adjoint"
+      },
+      {
+        "scope": "main",
+        "from": "sum1",
+        "to": "attention",
+        "canonical_edge": "attention->sum1",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              6144
+            ]
+          }
+        ],
+        "status": "potential_adjoint"
+      },
+      {
+        "scope": "main",
+        "from": "norm2",
+        "to": "sum1",
+        "canonical_edge": "sum1->norm2",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              6144
+            ]
+          }
+        ],
+        "status": "potential_adjoint"
+      },
+      {
+        "scope": "main",
+        "from": "ffn",
+        "to": "norm2",
+        "canonical_edge": "norm2->ffn",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              6144
+            ]
+          }
+        ],
+        "status": "potential_adjoint"
+      },
+      {
+        "scope": "main",
+        "from": "sum2",
+        "to": "ffn",
+        "canonical_edge": "ffn->sum2",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              6144
+            ]
+          }
+        ],
+        "status": "potential_adjoint"
+      },
+      {
+        "scope": "main",
+        "from": "final",
+        "to": "sum2",
+        "canonical_edge": "sum2->final",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              6144
+            ]
+          }
+        ],
+        "status": "potential_adjoint"
+      },
+      {
+        "scope": "main",
+        "from": "head",
+        "to": "final",
+        "canonical_edge": "final->head",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              6144
+            ]
+          }
+        ],
+        "status": "potential_adjoint"
+      },
+      {
+        "scope": "main",
+        "from": "logits",
+        "to": "head",
+        "canonical_edge": "head->logits",
+        "tensors": [
+          {
+            "name": "logits",
+            "shape": [
+              "B",
+              "T",
+              154880
+            ]
+          }
+        ],
+        "status": "potential_adjoint"
+      },
+      {
+        "scope": "main",
+        "from": "sum1",
+        "to": "embed",
+        "canonical_edge": "embed->sum1",
+        "tensors": [
+          {
+            "name": "residual",
+            "shape": [
+              "B",
+              "T",
+              6144
+            ]
+          }
+        ],
+        "status": "potential_adjoint"
+      },
+      {
+        "scope": "main",
+        "from": "sum2",
+        "to": "sum1",
+        "canonical_edge": "sum1->sum2",
+        "tensors": [
+          {
+            "name": "residual",
+            "shape": [
+              "B",
+              "T",
+              6144
+            ]
+          }
+        ],
+        "status": "potential_adjoint"
+      },
+      {
+        "scope": "mla",
+        "from": "q",
+        "to": "x",
+        "canonical_edge": "x->q",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              6144
+            ]
+          }
+        ],
+        "status": "potential_adjoint"
+      },
+      {
+        "scope": "mla",
+        "from": "kv",
+        "to": "x",
+        "canonical_edge": "x->kv",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              6144
+            ]
+          }
+        ],
+        "status": "potential_adjoint"
+      },
+      {
+        "scope": "mla",
+        "from": "qexpand",
+        "to": "q",
+        "canonical_edge": "q->qexpand",
+        "tensors": [
+          {
+            "name": "Q latent",
+            "shape": [
+              "B",
+              "T",
+              2048
+            ]
+          }
+        ],
+        "status": "potential_adjoint"
+      },
+      {
+        "scope": "mla",
+        "from": "cache",
+        "to": "kv",
+        "canonical_edge": "kv->cache",
+        "tensors": [
+          {
+            "name": "KV latent",
+            "shape": [
+              "B",
+              "T",
+              512
+            ]
+          },
+          {
+            "name": "RoPE key",
+            "shape": [
+              "B",
+              "T",
+              64
+            ]
+          }
+        ],
+        "status": "potential_adjoint"
+      },
+      {
+        "scope": "mla",
+        "from": "qrot",
+        "to": "qexpand",
+        "canonical_edge": "qexpand->qrot",
+        "tensors": [
+          {
+            "name": "Q",
+            "shape": [
+              "B",
+              "T",
+              64,
+              256
+            ]
+          }
+        ],
+        "status": "potential_adjoint"
+      },
+      {
+        "scope": "mla",
+        "from": "expand",
+        "to": "cache",
+        "canonical_edge": "cache->expand",
+        "tensors": [
+          {
+            "name": "KV latent",
+            "shape": [
+              "B",
+              "S",
+              512
+            ]
+          },
+          {
+            "name": "RoPE key",
+            "shape": [
+              "B",
+              "S",
+              64
+            ]
+          }
+        ],
+        "status": "potential_adjoint"
+      },
+      {
+        "scope": "mla",
+        "from": "attn",
+        "to": "qrot",
+        "canonical_edge": "qrot->attn",
+        "tensors": [
+          {
+            "name": "Q",
+            "shape": [
+              "B",
+              64,
+              "T",
+              256
+            ]
+          }
+        ],
+        "status": "potential_adjoint"
+      },
+      {
+        "scope": "mla",
+        "from": "attn",
+        "to": "expand",
+        "canonical_edge": "expand->attn",
+        "tensors": [
+          {
+            "name": "K",
+            "shape": [
+              "B",
+              64,
+              "S",
+              256
+            ]
+          },
+          {
+            "name": "V",
+            "shape": [
+              "B",
+              64,
+              "S",
+              256
+            ]
+          }
+        ],
+        "status": "potential_adjoint"
+      },
+      {
+        "scope": "mla",
+        "from": "out",
+        "to": "attn",
+        "canonical_edge": "attn->out",
+        "tensors": [
+          {
+            "name": "attention output",
+            "shape": [
+              "B",
+              "T",
+              16384
+            ]
+          }
+        ],
+        "status": "potential_adjoint"
+      },
+      {
+        "scope": "indexer",
+        "from": "iq",
+        "to": "qr",
+        "canonical_edge": "qr->iq",
+        "tensors": [
+          {
+            "name": "Q latent",
+            "shape": [
+              "B",
+              "T",
+              2048
+            ]
+          }
+        ],
+        "status": "potential_adjoint"
+      },
+      {
+        "scope": "indexer",
+        "from": "ik",
+        "to": "x",
+        "canonical_edge": "x->ik",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              6144
+            ]
+          }
+        ],
+        "status": "potential_adjoint"
+      },
+      {
+        "scope": "indexer",
+        "from": "w",
+        "to": "x",
+        "canonical_edge": "x->w",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              6144
+            ]
+          }
+        ],
+        "status": "potential_adjoint"
+      },
+      {
+        "scope": "indexer",
+        "from": "iqr",
+        "to": "iq",
+        "canonical_edge": "iq->iqr",
+        "tensors": [
+          {
+            "name": "index Q",
+            "shape": [
+              "B",
+              "T",
+              32,
+              128
+            ]
+          }
+        ],
+        "status": "potential_adjoint"
+      },
+      {
+        "scope": "indexer",
+        "from": "ikr",
+        "to": "ik",
+        "canonical_edge": "ik->ikr",
+        "tensors": [
+          {
+            "name": "index K",
+            "shape": [
+              "B",
+              "T",
+              128
+            ]
+          }
+        ],
+        "status": "potential_adjoint"
+      },
+      {
+        "scope": "indexer",
+        "from": "scale",
+        "to": "w",
+        "canonical_edge": "w->scale",
+        "tensors": [
+          {
+            "name": "head weights",
+            "shape": [
+              "B",
+              "T",
+              32
+            ]
+          }
+        ],
+        "status": "potential_adjoint"
+      },
+      {
+        "scope": "indexer",
+        "from": "keys",
+        "to": "ikr",
+        "canonical_edge": "ikr->keys",
+        "tensors": [
+          {
+            "name": "index K",
+            "shape": [
+              "B",
+              "T",
+              128
+            ]
+          }
+        ],
+        "status": "potential_adjoint"
+      },
+      {
+        "scope": "indexer",
+        "from": "score",
+        "to": "iqr",
+        "canonical_edge": "iqr->score",
+        "tensors": [
+          {
+            "name": "index Q",
+            "shape": [
+              "B",
+              "T",
+              32,
+              128
+            ]
+          }
+        ],
+        "status": "potential_adjoint"
+      },
+      {
+        "scope": "indexer",
+        "from": "score",
+        "to": "keys",
+        "canonical_edge": "keys->score",
+        "tensors": [
+          {
+            "name": "index K",
+            "shape": [
+              "B",
+              "S",
+              128
+            ]
+          }
+        ],
+        "status": "potential_adjoint"
+      },
+      {
+        "scope": "indexer",
+        "from": "weighted",
+        "to": "score",
+        "canonical_edge": "score->weighted",
+        "tensors": [
+          {
+            "name": "head scores",
+            "shape": [
+              "B",
+              "T",
+              32,
+              "S"
+            ]
+          }
+        ],
+        "status": "potential_adjoint"
+      },
+      {
+        "scope": "indexer",
+        "from": "weighted",
+        "to": "scale",
+        "canonical_edge": "scale->weighted",
+        "tensors": [
+          {
+            "name": "head weights",
+            "shape": [
+              "B",
+              "T",
+              32
+            ]
+          }
+        ],
+        "status": "potential_adjoint"
+      },
+      {
+        "scope": "indexer",
+        "from": "topk",
+        "to": "weighted",
+        "canonical_edge": "weighted->topk",
+        "tensors": [
+          {
+            "name": "scores",
+            "shape": [
+              "B",
+              "T",
+              "S"
+            ]
+          }
+        ],
+        "status": "potential_adjoint"
+      },
+      {
+        "scope": "moe",
+        "from": "logits",
+        "to": "x",
+        "canonical_edge": "x->logits",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              6144
+            ]
+          }
+        ],
+        "status": "potential_adjoint"
+      },
+      {
+        "scope": "moe",
+        "from": "expert_in",
+        "to": "x",
+        "canonical_edge": "x->expert_in",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              6144
+            ]
+          }
+        ],
+        "status": "potential_adjoint"
+      },
+      {
+        "scope": "moe",
+        "from": "up",
+        "to": "expert_in",
+        "canonical_edge": "expert_in->up",
+        "tensors": [
+          {
+            "name": "routed",
+            "shape": [
+              "B",
+              "T",
+              8,
+              6144
+            ]
+          }
+        ],
+        "status": "potential_adjoint"
+      },
+      {
+        "scope": "moe",
+        "from": "act",
+        "to": "up",
+        "canonical_edge": "up->act",
+        "tensors": [
+          {
+            "name": "gate/up",
+            "shape": [
+              "B",
+              "T",
+              8,
+              4096
+            ]
+          }
+        ],
+        "status": "potential_adjoint"
+      },
+      {
+        "scope": "moe",
+        "from": "down",
+        "to": "act",
+        "canonical_edge": "act->down",
+        "tensors": [
+          {
+            "name": "activated",
+            "shape": [
+              "B",
+              "T",
+              8,
+              2048
+            ]
+          }
+        ],
+        "status": "potential_adjoint"
+      },
+      {
+        "scope": "moe",
+        "from": "merge",
+        "to": "down",
+        "canonical_edge": "down->merge",
+        "tensors": [
+          {
+            "name": "experts",
+            "shape": [
+              "B",
+              "T",
+              8,
+              6144
+            ]
+          }
+        ],
+        "status": "potential_adjoint"
+      },
+      {
+        "scope": "moe",
+        "from": "scores",
+        "to": "logits",
+        "canonical_edge": "logits->scores",
+        "tensors": [
+          {
+            "name": "logits",
+            "shape": [
+              "B",
+              "T",
+              256
+            ]
+          }
+        ],
+        "status": "potential_adjoint"
+      },
+      {
+        "scope": "moe",
+        "from": "select",
+        "to": "scores",
+        "canonical_edge": "scores->select",
+        "tensors": [
+          {
+            "name": "scores",
+            "shape": [
+              "B",
+              "T",
+              256
+            ]
+          }
+        ],
+        "status": "potential_adjoint"
+      },
+      {
+        "scope": "moe",
+        "from": "weights",
+        "to": "select",
+        "canonical_edge": "select->weights",
+        "tensors": [
+          {
+            "name": "selected",
+            "shape": [
+              "B",
+              "T",
+              8
+            ]
+          }
+        ],
+        "status": "potential_adjoint"
+      },
+      {
+        "scope": "moe",
+        "from": "weights",
+        "to": "scores",
+        "canonical_edge": "scores->weights",
+        "tensors": [
+          {
+            "name": "scores",
+            "shape": [
+              "B",
+              "T",
+              256
+            ]
+          }
+        ],
+        "status": "potential_adjoint"
+      },
+      {
+        "scope": "moe",
+        "from": "merge",
+        "to": "weights",
+        "canonical_edge": "weights->merge",
+        "tensors": [
+          {
+            "name": "routing weights",
+            "shape": [
+              "B",
+              "T",
+              8
+            ]
+          }
+        ],
+        "status": "potential_adjoint"
+      },
+      {
+        "scope": "moe",
+        "from": "shared",
+        "to": "x",
+        "canonical_edge": "x->shared",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              6144
+            ]
+          }
+        ],
+        "status": "potential_adjoint"
+      },
+      {
+        "scope": "moe",
+        "from": "sum",
+        "to": "merge",
+        "canonical_edge": "merge->sum",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              6144
+            ]
+          }
+        ],
+        "status": "potential_adjoint"
+      },
+      {
+        "scope": "moe",
+        "from": "sum",
+        "to": "shared",
+        "canonical_edge": "shared->sum",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              6144
+            ]
+          }
+        ],
+        "status": "potential_adjoint"
+      },
+      {
+        "scope": "moe",
+        "from": "out",
+        "to": "sum",
+        "canonical_edge": "sum->out",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              6144
+            ]
+          }
+        ],
+        "status": "potential_adjoint"
+      },
+      {
+        "scope": "dense",
+        "from": "gate",
+        "to": "x",
+        "canonical_edge": "x->gate",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              6144
+            ]
+          }
+        ],
+        "status": "potential_adjoint"
+      },
+      {
+        "scope": "dense",
+        "from": "up",
+        "to": "x",
+        "canonical_edge": "x->up",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              6144
+            ]
+          }
+        ],
+        "status": "potential_adjoint"
+      },
+      {
+        "scope": "dense",
+        "from": "silu",
+        "to": "gate",
+        "canonical_edge": "gate->silu",
+        "tensors": [
+          {
+            "name": "intermediate",
+            "shape": [
+              "B",
+              "T",
+              12288
+            ]
+          }
+        ],
+        "status": "potential_adjoint"
+      },
+      {
+        "scope": "dense",
+        "from": "multiply",
+        "to": "silu",
+        "canonical_edge": "silu->multiply",
+        "tensors": [
+          {
+            "name": "intermediate",
+            "shape": [
+              "B",
+              "T",
+              12288
+            ]
+          }
+        ],
+        "status": "potential_adjoint"
+      },
+      {
+        "scope": "dense",
+        "from": "multiply",
+        "to": "up",
+        "canonical_edge": "up->multiply",
+        "tensors": [
+          {
+            "name": "intermediate",
+            "shape": [
+              "B",
+              "T",
+              12288
+            ]
+          }
+        ],
+        "status": "potential_adjoint"
+      },
+      {
+        "scope": "dense",
+        "from": "down",
+        "to": "multiply",
+        "canonical_edge": "multiply->down",
+        "tensors": [
+          {
+            "name": "intermediate",
+            "shape": [
+              "B",
+              "T",
+              12288
+            ]
+          }
+        ],
+        "status": "potential_adjoint"
+      },
+      {
+        "scope": "dense",
+        "from": "out",
+        "to": "down",
+        "canonical_edge": "down->out",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              6144
+            ]
+          }
+        ],
+        "status": "potential_adjoint"
+      }
+    ]
+  },
+  "prefill": {
+    "phase": "prefill",
+    "batch": 1,
+    "tokens": 4096,
+    "past_tokens": 0,
+    "activation_bytes": 2,
+    "execution": {
+      "unit": "decoder layer",
+      "independent_parameter_layers": 78,
+      "executed_layers": 78,
+      "motif": null,
+      "parameter_sharing": false,
+      "embedding_head_shared": false
+    },
+    "modules": [
+      {
+        "id": "mla",
+        "title": "MLA with DeepSeek Sparse Attention",
+        "compute": {
+          "known": true,
+          "kind": "mla",
+          "layers": 78,
+          "execution_variant": null,
+          "linear_weight_parameters": 12871532544,
+          "active_linear_weights_per_token": 12871532544,
+          "linear_flops": 105443594600448,
+          "conv_flops": 0,
+          "core_flops": 32165949603840,
+          "known_forward_flops": 137609544204288,
+          "complete_forward": false,
+          "estimate_scope": "Forward arithmetic, two FLOPs per multiply-accumulate",
+          "notes": [
+            "Expanded-K/V logical reference; latent-cache kernel and history expansion costs depend on implementation.",
+            "Selected-token sparse attention arithmetic; dense fallback and index selection can perform extra work."
+          ]
+        },
+        "states": [
+          {
+            "id": "latent",
+            "label": "latent",
+            "node": "cache",
+            "kind": "kv",
+            "layers": 78,
+            "capacity": "growing",
+            "window": null,
+            "mode": "write",
+            "tensor_count": 1,
+            "dtype": "activation",
+            "bytes_per_element": 2,
+            "shape_before": null,
+            "shape_after": [
+              1,
+              4096,
+              576
+            ],
+            "bytes_before": 0,
+            "bytes_after": 368050176,
+            "logical_upper_bound": true,
+            "evidence": []
+          }
+        ],
+        "state_coverage": {
+          "status": "declared",
+          "reason": "State bytes estimated from declared buffers"
+        },
+        "state_edges": [
+          {
+            "from": "cache",
+            "to": "state:latent",
+            "kind": "state_write",
+            "shape": [
+              1,
+              4096,
+              576
+            ],
+            "layers": 78
+          }
+        ],
+        "tensor_contracts": [
+          {
+            "layer_group": {
+              "layers": 78
+            },
+            "shape_scope": "Logical tensor contracts; backend allocation may differ",
+            "edges": [
+              {
+                "canonical_edge": "x->q",
+                "tensors": [
+                  {
+                    "name": "hidden",
+                    "shape": [
+                      1,
+                      4096,
+                      6144
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "x->kv",
+                "tensors": [
+                  {
+                    "name": "hidden",
+                    "shape": [
+                      1,
+                      4096,
+                      6144
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "q->qexpand",
+                "tensors": [
+                  {
+                    "name": "Q latent",
+                    "shape": [
+                      1,
+                      4096,
+                      2048
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "kv->cache",
+                "tensors": [
+                  {
+                    "name": "KV latent",
+                    "shape": [
+                      1,
+                      4096,
+                      512
+                    ]
+                  },
+                  {
+                    "name": "RoPE key",
+                    "shape": [
+                      1,
+                      4096,
+                      64
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "qexpand->qrot",
+                "tensors": [
+                  {
+                    "name": "Q",
+                    "shape": [
+                      1,
+                      4096,
+                      64,
+                      256
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "cache->expand",
+                "tensors": [
+                  {
+                    "name": "KV latent",
+                    "shape": [
+                      1,
+                      4096,
+                      512
+                    ]
+                  },
+                  {
+                    "name": "RoPE key",
+                    "shape": [
+                      1,
+                      4096,
+                      64
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "qrot->attn",
+                "tensors": [
+                  {
+                    "name": "Q",
+                    "shape": [
+                      1,
+                      64,
+                      4096,
+                      256
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "expand->attn",
+                "tensors": [
+                  {
+                    "name": "K",
+                    "shape": [
+                      1,
+                      64,
+                      4096,
+                      256
+                    ]
+                  },
+                  {
+                    "name": "V",
+                    "shape": [
+                      1,
+                      64,
+                      4096,
+                      256
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "attn->out",
+                "tensors": [
+                  {
+                    "name": "attention output",
+                    "shape": [
+                      1,
+                      4096,
+                      16384
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "indices->attn",
+                "tensors": [
+                  {
+                    "name": "token indices",
+                    "shape": [
+                      1,
+                      4096,
+                      2048
+                    ],
+                    "dtype": "int32"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "tensor_coverage": {
+          "total_edges": 10,
+          "annotated_edges": 10,
+          "missing_edges": []
+        }
+      },
+      {
+        "id": "indexer",
+        "title": "DSA token indexer",
+        "compute": {
+          "known": true,
+          "kind": "dsa_indexer",
+          "layers": 21,
+          "execution_variant": null,
+          "linear_weight_parameters": 196804608,
+          "active_linear_weights_per_token": 196804608,
+          "linear_flops": 1612223348736,
+          "conv_flops": 0,
+          "core_flops": 1454738374656,
+          "known_forward_flops": 3066961723392,
+          "complete_forward": false,
+          "estimate_scope": "Forward arithmetic, two FLOPs per multiply-accumulate",
+          "notes": [
+            "Dense causal index scores and head-weighted reduction; selection, masking and gather excluded."
+          ]
+        },
+        "states": [
+          {
+            "id": "index_keys",
+            "label": "Indexer key bank",
+            "node": "keys",
+            "kind": "kv",
+            "layers": 21,
+            "capacity": "growing",
+            "window": null,
+            "mode": "write",
+            "tensor_count": 1,
+            "dtype": "activation",
+            "bytes_per_element": 2,
+            "shape_before": null,
+            "shape_after": [
+              1,
+              4096,
+              128
+            ],
+            "bytes_before": 0,
+            "bytes_after": 22020096,
+            "logical_upper_bound": false,
+            "evidence": []
+          }
+        ],
+        "state_coverage": {
+          "status": "declared",
+          "reason": "State bytes estimated from declared buffers"
+        },
+        "state_edges": [
+          {
+            "from": "keys",
+            "to": "state:index_keys",
+            "kind": "state_write",
+            "shape": [
+              1,
+              4096,
+              128
+            ],
+            "layers": 21
+          }
+        ],
+        "tensor_contracts": [
+          {
+            "layer_group": {
+              "layers": 21
+            },
+            "shape_scope": "Logical tensor contracts; backend allocation may differ",
+            "edges": [
+              {
+                "canonical_edge": "qr->iq",
+                "tensors": [
+                  {
+                    "name": "Q latent",
+                    "shape": [
+                      1,
+                      4096,
+                      2048
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "x->ik",
+                "tensors": [
+                  {
+                    "name": "hidden",
+                    "shape": [
+                      1,
+                      4096,
+                      6144
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "x->w",
+                "tensors": [
+                  {
+                    "name": "hidden",
+                    "shape": [
+                      1,
+                      4096,
+                      6144
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "iq->iqr",
+                "tensors": [
+                  {
+                    "name": "index Q",
+                    "shape": [
+                      1,
+                      4096,
+                      32,
+                      128
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "ik->ikr",
+                "tensors": [
+                  {
+                    "name": "index K",
+                    "shape": [
+                      1,
+                      4096,
+                      128
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "w->scale",
+                "tensors": [
+                  {
+                    "name": "head weights",
+                    "shape": [
+                      1,
+                      4096,
+                      32
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "ikr->keys",
+                "tensors": [
+                  {
+                    "name": "index K",
+                    "shape": [
+                      1,
+                      4096,
+                      128
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "iqr->score",
+                "tensors": [
+                  {
+                    "name": "index Q",
+                    "shape": [
+                      1,
+                      4096,
+                      32,
+                      128
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "keys->score",
+                "tensors": [
+                  {
+                    "name": "index K",
+                    "shape": [
+                      1,
+                      4096,
+                      128
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "score->weighted",
+                "tensors": [
+                  {
+                    "name": "head scores",
+                    "shape": [
+                      1,
+                      4096,
+                      32,
+                      4096
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "scale->weighted",
+                "tensors": [
+                  {
+                    "name": "head weights",
+                    "shape": [
+                      1,
+                      4096,
+                      32
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "weighted->topk",
+                "tensors": [
+                  {
+                    "name": "scores",
+                    "shape": [
+                      1,
+                      4096,
+                      4096
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "topk->out",
+                "tensors": [
+                  {
+                    "name": "selected IDs",
+                    "shape": [
+                      1,
+                      4096,
+                      2048
+                    ],
+                    "dtype": "int32"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "tensor_coverage": {
+          "total_edges": 13,
+          "annotated_edges": 13,
+          "missing_edges": []
+        }
+      },
+      {
+        "id": "moe",
+        "title": "Sparse Mixture of Experts",
+        "compute": {
+          "known": true,
+          "kind": "moe",
+          "layers": 75,
+          "execution_variant": null,
+          "linear_weight_parameters": 727724851200,
+          "active_linear_weights_per_token": 25598361600,
+          "linear_flops": 209701778227200,
+          "conv_flops": 0,
+          "core_flops": 0,
+          "known_forward_flops": 209701778227200,
+          "complete_forward": false,
+          "estimate_scope": "Forward arithmetic, two FLOPs per multiply-accumulate",
+          "notes": [
+            "Per-token active expert and router linear arithmetic; dispatch, activation and communication excluded."
+          ]
+        },
+        "states": [],
+        "state_coverage": {
+          "status": "stateless",
+          "reason": "Explicit empty state declaration"
+        },
+        "state_edges": [],
+        "tensor_contracts": [
+          {
+            "layer_group": {
+              "layers": 75
+            },
+            "shape_scope": "Logical tensor contracts; backend allocation may differ",
+            "edges": [
+              {
+                "canonical_edge": "x->logits",
+                "tensors": [
+                  {
+                    "name": "hidden",
+                    "shape": [
+                      1,
+                      4096,
+                      6144
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "x->expert_in",
+                "tensors": [
+                  {
+                    "name": "hidden",
+                    "shape": [
+                      1,
+                      4096,
+                      6144
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "expert_in->up",
+                "tensors": [
+                  {
+                    "name": "routed",
+                    "shape": [
+                      1,
+                      4096,
+                      8,
+                      6144
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "up->act",
+                "tensors": [
+                  {
+                    "name": "gate/up",
+                    "shape": [
+                      1,
+                      4096,
+                      8,
+                      4096
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "act->down",
+                "tensors": [
+                  {
+                    "name": "activated",
+                    "shape": [
+                      1,
+                      4096,
+                      8,
+                      2048
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "down->merge",
+                "tensors": [
+                  {
+                    "name": "experts",
+                    "shape": [
+                      1,
+                      4096,
+                      8,
+                      6144
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "logits->scores",
+                "tensors": [
+                  {
+                    "name": "logits",
+                    "shape": [
+                      1,
+                      4096,
+                      256
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "scores->select",
+                "tensors": [
+                  {
+                    "name": "scores",
+                    "shape": [
+                      1,
+                      4096,
+                      256
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "select->weights",
+                "tensors": [
+                  {
+                    "name": "selected",
+                    "shape": [
+                      1,
+                      4096,
+                      8
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "scores->weights",
+                "tensors": [
+                  {
+                    "name": "scores",
+                    "shape": [
+                      1,
+                      4096,
+                      256
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "select->expert_in",
+                "tensors": [
+                  {
+                    "name": "expert IDs",
+                    "shape": [
+                      1,
+                      4096,
+                      8
+                    ],
+                    "dtype": "int64"
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "weights->merge",
+                "tensors": [
+                  {
+                    "name": "routing weights",
+                    "shape": [
+                      1,
+                      4096,
+                      8
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "x->shared",
+                "tensors": [
+                  {
+                    "name": "hidden",
+                    "shape": [
+                      1,
+                      4096,
+                      6144
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "merge->sum",
+                "tensors": [
+                  {
+                    "name": "hidden",
+                    "shape": [
+                      1,
+                      4096,
+                      6144
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "shared->sum",
+                "tensors": [
+                  {
+                    "name": "hidden",
+                    "shape": [
+                      1,
+                      4096,
+                      6144
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "sum->out",
+                "tensors": [
+                  {
+                    "name": "hidden",
+                    "shape": [
+                      1,
+                      4096,
+                      6144
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "tensor_coverage": {
+          "total_edges": 16,
+          "annotated_edges": 16,
+          "missing_edges": []
+        }
+      },
+      {
+        "id": "dense",
+        "title": "Dense SwiGLU FFN",
+        "compute": {
+          "known": true,
+          "kind": "ffn",
+          "layers": 3,
+          "execution_variant": null,
+          "linear_weight_parameters": 679477248,
+          "active_linear_weights_per_token": 679477248,
+          "linear_flops": 5566277615616,
+          "conv_flops": 0,
+          "core_flops": 0,
+          "known_forward_flops": 5566277615616,
+          "complete_forward": false,
+          "estimate_scope": "Forward arithmetic, two FLOPs per multiply-accumulate",
+          "notes": []
+        },
+        "states": [],
+        "state_coverage": {
+          "status": "stateless",
+          "reason": "Feed-forward template has no sequence cache"
+        },
+        "state_edges": [],
+        "tensor_contracts": [
+          {
+            "layer_group": {
+              "layers": 3
+            },
+            "shape_scope": "Logical tensor contracts; backend allocation may differ",
+            "edges": [
+              {
+                "canonical_edge": "x->gate",
+                "tensors": [
+                  {
+                    "name": "hidden",
+                    "shape": [
+                      1,
+                      4096,
+                      6144
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "x->up",
+                "tensors": [
+                  {
+                    "name": "hidden",
+                    "shape": [
+                      1,
+                      4096,
+                      6144
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "gate->silu",
+                "tensors": [
+                  {
+                    "name": "intermediate",
+                    "shape": [
+                      1,
+                      4096,
+                      12288
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "silu->multiply",
+                "tensors": [
+                  {
+                    "name": "intermediate",
+                    "shape": [
+                      1,
+                      4096,
+                      12288
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "up->multiply",
+                "tensors": [
+                  {
+                    "name": "intermediate",
+                    "shape": [
+                      1,
+                      4096,
+                      12288
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "multiply->down",
+                "tensors": [
+                  {
+                    "name": "intermediate",
+                    "shape": [
+                      1,
+                      4096,
+                      12288
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "down->out",
+                "tensors": [
+                  {
+                    "name": "hidden",
+                    "shape": [
+                      1,
+                      4096,
+                      6144
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "tensor_coverage": {
+          "total_edges": 7,
+          "annotated_edges": 7,
+          "missing_edges": []
+        }
+      }
+    ],
+    "scope": "Logical forward cost and declared persistent buffer estimates; actual allocation, activation, backward, communication and latency are excluded.",
+    "known_module_flops": 355944561770496,
+    "lm_head_flops": 7795365642240,
+    "logits_policy": "All current tokens; serving may compute only selected logits",
+    "known_forward_flops": 363739927412736,
+    "unresolved_state_access": [],
+    "known_persistent_state_bytes_before": 0,
+    "persistent_state_bytes_before": 0,
+    "known_persistent_state_bytes_after": 390070272,
+    "persistent_state_bytes_after": 390070272,
+    "coverage": {
+      "persistent_state": {
+        "status": "declared",
+        "declared_modules": [
+          "mla",
+          "indexer",
+          "moe",
+          "dense"
+        ],
+        "unknown_modules": []
+      },
+      "forward_cost": {
+        "status": "partial",
+        "modeled_modules": [
+          "mla",
+          "indexer",
+          "moe",
+          "dense"
+        ],
+        "unknown_modules": [],
+        "complete_forward": false
+      },
+      "tensors": {
+        "main": {
+          "total_edges": 12,
+          "annotated_edges": 12,
+          "missing_edges": []
+        },
+        "modules": {
+          "mla": {
+            "total_edges": 10,
+            "annotated_edges": 10,
+            "missing_edges": []
+          },
+          "indexer": {
+            "total_edges": 13,
+            "annotated_edges": 13,
+            "missing_edges": []
+          },
+          "moe": {
+            "total_edges": 16,
+            "annotated_edges": 16,
+            "missing_edges": []
+          },
+          "dense": {
+            "total_edges": 7,
+            "annotated_edges": 7,
+            "missing_edges": []
+          }
+        }
+      }
+    }
+  },
+  "decode": {
+    "phase": "decode",
+    "batch": 1,
+    "tokens": 1,
+    "past_tokens": 4096,
+    "activation_bytes": 2,
+    "execution": {
+      "unit": "decoder layer",
+      "independent_parameter_layers": 78,
+      "executed_layers": 78,
+      "motif": null,
+      "parameter_sharing": false,
+      "embedding_head_shared": false
+    },
+    "modules": [
+      {
+        "id": "mla",
+        "title": "MLA with DeepSeek Sparse Attention",
+        "compute": {
+          "known": true,
+          "kind": "mla",
+          "layers": 78,
+          "execution_variant": null,
+          "linear_weight_parameters": 12871532544,
+          "active_linear_weights_per_token": 12871532544,
+          "linear_flops": 25743065088,
+          "conv_flops": 0,
+          "core_flops": 10468982784,
+          "known_forward_flops": 36212047872,
+          "complete_forward": false,
+          "estimate_scope": "Forward arithmetic, two FLOPs per multiply-accumulate",
+          "notes": [
+            "Expanded-K/V logical reference; latent-cache kernel and history expansion costs depend on implementation.",
+            "Selected-token sparse attention arithmetic; dense fallback and index selection can perform extra work."
+          ]
+        },
+        "states": [
+          {
+            "id": "latent",
+            "label": "latent",
+            "node": "cache",
+            "kind": "kv",
+            "layers": 78,
+            "capacity": "growing",
+            "window": null,
+            "mode": "read_update",
+            "tensor_count": 1,
+            "dtype": "activation",
+            "bytes_per_element": 2,
+            "shape_before": [
+              1,
+              4096,
+              576
+            ],
+            "shape_after": [
+              1,
+              4097,
+              576
+            ],
+            "bytes_before": 368050176,
+            "bytes_after": 368140032,
+            "logical_upper_bound": true,
+            "evidence": []
+          }
+        ],
+        "state_coverage": {
+          "status": "declared",
+          "reason": "State bytes estimated from declared buffers"
+        },
+        "state_edges": [
+          {
+            "from": "state:latent",
+            "to": "cache",
+            "kind": "state_read",
+            "shape": [
+              1,
+              4096,
+              576
+            ],
+            "layers": 78
+          },
+          {
+            "from": "cache",
+            "to": "state:latent",
+            "kind": "state_write",
+            "shape": [
+              1,
+              4097,
+              576
+            ],
+            "layers": 78
+          }
+        ],
+        "tensor_contracts": [
+          {
+            "layer_group": {
+              "layers": 78
+            },
+            "shape_scope": "Logical tensor contracts; backend allocation may differ",
+            "edges": [
+              {
+                "canonical_edge": "x->q",
+                "tensors": [
+                  {
+                    "name": "hidden",
+                    "shape": [
+                      1,
+                      1,
+                      6144
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "x->kv",
+                "tensors": [
+                  {
+                    "name": "hidden",
+                    "shape": [
+                      1,
+                      1,
+                      6144
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "q->qexpand",
+                "tensors": [
+                  {
+                    "name": "Q latent",
+                    "shape": [
+                      1,
+                      1,
+                      2048
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "kv->cache",
+                "tensors": [
+                  {
+                    "name": "KV latent",
+                    "shape": [
+                      1,
+                      1,
+                      512
+                    ]
+                  },
+                  {
+                    "name": "RoPE key",
+                    "shape": [
+                      1,
+                      1,
+                      64
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "qexpand->qrot",
+                "tensors": [
+                  {
+                    "name": "Q",
+                    "shape": [
+                      1,
+                      1,
+                      64,
+                      256
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "cache->expand",
+                "tensors": [
+                  {
+                    "name": "KV latent",
+                    "shape": [
+                      1,
+                      4097,
+                      512
+                    ]
+                  },
+                  {
+                    "name": "RoPE key",
+                    "shape": [
+                      1,
+                      4097,
+                      64
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "qrot->attn",
+                "tensors": [
+                  {
+                    "name": "Q",
+                    "shape": [
+                      1,
+                      64,
+                      1,
+                      256
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "expand->attn",
+                "tensors": [
+                  {
+                    "name": "K",
+                    "shape": [
+                      1,
+                      64,
+                      4097,
+                      256
+                    ]
+                  },
+                  {
+                    "name": "V",
+                    "shape": [
+                      1,
+                      64,
+                      4097,
+                      256
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "attn->out",
+                "tensors": [
+                  {
+                    "name": "attention output",
+                    "shape": [
+                      1,
+                      1,
+                      16384
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "indices->attn",
+                "tensors": [
+                  {
+                    "name": "token indices",
+                    "shape": [
+                      1,
+                      1,
+                      2048
+                    ],
+                    "dtype": "int32"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "tensor_coverage": {
+          "total_edges": 10,
+          "annotated_edges": 10,
+          "missing_edges": []
+        }
+      },
+      {
+        "id": "indexer",
+        "title": "DSA token indexer",
+        "compute": {
+          "known": true,
+          "kind": "dsa_indexer",
+          "layers": 21,
+          "execution_variant": null,
+          "linear_weight_parameters": 196804608,
+          "active_linear_weights_per_token": 196804608,
+          "linear_flops": 393609216,
+          "conv_flops": 0,
+          "core_flops": 710321472,
+          "known_forward_flops": 1103930688,
+          "complete_forward": false,
+          "estimate_scope": "Forward arithmetic, two FLOPs per multiply-accumulate",
+          "notes": [
+            "Dense causal index scores and head-weighted reduction; selection, masking and gather excluded."
+          ]
+        },
+        "states": [
+          {
+            "id": "index_keys",
+            "label": "Indexer key bank",
+            "node": "keys",
+            "kind": "kv",
+            "layers": 21,
+            "capacity": "growing",
+            "window": null,
+            "mode": "read_update",
+            "tensor_count": 1,
+            "dtype": "activation",
+            "bytes_per_element": 2,
+            "shape_before": [
+              1,
+              4096,
+              128
+            ],
+            "shape_after": [
+              1,
+              4097,
+              128
+            ],
+            "bytes_before": 22020096,
+            "bytes_after": 22025472,
+            "logical_upper_bound": false,
+            "evidence": []
+          }
+        ],
+        "state_coverage": {
+          "status": "declared",
+          "reason": "State bytes estimated from declared buffers"
+        },
+        "state_edges": [
+          {
+            "from": "state:index_keys",
+            "to": "keys",
+            "kind": "state_read",
+            "shape": [
+              1,
+              4096,
+              128
+            ],
+            "layers": 21
+          },
+          {
+            "from": "keys",
+            "to": "state:index_keys",
+            "kind": "state_write",
+            "shape": [
+              1,
+              4097,
+              128
+            ],
+            "layers": 21
+          }
+        ],
+        "tensor_contracts": [
+          {
+            "layer_group": {
+              "layers": 21
+            },
+            "shape_scope": "Logical tensor contracts; backend allocation may differ",
+            "edges": [
+              {
+                "canonical_edge": "qr->iq",
+                "tensors": [
+                  {
+                    "name": "Q latent",
+                    "shape": [
+                      1,
+                      1,
+                      2048
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "x->ik",
+                "tensors": [
+                  {
+                    "name": "hidden",
+                    "shape": [
+                      1,
+                      1,
+                      6144
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "x->w",
+                "tensors": [
+                  {
+                    "name": "hidden",
+                    "shape": [
+                      1,
+                      1,
+                      6144
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "iq->iqr",
+                "tensors": [
+                  {
+                    "name": "index Q",
+                    "shape": [
+                      1,
+                      1,
+                      32,
+                      128
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "ik->ikr",
+                "tensors": [
+                  {
+                    "name": "index K",
+                    "shape": [
+                      1,
+                      1,
+                      128
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "w->scale",
+                "tensors": [
+                  {
+                    "name": "head weights",
+                    "shape": [
+                      1,
+                      1,
+                      32
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "ikr->keys",
+                "tensors": [
+                  {
+                    "name": "index K",
+                    "shape": [
+                      1,
+                      1,
+                      128
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "iqr->score",
+                "tensors": [
+                  {
+                    "name": "index Q",
+                    "shape": [
+                      1,
+                      1,
+                      32,
+                      128
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "keys->score",
+                "tensors": [
+                  {
+                    "name": "index K",
+                    "shape": [
+                      1,
+                      4097,
+                      128
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "score->weighted",
+                "tensors": [
+                  {
+                    "name": "head scores",
+                    "shape": [
+                      1,
+                      1,
+                      32,
+                      4097
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "scale->weighted",
+                "tensors": [
+                  {
+                    "name": "head weights",
+                    "shape": [
+                      1,
+                      1,
+                      32
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "weighted->topk",
+                "tensors": [
+                  {
+                    "name": "scores",
+                    "shape": [
+                      1,
+                      1,
+                      4097
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "topk->out",
+                "tensors": [
+                  {
+                    "name": "selected IDs",
+                    "shape": [
+                      1,
+                      1,
+                      2048
+                    ],
+                    "dtype": "int32"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "tensor_coverage": {
+          "total_edges": 13,
+          "annotated_edges": 13,
+          "missing_edges": []
+        }
+      },
+      {
+        "id": "moe",
+        "title": "Sparse Mixture of Experts",
+        "compute": {
+          "known": true,
+          "kind": "moe",
+          "layers": 75,
+          "execution_variant": null,
+          "linear_weight_parameters": 727724851200,
+          "active_linear_weights_per_token": 25598361600,
+          "linear_flops": 51196723200,
+          "conv_flops": 0,
+          "core_flops": 0,
+          "known_forward_flops": 51196723200,
+          "complete_forward": false,
+          "estimate_scope": "Forward arithmetic, two FLOPs per multiply-accumulate",
+          "notes": [
+            "Per-token active expert and router linear arithmetic; dispatch, activation and communication excluded."
+          ]
+        },
+        "states": [],
+        "state_coverage": {
+          "status": "stateless",
+          "reason": "Explicit empty state declaration"
+        },
+        "state_edges": [],
+        "tensor_contracts": [
+          {
+            "layer_group": {
+              "layers": 75
+            },
+            "shape_scope": "Logical tensor contracts; backend allocation may differ",
+            "edges": [
+              {
+                "canonical_edge": "x->logits",
+                "tensors": [
+                  {
+                    "name": "hidden",
+                    "shape": [
+                      1,
+                      1,
+                      6144
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "x->expert_in",
+                "tensors": [
+                  {
+                    "name": "hidden",
+                    "shape": [
+                      1,
+                      1,
+                      6144
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "expert_in->up",
+                "tensors": [
+                  {
+                    "name": "routed",
+                    "shape": [
+                      1,
+                      1,
+                      8,
+                      6144
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "up->act",
+                "tensors": [
+                  {
+                    "name": "gate/up",
+                    "shape": [
+                      1,
+                      1,
+                      8,
+                      4096
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "act->down",
+                "tensors": [
+                  {
+                    "name": "activated",
+                    "shape": [
+                      1,
+                      1,
+                      8,
+                      2048
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "down->merge",
+                "tensors": [
+                  {
+                    "name": "experts",
+                    "shape": [
+                      1,
+                      1,
+                      8,
+                      6144
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "logits->scores",
+                "tensors": [
+                  {
+                    "name": "logits",
+                    "shape": [
+                      1,
+                      1,
+                      256
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "scores->select",
+                "tensors": [
+                  {
+                    "name": "scores",
+                    "shape": [
+                      1,
+                      1,
+                      256
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "select->weights",
+                "tensors": [
+                  {
+                    "name": "selected",
+                    "shape": [
+                      1,
+                      1,
+                      8
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "scores->weights",
+                "tensors": [
+                  {
+                    "name": "scores",
+                    "shape": [
+                      1,
+                      1,
+                      256
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "select->expert_in",
+                "tensors": [
+                  {
+                    "name": "expert IDs",
+                    "shape": [
+                      1,
+                      1,
+                      8
+                    ],
+                    "dtype": "int64"
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "weights->merge",
+                "tensors": [
+                  {
+                    "name": "routing weights",
+                    "shape": [
+                      1,
+                      1,
+                      8
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "x->shared",
+                "tensors": [
+                  {
+                    "name": "hidden",
+                    "shape": [
+                      1,
+                      1,
+                      6144
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "merge->sum",
+                "tensors": [
+                  {
+                    "name": "hidden",
+                    "shape": [
+                      1,
+                      1,
+                      6144
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "shared->sum",
+                "tensors": [
+                  {
+                    "name": "hidden",
+                    "shape": [
+                      1,
+                      1,
+                      6144
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "sum->out",
+                "tensors": [
+                  {
+                    "name": "hidden",
+                    "shape": [
+                      1,
+                      1,
+                      6144
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "tensor_coverage": {
+          "total_edges": 16,
+          "annotated_edges": 16,
+          "missing_edges": []
+        }
+      },
+      {
+        "id": "dense",
+        "title": "Dense SwiGLU FFN",
+        "compute": {
+          "known": true,
+          "kind": "ffn",
+          "layers": 3,
+          "execution_variant": null,
+          "linear_weight_parameters": 679477248,
+          "active_linear_weights_per_token": 679477248,
+          "linear_flops": 1358954496,
+          "conv_flops": 0,
+          "core_flops": 0,
+          "known_forward_flops": 1358954496,
+          "complete_forward": false,
+          "estimate_scope": "Forward arithmetic, two FLOPs per multiply-accumulate",
+          "notes": []
+        },
+        "states": [],
+        "state_coverage": {
+          "status": "stateless",
+          "reason": "Feed-forward template has no sequence cache"
+        },
+        "state_edges": [],
+        "tensor_contracts": [
+          {
+            "layer_group": {
+              "layers": 3
+            },
+            "shape_scope": "Logical tensor contracts; backend allocation may differ",
+            "edges": [
+              {
+                "canonical_edge": "x->gate",
+                "tensors": [
+                  {
+                    "name": "hidden",
+                    "shape": [
+                      1,
+                      1,
+                      6144
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "x->up",
+                "tensors": [
+                  {
+                    "name": "hidden",
+                    "shape": [
+                      1,
+                      1,
+                      6144
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "gate->silu",
+                "tensors": [
+                  {
+                    "name": "intermediate",
+                    "shape": [
+                      1,
+                      1,
+                      12288
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "silu->multiply",
+                "tensors": [
+                  {
+                    "name": "intermediate",
+                    "shape": [
+                      1,
+                      1,
+                      12288
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "up->multiply",
+                "tensors": [
+                  {
+                    "name": "intermediate",
+                    "shape": [
+                      1,
+                      1,
+                      12288
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "multiply->down",
+                "tensors": [
+                  {
+                    "name": "intermediate",
+                    "shape": [
+                      1,
+                      1,
+                      12288
+                    ]
+                  }
+                ]
+              },
+              {
+                "canonical_edge": "down->out",
+                "tensors": [
+                  {
+                    "name": "hidden",
+                    "shape": [
+                      1,
+                      1,
+                      6144
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "tensor_coverage": {
+          "total_edges": 7,
+          "annotated_edges": 7,
+          "missing_edges": []
+        }
+      }
+    ],
+    "scope": "Logical forward cost and declared persistent buffer estimates; actual allocation, activation, backward, communication and latency are excluded.",
+    "known_module_flops": 89871656256,
+    "lm_head_flops": 1903165440,
+    "logits_policy": "All current tokens; serving may compute only selected logits",
+    "known_forward_flops": 91774821696,
+    "unresolved_state_access": [],
+    "known_persistent_state_bytes_before": 390070272,
+    "persistent_state_bytes_before": 390070272,
+    "known_persistent_state_bytes_after": 390165504,
+    "persistent_state_bytes_after": 390165504,
+    "coverage": {
+      "persistent_state": {
+        "status": "declared",
+        "declared_modules": [
+          "mla",
+          "indexer",
+          "moe",
+          "dense"
+        ],
+        "unknown_modules": []
+      },
+      "forward_cost": {
+        "status": "partial",
+        "modeled_modules": [
+          "mla",
+          "indexer",
+          "moe",
+          "dense"
+        ],
+        "unknown_modules": [],
+        "complete_forward": false
+      },
+      "tensors": {
+        "main": {
+          "total_edges": 12,
+          "annotated_edges": 12,
+          "missing_edges": []
+        },
+        "modules": {
+          "mla": {
+            "total_edges": 10,
+            "annotated_edges": 10,
+            "missing_edges": []
+          },
+          "indexer": {
+            "total_edges": 13,
+            "annotated_edges": 13,
+            "missing_edges": []
+          },
+          "moe": {
+            "total_edges": 16,
+            "annotated_edges": 16,
+            "missing_edges": []
+          },
+          "dense": {
+            "total_edges": 7,
+            "annotated_edges": 7,
+            "missing_edges": []
+          }
+        }
+      }
+    }
+  }
+}

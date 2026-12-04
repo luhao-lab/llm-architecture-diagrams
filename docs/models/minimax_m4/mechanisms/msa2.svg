@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="904" height="755" viewBox="0 0 904 755">
+<rect x="0" y="0" width="904" height="755" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="42" y="49" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="700" fill="#235A5F" text-anchor="start">MiniMax Sparse Attention 2</text>
+<text x="42" y="78" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="500" fill="#51666D" text-anchor="start">MiniMax M4</text>
+<polyline points="42,95 862,95" fill="none" stroke="#BBC8C8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="42" y="136" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#4C6494" text-anchor="start">Module dataflow · disclosed operations</text>
+<rect x="42" y="150" width="820" height="541" rx="9" fill="#FAFCFC" stroke="#BBC8C8" stroke-width="1"/>
+<polyline points="240.536,570 317.624,570" fill="none" stroke="#30383C" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="240.536,570 240.536,539" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="240.536,539 236.486,548 244.586,548" fill="#25383F"/>
+<polyline points="317.624,570 317.624,539" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="317.624,539 313.574,548 321.674,548" fill="#25383F"/>
+<polyline points="687.8,559 687.8,539" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="687.8,539 683.75,548 691.85,548" fill="#25383F"/>
+<polyline points="176.9,495 176.9,475" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="176.9,475 172.85,484 180.95,484" fill="#25383F"/>
+<polyline points="396.98,495 396.98,475" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="396.98,475 392.93,484 401.03,484" fill="#25383F"/>
+<polyline points="687.8,495 687.8,475" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="687.8,475 683.75,484 691.85,484" fill="#25383F"/>
+<polyline points="687.8,431 687.8,411" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="687.8,411 683.75,420 691.85,420" fill="#25383F"/>
+<polyline points="687.8,367 687.8,347" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="687.8,347 683.75,356 691.85,356" fill="#25383F"/>
+<polyline points="192.306,431 192.306,283" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="192.306,283 188.256,292 196.356,292" fill="#25383F"/>
+<polyline points="384.718,431 384.718,283" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="384.718,283 380.668,292 388.768,292" fill="#25383F"/>
+<polyline points="687.8,303 687.8,261 656.36,261" fill="none" stroke="#317C72" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="656.36,261 665.36,265.05 665.36,256.95" fill="#317C72"/>
+<polyline points="373.4,239 373.4,219" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="373.4,219 369.35,228 377.45,228" fill="#25383F"/>
+<polyline points="821.42,517 842,517 842,389 821.42,389" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="821.42,389 830.42,393.05 830.42,384.95" fill="#25383F"/>
+<text x="834" y="453" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="600" fill="#51666D" text-anchor="end">Q</text>
+<text x="279.08" y="585" font-family="Arial,Helvetica,sans-serif" font-size="13.5" font-weight="600" fill="#617075" text-anchor="middle">Layer n input</text>
+<rect x="554.18" y="559" width="267.24" height="44" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="687.8" y="580" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">Indexer input</text>
+<text x="687.8" y="595" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">x′ from n−2</text>
+<rect x="74.72" y="495" width="204.36" height="44" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="176.9" y="516" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">Linear → Q</text>
+<text x="176.9" y="531" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">128 × 256</text>
+<rect x="294.8" y="495" width="204.36" height="44" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="396.98" y="516" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">Linear → c</text>
+<text x="396.98" y="531" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">Shared 256</text>
+<rect x="554.18" y="495" width="267.24" height="44" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="687.8" y="516" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">Index Q / K</text>
+<text x="687.8" y="531" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">16 Q / 1 K · dim 128</text>
+<rect x="74.72" y="431" width="204.36" height="44" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="176.9" y="452" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">Q RMSNorm + RoPE</text>
+<text x="176.9" y="467" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">64 / 256</text>
+<rect x="286.94" y="431" width="220.08" height="44" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="396.98" y="452" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">K RMSNorm + RoPE</text>
+<text x="396.98" y="467" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">V: rotary-free 192</text>
+<rect x="554.18" y="431" width="267.24" height="44" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="687.8" y="452" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">Pool index keys</text>
+<text x="687.8" y="467" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">4 keys → 1</text>
+<rect x="554.18" y="367" width="267.24" height="44" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="687.8" y="388" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">Block max score</text>
+<text x="687.8" y="403" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">Over heads and pooled keys</text>
+<rect x="554.18" y="303" width="267.24" height="44" rx="6" fill="#C8D8F1" stroke="#4C6494" stroke-width="1.25"/>
+<text x="687.8" y="324" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="600" fill="#30383C" text-anchor="middle">Select 128 blocks</text>
+<text x="687.8" y="339" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">16 tokens / block</text>
+<rect x="90.44" y="239" width="565.92" height="44" rx="6" fill="#C8D8F1" stroke="#4C6494" stroke-width="1.25"/>
+<text x="373.4" y="260" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="600" fill="#30383C" text-anchor="middle">Block-sparse attention</text>
+<text x="373.4" y="275" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">2,048 selected tokens</text>
+<rect x="133.67" y="175" width="479.46" height="44" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="373.4" y="196" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">Output projection</text>
+<text x="373.4" y="211" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">128 × 192 → 7,168</text>
+<polyline points="59,618 845,618" fill="none" stroke="#BBC8C8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="636" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="start">Layers 0–1 use their own attention input. For n≥2 the indexer reads the residual after attention at layer n−2.</text>
+<text x="62" y="654" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="start">The first and local blocks are included in the selected set. Main attention uses the shared uncompressed c vector.</text>
+<text x="62" y="672" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="start">The indexer is detached from the backbone and trained with a KL objective.</text>
+<polyline points="42,706 862,706" fill="none" stroke="#BBC8C8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="42" y="726" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="400" fill="#51666D" text-anchor="start">Sources: MiniMax M4 technical report §2.1, §4.2 @d9eb072 [sha:8d14062]</text>
+<text x="42" y="743" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="400" fill="#51666D" text-anchor="start">Disclosed module dependencies; operator-level validation pending.</text>
+</svg>

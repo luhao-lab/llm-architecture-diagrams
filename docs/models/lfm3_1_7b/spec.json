@@ -1,0 +1,445 @@
+{
+  "schema_version": 1,
+  "coverage": "overview",
+  "title": "LFM3-1.7B",
+  "subtitle": "Gated short convolution + local/global GQA",
+  "parameter_summary": "1.7B",
+  "summary": "24 layers / blocks · D = 2,048",
+  "main": {
+    "hidden": 2048,
+    "vocab": 128000,
+    "layers": 24,
+    "context": 262144,
+    "tied_embeddings": true,
+    "kind": "graph",
+    "graph": {
+      "nodes": [
+        {
+          "id": "tokens",
+          "label": "Token IDs [B,T]",
+          "rank": 0,
+          "lane": 0.5,
+          "width": 0.76,
+          "role": "normal",
+          "shape": "text"
+        },
+        {
+          "id": "embedding",
+          "label": "Token embedding",
+          "rank": 1,
+          "lane": 0.5,
+          "width": 0.76,
+          "role": "normal",
+          "shape": "box",
+          "sub": "D = 2,048"
+        },
+        {
+          "id": "anorm",
+          "label": "RMSNorm (pre)",
+          "rank": 2,
+          "lane": 0.5,
+          "width": 0.76,
+          "role": "normal",
+          "shape": "box"
+        },
+        {
+          "id": "attention",
+          "label": "Hybrid operator",
+          "rank": 3,
+          "lane": 0.5,
+          "width": 0.76,
+          "role": "strong",
+          "shape": "box",
+          "sub": "13 conv · 5 local · 6 global",
+          "kind": "attention",
+          "refs": [
+            "conv",
+            "gqa"
+          ]
+        },
+        {
+          "id": "apost",
+          "label": "RMSNorm (post)",
+          "rank": 4,
+          "lane": 0.5,
+          "width": 0.76,
+          "role": "normal",
+          "shape": "box"
+        },
+        {
+          "id": "sum1",
+          "label": "+",
+          "rank": 5,
+          "lane": 0.5,
+          "width": 0.76,
+          "role": "normal",
+          "shape": "op"
+        },
+        {
+          "id": "fnorm",
+          "label": "RMSNorm (pre)",
+          "rank": 6,
+          "lane": 0.5,
+          "width": 0.76,
+          "role": "normal",
+          "shape": "box"
+        },
+        {
+          "id": "ffn",
+          "label": "Dense FFN",
+          "rank": 7,
+          "lane": 0.5,
+          "width": 0.76,
+          "role": "normal",
+          "shape": "box",
+          "sub": "7,680 wide",
+          "kind": "dense"
+        },
+        {
+          "id": "fpost",
+          "label": "RMSNorm (post)",
+          "rank": 8,
+          "lane": 0.5,
+          "width": 0.76,
+          "role": "normal",
+          "shape": "box"
+        },
+        {
+          "id": "sum2",
+          "label": "+",
+          "rank": 9,
+          "lane": 0.5,
+          "width": 0.76,
+          "role": "normal",
+          "shape": "op"
+        },
+        {
+          "id": "final",
+          "label": "Final RMSNorm",
+          "rank": 10,
+          "lane": 0.5,
+          "width": 0.76,
+          "role": "normal",
+          "shape": "box"
+        },
+        {
+          "id": "head",
+          "label": "LM head",
+          "rank": 11,
+          "lane": 0.5,
+          "width": 0.76,
+          "role": "normal",
+          "shape": "box",
+          "sub": "2,048 → 128,000"
+        },
+        {
+          "id": "logits",
+          "label": "Logits [B,T,128,000]",
+          "rank": 12,
+          "lane": 0.5,
+          "width": 0.76,
+          "role": "normal",
+          "shape": "text"
+        }
+      ],
+      "edges": [
+        {
+          "from": "tokens",
+          "to": "embedding"
+        },
+        {
+          "from": "embedding",
+          "to": "anorm"
+        },
+        {
+          "from": "anorm",
+          "to": "attention"
+        },
+        {
+          "from": "attention",
+          "to": "apost"
+        },
+        {
+          "from": "apost",
+          "to": "sum1"
+        },
+        {
+          "from": "sum1",
+          "to": "fnorm"
+        },
+        {
+          "from": "fnorm",
+          "to": "ffn"
+        },
+        {
+          "from": "ffn",
+          "to": "fpost"
+        },
+        {
+          "from": "fpost",
+          "to": "sum2"
+        },
+        {
+          "from": "sum2",
+          "to": "final"
+        },
+        {
+          "from": "final",
+          "to": "head"
+        },
+        {
+          "from": "head",
+          "to": "logits"
+        },
+        {
+          "from": "embedding",
+          "to": "sum1",
+          "residual": true,
+          "route": "right",
+          "to_port": "right"
+        },
+        {
+          "from": "sum1",
+          "to": "sum2",
+          "residual": true,
+          "route": "right",
+          "to_port": "right"
+        }
+      ],
+      "spine": [
+        "tokens",
+        "embedding",
+        "anorm",
+        "attention",
+        "apost",
+        "sum1",
+        "fnorm",
+        "ffn",
+        "fpost",
+        "sum2",
+        "final",
+        "head",
+        "logits"
+      ],
+      "groups": [
+        {
+          "nodes": [
+            "anorm",
+            "attention",
+            "apost",
+            "sum1",
+            "fnorm",
+            "ffn",
+            "fpost",
+            "sum2"
+          ],
+          "label": "24 layers",
+          "label_right": "13 conv · 11 attention"
+        }
+      ]
+    }
+  },
+  "modules": [
+    {
+      "id": "conv",
+      "title": "Gated short convolution",
+      "kind": "recurrent",
+      "graph": {
+        "nodes": [
+          {
+            "id": "n0",
+            "label": "Hidden states",
+            "rank": 0,
+            "lane": 0.5,
+            "width": 0.76,
+            "role": "normal",
+            "shape": "box",
+            "kind": "other"
+          },
+          {
+            "id": "n1",
+            "label": "Input projection",
+            "rank": 1,
+            "lane": 0.5,
+            "width": 0.76,
+            "role": "key",
+            "shape": "box",
+            "sub": "Gates and convolution stream",
+            "kind": "recurrent"
+          },
+          {
+            "id": "n2",
+            "label": "Causal short convolution",
+            "rank": 2,
+            "lane": 0.5,
+            "width": 0.76,
+            "role": "key",
+            "shape": "box",
+            "sub": "Per-channel state",
+            "kind": "recurrent"
+          },
+          {
+            "id": "n3",
+            "label": "Gate + output projection",
+            "rank": 3,
+            "lane": 0.5,
+            "width": 0.76,
+            "role": "normal",
+            "shape": "box",
+            "kind": "other"
+          }
+        ],
+        "edges": [
+          {
+            "from": "n0",
+            "to": "n1"
+          },
+          {
+            "from": "n1",
+            "to": "n2"
+          },
+          {
+            "from": "n2",
+            "to": "n3"
+          }
+        ],
+        "spine": [
+          "n0",
+          "n1",
+          "n2",
+          "n3"
+        ]
+      },
+      "overview_level": 2,
+      "overview": true,
+      "evidence": [
+        {
+          "ref": "Model overview",
+          "url": "https://huggingface.co/LiquidAI/LFM3-1.7B/blob/f382538cba9c99c6706a608e91c567c7b530b751/README.md"
+        },
+        {
+          "ref": "Lfm3DecoderLayer.forward",
+          "url": "https://huggingface.co/LiquidAI/LFM3-1.7B/blob/f382538cba9c99c6706a608e91c567c7b530b751/modeling_lfm3.py",
+          "start": 462,
+          "end": 498
+        }
+      ]
+    },
+    {
+      "id": "gqa",
+      "title": "Gated grouped-query attention",
+      "kind": "attention",
+      "graph": {
+        "nodes": [
+          {
+            "id": "x",
+            "label": "Hidden states",
+            "rank": 0,
+            "lane": 0.5,
+            "width": 0.65,
+            "role": "normal",
+            "shape": "text"
+          },
+          {
+            "id": "b0_0",
+            "label": "Query projection",
+            "rank": 1,
+            "lane": 0.25,
+            "width": 0.44,
+            "role": "normal",
+            "shape": "box",
+            "sub": "16 Q heads"
+          },
+          {
+            "id": "b1_0",
+            "label": "Key / value path",
+            "rank": 1,
+            "lane": 0.75,
+            "width": 0.44,
+            "role": "normal",
+            "shape": "box",
+            "sub": "4 KV heads"
+          },
+          {
+            "id": "merge",
+            "label": "Sliding or global attention",
+            "rank": 2,
+            "lane": 0.5,
+            "width": 0.78,
+            "role": "key",
+            "shape": "box",
+            "sub": "Causal visibility"
+          },
+          {
+            "id": "out",
+            "label": "Output projection",
+            "rank": 3,
+            "lane": 0.5,
+            "width": 0.72,
+            "role": "normal",
+            "shape": "box",
+            "sub": "Back to hidden size"
+          }
+        ],
+        "edges": [
+          {
+            "from": "x",
+            "to": "b0_0",
+            "from_frac": 0.25
+          },
+          {
+            "from": "b0_0",
+            "to": "merge",
+            "to_frac": 0.25
+          },
+          {
+            "from": "x",
+            "to": "b1_0",
+            "from_frac": 0.75
+          },
+          {
+            "from": "b1_0",
+            "to": "merge",
+            "to_frac": 0.75
+          },
+          {
+            "from": "merge",
+            "to": "out"
+          }
+        ]
+      },
+      "overview_level": 2,
+      "overview": true,
+      "evidence": [
+        {
+          "ref": "Model overview",
+          "url": "https://huggingface.co/LiquidAI/LFM3-1.7B/blob/f382538cba9c99c6706a608e91c567c7b530b751/README.md"
+        },
+        {
+          "ref": "Lfm3DecoderLayer.forward",
+          "url": "https://huggingface.co/LiquidAI/LFM3-1.7B/blob/f382538cba9c99c6706a608e91c567c7b530b751/modeling_lfm3.py",
+          "start": 462,
+          "end": 498
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Model config",
+      "url": "https://huggingface.co/LiquidAI/LFM3-1.7B/blob/f382538cba9c99c6706a608e91c567c7b530b751/config.json",
+      "sha256": "8c6ae8b8f6d88c87cfb98cf4b5e34e943d0ee07e24215c4121b3159a46e1399d"
+    },
+    {
+      "label": "Model overview",
+      "url": "https://huggingface.co/LiquidAI/LFM3-1.7B/blob/f382538cba9c99c6706a608e91c567c7b530b751/README.md",
+      "sha256": "a8b81d3167d5bcdd7370e1c865e88c480b54175e4f039bfefda43cb10293c81f"
+    },
+    {
+      "label": "Reference forward",
+      "url": "https://huggingface.co/LiquidAI/LFM3-1.7B/blob/f382538cba9c99c6706a608e91c567c7b530b751/modeling_lfm3.py",
+      "sha256": "e8cd5254ea99ce6bd731b57b10908c2e8b5010ce8315341f895a38484885eeab"
+    }
+  ],
+  "footnote": "Architecture overview · operator and execution contracts are pending"
+}

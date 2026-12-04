@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="904" height="737" viewBox="0 0 904 737">
+<rect x="0" y="0" width="904" height="737" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="42" y="49" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="700" fill="#235A5F" text-anchor="start">Latent Mixture of Experts</text>
+<text x="42" y="78" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="500" fill="#51666D" text-anchor="start">Nemotron-3-Ultra</text>
+<polyline points="42,95 862,95" fill="none" stroke="#BBC8C8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="42" y="136" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#A75D46" text-anchor="start">Module dataflow · disclosed operations</text>
+<rect x="42" y="150" width="820" height="523" rx="9" fill="#FAFCFC" stroke="#BBC8C8" stroke-width="1"/>
+<polyline points="408.317,570 505.962,570" fill="none" stroke="#30383C" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="408.317,570 408.317,554.5 192.62,554.5 192.62,539" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="192.62,539 188.57,548 196.67,548" fill="#25383F"/>
+<polyline points="455.854,570 455.854,539" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="455.854,539 451.804,548 459.904,548" fill="#25383F"/>
+<polyline points="505.962,570 505.962,554.5 734.96,554.5 734.96,539" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="734.96,539 730.91,548 739.01,548" fill="#25383F"/>
+<polyline points="475.58,495 475.58,475" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="475.58,475 471.53,484 479.63,484" fill="#25383F"/>
+<polyline points="192.62,495 192.62,453 338.03,453" fill="none" stroke="#317C72" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="338.03,453 329.03,448.95 329.03,457.05" fill="#317C72"/>
+<polyline points="475.58,431 475.58,411" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="475.58,411 471.53,420 479.63,420" fill="#25383F"/>
+<polyline points="86.51,517 62,517 62,389 318.38,389" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="318.38,389 309.38,384.95 309.38,393.05" fill="#25383F"/>
+<text x="70" y="453" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="600" fill="#51666D" text-anchor="start">weights</text>
+<polyline points="475.58,367 475.58,347" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="475.58,347 471.53,356 479.63,356" fill="#25383F"/>
+<polyline points="475.58,303 475.58,276" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="475.58,276 471.53,285 479.63,285" fill="#25383F"/>
+<polyline points="734.96,495 734.96,485 842,485 842,261 490.58,261" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="490.58,261 499.58,265.05 499.58,256.95" fill="#25383F"/>
+<polyline points="475.58,246 475.58,208" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="475.58,208 471.53,217 479.63,217" fill="#25383F"/>
+<text x="452" y="585" font-family="Arial,Helvetica,sans-serif" font-size="13.5" font-weight="600" fill="#617075" text-anchor="middle">Hidden states</text>
+<rect x="86.51" y="495" width="212.22" height="44" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="192.62" y="516" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">Router</text>
+<text x="192.62" y="531" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">22 / 512</text>
+<rect x="338.03" y="495" width="275.1" height="44" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="475.58" y="516" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">Down to latent</text>
+<text x="475.58" y="531" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">8,192 → 2,048</text>
+<rect x="338.03" y="431" width="275.1" height="44" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="475.58" y="452" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">Routed expert MLP</text>
+<text x="475.58" y="467" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">5,120 · ReLU²</text>
+<rect x="648.5" y="495" width="172.92" height="44" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="734.96" y="516" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">Shared FFN</text>
+<text x="734.96" y="531" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">Always active</text>
+<rect x="318.38" y="367" width="314.4" height="44" rx="6" fill="#EBBFAE" stroke="#A75D46" stroke-width="1.25"/>
+<text x="475.58" y="388" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="600" fill="#30383C" text-anchor="middle">Weighted latent sum</text>
+<text x="475.58" y="403" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">D = 2,048</text>
+<rect x="318.38" y="303" width="314.4" height="44" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="475.58" y="324" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">Back to hidden</text>
+<text x="475.58" y="339" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">2,048 → 8,192</text>
+<circle cx="475.58" cy="261" r="15" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="475.58" y="266" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="600" fill="#30383C" text-anchor="middle">+</text>
+<text x="475.58" y="201" font-family="Arial,Helvetica,sans-serif" font-size="13.5" font-weight="600" fill="#617075" text-anchor="middle">FFN output</text>
+<polyline points="59,618 845,618" fill="none" stroke="#BBC8C8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="636" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="start">Routed expert latent width: 2048.</text>
+<text x="62" y="654" font-family="Arial,Helvetica,sans-serif" font-size="10.6872" font-weight="400" fill="#617075" text-anchor="start">The routed output is reduced in latent space before a shared up-projection. The shared expert runs directly in the original hidden space.</text>
+<polyline points="42,688 862,688" fill="none" stroke="#BBC8C8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="42" y="708" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="400" fill="#51666D" text-anchor="start">Sources: Model config @0246264 [sha:0c939f3] · Model overview @0246264 [sha:2e751d6] · Reference forward @a800713 [sha:a49ac88]</text>
+<text x="42" y="725" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="400" fill="#51666D" text-anchor="start">Disclosed module dependencies; operator-level validation pending.</text>
+</svg>

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1064" height="673" viewBox="0 0 1064 673">
+<rect x="0" y="0" width="1064" height="673" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="42" y="49" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="700" fill="#235A5F" text-anchor="start">Gated grouped-query attention · NoPE</text>
+<text x="42" y="78" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="500" fill="#51666D" text-anchor="start">Olmicro 2.7B Base</text>
+<polyline points="42,95 1022,95" fill="none" stroke="#BBC8C8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="42" y="136" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#4C6494" text-anchor="start">Module dataflow · disclosed operations</text>
+<rect x="42" y="150" width="980" height="459" rx="9" fill="#FAFCFC" stroke="#BBC8C8" stroke-width="1"/>
+<polyline points="471.202,506 589.512,506" fill="none" stroke="#30383C" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="471.202,506 471.202,490.5 181.98,490.5 181.98,475" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="181.98,475 177.93,484 186.03,484" fill="#25383F"/>
+<polyline points="510.638,506 510.638,490.5 409.02,490.5 409.02,475" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="409.02,475 404.97,484 413.07,484" fill="#25383F"/>
+<polyline points="550.075,506 550.075,475" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="550.075,475 546.025,484 554.125,484" fill="#25383F"/>
+<polyline points="589.512,506 589.512,490.5 863.1,490.5 863.1,475" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="863.1,475 859.05,484 867.15,484" fill="#25383F"/>
+<polyline points="181.98,431 181.98,406" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="181.98,406 177.93,415 186.03,415" fill="#25383F"/>
+<polyline points="409.02,431 409.02,406" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="409.02,406 404.97,415 413.07,415" fill="#25383F"/>
+<polyline points="863.1,431 863.1,406" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="863.1,406 859.05,415 867.15,415" fill="#25383F"/>
+<polyline points="183.872,372 183.872,347" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="183.872,347 179.822,356 187.922,356" fill="#25383F"/>
+<polyline points="396.154,372 396.154,347" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="396.154,347 392.104,356 400.204,356" fill="#25383F"/>
+<polyline points="602.004,431 602.004,347" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="602.004,347 597.954,356 606.054,356" fill="#25383F"/>
+<polyline points="532,303 532,276" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="532,276 527.95,285 536.05,285" fill="#25383F"/>
+<polyline points="863.1,372 863.1,362 1002,362 1002,261 547,261" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="547,261 556,265.05 556,256.95" fill="#25383F"/>
+<polyline points="532,246 532,219" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="532,219 527.95,228 536.05,228" fill="#25383F"/>
+<text x="532" y="521" font-family="Arial,Helvetica,sans-serif" font-size="13.5" font-weight="600" fill="#617075" text-anchor="middle">Hidden [B,T,1536]</text>
+<rect x="77.92" y="431" width="208.12" height="44" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="181.98" y="452" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">Q projection</text>
+<text x="181.98" y="467" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">16 × 128</text>
+<rect x="304.96" y="431" width="208.12" height="44" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="409.02" y="452" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">K projection</text>
+<text x="409.02" y="467" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">8 × 128</text>
+<rect x="532" y="431" width="208.12" height="44" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="636.06" y="452" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">V projection</text>
+<text x="636.06" y="467" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">8 × 128</text>
+<rect x="754.31" y="431" width="217.58" height="44" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="863.1" y="452" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">Gate projection</text>
+<text x="863.1" y="467" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">2,048</text>
+<rect x="77.92" y="372" width="208.12" height="34" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="181.98" y="394.27" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">Q RMSNorm</text>
+<rect x="304.96" y="372" width="208.12" height="34" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="409.02" y="394.27" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">K RMSNorm</text>
+<rect x="754.31" y="372" width="217.58" height="34" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="863.1" y="394.27" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">Sigmoid</text>
+<rect x="87.38" y="303" width="643.28" height="44" rx="6" fill="#C8D8F1" stroke="#4C6494" stroke-width="1.25"/>
+<text x="409.02" y="324" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="600" fill="#30383C" text-anchor="middle">Causal GQA · NoPE</text>
+<text x="409.02" y="339" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">16 Q / 8 KV</text>
+<circle cx="532" cy="261" r="15" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="532" y="266" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="600" fill="#30383C" text-anchor="middle">×</text>
+<rect x="210.36" y="175" width="643.28" height="44" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="532" y="196" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">Output projection</text>
+<text x="532" y="211" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">2,048 → 1,536</text>
+<polyline points="59,554 1005,554" fill="none" stroke="#BBC8C8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="572" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="start">Q/K are normalized per head before causal attention. Positional embedding is disabled.</text>
+<text x="62" y="590" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="start">The independent gate projection is applied elementwise after attention, before O projection.</text>
+<polyline points="42,624 1022,624" fill="none" stroke="#BBC8C8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="42" y="644" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="400" fill="#51666D" text-anchor="start">Sources: Model config @7a7826f [sha:5945b9c] · Model overview @7a7826f [sha:a1b1d97] · Reference forward @7a7826f [sha:52ca578]</text>
+<text x="42" y="661" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="400" fill="#51666D" text-anchor="start">Disclosed module dependencies; operator-level validation pending.</text>
+</svg>

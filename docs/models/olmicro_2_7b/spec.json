@@ -1,0 +1,660 @@
+{
+  "schema_version": 1,
+  "coverage": "overview",
+  "title": "Olmicro 2.7B Base",
+  "subtitle": "Gated DeltaNet + gated GQA + peri-norm",
+  "parameter_summary": "2.69B",
+  "summary": "30 layers / blocks · D = 1,536",
+  "main": {
+    "hidden": 1536,
+    "vocab": 100352,
+    "layers": 30,
+    "context": 65536,
+    "tied_embeddings": false,
+    "kind": "graph",
+    "graph": {
+      "nodes": [
+        {
+          "id": "tokens",
+          "label": "Token IDs [B,T]",
+          "rank": 0,
+          "lane": 0.5,
+          "width": 0.76,
+          "role": "normal",
+          "shape": "text"
+        },
+        {
+          "id": "embedding",
+          "label": "Token embedding",
+          "rank": 1,
+          "lane": 0.5,
+          "width": 0.76,
+          "role": "normal",
+          "shape": "box",
+          "sub": "D = 1,536"
+        },
+        {
+          "id": "embnorm",
+          "label": "Embedding RMSNorm",
+          "rank": 2,
+          "lane": 0.5,
+          "width": 0.76,
+          "role": "normal",
+          "shape": "box"
+        },
+        {
+          "id": "anorm",
+          "label": "RMSNorm (pre)",
+          "rank": 3,
+          "lane": 0.5,
+          "width": 0.76,
+          "role": "normal",
+          "shape": "box"
+        },
+        {
+          "id": "attention",
+          "label": "Hybrid attention",
+          "rank": 4,
+          "lane": 0.5,
+          "width": 0.76,
+          "role": "strong",
+          "shape": "box",
+          "sub": "24 GDN · 6 GQA",
+          "kind": "attention",
+          "refs": [
+            "linear",
+            "gqa"
+          ]
+        },
+        {
+          "id": "apost",
+          "label": "RMSNorm (post)",
+          "rank": 5,
+          "lane": 0.5,
+          "width": 0.76,
+          "role": "normal",
+          "shape": "box"
+        },
+        {
+          "id": "sum1",
+          "label": "+",
+          "rank": 6,
+          "lane": 0.5,
+          "width": 0.76,
+          "role": "normal",
+          "shape": "op"
+        },
+        {
+          "id": "fnorm",
+          "label": "RMSNorm (pre)",
+          "rank": 7,
+          "lane": 0.5,
+          "width": 0.76,
+          "role": "normal",
+          "shape": "box"
+        },
+        {
+          "id": "ffn",
+          "label": "SwiGLU FFN",
+          "rank": 8,
+          "lane": 0.5,
+          "width": 0.76,
+          "role": "normal",
+          "shape": "box",
+          "sub": "12,288 intermediate",
+          "kind": "dense"
+        },
+        {
+          "id": "fpost",
+          "label": "RMSNorm (post)",
+          "rank": 9,
+          "lane": 0.5,
+          "width": 0.76,
+          "role": "normal",
+          "shape": "box"
+        },
+        {
+          "id": "sum2",
+          "label": "+",
+          "rank": 10,
+          "lane": 0.5,
+          "width": 0.76,
+          "role": "normal",
+          "shape": "op"
+        },
+        {
+          "id": "final",
+          "label": "Final RMSNorm",
+          "rank": 11,
+          "lane": 0.5,
+          "width": 0.76,
+          "role": "normal",
+          "shape": "box"
+        },
+        {
+          "id": "head",
+          "label": "LM head",
+          "rank": 12,
+          "lane": 0.5,
+          "width": 0.76,
+          "role": "normal",
+          "shape": "box",
+          "sub": "1,536 → 100,352"
+        },
+        {
+          "id": "logits",
+          "label": "Logits [B,T,100,352]",
+          "rank": 13,
+          "lane": 0.5,
+          "width": 0.76,
+          "role": "normal",
+          "shape": "text"
+        }
+      ],
+      "edges": [
+        {
+          "from": "tokens",
+          "to": "embedding"
+        },
+        {
+          "from": "embedding",
+          "to": "embnorm"
+        },
+        {
+          "from": "embnorm",
+          "to": "anorm"
+        },
+        {
+          "from": "anorm",
+          "to": "attention"
+        },
+        {
+          "from": "attention",
+          "to": "apost"
+        },
+        {
+          "from": "apost",
+          "to": "sum1"
+        },
+        {
+          "from": "sum1",
+          "to": "fnorm"
+        },
+        {
+          "from": "fnorm",
+          "to": "ffn"
+        },
+        {
+          "from": "ffn",
+          "to": "fpost"
+        },
+        {
+          "from": "fpost",
+          "to": "sum2"
+        },
+        {
+          "from": "sum2",
+          "to": "final"
+        },
+        {
+          "from": "final",
+          "to": "head"
+        },
+        {
+          "from": "head",
+          "to": "logits"
+        },
+        {
+          "from": "embnorm",
+          "to": "sum1",
+          "residual": true,
+          "route": "right",
+          "to_port": "right"
+        },
+        {
+          "from": "sum1",
+          "to": "sum2",
+          "residual": true,
+          "route": "right",
+          "to_port": "right"
+        }
+      ],
+      "spine": [
+        "tokens",
+        "embedding",
+        "embnorm",
+        "anorm",
+        "attention",
+        "apost",
+        "sum1",
+        "fnorm",
+        "ffn",
+        "fpost",
+        "sum2",
+        "final",
+        "head",
+        "logits"
+      ],
+      "groups": [
+        {
+          "nodes": [
+            "anorm",
+            "attention",
+            "apost",
+            "sum1",
+            "fnorm",
+            "ffn",
+            "fpost",
+            "sum2"
+          ],
+          "label": "30 layers",
+          "label_right": "4 GDN + 1 GQA × 6"
+        }
+      ]
+    }
+  },
+  "modules": [
+    {
+      "id": "linear",
+      "title": "Gated DeltaNet",
+      "kind": "recurrent",
+      "graph": {
+        "nodes": [
+          {
+            "id": "x",
+            "label": "Hidden [B,T,1536]",
+            "rank": 0,
+            "lane": 0.5,
+            "width": 0.68,
+            "role": "normal",
+            "shape": "text"
+          },
+          {
+            "id": "qkv",
+            "label": "Q / K / V projections",
+            "rank": 1,
+            "lane": 0.22,
+            "width": 0.4,
+            "role": "normal",
+            "shape": "box",
+            "sub": "16 × 128 / 128 / 256"
+          },
+          {
+            "id": "beta",
+            "label": "Write gate β",
+            "rank": 1,
+            "lane": 0.56,
+            "width": 0.25,
+            "role": "normal",
+            "shape": "box",
+            "sub": "2 × sigmoid"
+          },
+          {
+            "id": "decay",
+            "label": "Decay g",
+            "rank": 1,
+            "lane": 0.83,
+            "width": 0.25,
+            "role": "normal",
+            "shape": "box",
+            "sub": "−exp(A) × softplus"
+          },
+          {
+            "id": "conv",
+            "label": "Depthwise Conv1d",
+            "rank": 2,
+            "lane": 0.22,
+            "width": 0.4,
+            "role": "normal",
+            "shape": "box",
+            "sub": "Kernel 4 · SiLU"
+          },
+          {
+            "id": "norm",
+            "label": "Q/K L2 norm",
+            "rank": 3,
+            "lane": 0.22,
+            "width": 0.4,
+            "role": "normal",
+            "shape": "box",
+            "sub": "Q scale 1/√128"
+          },
+          {
+            "id": "rule",
+            "label": "Gated delta update",
+            "rank": 4,
+            "lane": 0.5,
+            "width": 0.76,
+            "role": "key",
+            "shape": "box",
+            "sub": "Decay, correct, write, read"
+          },
+          {
+            "id": "outnorm",
+            "label": "RMSNorm × SiLU(output gate)",
+            "rank": 5,
+            "lane": 0.5,
+            "width": 0.74,
+            "role": "normal",
+            "shape": "box"
+          },
+          {
+            "id": "out",
+            "label": "Output projection",
+            "rank": 6,
+            "lane": 0.5,
+            "width": 0.63,
+            "role": "normal",
+            "shape": "box",
+            "sub": "4,096 → 1,536"
+          }
+        ],
+        "edges": [
+          {
+            "from": "x",
+            "to": "qkv",
+            "from_frac": 0.15
+          },
+          {
+            "from": "x",
+            "to": "beta",
+            "from_frac": 0.57
+          },
+          {
+            "from": "x",
+            "to": "decay",
+            "from_frac": 0.94
+          },
+          {
+            "from": "qkv",
+            "to": "conv"
+          },
+          {
+            "from": "conv",
+            "to": "norm"
+          },
+          {
+            "from": "norm",
+            "to": "rule",
+            "to_frac": 0.2
+          },
+          {
+            "from": "beta",
+            "to": "rule",
+            "to_frac": 0.55
+          },
+          {
+            "from": "decay",
+            "to": "rule",
+            "to_frac": 0.85
+          },
+          {
+            "from": "rule",
+            "to": "outnorm"
+          },
+          {
+            "from": "outnorm",
+            "to": "out"
+          },
+          {
+            "from": "x",
+            "to": "outnorm",
+            "route": "right",
+            "from_port": "right",
+            "to_port": "right",
+            "label": "gate"
+          }
+        ]
+      },
+      "overview_level": 2,
+      "overview": true,
+      "evidence": [
+        {
+          "ref": "Model overview",
+          "url": "https://huggingface.co/allenai/olmicro-2.7b-base/blob/7a7826f1f95306b8e8f11da69a4ae6905dceab89/README.md"
+        },
+        {
+          "ref": "OlmicroAttentionDecoderLayer.forward",
+          "url": "https://huggingface.co/allenai/olmicro-2.7b-base/blob/7a7826f1f95306b8e8f11da69a4ae6905dceab89/modeling_olmicro.py",
+          "start": 812,
+          "end": 843
+        },
+        {
+          "ref": "OlmicroLinearAttentionDecoderLayer.forward",
+          "url": "https://huggingface.co/allenai/olmicro-2.7b-base/blob/7a7826f1f95306b8e8f11da69a4ae6905dceab89/modeling_olmicro.py",
+          "start": 868,
+          "end": 897
+        }
+      ],
+      "learning_detail": {
+        "title": "Published mechanism overview",
+        "lines": [
+          "For each head: first S̄ = exp(g) S_prev, then δ = β(v − kᵀS̄), S = S̄ + k δᵀ, and y = qᵀS.",
+          "The configured negative-eigenvalue option doubles β into [0,2]. The Q/K/V convolutions maintain separate short states."
+        ]
+      }
+    },
+    {
+      "id": "gqa",
+      "title": "Gated grouped-query attention · NoPE",
+      "kind": "attention",
+      "graph": {
+        "nodes": [
+          {
+            "id": "x",
+            "label": "Hidden [B,T,1536]",
+            "rank": 0,
+            "lane": 0.5,
+            "width": 0.72,
+            "role": "normal",
+            "shape": "text"
+          },
+          {
+            "id": "q",
+            "label": "Q projection",
+            "rank": 1,
+            "lane": 0.13,
+            "width": 0.22,
+            "role": "normal",
+            "shape": "box",
+            "sub": "16 × 128"
+          },
+          {
+            "id": "k",
+            "label": "K projection",
+            "rank": 1,
+            "lane": 0.37,
+            "width": 0.22,
+            "role": "normal",
+            "shape": "box",
+            "sub": "8 × 128"
+          },
+          {
+            "id": "v",
+            "label": "V projection",
+            "rank": 1,
+            "lane": 0.61,
+            "width": 0.22,
+            "role": "normal",
+            "shape": "box",
+            "sub": "8 × 128"
+          },
+          {
+            "id": "gate",
+            "label": "Gate projection",
+            "rank": 1,
+            "lane": 0.85,
+            "width": 0.23,
+            "role": "normal",
+            "shape": "box",
+            "sub": "2,048"
+          },
+          {
+            "id": "qn",
+            "label": "Q RMSNorm",
+            "rank": 2,
+            "lane": 0.13,
+            "width": 0.22,
+            "role": "normal",
+            "shape": "box"
+          },
+          {
+            "id": "kn",
+            "label": "K RMSNorm",
+            "rank": 2,
+            "lane": 0.37,
+            "width": 0.22,
+            "role": "normal",
+            "shape": "box"
+          },
+          {
+            "id": "sig",
+            "label": "Sigmoid",
+            "rank": 2,
+            "lane": 0.85,
+            "width": 0.23,
+            "role": "normal",
+            "shape": "box"
+          },
+          {
+            "id": "attn",
+            "label": "Causal GQA · NoPE",
+            "rank": 3,
+            "lane": 0.37,
+            "width": 0.68,
+            "role": "key",
+            "shape": "box",
+            "sub": "16 Q / 8 KV"
+          },
+          {
+            "id": "mul",
+            "label": "×",
+            "rank": 4,
+            "lane": 0.5,
+            "width": 0.72,
+            "role": "normal",
+            "shape": "op"
+          },
+          {
+            "id": "out",
+            "label": "Output projection",
+            "rank": 5,
+            "lane": 0.5,
+            "width": 0.68,
+            "role": "normal",
+            "shape": "box",
+            "sub": "2,048 → 1,536"
+          }
+        ],
+        "edges": [
+          {
+            "from": "x",
+            "to": "q",
+            "from_frac": 0.13
+          },
+          {
+            "from": "x",
+            "to": "k",
+            "from_frac": 0.37
+          },
+          {
+            "from": "x",
+            "to": "v",
+            "from_frac": 0.61
+          },
+          {
+            "from": "x",
+            "to": "gate",
+            "from_frac": 0.85
+          },
+          {
+            "from": "q",
+            "to": "qn"
+          },
+          {
+            "from": "k",
+            "to": "kn"
+          },
+          {
+            "from": "gate",
+            "to": "sig"
+          },
+          {
+            "from": "qn",
+            "to": "attn",
+            "to_frac": 0.15
+          },
+          {
+            "from": "kn",
+            "to": "attn",
+            "to_frac": 0.48
+          },
+          {
+            "from": "v",
+            "to": "attn",
+            "to_frac": 0.8
+          },
+          {
+            "from": "attn",
+            "to": "mul"
+          },
+          {
+            "from": "sig",
+            "to": "mul",
+            "to_port": "right",
+            "route": "right"
+          },
+          {
+            "from": "mul",
+            "to": "out"
+          }
+        ]
+      },
+      "overview_level": 2,
+      "overview": true,
+      "evidence": [
+        {
+          "ref": "Model overview",
+          "url": "https://huggingface.co/allenai/olmicro-2.7b-base/blob/7a7826f1f95306b8e8f11da69a4ae6905dceab89/README.md"
+        },
+        {
+          "ref": "OlmicroAttentionDecoderLayer.forward",
+          "url": "https://huggingface.co/allenai/olmicro-2.7b-base/blob/7a7826f1f95306b8e8f11da69a4ae6905dceab89/modeling_olmicro.py",
+          "start": 812,
+          "end": 843
+        },
+        {
+          "ref": "OlmicroLinearAttentionDecoderLayer.forward",
+          "url": "https://huggingface.co/allenai/olmicro-2.7b-base/blob/7a7826f1f95306b8e8f11da69a4ae6905dceab89/modeling_olmicro.py",
+          "start": 868,
+          "end": 897
+        }
+      ],
+      "learning_detail": {
+        "title": "Published mechanism overview",
+        "lines": [
+          "Q/K are normalized per head before causal attention. Positional embedding is disabled.",
+          "The independent gate projection is applied elementwise after attention, before O projection."
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "Model config",
+      "url": "https://huggingface.co/allenai/olmicro-2.7b-base/blob/7a7826f1f95306b8e8f11da69a4ae6905dceab89/config.json",
+      "sha256": "5945b9c4e4ce239790f21ca05e4479ad1407caf9383274c501fa1a40ced47d67"
+    },
+    {
+      "label": "Model overview",
+      "url": "https://huggingface.co/allenai/olmicro-2.7b-base/blob/7a7826f1f95306b8e8f11da69a4ae6905dceab89/README.md",
+      "sha256": "a1b1d977c7cb0fb92b9e81b326023bbffea66262d482481096c5318a9b9395dc"
+    },
+    {
+      "label": "Reference forward",
+      "url": "https://huggingface.co/allenai/olmicro-2.7b-base/blob/7a7826f1f95306b8e8f11da69a4ae6905dceab89/modeling_olmicro.py",
+      "sha256": "52ca5783cbb2e2d0889dc0b09ab3629d83df81fb70b0f0da3d207f28112a06b1"
+    }
+  ],
+  "footnote": "Architecture overview · operator and execution contracts are pending"
+}

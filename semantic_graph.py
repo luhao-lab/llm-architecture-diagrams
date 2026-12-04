@@ -382,6 +382,8 @@ def architecture_ir(spec):
             "learning_illustration":deepcopy(m.get("learning_illustration")),
         } for m in spec["modules"]],
     }
+    if spec.get("coverage"):
+        result["coverage"]=spec["coverage"]
     if spec["main"].get("abstraction"):
         result["main_abstraction"]=deepcopy(spec["main"]["abstraction"])
         result["main_display"]=main_graph(spec["main"],2)

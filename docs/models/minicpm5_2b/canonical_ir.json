@@ -1,0 +1,2605 @@
+{
+  "ir_version": 1,
+  "title": "MiniCPM5-2B",
+  "sources": [
+    {
+      "label": "openbmb/MiniCPM5-2B config (42433e90)",
+      "url": "https://huggingface.co/openbmb/MiniCPM5-2B/blob/42433e90dad95123ab87729fd7011e7110629556/config.json"
+    },
+    {
+      "label": "Reviewed Transformers forward",
+      "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/llama/modeling_llama.py",
+      "sha256": "372c7cbc56a0d265b43ab5acf96b0e3bc4cdd01010ef64106558206e51258432"
+    },
+    {
+      "label": "Model overview",
+      "url": "https://huggingface.co/openbmb/MiniCPM5-2B/blob/42433e90dad95123ab87729fd7011e7110629556/README.md"
+    }
+  ],
+  "main": {
+    "nodes": [
+      {
+        "id": "tokens",
+        "label": "Token IDs [B, T]",
+        "rank": 0,
+        "lane": 0.5,
+        "width": 0.68,
+        "evidence": []
+      },
+      {
+        "id": "embed",
+        "label": "Token embedding",
+        "rank": 1,
+        "lane": 0.5,
+        "width": 0.68,
+        "evidence": []
+      },
+      {
+        "id": "norm1",
+        "label": "RMSNorm",
+        "rank": 2,
+        "lane": 0.5,
+        "width": 0.68,
+        "evidence": []
+      },
+      {
+        "id": "attention",
+        "label": "Attention",
+        "rank": 3,
+        "lane": 0.5,
+        "width": 0.68,
+        "evidence": [],
+        "sub": "Grouped-query attention",
+        "kind": "attention",
+        "refs": [
+          "gqa"
+        ],
+        "role": "strong"
+      },
+      {
+        "id": "sum1",
+        "label": "+",
+        "rank": 4,
+        "lane": 0.5,
+        "width": 0.68,
+        "evidence": [],
+        "shape": "op"
+      },
+      {
+        "id": "norm2",
+        "label": "RMSNorm",
+        "rank": 5,
+        "lane": 0.5,
+        "width": 0.68,
+        "evidence": []
+      },
+      {
+        "id": "ffn",
+        "label": "SwiGLU FFN",
+        "rank": 6,
+        "lane": 0.5,
+        "width": 0.68,
+        "evidence": [],
+        "sub": "Intermediate 6,144",
+        "kind": "dense",
+        "refs": [
+          "dense"
+        ],
+        "role": "key"
+      },
+      {
+        "id": "sum2",
+        "label": "+",
+        "rank": 7,
+        "lane": 0.5,
+        "width": 0.68,
+        "evidence": [],
+        "shape": "op"
+      },
+      {
+        "id": "final",
+        "label": "Final RMSNorm",
+        "rank": 8,
+        "lane": 0.5,
+        "width": 0.68,
+        "evidence": []
+      },
+      {
+        "id": "head",
+        "label": "LM head",
+        "rank": 9,
+        "lane": 0.5,
+        "width": 0.68,
+        "evidence": []
+      },
+      {
+        "id": "logits",
+        "label": "Logits  [B, T, 130,560]",
+        "rank": 10,
+        "lane": 0.5,
+        "width": 0.68,
+        "evidence": [],
+        "shape": "text"
+      }
+    ],
+    "edges": [
+      {
+        "from": "tokens",
+        "to": "embed",
+        "tensors": [
+          {
+            "name": "token_ids",
+            "shape": [
+              "B",
+              "T"
+            ]
+          }
+        ],
+        "evidence": [],
+        "id": "tokens->embed",
+        "kind": "data"
+      },
+      {
+        "from": "embed",
+        "to": "norm1",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              2048
+            ]
+          }
+        ],
+        "evidence": [],
+        "id": "embed->norm1",
+        "kind": "data"
+      },
+      {
+        "from": "norm1",
+        "to": "attention",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              2048
+            ]
+          }
+        ],
+        "evidence": [],
+        "id": "norm1->attention",
+        "kind": "data"
+      },
+      {
+        "from": "attention",
+        "to": "sum1",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              2048
+            ]
+          }
+        ],
+        "evidence": [],
+        "id": "attention->sum1",
+        "kind": "data"
+      },
+      {
+        "from": "sum1",
+        "to": "norm2",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              2048
+            ]
+          }
+        ],
+        "evidence": [],
+        "id": "sum1->norm2",
+        "kind": "data"
+      },
+      {
+        "from": "norm2",
+        "to": "ffn",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              2048
+            ]
+          }
+        ],
+        "evidence": [],
+        "id": "norm2->ffn",
+        "kind": "data"
+      },
+      {
+        "from": "ffn",
+        "to": "sum2",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              2048
+            ]
+          }
+        ],
+        "evidence": [],
+        "id": "ffn->sum2",
+        "kind": "data"
+      },
+      {
+        "from": "sum2",
+        "to": "final",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              2048
+            ]
+          }
+        ],
+        "evidence": [],
+        "id": "sum2->final",
+        "kind": "data"
+      },
+      {
+        "from": "final",
+        "to": "head",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              2048
+            ]
+          }
+        ],
+        "evidence": [],
+        "id": "final->head",
+        "kind": "data"
+      },
+      {
+        "from": "head",
+        "to": "logits",
+        "tensors": [
+          {
+            "name": "logits",
+            "shape": [
+              "B",
+              "T",
+              130560
+            ]
+          }
+        ],
+        "evidence": [],
+        "id": "head->logits",
+        "kind": "data"
+      },
+      {
+        "from": "embed",
+        "to": "sum1",
+        "residual": true,
+        "tensors": [
+          {
+            "name": "residual",
+            "shape": [
+              "B",
+              "T",
+              2048
+            ]
+          }
+        ],
+        "route": "right",
+        "from_port": "top",
+        "to_port": "right",
+        "evidence": [],
+        "id": "embed->sum1",
+        "kind": "residual"
+      },
+      {
+        "from": "sum1",
+        "to": "sum2",
+        "residual": true,
+        "tensors": [
+          {
+            "name": "residual",
+            "shape": [
+              "B",
+              "T",
+              2048
+            ]
+          }
+        ],
+        "route": "right",
+        "from_port": "top",
+        "to_port": "right",
+        "evidence": [],
+        "id": "sum1->sum2",
+        "kind": "residual"
+      }
+    ],
+    "inputs": [
+      "tokens"
+    ],
+    "outputs": [
+      "logits"
+    ],
+    "groups": [
+      {
+        "nodes": [
+          "norm1",
+          "attention",
+          "sum1",
+          "norm2",
+          "ffn",
+          "sum2"
+        ],
+        "label": "42 independent layers",
+        "repeat": 42,
+        "parameter_sharing": false
+      }
+    ]
+  },
+  "execution": {
+    "unit": "decoder layer",
+    "independent_parameter_layers": 42,
+    "executed_layers": 42,
+    "motif": null,
+    "parameter_sharing": false,
+    "embedding_head_shared": false
+  },
+  "training": null,
+  "modules": [
+    {
+      "id": "dense",
+      "title": "Dense SwiGLU FFN",
+      "kind": "dense",
+      "graph": {
+        "nodes": [
+          {
+            "id": "x",
+            "label": "x  [B, T, 2,048]",
+            "rank": 0,
+            "lane": 0.5,
+            "width": 0.65,
+            "role": "normal",
+            "shape": "text"
+          },
+          {
+            "id": "gate",
+            "label": "Gate projection",
+            "rank": 1,
+            "lane": 0.25,
+            "width": 0.4,
+            "role": "key",
+            "shape": "box",
+            "sub": "2,048 → 6,144"
+          },
+          {
+            "id": "up",
+            "label": "Up projection",
+            "rank": 1,
+            "lane": 0.75,
+            "width": 0.4,
+            "role": "key",
+            "shape": "box",
+            "sub": "2,048 → 6,144"
+          },
+          {
+            "id": "silu",
+            "label": "SiLU(gate)",
+            "rank": 2,
+            "lane": 0.25,
+            "width": 0.4,
+            "role": "normal",
+            "shape": "box"
+          },
+          {
+            "id": "multiply",
+            "label": "×",
+            "rank": 3,
+            "lane": 0.5,
+            "width": 0.65,
+            "role": "normal",
+            "shape": "op"
+          },
+          {
+            "id": "down",
+            "label": "Down projection",
+            "rank": 4,
+            "lane": 0.5,
+            "width": 0.7,
+            "role": "key",
+            "shape": "box",
+            "sub": "6,144 → 2,048"
+          },
+          {
+            "id": "out",
+            "label": "Output  [2,048]",
+            "rank": 5,
+            "lane": 0.5,
+            "width": 0.65,
+            "role": "normal",
+            "shape": "text"
+          }
+        ],
+        "edges": [
+          {
+            "from": "x",
+            "to": "gate",
+            "from_frac": 0.1,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  2048
+                ]
+              }
+            ],
+            "id": "x->gate",
+            "kind": "data"
+          },
+          {
+            "from": "x",
+            "to": "up",
+            "from_frac": 0.9,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  2048
+                ]
+              }
+            ],
+            "id": "x->up",
+            "kind": "data"
+          },
+          {
+            "from": "gate",
+            "to": "silu",
+            "tensors": [
+              {
+                "name": "intermediate",
+                "shape": [
+                  "B",
+                  "T",
+                  6144
+                ]
+              }
+            ],
+            "id": "gate->silu",
+            "kind": "data"
+          },
+          {
+            "from": "silu",
+            "to": "multiply",
+            "to_port": "left",
+            "tensors": [
+              {
+                "name": "intermediate",
+                "shape": [
+                  "B",
+                  "T",
+                  6144
+                ]
+              }
+            ],
+            "id": "silu->multiply",
+            "kind": "data"
+          },
+          {
+            "from": "up",
+            "to": "multiply",
+            "to_port": "right",
+            "route": "auto",
+            "tensors": [
+              {
+                "name": "intermediate",
+                "shape": [
+                  "B",
+                  "T",
+                  6144
+                ]
+              }
+            ],
+            "id": "up->multiply",
+            "kind": "data"
+          },
+          {
+            "from": "multiply",
+            "to": "down",
+            "tensors": [
+              {
+                "name": "intermediate",
+                "shape": [
+                  "B",
+                  "T",
+                  6144
+                ]
+              }
+            ],
+            "id": "multiply->down",
+            "kind": "data"
+          },
+          {
+            "from": "down",
+            "to": "out",
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  2048
+                ]
+              }
+            ],
+            "id": "down->out",
+            "kind": "data"
+          }
+        ],
+        "inputs": [
+          "x"
+        ],
+        "outputs": [
+          "out"
+        ],
+        "state_ports": []
+      },
+      "abstraction": {},
+      "views": {
+        "L1": {
+          "nodes": [
+            {
+              "id": "__module__",
+              "label": "Dense SwiGLU FFN",
+              "rank": 1,
+              "lane": 0.5,
+              "width": 0.75,
+              "role": "key",
+              "shape": "box",
+              "sub": "42 layers",
+              "evidence": [],
+              "canonical_nodes": [
+                "gate",
+                "up",
+                "silu",
+                "multiply",
+                "down"
+              ],
+              "internal_edges": [
+                "gate->silu",
+                "silu->multiply",
+                "up->multiply",
+                "multiply->down"
+              ],
+              "boundary_inputs": [
+                "x->gate",
+                "x->up"
+              ],
+              "boundary_outputs": [
+                "down->out"
+              ],
+              "input_tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2048
+                  ]
+                },
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2048
+                  ]
+                }
+              ],
+              "output_tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2048
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "x",
+              "label": "x  [B, T, 2,048]",
+              "rank": 0,
+              "lane": 0.5,
+              "width": 0.65,
+              "role": "normal",
+              "shape": "text",
+              "canonical_nodes": [
+                "x"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [],
+              "boundary_outputs": [
+                "x->gate",
+                "x->up"
+              ],
+              "input_tensors": [],
+              "output_tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2048
+                  ]
+                },
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2048
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "out",
+              "label": "Output  [2,048]",
+              "rank": 2,
+              "lane": 0.5,
+              "width": 0.65,
+              "role": "normal",
+              "shape": "text",
+              "canonical_nodes": [
+                "out"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "down->out"
+              ],
+              "boundary_outputs": [],
+              "input_tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2048
+                  ]
+                }
+              ],
+              "output_tensors": []
+            }
+          ],
+          "edges": [
+            {
+              "from": "x",
+              "to": "__module__",
+              "from_frac": 0.1,
+              "tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2048
+                  ]
+                }
+              ],
+              "id": "x->gate",
+              "kind": "data",
+              "canonical_edges": [
+                "x->gate"
+              ],
+              "evidence": []
+            },
+            {
+              "from": "x",
+              "to": "__module__",
+              "from_frac": 0.9,
+              "tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2048
+                  ]
+                }
+              ],
+              "id": "x->up",
+              "kind": "data",
+              "canonical_edges": [
+                "x->up"
+              ],
+              "evidence": []
+            },
+            {
+              "from": "__module__",
+              "to": "out",
+              "tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2048
+                  ]
+                }
+              ],
+              "id": "down->out",
+              "kind": "data",
+              "canonical_edges": [
+                "down->out"
+              ],
+              "evidence": []
+            }
+          ],
+          "inputs": [
+            "x"
+          ],
+          "outputs": [
+            "out"
+          ],
+          "canonical_partition": {
+            "x": "x",
+            "gate": "__module__",
+            "up": "__module__",
+            "silu": "__module__",
+            "multiply": "__module__",
+            "down": "__module__",
+            "out": "out"
+          },
+          "state_ports": []
+        },
+        "L2": {
+          "nodes": [
+            {
+              "id": "x",
+              "label": "x  [B, T, 2,048]",
+              "rank": 0,
+              "lane": 0.5,
+              "width": 0.65,
+              "role": "normal",
+              "shape": "text",
+              "canonical_nodes": [
+                "x"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [],
+              "boundary_outputs": [
+                "x->gate",
+                "x->up"
+              ],
+              "input_tensors": [],
+              "output_tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2048
+                  ]
+                },
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2048
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "gate",
+              "label": "Gate projection",
+              "rank": 1,
+              "lane": 0.25,
+              "width": 0.4,
+              "role": "key",
+              "shape": "box",
+              "sub": "2,048 → 6,144",
+              "canonical_nodes": [
+                "gate"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "x->gate"
+              ],
+              "boundary_outputs": [
+                "gate->silu"
+              ],
+              "input_tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2048
+                  ]
+                }
+              ],
+              "output_tensors": [
+                {
+                  "name": "intermediate",
+                  "shape": [
+                    "B",
+                    "T",
+                    6144
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "up",
+              "label": "Up projection",
+              "rank": 1,
+              "lane": 0.75,
+              "width": 0.4,
+              "role": "key",
+              "shape": "box",
+              "sub": "2,048 → 6,144",
+              "canonical_nodes": [
+                "up"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "x->up"
+              ],
+              "boundary_outputs": [
+                "up->multiply"
+              ],
+              "input_tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2048
+                  ]
+                }
+              ],
+              "output_tensors": [
+                {
+                  "name": "intermediate",
+                  "shape": [
+                    "B",
+                    "T",
+                    6144
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "silu",
+              "label": "SiLU(gate)",
+              "rank": 2,
+              "lane": 0.25,
+              "width": 0.4,
+              "role": "normal",
+              "shape": "box",
+              "canonical_nodes": [
+                "silu"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "gate->silu"
+              ],
+              "boundary_outputs": [
+                "silu->multiply"
+              ],
+              "input_tensors": [
+                {
+                  "name": "intermediate",
+                  "shape": [
+                    "B",
+                    "T",
+                    6144
+                  ]
+                }
+              ],
+              "output_tensors": [
+                {
+                  "name": "intermediate",
+                  "shape": [
+                    "B",
+                    "T",
+                    6144
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "multiply",
+              "label": "×",
+              "rank": 3,
+              "lane": 0.5,
+              "width": 0.65,
+              "role": "normal",
+              "shape": "op",
+              "canonical_nodes": [
+                "multiply"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "silu->multiply",
+                "up->multiply"
+              ],
+              "boundary_outputs": [
+                "multiply->down"
+              ],
+              "input_tensors": [
+                {
+                  "name": "intermediate",
+                  "shape": [
+                    "B",
+                    "T",
+                    6144
+                  ]
+                },
+                {
+                  "name": "intermediate",
+                  "shape": [
+                    "B",
+                    "T",
+                    6144
+                  ]
+                }
+              ],
+              "output_tensors": [
+                {
+                  "name": "intermediate",
+                  "shape": [
+                    "B",
+                    "T",
+                    6144
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "down",
+              "label": "Down projection",
+              "rank": 4,
+              "lane": 0.5,
+              "width": 0.7,
+              "role": "key",
+              "shape": "box",
+              "sub": "6,144 → 2,048",
+              "canonical_nodes": [
+                "down"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "multiply->down"
+              ],
+              "boundary_outputs": [
+                "down->out"
+              ],
+              "input_tensors": [
+                {
+                  "name": "intermediate",
+                  "shape": [
+                    "B",
+                    "T",
+                    6144
+                  ]
+                }
+              ],
+              "output_tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2048
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "out",
+              "label": "Output  [2,048]",
+              "rank": 5,
+              "lane": 0.5,
+              "width": 0.65,
+              "role": "normal",
+              "shape": "text",
+              "canonical_nodes": [
+                "out"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "down->out"
+              ],
+              "boundary_outputs": [],
+              "input_tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2048
+                  ]
+                }
+              ],
+              "output_tensors": []
+            }
+          ],
+          "edges": [
+            {
+              "from": "x",
+              "to": "gate",
+              "from_frac": 0.1,
+              "tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2048
+                  ]
+                }
+              ],
+              "id": "x->gate",
+              "kind": "data",
+              "canonical_edges": [
+                "x->gate"
+              ],
+              "evidence": []
+            },
+            {
+              "from": "x",
+              "to": "up",
+              "from_frac": 0.9,
+              "tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2048
+                  ]
+                }
+              ],
+              "id": "x->up",
+              "kind": "data",
+              "canonical_edges": [
+                "x->up"
+              ],
+              "evidence": []
+            },
+            {
+              "from": "gate",
+              "to": "silu",
+              "tensors": [
+                {
+                  "name": "intermediate",
+                  "shape": [
+                    "B",
+                    "T",
+                    6144
+                  ]
+                }
+              ],
+              "id": "gate->silu",
+              "kind": "data",
+              "canonical_edges": [
+                "gate->silu"
+              ],
+              "evidence": []
+            },
+            {
+              "from": "silu",
+              "to": "multiply",
+              "to_port": "left",
+              "tensors": [
+                {
+                  "name": "intermediate",
+                  "shape": [
+                    "B",
+                    "T",
+                    6144
+                  ]
+                }
+              ],
+              "id": "silu->multiply",
+              "kind": "data",
+              "canonical_edges": [
+                "silu->multiply"
+              ],
+              "evidence": []
+            },
+            {
+              "from": "up",
+              "to": "multiply",
+              "to_port": "right",
+              "route": "auto",
+              "tensors": [
+                {
+                  "name": "intermediate",
+                  "shape": [
+                    "B",
+                    "T",
+                    6144
+                  ]
+                }
+              ],
+              "id": "up->multiply",
+              "kind": "data",
+              "canonical_edges": [
+                "up->multiply"
+              ],
+              "evidence": []
+            },
+            {
+              "from": "multiply",
+              "to": "down",
+              "tensors": [
+                {
+                  "name": "intermediate",
+                  "shape": [
+                    "B",
+                    "T",
+                    6144
+                  ]
+                }
+              ],
+              "id": "multiply->down",
+              "kind": "data",
+              "canonical_edges": [
+                "multiply->down"
+              ],
+              "evidence": []
+            },
+            {
+              "from": "down",
+              "to": "out",
+              "tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2048
+                  ]
+                }
+              ],
+              "id": "down->out",
+              "kind": "data",
+              "canonical_edges": [
+                "down->out"
+              ],
+              "evidence": []
+            }
+          ],
+          "inputs": [
+            "x"
+          ],
+          "outputs": [
+            "out"
+          ],
+          "canonical_partition": {
+            "x": "x",
+            "gate": "gate",
+            "up": "up",
+            "silu": "silu",
+            "multiply": "multiply",
+            "down": "down",
+            "out": "out"
+          },
+          "state_ports": []
+        }
+      },
+      "states": [],
+      "cost": {
+        "kind": "ffn",
+        "layers": 42,
+        "hidden": 2048,
+        "width": 6144,
+        "projections": 3
+      },
+      "execution": null,
+      "runtime_path": null,
+      "operator_detail": {
+        "title": "FFN parameter count",
+        "expand": false,
+        "metrics": [
+          {
+            "label": "Linear weights / FFN",
+            "value": "37.75M"
+          }
+        ],
+        "notes": [
+          "3 × 2,048 × 6,144 linear weights (bias excluded).",
+          "Gate and up project independently to 6,144; down returns to 2,048."
+        ]
+      },
+      "learning_detail": null,
+      "detail_anchor": null,
+      "learning_illustration": null
+    },
+    {
+      "id": "gqa",
+      "title": "Grouped-query attention",
+      "kind": "attention",
+      "graph": {
+        "nodes": [
+          {
+            "id": "x",
+            "label": "x  [B, T, 2,048]",
+            "rank": 0,
+            "lane": 0.5,
+            "width": 0.65,
+            "role": "normal",
+            "shape": "text"
+          },
+          {
+            "id": "qproj",
+            "label": "Q projection",
+            "rank": 1,
+            "lane": 0.18,
+            "width": 0.27,
+            "role": "normal",
+            "shape": "box",
+            "sub": "2,048 → 2,048",
+            "runtime": [
+              {
+                "path": "q_proj",
+                "output": [
+                  "B",
+                  "T",
+                  2048
+                ]
+              }
+            ]
+          },
+          {
+            "id": "kproj",
+            "label": "K projection",
+            "rank": 1,
+            "lane": 0.5,
+            "width": 0.27,
+            "role": "normal",
+            "shape": "box",
+            "sub": "2,048 → 256",
+            "runtime": [
+              {
+                "path": "k_proj",
+                "output": [
+                  "B",
+                  "T",
+                  256
+                ]
+              }
+            ]
+          },
+          {
+            "id": "vproj",
+            "label": "V projection",
+            "rank": 1,
+            "lane": 0.82,
+            "width": 0.27,
+            "role": "normal",
+            "shape": "box",
+            "sub": "2,048 → 256",
+            "runtime": [
+              {
+                "path": "v_proj",
+                "output": [
+                  "B",
+                  "T",
+                  256
+                ]
+              }
+            ]
+          },
+          {
+            "id": "rope",
+            "label": "RoPE on Q / K",
+            "rank": 2,
+            "lane": 0.33999999999999997,
+            "width": 0.6,
+            "role": "normal",
+            "shape": "box",
+            "sub": "128 / 128 dimensions"
+          },
+          {
+            "id": "cache",
+            "label": "K/V · cache if enabled",
+            "rank": 3,
+            "lane": 0.7,
+            "width": 0.42,
+            "role": "key",
+            "shape": "box",
+            "sub": "2 KV heads × 128"
+          },
+          {
+            "id": "attn",
+            "label": "Causal attention",
+            "rank": 4,
+            "lane": 0.5,
+            "width": 0.8,
+            "role": "key",
+            "shape": "box",
+            "sub": "16 Q heads · 8:1 sharing"
+          },
+          {
+            "id": "out",
+            "label": "Output projection",
+            "rank": 5,
+            "lane": 0.5,
+            "width": 0.58,
+            "role": "normal",
+            "shape": "box",
+            "sub": "2,048 → 2,048",
+            "runtime": [
+              {
+                "path": "o_proj",
+                "output": [
+                  "B",
+                  "T",
+                  2048
+                ]
+              }
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "from": "x",
+            "to": "qproj",
+            "from_frac": 0.12,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  2048
+                ]
+              }
+            ],
+            "id": "x->qproj",
+            "kind": "data"
+          },
+          {
+            "from": "x",
+            "to": "kproj",
+            "from_frac": 0.63,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  2048
+                ]
+              }
+            ],
+            "id": "x->kproj",
+            "kind": "data"
+          },
+          {
+            "from": "x",
+            "to": "vproj",
+            "from_frac": 0.95,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  2048
+                ]
+              }
+            ],
+            "id": "x->vproj",
+            "kind": "data"
+          },
+          {
+            "from": "qproj",
+            "to": "rope",
+            "to_frac": 0.25,
+            "tensors": [
+              {
+                "name": "Q",
+                "shape": [
+                  "B",
+                  16,
+                  "T",
+                  128
+                ]
+              }
+            ],
+            "id": "qproj->rope",
+            "kind": "data"
+          },
+          {
+            "from": "kproj",
+            "to": "rope",
+            "to_frac": 0.75,
+            "tensors": [
+              {
+                "name": "K",
+                "shape": [
+                  "B",
+                  2,
+                  "T",
+                  128
+                ]
+              }
+            ],
+            "id": "kproj->rope",
+            "kind": "data"
+          },
+          {
+            "from": "rope",
+            "to": "cache",
+            "from_frac": 0.75,
+            "to_frac": 0.28,
+            "tensors": [
+              {
+                "name": "K",
+                "shape": [
+                  "B",
+                  2,
+                  "T",
+                  128
+                ]
+              }
+            ],
+            "id": "rope->cache",
+            "kind": "data"
+          },
+          {
+            "from": "vproj",
+            "to": "cache",
+            "to_frac": 0.8,
+            "label": "V",
+            "tensors": [
+              {
+                "name": "V",
+                "shape": [
+                  "B",
+                  2,
+                  "T",
+                  128
+                ]
+              }
+            ],
+            "id": "vproj->cache",
+            "kind": "data"
+          },
+          {
+            "from": "rope",
+            "to": "attn",
+            "from_frac": 0.25,
+            "to_frac": 0.15,
+            "label": "Q",
+            "tensors": [
+              {
+                "name": "Q",
+                "shape": [
+                  "B",
+                  16,
+                  "T",
+                  128
+                ]
+              }
+            ],
+            "id": "rope->attn",
+            "kind": "data"
+          },
+          {
+            "from": "cache",
+            "to": "attn",
+            "to_frac": 0.76,
+            "tensors": [
+              {
+                "name": "K",
+                "shape": [
+                  "B",
+                  2,
+                  "S",
+                  128
+                ]
+              },
+              {
+                "name": "V",
+                "shape": [
+                  "B",
+                  2,
+                  "S",
+                  128
+                ]
+              }
+            ],
+            "id": "cache->attn",
+            "kind": "data"
+          },
+          {
+            "from": "attn",
+            "to": "out",
+            "tensors": [
+              {
+                "name": "attention output",
+                "shape": [
+                  "B",
+                  "T",
+                  2048
+                ]
+              }
+            ],
+            "id": "attn->out",
+            "kind": "data"
+          }
+        ],
+        "inputs": [
+          "x"
+        ],
+        "outputs": [
+          "out"
+        ],
+        "state_ports": [
+          {
+            "id": "kv",
+            "node": "cache",
+            "kind": "kv",
+            "count": 2,
+            "shape": [
+              "B",
+              2,
+              "S",
+              128
+            ],
+            "dtype": "activation",
+            "capacity": "growing",
+            "window": null,
+            "canonical_node": "cache"
+          }
+        ]
+      },
+      "abstraction": {
+        "groups": [
+          {
+            "id": "qk",
+            "members": [
+              "rope"
+            ],
+            "label": "RoPE on Q/K",
+            "sub": "128 / 128 RoPE dims",
+            "lane": 0.33999999999999997,
+            "width": 0.6
+          },
+          {
+            "id": "attn",
+            "members": [
+              "cache",
+              "attn"
+            ],
+            "label": "Causal GQA",
+            "sub": "16 Q · 2 KV · 128 dims · KV cache",
+            "lane": 0.5,
+            "width": 0.76,
+            "role": "key"
+          }
+        ],
+        "edge_layout": {
+          "rope->attn": {
+            "from_frac": 0.25,
+            "to_frac": 0.18,
+            "label": "Q"
+          },
+          "rope->cache": {
+            "from_frac": 0.75,
+            "to_frac": 0.5,
+            "label": "K"
+          },
+          "vproj->cache": {
+            "to_frac": 0.84,
+            "label": "V"
+          },
+          "qproj->rope": {
+            "from_frac": 0.5,
+            "to_frac": 0.25
+          },
+          "kproj->rope": {
+            "to_frac": 0.75
+          }
+        }
+      },
+      "views": {
+        "L1": {
+          "nodes": [
+            {
+              "id": "__module__",
+              "label": "Grouped-query attention",
+              "rank": 1,
+              "lane": 0.5,
+              "width": 0.75,
+              "role": "key",
+              "shape": "box",
+              "sub": "42 layers",
+              "evidence": [],
+              "canonical_nodes": [
+                "qproj",
+                "kproj",
+                "vproj",
+                "rope",
+                "cache",
+                "attn"
+              ],
+              "internal_edges": [
+                "qproj->rope",
+                "kproj->rope",
+                "rope->cache",
+                "vproj->cache",
+                "rope->attn",
+                "cache->attn"
+              ],
+              "boundary_inputs": [
+                "x->qproj",
+                "x->kproj",
+                "x->vproj"
+              ],
+              "boundary_outputs": [
+                "attn->out"
+              ],
+              "input_tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2048
+                  ]
+                },
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2048
+                  ]
+                },
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2048
+                  ]
+                }
+              ],
+              "output_tensors": [
+                {
+                  "name": "attention output",
+                  "shape": [
+                    "B",
+                    "T",
+                    2048
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "x",
+              "label": "x  [B, T, 2,048]",
+              "rank": 0,
+              "lane": 0.5,
+              "width": 0.65,
+              "role": "normal",
+              "shape": "text",
+              "canonical_nodes": [
+                "x"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [],
+              "boundary_outputs": [
+                "x->qproj",
+                "x->kproj",
+                "x->vproj"
+              ],
+              "input_tensors": [],
+              "output_tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2048
+                  ]
+                },
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2048
+                  ]
+                },
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2048
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "out",
+              "label": "Output projection",
+              "rank": 2,
+              "lane": 0.5,
+              "width": 0.58,
+              "role": "normal",
+              "shape": "box",
+              "sub": "2,048 → 2,048",
+              "runtime": [
+                {
+                  "path": "o_proj",
+                  "output": [
+                    "B",
+                    "T",
+                    2048
+                  ]
+                }
+              ],
+              "canonical_nodes": [
+                "out"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "attn->out"
+              ],
+              "boundary_outputs": [],
+              "input_tensors": [
+                {
+                  "name": "attention output",
+                  "shape": [
+                    "B",
+                    "T",
+                    2048
+                  ]
+                }
+              ],
+              "output_tensors": []
+            }
+          ],
+          "edges": [
+            {
+              "from": "x",
+              "to": "__module__",
+              "from_frac": 0.12,
+              "tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2048
+                  ]
+                }
+              ],
+              "id": "x->qproj",
+              "kind": "data",
+              "canonical_edges": [
+                "x->qproj"
+              ],
+              "evidence": []
+            },
+            {
+              "from": "x",
+              "to": "__module__",
+              "from_frac": 0.63,
+              "tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2048
+                  ]
+                }
+              ],
+              "id": "x->kproj",
+              "kind": "data",
+              "canonical_edges": [
+                "x->kproj"
+              ],
+              "evidence": []
+            },
+            {
+              "from": "x",
+              "to": "__module__",
+              "from_frac": 0.95,
+              "tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2048
+                  ]
+                }
+              ],
+              "id": "x->vproj",
+              "kind": "data",
+              "canonical_edges": [
+                "x->vproj"
+              ],
+              "evidence": []
+            },
+            {
+              "from": "__module__",
+              "to": "out",
+              "tensors": [
+                {
+                  "name": "attention output",
+                  "shape": [
+                    "B",
+                    "T",
+                    2048
+                  ]
+                }
+              ],
+              "id": "attn->out",
+              "kind": "data",
+              "canonical_edges": [
+                "attn->out"
+              ],
+              "evidence": []
+            }
+          ],
+          "inputs": [
+            "x"
+          ],
+          "outputs": [
+            "out"
+          ],
+          "canonical_partition": {
+            "x": "x",
+            "qproj": "__module__",
+            "kproj": "__module__",
+            "vproj": "__module__",
+            "rope": "__module__",
+            "cache": "__module__",
+            "attn": "__module__",
+            "out": "out"
+          },
+          "state_ports": [
+            {
+              "id": "kv",
+              "node": "__module__",
+              "kind": "kv",
+              "count": 2,
+              "shape": [
+                "B",
+                2,
+                "S",
+                128
+              ],
+              "dtype": "activation",
+              "capacity": "growing",
+              "window": null,
+              "canonical_node": "cache"
+            }
+          ]
+        },
+        "L2": {
+          "nodes": [
+            {
+              "id": "qk",
+              "label": "RoPE on Q/K",
+              "rank": 2,
+              "lane": 0.33999999999999997,
+              "width": 0.6,
+              "role": "normal",
+              "shape": "box",
+              "sub": "128 / 128 RoPE dims",
+              "evidence": [],
+              "canonical_nodes": [
+                "rope"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "qproj->rope",
+                "kproj->rope"
+              ],
+              "boundary_outputs": [
+                "rope->cache",
+                "rope->attn"
+              ],
+              "input_tensors": [
+                {
+                  "name": "Q",
+                  "shape": [
+                    "B",
+                    16,
+                    "T",
+                    128
+                  ]
+                },
+                {
+                  "name": "K",
+                  "shape": [
+                    "B",
+                    2,
+                    "T",
+                    128
+                  ]
+                }
+              ],
+              "output_tensors": [
+                {
+                  "name": "K",
+                  "shape": [
+                    "B",
+                    2,
+                    "T",
+                    128
+                  ]
+                },
+                {
+                  "name": "Q",
+                  "shape": [
+                    "B",
+                    16,
+                    "T",
+                    128
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "attn",
+              "label": "Causal GQA",
+              "rank": 3,
+              "lane": 0.5,
+              "width": 0.76,
+              "role": "key",
+              "shape": "box",
+              "sub": "16 Q · 2 KV · 128 dims · KV cache",
+              "evidence": [],
+              "canonical_nodes": [
+                "cache",
+                "attn"
+              ],
+              "internal_edges": [
+                "cache->attn"
+              ],
+              "boundary_inputs": [
+                "rope->cache",
+                "vproj->cache",
+                "rope->attn"
+              ],
+              "boundary_outputs": [
+                "attn->out"
+              ],
+              "input_tensors": [
+                {
+                  "name": "K",
+                  "shape": [
+                    "B",
+                    2,
+                    "T",
+                    128
+                  ]
+                },
+                {
+                  "name": "V",
+                  "shape": [
+                    "B",
+                    2,
+                    "T",
+                    128
+                  ]
+                },
+                {
+                  "name": "Q",
+                  "shape": [
+                    "B",
+                    16,
+                    "T",
+                    128
+                  ]
+                }
+              ],
+              "output_tensors": [
+                {
+                  "name": "attention output",
+                  "shape": [
+                    "B",
+                    "T",
+                    2048
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "x",
+              "label": "x  [B, T, 2,048]",
+              "rank": 0,
+              "lane": 0.5,
+              "width": 0.65,
+              "role": "normal",
+              "shape": "text",
+              "canonical_nodes": [
+                "x"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [],
+              "boundary_outputs": [
+                "x->qproj",
+                "x->kproj",
+                "x->vproj"
+              ],
+              "input_tensors": [],
+              "output_tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2048
+                  ]
+                },
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2048
+                  ]
+                },
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2048
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "qproj",
+              "label": "Q projection",
+              "rank": 1,
+              "lane": 0.18,
+              "width": 0.27,
+              "role": "normal",
+              "shape": "box",
+              "sub": "2,048 → 2,048",
+              "runtime": [
+                {
+                  "path": "q_proj",
+                  "output": [
+                    "B",
+                    "T",
+                    2048
+                  ]
+                }
+              ],
+              "canonical_nodes": [
+                "qproj"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "x->qproj"
+              ],
+              "boundary_outputs": [
+                "qproj->rope"
+              ],
+              "input_tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2048
+                  ]
+                }
+              ],
+              "output_tensors": [
+                {
+                  "name": "Q",
+                  "shape": [
+                    "B",
+                    16,
+                    "T",
+                    128
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "kproj",
+              "label": "K projection",
+              "rank": 1,
+              "lane": 0.5,
+              "width": 0.27,
+              "role": "normal",
+              "shape": "box",
+              "sub": "2,048 → 256",
+              "runtime": [
+                {
+                  "path": "k_proj",
+                  "output": [
+                    "B",
+                    "T",
+                    256
+                  ]
+                }
+              ],
+              "canonical_nodes": [
+                "kproj"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "x->kproj"
+              ],
+              "boundary_outputs": [
+                "kproj->rope"
+              ],
+              "input_tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2048
+                  ]
+                }
+              ],
+              "output_tensors": [
+                {
+                  "name": "K",
+                  "shape": [
+                    "B",
+                    2,
+                    "T",
+                    128
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "vproj",
+              "label": "V projection",
+              "rank": 1,
+              "lane": 0.82,
+              "width": 0.27,
+              "role": "normal",
+              "shape": "box",
+              "sub": "2,048 → 256",
+              "runtime": [
+                {
+                  "path": "v_proj",
+                  "output": [
+                    "B",
+                    "T",
+                    256
+                  ]
+                }
+              ],
+              "canonical_nodes": [
+                "vproj"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "x->vproj"
+              ],
+              "boundary_outputs": [
+                "vproj->cache"
+              ],
+              "input_tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2048
+                  ]
+                }
+              ],
+              "output_tensors": [
+                {
+                  "name": "V",
+                  "shape": [
+                    "B",
+                    2,
+                    "T",
+                    128
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "out",
+              "label": "Output projection",
+              "rank": 4,
+              "lane": 0.5,
+              "width": 0.58,
+              "role": "normal",
+              "shape": "box",
+              "sub": "2,048 → 2,048",
+              "runtime": [
+                {
+                  "path": "o_proj",
+                  "output": [
+                    "B",
+                    "T",
+                    2048
+                  ]
+                }
+              ],
+              "canonical_nodes": [
+                "out"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "attn->out"
+              ],
+              "boundary_outputs": [],
+              "input_tensors": [
+                {
+                  "name": "attention output",
+                  "shape": [
+                    "B",
+                    "T",
+                    2048
+                  ]
+                }
+              ],
+              "output_tensors": []
+            }
+          ],
+          "edges": [
+            {
+              "from": "x",
+              "to": "qproj",
+              "from_frac": 0.12,
+              "tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2048
+                  ]
+                }
+              ],
+              "id": "x->qproj",
+              "kind": "data",
+              "canonical_edges": [
+                "x->qproj"
+              ],
+              "evidence": []
+            },
+            {
+              "from": "x",
+              "to": "kproj",
+              "from_frac": 0.63,
+              "tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2048
+                  ]
+                }
+              ],
+              "id": "x->kproj",
+              "kind": "data",
+              "canonical_edges": [
+                "x->kproj"
+              ],
+              "evidence": []
+            },
+            {
+              "from": "x",
+              "to": "vproj",
+              "from_frac": 0.95,
+              "tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2048
+                  ]
+                }
+              ],
+              "id": "x->vproj",
+              "kind": "data",
+              "canonical_edges": [
+                "x->vproj"
+              ],
+              "evidence": []
+            },
+            {
+              "from": "qproj",
+              "to": "qk",
+              "to_frac": 0.25,
+              "tensors": [
+                {
+                  "name": "Q",
+                  "shape": [
+                    "B",
+                    16,
+                    "T",
+                    128
+                  ]
+                }
+              ],
+              "id": "qproj->rope",
+              "kind": "data",
+              "canonical_edges": [
+                "qproj->rope"
+              ],
+              "evidence": [],
+              "from_frac": 0.5
+            },
+            {
+              "from": "kproj",
+              "to": "qk",
+              "to_frac": 0.75,
+              "tensors": [
+                {
+                  "name": "K",
+                  "shape": [
+                    "B",
+                    2,
+                    "T",
+                    128
+                  ]
+                }
+              ],
+              "id": "kproj->rope",
+              "kind": "data",
+              "canonical_edges": [
+                "kproj->rope"
+              ],
+              "evidence": []
+            },
+            {
+              "from": "qk",
+              "to": "attn",
+              "from_frac": 0.75,
+              "to_frac": 0.5,
+              "tensors": [
+                {
+                  "name": "K",
+                  "shape": [
+                    "B",
+                    2,
+                    "T",
+                    128
+                  ]
+                }
+              ],
+              "id": "rope->cache",
+              "kind": "data",
+              "canonical_edges": [
+                "rope->cache"
+              ],
+              "evidence": [],
+              "label": "K"
+            },
+            {
+              "from": "vproj",
+              "to": "attn",
+              "to_frac": 0.84,
+              "label": "V",
+              "tensors": [
+                {
+                  "name": "V",
+                  "shape": [
+                    "B",
+                    2,
+                    "T",
+                    128
+                  ]
+                }
+              ],
+              "id": "vproj->cache",
+              "kind": "data",
+              "canonical_edges": [
+                "vproj->cache"
+              ],
+              "evidence": []
+            },
+            {
+              "from": "qk",
+              "to": "attn",
+              "from_frac": 0.25,
+              "to_frac": 0.18,
+              "label": "Q",
+              "tensors": [
+                {
+                  "name": "Q",
+                  "shape": [
+                    "B",
+                    16,
+                    "T",
+                    128
+                  ]
+                }
+              ],
+              "id": "rope->attn",
+              "kind": "data",
+              "canonical_edges": [
+                "rope->attn"
+              ],
+              "evidence": []
+            },
+            {
+              "from": "attn",
+              "to": "out",
+              "tensors": [
+                {
+                  "name": "attention output",
+                  "shape": [
+                    "B",
+                    "T",
+                    2048
+                  ]
+                }
+              ],
+              "id": "attn->out",
+              "kind": "data",
+              "canonical_edges": [
+                "attn->out"
+              ],
+              "evidence": []
+            }
+          ],
+          "inputs": [
+            "x"
+          ],
+          "outputs": [
+            "out"
+          ],
+          "canonical_partition": {
+            "x": "x",
+            "qproj": "qproj",
+            "kproj": "kproj",
+            "vproj": "vproj",
+            "rope": "qk",
+            "cache": "attn",
+            "attn": "attn",
+            "out": "out"
+          },
+          "state_ports": [
+            {
+              "id": "kv",
+              "node": "attn",
+              "kind": "kv",
+              "count": 2,
+              "shape": [
+                "B",
+                2,
+                "S",
+                128
+              ],
+              "dtype": "activation",
+              "capacity": "growing",
+              "window": null,
+              "canonical_node": "cache"
+            }
+          ]
+        }
+      },
+      "states": [
+        {
+          "id": "kv",
+          "node": "cache",
+          "kind": "kv",
+          "count": 2,
+          "shape": [
+            "B",
+            2,
+            "S",
+            128
+          ],
+          "dtype": "activation",
+          "capacity": "growing",
+          "window": null
+        }
+      ],
+      "cost": {
+        "kind": "gqa",
+        "layers": 42,
+        "hidden": 2048,
+        "heads": 16,
+        "kv_heads": 2,
+        "head_dim": 128,
+        "gated": false
+      },
+      "execution": null,
+      "runtime_path": "self_attn",
+      "operator_detail": {
+        "title": "Head geometry & KV cache",
+        "graph": {
+          "nodes": [
+            {
+              "id": "kv",
+              "label": "One shared K/V head",
+              "rank": 0,
+              "lane": 0.5,
+              "width": 0.72,
+              "role": "normal",
+              "shape": "box",
+              "sub": "2 KV heads total · 128 dims each"
+            },
+            {
+              "id": "qgroup",
+              "label": "8 query heads",
+              "rank": 1,
+              "lane": 0.5,
+              "width": 0.7,
+              "role": "key",
+              "shape": "box",
+              "sub": "16 Q heads total"
+            }
+          ],
+          "edges": [
+            {
+              "from": "kv",
+              "to": "qgroup"
+            }
+          ]
+        },
+        "metrics": [
+          {
+            "label": "BF16 KV / layer / token",
+            "value": "1 KiB"
+          },
+          {
+            "label": "KV / token · 42 layers",
+            "value": "42 KiB"
+          }
+        ],
+        "notes": [
+          "RoPE applies to 128 of 128 dimensions of Q/K only.",
+          "Q: 2,048 · K/V: 256 each.",
+          "O projection: 2,048 → 2,048."
+        ]
+      },
+      "learning_detail": null,
+      "detail_anchor": "cache",
+      "learning_illustration": null
+    }
+  ]
+}

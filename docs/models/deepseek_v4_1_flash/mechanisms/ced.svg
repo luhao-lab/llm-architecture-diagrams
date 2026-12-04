@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="904" height="545" viewBox="0 0 904 545">
+<rect x="0" y="0" width="904" height="545" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="42" y="49" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="700" fill="#235A5F" text-anchor="start">Encoder-derived global K/V</text>
+<text x="42" y="78" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="500" fill="#51666D" text-anchor="start">DeepSeek-V4.1-Flash-1017</text>
+<polyline points="42,95 862,95" fill="none" stroke="#BBC8C8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="42" y="136" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#4C6494" text-anchor="start">Module dataflow · disclosed operations</text>
+<rect x="42" y="150" width="820" height="331" rx="9" fill="#FAFCFC" stroke="#BBC8C8" stroke-width="1"/>
+<polyline points="221.14,378 296.732,378" fill="none" stroke="#30383C" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="221.14,378 221.14,342" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="221.14,342 217.09,351 225.19,351" fill="#25383F"/>
+<polyline points="296.732,378 296.732,360 452,360 452,342" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="452,342 447.95,351 456.05,351" fill="#25383F"/>
+<polyline points="656.36,378 656.36,347" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="656.36,347 652.31,356 660.41,356" fill="#25383F"/>
+<polyline points="250.784,308 250.784,283" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="250.784,283 246.734,292 254.834,292" fill="#25383F"/>
+<polyline points="452,308 452,283" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="452,283 447.95,292 456.05,292" fill="#25383F"/>
+<polyline points="653.216,303 653.216,283" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="653.216,283 649.166,292 657.266,292" fill="#25383F"/>
+<polyline points="452,239 452,208" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="452,208 447.95,217 456.05,217" fill="#25383F"/>
+<text x="255.5" y="393" font-family="Arial,Helvetica,sans-serif" font-size="13.5" font-weight="600" fill="#617075" text-anchor="middle">Decoder hidden</text>
+<text x="656.36" y="393" font-family="Arial,Helvetica,sans-serif" font-size="13.5" font-weight="600" fill="#617075" text-anchor="middle">Encoder hidden</text>
+<rect x="78.65" y="308" width="212.22" height="34" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="184.76" y="330.27" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">Query projection</text>
+<rect x="345.89" y="308" width="212.22" height="34" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="452" y="330.27" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">Local SWA K/V</text>
+<rect x="613.13" y="303" width="212.22" height="44" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="719.24" y="324" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">Global KV projection</text>
+<text x="719.24" y="339" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">Encoder-derived</text>
+<rect x="137.6" y="239" width="628.8" height="44" rx="6" fill="#C8D8F1" stroke="#4C6494" stroke-width="1.25"/>
+<text x="452" y="260" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="600" fill="#30383C" text-anchor="middle">Sparse + local attention</text>
+<text x="452" y="275" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">Decoder queries read both paths</text>
+<text x="452" y="201" font-family="Arial,Helvetica,sans-serif" font-size="13.5" font-weight="600" fill="#617075" text-anchor="middle">Decoder output</text>
+<polyline points="59,426 845,426" fill="none" stroke="#BBC8C8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="444" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="start">Encoder-derived global K/V is shared by selected decoder layers. Local SWA state belongs to the decoder.</text>
+<text x="62" y="462" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="start">SWA bounded replay reconstructs the local state after prefill; no measured runtime quantities are shown.</text>
+<polyline points="42,496 862,496" fill="none" stroke="#BBC8C8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="42" y="516" font-family="Arial,Helvetica,sans-serif" font-size="9.15179" font-weight="400" fill="#51666D" text-anchor="start">Sources: Model config @08c8657 [sha:8be45ce] · Model overview @08c8657 [sha:b72b796] · Reference forward @08c8657 [sha:e5decd7] · DeepSeek V4.1 technical report</text>
+<text x="42" y="533" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="400" fill="#51666D" text-anchor="start">Disclosed module dependencies; operator-level validation pending.</text>
+</svg>

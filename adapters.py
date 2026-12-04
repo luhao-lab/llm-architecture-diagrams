@@ -576,6 +576,7 @@ SOURCES={
     "qwen3": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3/modeling_qwen3.py",
     "llama": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/llama/modeling_llama.py",
     "qwen3_5_moe_text": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+    "qwen3_5_text": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5/modeling_qwen3_5.py",
     "deepseek_v3": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/deepseek_v3/modeling_deepseek_v3.py",
     "nemotron_h": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/nemotron_h/modeling_nemotron_h.py",
 }
@@ -613,16 +614,19 @@ def from_config(config:dict,name=None):
                     schedule=["Layer pattern",f"{layers} identical-structure layers"])
         mods=[f,a]
         foot=f"{layers} growing KV caches · independent decoder layers"
-    elif kind=="qwen3_5_moe_text":
+    elif kind in ("qwen3_5_moe_text", "qwen3_5_text"):
         types=c.get("layer_types")
         if not types or len(types)!=layers or set(types)-{"full_attention","linear_attention"}:
             raise SpecError("Qwen hybrid adapter requires explicit layer_types matching num_hidden_layers.")
         full=types.count("full_attention"); rec=types.count("linear_attention")
         if not full or not rec or not c.get("attn_output_gate",True):
             raise SpecError("This adapter expects gated full attention and GDN layers.")
-        experts=c["num_experts"]; topk=c["num_experts_per_tok"]
-        m=moe(d,experts,topk,c["moe_intermediate_size"],c["shared_expert_intermediate_size"],layers,
-              shared_gate=True,router_sub="Softmax · Top-K")
+        if kind=="qwen3_5_moe_text":
+            experts=c["num_experts"]; topk=c["num_experts_per_tok"]
+            m=moe(d,experts,topk,c["moe_intermediate_size"],c["shared_expert_intermediate_size"],layers,
+                  shared_gate=True,router_sub="Softmax · Top-K")
+        else:
+            m=dense_ffn(d,c["intermediate_size"],layers)
         m["overview"]=False
         hd=c["head_dim"]
         factor=c.get("partial_rotary_factor",c.get("rope_parameters",{}).get("partial_rotary_factor",1))
@@ -643,8 +647,9 @@ def from_config(config:dict,name=None):
         pattern=" → ".join(f"{num} {label}" for label,num in groups)
         schedule=["Layer pattern",pattern if len(pattern)<45 else f"{rec} GDN / {full} GQA",f"{layers//period} repeats · {rec} / {full} layers"]
         main.update(attention={"label":"Attention","sub":"Gated DeltaNet or Gated GQA","kind":"attention","refs":["gqa","gdn"]},
-                    ffn={"label":"Sparse MoE","sub":f"{topk} / {experts} routed + 1 gated shared","kind":"expert","refs":["moe"],
-                         "callout":{"label":"Expert FFN","value":fmt(c["moe_intermediate_size"])}},schedule=schedule)
+                    ffn=({"label":"Sparse MoE","sub":f"{topk} / {experts} routed + 1 gated shared","kind":"expert","refs":["moe"],
+                          "callout":{"label":"Expert FFN","value":fmt(c["moe_intermediate_size"])}} if kind=="qwen3_5_moe_text" else
+                         {"label":"SwiGLU FFN","sub":f"Intermediate {fmt(c['intermediate_size'])}","kind":"dense","refs":["dense"]}),schedule=schedule)
         if len(groups)<=4:
             main["layer_pattern"]={"runs":[{"label":label,"count":num,
                 "kind":"recurrent" if label=="GDN" else "attention"} for label,num in groups],
@@ -686,8 +691,10 @@ def from_config(config:dict,name=None):
                     schedule=["Layer pattern",f"First {first} dense, then {layers-first} MoE",f"MLA in all {layers} layers"])
         foot="Compressed MLA KV representation · independent decoder layers"
     sources=[{"label":meta.get("config_label","Supplied config.json"),"url":meta.get("config_url","")},
-             {"label":meta.get("source_label",kind+" reference forward"),"url":SOURCES[kind]}]
-    if kind=="qwen3_5_moe_text":
+             {"label":meta.get("source_label",kind+" reference forward"),"url":meta.get("source_url",SOURCES[kind])}]
+    if meta.get("source_sha256"):
+        sources[1]["sha256"]=meta["source_sha256"]
+    elif kind=="qwen3_5_moe_text":
         sources[1]["sha256"]="5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
     spec={"schema_version":1,"title":name or meta.get("name") or config.get("_name_or_path") or kind,
           "subtitle":meta.get("subtitle","Text backbone · source-backed config adapter"),

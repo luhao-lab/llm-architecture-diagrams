@@ -1,0 +1,1711 @@
+{
+  "ir_version": 1,
+  "title": "DeepSeek-V4.1-Flash-1017",
+  "sources": [
+    {
+      "label": "Model config",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/08c8657f02291e11b6f6b63e0e16014f8e748518/config.json",
+      "sha256": "8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879"
+    },
+    {
+      "label": "Model overview",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/08c8657f02291e11b6f6b63e0e16014f8e748518/README.md",
+      "sha256": "b72b796e4f4c739eca5d0ad360a7679b39118ca7eb64891f7151a527b292c42a"
+    },
+    {
+      "label": "Reference forward",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/08c8657f02291e11b6f6b63e0e16014f8e748518/inference/model.py",
+      "sha256": "e5decd76fe70fd56ef2f10124d245c6f64fb6a0003cc9068a1d3182a168b8d2d"
+    },
+    {
+      "label": "DeepSeek V4.1 technical report",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/DeepSeek_V41_Tech_Report.pdf"
+    }
+  ],
+  "main": {
+    "nodes": [
+      {
+        "id": "tokens",
+        "label": "Token IDs [B,T]",
+        "rank": 0,
+        "lane": 0.5,
+        "width": 0.76,
+        "role": "normal",
+        "shape": "text"
+      },
+      {
+        "id": "embedding",
+        "label": "Token embedding",
+        "rank": 1,
+        "lane": 0.5,
+        "width": 0.76,
+        "role": "normal",
+        "shape": "box",
+        "sub": "D = 5,120"
+      },
+      {
+        "id": "block0",
+        "label": "Expand residual streams",
+        "rank": 2,
+        "lane": 0.5,
+        "width": 0.76,
+        "role": "normal",
+        "shape": "box",
+        "sub": "4 streams"
+      },
+      {
+        "id": "block1",
+        "label": "Causal encoder",
+        "rank": 3,
+        "lane": 0.5,
+        "width": 0.76,
+        "role": "strong",
+        "shape": "box",
+        "sub": "20 layers · mHC / MoE",
+        "kind": "attention",
+        "refs": [
+          "ced"
+        ]
+      },
+      {
+        "id": "block2",
+        "label": "Causal decoder",
+        "rank": 4,
+        "lane": 0.5,
+        "width": 0.76,
+        "role": "strong",
+        "shape": "box",
+        "sub": "20 layers · shared global KV / MoE",
+        "kind": "attention",
+        "refs": [
+          "ced",
+          "moe"
+        ]
+      },
+      {
+        "id": "block3",
+        "label": "Collapse residual streams",
+        "rank": 5,
+        "lane": 0.5,
+        "width": 0.76,
+        "role": "normal",
+        "shape": "box"
+      },
+      {
+        "id": "final",
+        "label": "Final RMSNorm",
+        "rank": 6,
+        "lane": 0.5,
+        "width": 0.76,
+        "role": "normal",
+        "shape": "box"
+      },
+      {
+        "id": "head",
+        "label": "LM head",
+        "rank": 7,
+        "lane": 0.5,
+        "width": 0.76,
+        "role": "normal",
+        "shape": "box",
+        "sub": "5,120 → 129,280"
+      },
+      {
+        "id": "logits",
+        "label": "Logits [B,T,129,280]",
+        "rank": 8,
+        "lane": 0.5,
+        "width": 0.76,
+        "role": "normal",
+        "shape": "text"
+      }
+    ],
+    "edges": [
+      {
+        "from": "tokens",
+        "to": "embedding",
+        "id": "tokens->embedding",
+        "kind": "data"
+      },
+      {
+        "from": "embedding",
+        "to": "block0",
+        "id": "embedding->block0",
+        "kind": "data"
+      },
+      {
+        "from": "block0",
+        "to": "block1",
+        "id": "block0->block1",
+        "kind": "data"
+      },
+      {
+        "from": "block1",
+        "to": "block2",
+        "id": "block1->block2",
+        "kind": "data"
+      },
+      {
+        "from": "block2",
+        "to": "block3",
+        "id": "block2->block3",
+        "kind": "data"
+      },
+      {
+        "from": "block3",
+        "to": "final",
+        "id": "block3->final",
+        "kind": "data"
+      },
+      {
+        "from": "final",
+        "to": "head",
+        "id": "final->head",
+        "kind": "data"
+      },
+      {
+        "from": "head",
+        "to": "logits",
+        "id": "head->logits",
+        "kind": "data"
+      }
+    ],
+    "spine": [
+      "tokens",
+      "embedding",
+      "block0",
+      "block1",
+      "block2",
+      "block3",
+      "final",
+      "head",
+      "logits"
+    ],
+    "groups": [
+      {
+        "nodes": [
+          "block1",
+          "block2"
+        ],
+        "label": "40 Transformer layers",
+        "label_right": "20 encoder + 20 decoder"
+      }
+    ],
+    "inputs": [
+      "tokens"
+    ],
+    "outputs": [
+      "logits"
+    ]
+  },
+  "execution": {
+    "unit": "unspecified",
+    "independent_parameter_layers": null,
+    "executed_layers": null
+  },
+  "training": null,
+  "modules": [
+    {
+      "id": "ced",
+      "title": "Encoder-derived global K/V",
+      "kind": "attention",
+      "graph": {
+        "nodes": [
+          {
+            "id": "dec",
+            "label": "Decoder hidden",
+            "rank": 0,
+            "lane": 0.25,
+            "width": 0.41,
+            "role": "normal",
+            "shape": "text"
+          },
+          {
+            "id": "enc",
+            "label": "Encoder hidden",
+            "rank": 0,
+            "lane": 0.76,
+            "width": 0.42,
+            "role": "normal",
+            "shape": "text"
+          },
+          {
+            "id": "q",
+            "label": "Query projection",
+            "rank": 1,
+            "lane": 0.16,
+            "width": 0.27,
+            "role": "normal",
+            "shape": "box"
+          },
+          {
+            "id": "local",
+            "label": "Local SWA K/V",
+            "rank": 1,
+            "lane": 0.5,
+            "width": 0.27,
+            "role": "normal",
+            "shape": "box"
+          },
+          {
+            "id": "global",
+            "label": "Global KV projection",
+            "rank": 1,
+            "lane": 0.84,
+            "width": 0.27,
+            "role": "normal",
+            "shape": "box",
+            "sub": "Encoder-derived"
+          },
+          {
+            "id": "attn",
+            "label": "Sparse + local attention",
+            "rank": 2,
+            "lane": 0.5,
+            "width": 0.8,
+            "role": "key",
+            "shape": "box",
+            "sub": "Decoder queries read both paths"
+          },
+          {
+            "id": "out",
+            "label": "Decoder output",
+            "rank": 3,
+            "lane": 0.5,
+            "width": 0.7,
+            "role": "normal",
+            "shape": "text"
+          }
+        ],
+        "edges": [
+          {
+            "from": "dec",
+            "to": "q",
+            "from_frac": 0.25,
+            "id": "dec->q",
+            "kind": "data"
+          },
+          {
+            "from": "dec",
+            "to": "local",
+            "from_frac": 0.8,
+            "id": "dec->local",
+            "kind": "data"
+          },
+          {
+            "from": "enc",
+            "to": "global",
+            "id": "enc->global",
+            "kind": "data"
+          },
+          {
+            "from": "q",
+            "to": "attn",
+            "to_frac": 0.18,
+            "id": "q->attn",
+            "kind": "data"
+          },
+          {
+            "from": "local",
+            "to": "attn",
+            "id": "local->attn",
+            "kind": "data"
+          },
+          {
+            "from": "global",
+            "to": "attn",
+            "to_frac": 0.82,
+            "id": "global->attn",
+            "kind": "data"
+          },
+          {
+            "from": "attn",
+            "to": "out",
+            "id": "attn->out",
+            "kind": "data"
+          }
+        ],
+        "inputs": [
+          "dec",
+          "enc"
+        ],
+        "outputs": [
+          "out"
+        ],
+        "state_ports": []
+      },
+      "abstraction": {},
+      "views": {
+        "L1": {
+          "nodes": [
+            {
+              "id": "__module__",
+              "label": "Encoder-derived global K/V",
+              "rank": 1,
+              "lane": 0.5,
+              "width": 0.75,
+              "role": "key",
+              "shape": "box",
+              "sub": "Internal dataflow",
+              "evidence": [],
+              "canonical_nodes": [
+                "q",
+                "local",
+                "global",
+                "attn"
+              ],
+              "internal_edges": [
+                "q->attn",
+                "local->attn",
+                "global->attn"
+              ],
+              "boundary_inputs": [
+                "dec->q",
+                "dec->local",
+                "enc->global"
+              ],
+              "boundary_outputs": [
+                "attn->out"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "dec",
+              "label": "Decoder hidden",
+              "rank": 0,
+              "lane": 0.25,
+              "width": 0.41,
+              "role": "normal",
+              "shape": "text",
+              "canonical_nodes": [
+                "dec"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [],
+              "boundary_outputs": [
+                "dec->q",
+                "dec->local"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "enc",
+              "label": "Encoder hidden",
+              "rank": 0,
+              "lane": 0.76,
+              "width": 0.42,
+              "role": "normal",
+              "shape": "text",
+              "canonical_nodes": [
+                "enc"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [],
+              "boundary_outputs": [
+                "enc->global"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "out",
+              "label": "Decoder output",
+              "rank": 2,
+              "lane": 0.5,
+              "width": 0.7,
+              "role": "normal",
+              "shape": "text",
+              "canonical_nodes": [
+                "out"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "attn->out"
+              ],
+              "boundary_outputs": [],
+              "input_tensors": [],
+              "output_tensors": []
+            }
+          ],
+          "edges": [
+            {
+              "from": "dec",
+              "to": "__module__",
+              "from_frac": 0.25,
+              "id": "dec->q",
+              "kind": "data",
+              "canonical_edges": [
+                "dec->q"
+              ],
+              "tensors": [],
+              "evidence": []
+            },
+            {
+              "from": "dec",
+              "to": "__module__",
+              "from_frac": 0.8,
+              "id": "dec->local",
+              "kind": "data",
+              "canonical_edges": [
+                "dec->local"
+              ],
+              "tensors": [],
+              "evidence": []
+            },
+            {
+              "from": "enc",
+              "to": "__module__",
+              "id": "enc->global",
+              "kind": "data",
+              "canonical_edges": [
+                "enc->global"
+              ],
+              "tensors": [],
+              "evidence": []
+            },
+            {
+              "from": "__module__",
+              "to": "out",
+              "id": "attn->out",
+              "kind": "data",
+              "canonical_edges": [
+                "attn->out"
+              ],
+              "tensors": [],
+              "evidence": []
+            }
+          ],
+          "inputs": [
+            "dec",
+            "enc"
+          ],
+          "outputs": [
+            "out"
+          ],
+          "canonical_partition": {
+            "dec": "dec",
+            "enc": "enc",
+            "q": "__module__",
+            "local": "__module__",
+            "global": "__module__",
+            "attn": "__module__",
+            "out": "out"
+          },
+          "state_ports": []
+        },
+        "L2": {
+          "nodes": [
+            {
+              "id": "dec",
+              "label": "Decoder hidden",
+              "rank": 0,
+              "lane": 0.25,
+              "width": 0.41,
+              "role": "normal",
+              "shape": "text",
+              "canonical_nodes": [
+                "dec"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [],
+              "boundary_outputs": [
+                "dec->q",
+                "dec->local"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "enc",
+              "label": "Encoder hidden",
+              "rank": 0,
+              "lane": 0.76,
+              "width": 0.42,
+              "role": "normal",
+              "shape": "text",
+              "canonical_nodes": [
+                "enc"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [],
+              "boundary_outputs": [
+                "enc->global"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "q",
+              "label": "Query projection",
+              "rank": 1,
+              "lane": 0.16,
+              "width": 0.27,
+              "role": "normal",
+              "shape": "box",
+              "canonical_nodes": [
+                "q"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "dec->q"
+              ],
+              "boundary_outputs": [
+                "q->attn"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "local",
+              "label": "Local SWA K/V",
+              "rank": 1,
+              "lane": 0.5,
+              "width": 0.27,
+              "role": "normal",
+              "shape": "box",
+              "canonical_nodes": [
+                "local"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "dec->local"
+              ],
+              "boundary_outputs": [
+                "local->attn"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "global",
+              "label": "Global KV projection",
+              "rank": 1,
+              "lane": 0.84,
+              "width": 0.27,
+              "role": "normal",
+              "shape": "box",
+              "sub": "Encoder-derived",
+              "canonical_nodes": [
+                "global"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "enc->global"
+              ],
+              "boundary_outputs": [
+                "global->attn"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "attn",
+              "label": "Sparse + local attention",
+              "rank": 2,
+              "lane": 0.5,
+              "width": 0.8,
+              "role": "key",
+              "shape": "box",
+              "sub": "Decoder queries read both paths",
+              "canonical_nodes": [
+                "attn"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "q->attn",
+                "local->attn",
+                "global->attn"
+              ],
+              "boundary_outputs": [
+                "attn->out"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "out",
+              "label": "Decoder output",
+              "rank": 3,
+              "lane": 0.5,
+              "width": 0.7,
+              "role": "normal",
+              "shape": "text",
+              "canonical_nodes": [
+                "out"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "attn->out"
+              ],
+              "boundary_outputs": [],
+              "input_tensors": [],
+              "output_tensors": []
+            }
+          ],
+          "edges": [
+            {
+              "from": "dec",
+              "to": "q",
+              "from_frac": 0.25,
+              "id": "dec->q",
+              "kind": "data",
+              "canonical_edges": [
+                "dec->q"
+              ],
+              "tensors": [],
+              "evidence": []
+            },
+            {
+              "from": "dec",
+              "to": "local",
+              "from_frac": 0.8,
+              "id": "dec->local",
+              "kind": "data",
+              "canonical_edges": [
+                "dec->local"
+              ],
+              "tensors": [],
+              "evidence": []
+            },
+            {
+              "from": "enc",
+              "to": "global",
+              "id": "enc->global",
+              "kind": "data",
+              "canonical_edges": [
+                "enc->global"
+              ],
+              "tensors": [],
+              "evidence": []
+            },
+            {
+              "from": "q",
+              "to": "attn",
+              "to_frac": 0.18,
+              "id": "q->attn",
+              "kind": "data",
+              "canonical_edges": [
+                "q->attn"
+              ],
+              "tensors": [],
+              "evidence": []
+            },
+            {
+              "from": "local",
+              "to": "attn",
+              "id": "local->attn",
+              "kind": "data",
+              "canonical_edges": [
+                "local->attn"
+              ],
+              "tensors": [],
+              "evidence": []
+            },
+            {
+              "from": "global",
+              "to": "attn",
+              "to_frac": 0.82,
+              "id": "global->attn",
+              "kind": "data",
+              "canonical_edges": [
+                "global->attn"
+              ],
+              "tensors": [],
+              "evidence": []
+            },
+            {
+              "from": "attn",
+              "to": "out",
+              "id": "attn->out",
+              "kind": "data",
+              "canonical_edges": [
+                "attn->out"
+              ],
+              "tensors": [],
+              "evidence": []
+            }
+          ],
+          "inputs": [
+            "dec",
+            "enc"
+          ],
+          "outputs": [
+            "out"
+          ],
+          "canonical_partition": {
+            "dec": "dec",
+            "enc": "enc",
+            "q": "q",
+            "local": "local",
+            "global": "global",
+            "attn": "attn",
+            "out": "out"
+          },
+          "state_ports": []
+        }
+      },
+      "states": [],
+      "cost": null,
+      "execution": null,
+      "runtime_path": null,
+      "operator_detail": null,
+      "learning_detail": {
+        "title": "Published mechanism overview",
+        "lines": [
+          "Encoder-derived global K/V is shared by selected decoder layers. Local SWA state belongs to the decoder.",
+          "SWA bounded replay reconstructs the local state after prefill; no measured runtime quantities are shown."
+        ]
+      },
+      "detail_anchor": null,
+      "learning_illustration": null
+    },
+    {
+      "id": "engram",
+      "title": "Conditional Engram memory",
+      "kind": "recurrent",
+      "graph": {
+        "nodes": [
+          {
+            "id": "n0",
+            "label": "Token IDs",
+            "rank": 0,
+            "lane": 0.5,
+            "width": 0.76,
+            "role": "normal",
+            "shape": "box",
+            "sub": "Text tokens",
+            "kind": "other"
+          },
+          {
+            "id": "n1",
+            "label": "N-gram hash lookup",
+            "rank": 1,
+            "lane": 0.5,
+            "width": 0.76,
+            "role": "key",
+            "shape": "box",
+            "sub": "Layers 1, 14 (zero-based)",
+            "kind": "recurrent"
+          },
+          {
+            "id": "n2",
+            "label": "Gated memory contribution",
+            "rank": 2,
+            "lane": 0.5,
+            "width": 0.76,
+            "role": "key",
+            "shape": "box",
+            "sub": "Residual streams",
+            "kind": "recurrent"
+          },
+          {
+            "id": "n3",
+            "label": "Updated hidden",
+            "rank": 3,
+            "lane": 0.5,
+            "width": 0.76,
+            "role": "normal",
+            "shape": "box",
+            "kind": "other"
+          }
+        ],
+        "edges": [
+          {
+            "from": "n0",
+            "to": "n1",
+            "id": "n0->n1",
+            "kind": "data"
+          },
+          {
+            "from": "n1",
+            "to": "n2",
+            "id": "n1->n2",
+            "kind": "data"
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "id": "n2->n3",
+            "kind": "data"
+          }
+        ],
+        "spine": [
+          "n0",
+          "n1",
+          "n2",
+          "n3"
+        ],
+        "inputs": [
+          "n0"
+        ],
+        "outputs": [
+          "n3"
+        ],
+        "state_ports": []
+      },
+      "abstraction": {},
+      "views": {
+        "L1": {
+          "nodes": [
+            {
+              "id": "__module__",
+              "label": "Conditional Engram memory",
+              "rank": 1,
+              "lane": 0.5,
+              "width": 0.75,
+              "role": "key",
+              "shape": "box",
+              "sub": "Internal dataflow",
+              "kind": "recurrent",
+              "evidence": [],
+              "canonical_nodes": [
+                "n1",
+                "n2"
+              ],
+              "internal_edges": [
+                "n1->n2"
+              ],
+              "boundary_inputs": [
+                "n0->n1"
+              ],
+              "boundary_outputs": [
+                "n2->n3"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "n0",
+              "label": "Token IDs",
+              "rank": 0,
+              "lane": 0.5,
+              "width": 0.76,
+              "role": "normal",
+              "shape": "box",
+              "sub": "Text tokens",
+              "kind": "other",
+              "canonical_nodes": [
+                "n0"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [],
+              "boundary_outputs": [
+                "n0->n1"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "n3",
+              "label": "Updated hidden",
+              "rank": 2,
+              "lane": 0.5,
+              "width": 0.76,
+              "role": "normal",
+              "shape": "box",
+              "kind": "other",
+              "canonical_nodes": [
+                "n3"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "n2->n3"
+              ],
+              "boundary_outputs": [],
+              "input_tensors": [],
+              "output_tensors": []
+            }
+          ],
+          "edges": [
+            {
+              "from": "n0",
+              "to": "__module__",
+              "id": "n0->n1",
+              "kind": "data",
+              "canonical_edges": [
+                "n0->n1"
+              ],
+              "tensors": [],
+              "evidence": []
+            },
+            {
+              "from": "__module__",
+              "to": "n3",
+              "id": "n2->n3",
+              "kind": "data",
+              "canonical_edges": [
+                "n2->n3"
+              ],
+              "tensors": [],
+              "evidence": []
+            }
+          ],
+          "inputs": [
+            "n0"
+          ],
+          "outputs": [
+            "n3"
+          ],
+          "canonical_partition": {
+            "n0": "n0",
+            "n1": "__module__",
+            "n2": "__module__",
+            "n3": "n3"
+          },
+          "spine": [
+            "n0",
+            "__module__",
+            "n3"
+          ],
+          "spine_lane": 0.5,
+          "state_ports": []
+        },
+        "L2": {
+          "nodes": [
+            {
+              "id": "n0",
+              "label": "Token IDs",
+              "rank": 0,
+              "lane": 0.5,
+              "width": 0.76,
+              "role": "normal",
+              "shape": "box",
+              "sub": "Text tokens",
+              "kind": "other",
+              "canonical_nodes": [
+                "n0"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [],
+              "boundary_outputs": [
+                "n0->n1"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "n1",
+              "label": "N-gram hash lookup",
+              "rank": 1,
+              "lane": 0.5,
+              "width": 0.76,
+              "role": "key",
+              "shape": "box",
+              "sub": "Layers 1, 14 (zero-based)",
+              "kind": "recurrent",
+              "canonical_nodes": [
+                "n1"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "n0->n1"
+              ],
+              "boundary_outputs": [
+                "n1->n2"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "n2",
+              "label": "Gated memory contribution",
+              "rank": 2,
+              "lane": 0.5,
+              "width": 0.76,
+              "role": "key",
+              "shape": "box",
+              "sub": "Residual streams",
+              "kind": "recurrent",
+              "canonical_nodes": [
+                "n2"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "n1->n2"
+              ],
+              "boundary_outputs": [
+                "n2->n3"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "n3",
+              "label": "Updated hidden",
+              "rank": 3,
+              "lane": 0.5,
+              "width": 0.76,
+              "role": "normal",
+              "shape": "box",
+              "kind": "other",
+              "canonical_nodes": [
+                "n3"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "n2->n3"
+              ],
+              "boundary_outputs": [],
+              "input_tensors": [],
+              "output_tensors": []
+            }
+          ],
+          "edges": [
+            {
+              "from": "n0",
+              "to": "n1",
+              "id": "n0->n1",
+              "kind": "data",
+              "canonical_edges": [
+                "n0->n1"
+              ],
+              "tensors": [],
+              "evidence": []
+            },
+            {
+              "from": "n1",
+              "to": "n2",
+              "id": "n1->n2",
+              "kind": "data",
+              "canonical_edges": [
+                "n1->n2"
+              ],
+              "tensors": [],
+              "evidence": []
+            },
+            {
+              "from": "n2",
+              "to": "n3",
+              "id": "n2->n3",
+              "kind": "data",
+              "canonical_edges": [
+                "n2->n3"
+              ],
+              "tensors": [],
+              "evidence": []
+            }
+          ],
+          "inputs": [
+            "n0"
+          ],
+          "outputs": [
+            "n3"
+          ],
+          "canonical_partition": {
+            "n0": "n0",
+            "n1": "n1",
+            "n2": "n2",
+            "n3": "n3"
+          },
+          "spine": [
+            "n0",
+            "n1",
+            "n2",
+            "n3"
+          ],
+          "spine_lane": 0.5,
+          "state_ports": []
+        }
+      },
+      "states": [],
+      "cost": null,
+      "execution": null,
+      "runtime_path": null,
+      "operator_detail": null,
+      "learning_detail": null,
+      "detail_anchor": null,
+      "learning_illustration": null
+    },
+    {
+      "id": "moe",
+      "title": "Sparse Mixture of Experts",
+      "kind": "expert",
+      "graph": {
+        "nodes": [
+          {
+            "id": "x",
+            "label": "Hidden states",
+            "rank": 0,
+            "lane": 0.5,
+            "width": 0.65,
+            "role": "normal",
+            "shape": "text"
+          },
+          {
+            "id": "router",
+            "label": "Router",
+            "rank": 1,
+            "lane": 0.18,
+            "width": 0.3,
+            "role": "normal",
+            "shape": "box",
+            "sub": "6 / 384 selected"
+          },
+          {
+            "id": "routed",
+            "label": "Routed experts",
+            "rank": 2,
+            "lane": 0.54,
+            "width": 0.35,
+            "role": "normal",
+            "shape": "box",
+            "sub": "Selected expert FFN"
+          },
+          {
+            "id": "merge",
+            "label": "Weighted expert sum",
+            "rank": 3,
+            "lane": 0.54,
+            "width": 0.4,
+            "role": "key",
+            "shape": "box"
+          },
+          {
+            "id": "shared",
+            "label": "Shared expert",
+            "rank": 2,
+            "lane": 0.88,
+            "width": 0.24,
+            "role": "normal",
+            "shape": "box",
+            "sub": "1 shared"
+          },
+          {
+            "id": "add",
+            "label": "+",
+            "rank": 4,
+            "lane": 0.54,
+            "width": 0.65,
+            "role": "normal",
+            "shape": "op"
+          },
+          {
+            "id": "out",
+            "label": "FFN output",
+            "rank": 5,
+            "lane": 0.54,
+            "width": 0.6,
+            "role": "normal",
+            "shape": "text"
+          }
+        ],
+        "edges": [
+          {
+            "from": "x",
+            "to": "router",
+            "from_frac": 0.2,
+            "id": "x->router",
+            "kind": "data"
+          },
+          {
+            "from": "x",
+            "to": "routed",
+            "from_frac": 0.55,
+            "id": "x->routed",
+            "kind": "data"
+          },
+          {
+            "from": "router",
+            "to": "routed",
+            "kind": "control",
+            "to_port": "left",
+            "from_port": "top",
+            "id": "router->routed"
+          },
+          {
+            "from": "routed",
+            "to": "merge",
+            "id": "routed->merge",
+            "kind": "data"
+          },
+          {
+            "from": "router",
+            "to": "merge",
+            "label": "weights",
+            "route": "left",
+            "from_port": "left",
+            "to_port": "left",
+            "id": "router->merge",
+            "kind": "data"
+          },
+          {
+            "from": "x",
+            "to": "shared",
+            "from_frac": 0.9,
+            "id": "x->shared",
+            "kind": "data"
+          },
+          {
+            "from": "merge",
+            "to": "add",
+            "id": "merge->add",
+            "kind": "data"
+          },
+          {
+            "from": "shared",
+            "to": "add",
+            "route": "right",
+            "to_port": "right",
+            "id": "shared->add",
+            "kind": "data"
+          },
+          {
+            "from": "add",
+            "to": "out",
+            "id": "add->out",
+            "kind": "data"
+          }
+        ],
+        "inputs": [
+          "x"
+        ],
+        "outputs": [
+          "out"
+        ],
+        "state_ports": []
+      },
+      "abstraction": {},
+      "views": {
+        "L1": {
+          "nodes": [
+            {
+              "id": "__module__",
+              "label": "Sparse Mixture of Experts",
+              "rank": 1,
+              "lane": 0.5,
+              "width": 0.75,
+              "role": "key",
+              "shape": "box",
+              "sub": "Internal dataflow",
+              "evidence": [],
+              "canonical_nodes": [
+                "router",
+                "routed",
+                "merge",
+                "shared",
+                "add"
+              ],
+              "internal_edges": [
+                "router->routed",
+                "routed->merge",
+                "router->merge",
+                "merge->add",
+                "shared->add"
+              ],
+              "boundary_inputs": [
+                "x->router",
+                "x->routed",
+                "x->shared"
+              ],
+              "boundary_outputs": [
+                "add->out"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "x",
+              "label": "Hidden states",
+              "rank": 0,
+              "lane": 0.5,
+              "width": 0.65,
+              "role": "normal",
+              "shape": "text",
+              "canonical_nodes": [
+                "x"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [],
+              "boundary_outputs": [
+                "x->router",
+                "x->routed",
+                "x->shared"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "out",
+              "label": "FFN output",
+              "rank": 2,
+              "lane": 0.54,
+              "width": 0.6,
+              "role": "normal",
+              "shape": "text",
+              "canonical_nodes": [
+                "out"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "add->out"
+              ],
+              "boundary_outputs": [],
+              "input_tensors": [],
+              "output_tensors": []
+            }
+          ],
+          "edges": [
+            {
+              "from": "x",
+              "to": "__module__",
+              "from_frac": 0.2,
+              "id": "x->router",
+              "kind": "data",
+              "canonical_edges": [
+                "x->router"
+              ],
+              "tensors": [],
+              "evidence": []
+            },
+            {
+              "from": "x",
+              "to": "__module__",
+              "from_frac": 0.55,
+              "id": "x->routed",
+              "kind": "data",
+              "canonical_edges": [
+                "x->routed"
+              ],
+              "tensors": [],
+              "evidence": []
+            },
+            {
+              "from": "x",
+              "to": "__module__",
+              "from_frac": 0.9,
+              "id": "x->shared",
+              "kind": "data",
+              "canonical_edges": [
+                "x->shared"
+              ],
+              "tensors": [],
+              "evidence": []
+            },
+            {
+              "from": "__module__",
+              "to": "out",
+              "id": "add->out",
+              "kind": "data",
+              "canonical_edges": [
+                "add->out"
+              ],
+              "tensors": [],
+              "evidence": []
+            }
+          ],
+          "inputs": [
+            "x"
+          ],
+          "outputs": [
+            "out"
+          ],
+          "canonical_partition": {
+            "x": "x",
+            "router": "__module__",
+            "routed": "__module__",
+            "merge": "__module__",
+            "shared": "__module__",
+            "add": "__module__",
+            "out": "out"
+          },
+          "state_ports": []
+        },
+        "L2": {
+          "nodes": [
+            {
+              "id": "x",
+              "label": "Hidden states",
+              "rank": 0,
+              "lane": 0.5,
+              "width": 0.65,
+              "role": "normal",
+              "shape": "text",
+              "canonical_nodes": [
+                "x"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [],
+              "boundary_outputs": [
+                "x->router",
+                "x->routed",
+                "x->shared"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "router",
+              "label": "Router",
+              "rank": 1,
+              "lane": 0.18,
+              "width": 0.3,
+              "role": "normal",
+              "shape": "box",
+              "sub": "6 / 384 selected",
+              "canonical_nodes": [
+                "router"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "x->router"
+              ],
+              "boundary_outputs": [
+                "router->routed",
+                "router->merge"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "routed",
+              "label": "Routed experts",
+              "rank": 2,
+              "lane": 0.54,
+              "width": 0.35,
+              "role": "normal",
+              "shape": "box",
+              "sub": "Selected expert FFN",
+              "canonical_nodes": [
+                "routed"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "x->routed",
+                "router->routed"
+              ],
+              "boundary_outputs": [
+                "routed->merge"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "merge",
+              "label": "Weighted expert sum",
+              "rank": 3,
+              "lane": 0.54,
+              "width": 0.4,
+              "role": "key",
+              "shape": "box",
+              "canonical_nodes": [
+                "merge"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "routed->merge",
+                "router->merge"
+              ],
+              "boundary_outputs": [
+                "merge->add"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "shared",
+              "label": "Shared expert",
+              "rank": 2,
+              "lane": 0.88,
+              "width": 0.24,
+              "role": "normal",
+              "shape": "box",
+              "sub": "1 shared",
+              "canonical_nodes": [
+                "shared"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "x->shared"
+              ],
+              "boundary_outputs": [
+                "shared->add"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "add",
+              "label": "+",
+              "rank": 4,
+              "lane": 0.54,
+              "width": 0.65,
+              "role": "normal",
+              "shape": "op",
+              "canonical_nodes": [
+                "add"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "merge->add",
+                "shared->add"
+              ],
+              "boundary_outputs": [
+                "add->out"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "out",
+              "label": "FFN output",
+              "rank": 5,
+              "lane": 0.54,
+              "width": 0.6,
+              "role": "normal",
+              "shape": "text",
+              "canonical_nodes": [
+                "out"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "add->out"
+              ],
+              "boundary_outputs": [],
+              "input_tensors": [],
+              "output_tensors": []
+            }
+          ],
+          "edges": [
+            {
+              "from": "x",
+              "to": "router",
+              "from_frac": 0.2,
+              "id": "x->router",
+              "kind": "data",
+              "canonical_edges": [
+                "x->router"
+              ],
+              "tensors": [],
+              "evidence": []
+            },
+            {
+              "from": "x",
+              "to": "routed",
+              "from_frac": 0.55,
+              "id": "x->routed",
+              "kind": "data",
+              "canonical_edges": [
+                "x->routed"
+              ],
+              "tensors": [],
+              "evidence": []
+            },
+            {
+              "from": "router",
+              "to": "routed",
+              "kind": "control",
+              "to_port": "left",
+              "from_port": "top",
+              "id": "router->routed",
+              "canonical_edges": [
+                "router->routed"
+              ],
+              "tensors": [],
+              "evidence": []
+            },
+            {
+              "from": "routed",
+              "to": "merge",
+              "id": "routed->merge",
+              "kind": "data",
+              "canonical_edges": [
+                "routed->merge"
+              ],
+              "tensors": [],
+              "evidence": []
+            },
+            {
+              "from": "router",
+              "to": "merge",
+              "label": "weights",
+              "route": "left",
+              "from_port": "left",
+              "to_port": "left",
+              "id": "router->merge",
+              "kind": "data",
+              "canonical_edges": [
+                "router->merge"
+              ],
+              "tensors": [],
+              "evidence": []
+            },
+            {
+              "from": "x",
+              "to": "shared",
+              "from_frac": 0.9,
+              "id": "x->shared",
+              "kind": "data",
+              "canonical_edges": [
+                "x->shared"
+              ],
+              "tensors": [],
+              "evidence": []
+            },
+            {
+              "from": "merge",
+              "to": "add",
+              "id": "merge->add",
+              "kind": "data",
+              "canonical_edges": [
+                "merge->add"
+              ],
+              "tensors": [],
+              "evidence": []
+            },
+            {
+              "from": "shared",
+              "to": "add",
+              "route": "right",
+              "to_port": "right",
+              "id": "shared->add",
+              "kind": "data",
+              "canonical_edges": [
+                "shared->add"
+              ],
+              "tensors": [],
+              "evidence": []
+            },
+            {
+              "from": "add",
+              "to": "out",
+              "id": "add->out",
+              "kind": "data",
+              "canonical_edges": [
+                "add->out"
+              ],
+              "tensors": [],
+              "evidence": []
+            }
+          ],
+          "inputs": [
+            "x"
+          ],
+          "outputs": [
+            "out"
+          ],
+          "canonical_partition": {
+            "x": "x",
+            "router": "router",
+            "routed": "routed",
+            "merge": "merge",
+            "shared": "shared",
+            "add": "add",
+            "out": "out"
+          },
+          "state_ports": []
+        }
+      },
+      "states": [],
+      "cost": null,
+      "execution": null,
+      "runtime_path": null,
+      "operator_detail": null,
+      "learning_detail": null,
+      "detail_anchor": null,
+      "learning_illustration": null
+    }
+  ],
+  "coverage": "overview"
+}

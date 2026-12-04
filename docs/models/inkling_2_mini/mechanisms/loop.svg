@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="904" height="609" viewBox="0 0 904 609">
+<rect x="0" y="0" width="904" height="609" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="42" y="49" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="700" fill="#235A5F" text-anchor="start">Loop message gate</text>
+<text x="42" y="78" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="500" fill="#51666D" text-anchor="start">Inkling 2 Mini</text>
+<polyline points="42,95 862,95" fill="none" stroke="#BBC8C8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="42" y="136" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#956921" text-anchor="start">Module dataflow · disclosed operations</text>
+<rect x="42" y="150" width="820" height="395" rx="9" fill="#FAFCFC" stroke="#BBC8C8" stroke-width="1"/>
+<polyline points="255.5,442 255.5,426.5 298.73,426.5 298.73,411" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="298.73,411 294.68,420 302.78,420" fill="#25383F"/>
+<polyline points="648.5,442 648.5,426.5 605.27,426.5 605.27,411" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="605.27,411 601.22,420 609.32,420" fill="#25383F"/>
+<polyline points="452,367 452,347" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="452,347 447.95,356 456.05,356" fill="#25383F"/>
+<polyline points="310.52,303 310.52,283" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="310.52,283 306.47,292 314.57,292" fill="#25383F"/>
+<polyline points="593.48,303 593.48,283" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="593.48,283 589.43,292 597.53,292" fill="#25383F"/>
+<polyline points="337.244,239 337.244,219" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="337.244,219 333.194,228 341.294,228" fill="#25383F"/>
+<polyline points="566.756,239 566.756,219" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="566.756,219 562.706,228 570.806,228" fill="#25383F"/>
+<polyline points="177.82,453 62,453 62,197 165.11,197" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="165.11,197 156.11,192.95 156.11,201.05" fill="#25383F"/>
+<polyline points="757.54,453 842,453 842,197 738.89,197" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="738.89,197 747.89,201.05 747.89,192.95" fill="#25383F"/>
+<text x="255.5" y="457" font-family="Arial,Helvetica,sans-serif" font-size="13.5" font-weight="600" fill="#617075" text-anchor="middle">Current hidden h</text>
+<text x="648.5" y="457" font-family="Arial,Helvetica,sans-serif" font-size="13.5" font-weight="600" fill="#617075" text-anchor="middle">Previous-pass message m</text>
+<rect x="196.55" y="367" width="510.9" height="44" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="452" y="388" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">Normalize + concatenate</text>
+<text x="452" y="403" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">2 × 2,304</text>
+<rect x="216.2" y="303" width="471.6" height="44" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="452" y="324" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">Low-rank projection</text>
+<text x="452" y="339" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">4,608 → 64</text>
+<rect x="121.88" y="239" width="298.68" height="44" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="271.22" y="260" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">Forget gate f</text>
+<text x="271.22" y="275" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">64 → 2,304 · tanh</text>
+<rect x="483.44" y="239" width="298.68" height="44" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="632.78" y="260" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">Message gate g</text>
+<text x="632.78" y="275" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">64 → 2,304 · tanh</text>
+<rect x="165.11" y="175" width="573.78" height="44" rx="6" fill="#F0D49D" stroke="#956921" stroke-width="1.25"/>
+<text x="452" y="196" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="600" fill="#30383C" text-anchor="middle">(1−f) h + g m</text>
+<text x="452" y="211" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">Gated hidden state</text>
+<polyline points="59,490 845,490" fill="none" stroke="#BBC8C8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="508" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="start">The second and third visits restart from the prelude states, retrieving messages from the previous visit.</text>
+<text x="62" y="526" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="start">Four learned depth-attention queries retrieve Q, K, V and FFN messages. Each visit has its own cache slots.</text>
+<polyline points="42,560 862,560" fill="none" stroke="#BBC8C8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="42" y="580" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="400" fill="#51666D" text-anchor="start">Sources: Model config @fcd43a4 [sha:a7a3496] · Model overview @fcd43a4 [sha:275cf59] · Reference forward @a800713 [sha:ce9e839]</text>
+<text x="42" y="597" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="400" fill="#51666D" text-anchor="start">Disclosed module dependencies; operator-level validation pending.</text>
+</svg>

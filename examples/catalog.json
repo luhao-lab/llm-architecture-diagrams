@@ -1,5 +1,116 @@
 [
   {
+    "id": "minicpm5_2b",
+    "spec": "minicpm5_2b",
+    "family": "OpenBMB",
+    "architecture": "Dense GQA",
+    "mechanisms": [
+      "GQA",
+      "SwiGLU"
+    ],
+    "parameters": "2B",
+    "model_id": "openbmb/MiniCPM5-2B",
+    "config_revision": "42433e90dad95123ab87729fd7011e7110629556",
+    "config_url": "https://huggingface.co/openbmb/MiniCPM5-2B/blob/42433e90dad95123ab87729fd7011e7110629556/config.json",
+    "source_file": "examples/sources/modeling_llama.py",
+    "source_sha256": "372c7cbc56a0d265b43ab5acf96b0e3bc4cdd01010ef64106558206e51258432",
+    "source_url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/llama/modeling_llama.py",
+    "scope": "Reviewed compatible text-backbone variant; auxiliary training and serving paths excluded.",
+    "reference": "llama_3_1_8b",
+    "status": "source-reviewed",
+    "config_origin": "public checkpoint snapshot"
+  },
+  {
+    "id": "glm_5_3",
+    "spec": "glm_5_3",
+    "family": "Z.ai",
+    "architecture": "MLA + DSA + sparse MoE",
+    "mechanisms": [
+      "MLA",
+      "DSA",
+      "MoE"
+    ],
+    "parameters": "744B class",
+    "model_id": "zai-org/GLM-5.3",
+    "config_revision": "ba32f8c19c8738e2c57c71798c601d477a7bf844",
+    "config_url": "https://huggingface.co/zai-org/GLM-5.3/blob/ba32f8c19c8738e2c57c71798c601d477a7bf844/config.json",
+    "source_file": "examples/sources/modeling_glm_moe_dsa.py",
+    "source_sha256": "f3313b7c1273f1989c68e45735d810541ca2249389051f41d192b036b38d5e4a",
+    "source_url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/glm_moe_dsa/modeling_glm_moe_dsa.py",
+    "scope": "Reviewed compatible text-backbone variant; auxiliary training and serving paths excluded.",
+    "reference": "glm_5",
+    "status": "source-reviewed",
+    "config_origin": "public checkpoint snapshot"
+  },
+  {
+    "id": "qwen3_8_27b",
+    "spec": "qwen3_8_27b",
+    "family": "Qwen",
+    "architecture": "Gated GQA + Gated DeltaNet + SwiGLU",
+    "mechanisms": [
+      "GQA",
+      "Gated DeltaNet",
+      "SwiGLU"
+    ],
+    "parameters": "27B",
+    "model_id": "Qwen/Qwen3.8-27B",
+    "config_revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+    "config_url": "https://huggingface.co/Qwen/Qwen3.8-27B/blob/37561816e66b5b9153b1b64c10968c18c1e6f4a0/config.json",
+    "source_file": "examples/sources/modeling_qwen3_5.py",
+    "source_sha256": "80ae053db19ba6e1e7e0a2a77de13e59e0f2617e10ea3b8908ec743eaba4b17b",
+    "source_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/qwen3_5/modeling_qwen3_5.py",
+    "scope": "Reviewed compatible text-backbone variant; auxiliary training and serving paths excluded.",
+    "reference": "qwen3_8_max",
+    "status": "source-reviewed",
+    "config_origin": "public checkpoint snapshot"
+  },
+  {
+    "id": "qwen3_6_35b",
+    "spec": "qwen3_6_35b",
+    "family": "Qwen",
+    "architecture": "Gated GQA + Gated DeltaNet + MoE",
+    "mechanisms": [
+      "GQA",
+      "Gated DeltaNet",
+      "MoE"
+    ],
+    "parameters": "35B / 3B active",
+    "model_id": "Qwen/Qwen3.6-35B-A3B",
+    "config_revision": "345d467b117d1fd5eda9b879a5988de9ae5f47a7",
+    "config_url": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B/blob/345d467b117d1fd5eda9b879a5988de9ae5f47a7/config.json",
+    "source_file": "examples/sources/modeling_qwen3_5_moe_expansion.py",
+    "source_sha256": "0d8c4de0515f57c1adb3016303b1b79370570cd2efd24911b5771302a453c3d0",
+    "source_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+    "scope": "Reviewed compatible text-backbone variant; auxiliary training and serving paths excluded.",
+    "reference": "qwen3_8_max",
+    "status": "source-reviewed",
+    "config_origin": "public checkpoint snapshot",
+    "source_revision": "a8007138aa16822b56ed839c3dfbc0e578250328"
+  },
+  {
+    "id": "qwen3_5_397b",
+    "spec": "qwen3_5_397b",
+    "family": "Qwen",
+    "architecture": "Gated GQA + Gated DeltaNet + MoE",
+    "mechanisms": [
+      "GQA",
+      "Gated DeltaNet",
+      "MoE"
+    ],
+    "parameters": "397B / 17B active",
+    "model_id": "Qwen/Qwen3.5-397B-A17B",
+    "config_revision": "8472618112abcbd45acbcdc58436aff4233c23f7",
+    "config_url": "https://huggingface.co/Qwen/Qwen3.5-397B-A17B/blob/8472618112abcbd45acbcdc58436aff4233c23f7/config.json",
+    "source_file": "examples/sources/modeling_qwen3_5_moe_expansion.py",
+    "source_sha256": "0d8c4de0515f57c1adb3016303b1b79370570cd2efd24911b5771302a453c3d0",
+    "source_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+    "scope": "Reviewed compatible text-backbone variant; auxiliary training and serving paths excluded.",
+    "reference": "qwen3_8_max",
+    "status": "source-reviewed",
+    "config_origin": "public checkpoint snapshot",
+    "source_revision": "a8007138aa16822b56ed839c3dfbc0e578250328"
+  },
+  {
     "id": "qwen4_35b_a3b",
     "spec": "qwen4_35b_a3b",
     "family": "Qwen",

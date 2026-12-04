@@ -18,3 +18,8 @@ Qwen4-35B-A3B: `modeling_qwen4_moe.py` is the downloaded public Transformers sou
 ## Public catalog expansion
 
 New modeling and configuration snapshots are from the fixed Transformers commit `c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c`. The exact source URL and SHA-256 for each model are recorded in `../catalog.json` and the model spec. Configurations are reviewed public Hugging Face facts at the listed revisions. Public mirrors are explicitly labeled.
+
+Additional source snapshots for the December 2026 intake:
+
+- [modeling_qwen3_5.py](https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/qwen3_5/modeling_qwen3_5.py) (dense hybrid)
+- [modeling_qwen3_5_moe_expansion.py](https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py) (MoE hybrid, pinned expansion snapshot)

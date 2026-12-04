@@ -17,7 +17,9 @@
 
 ## Model coverage backlog (2026-12-04)
 
-**Status:** 28 published configurations from 10 catalog families. The largest concentration is Qwen (8), followed by Z.ai (4). DeepSeek, Mistral, Meta, Google, NVIDIA and MiniMax are missing important recent generations. Moonshot AI, Thinking Machines, Tencent, Xiaomi, Amazon FMR, Baidu, StepFun, SenseTime, Ai2, Meituan and inclusionAI currently have no published model pages.
+**Implementation update:** All 47 P0/P1/P2 candidates have been admitted as full atlases or explicitly scoped architecture overviews, plus a report-grounded MiniMax M4 overview. The site now contains 76 models across 27 families (33 full atlases, 43 overviews). GLM-5.4 and Qwen4-Max remain on release watch. Further work is to complete source-specific operator and execution contracts for the overview cohort.
+
+**Initial status:** 28 published configurations from 10 catalog families. The largest concentration is Qwen (8), followed by Z.ai (4). DeepSeek, Mistral, Meta, Google, NVIDIA and MiniMax are missing important recent generations. Moonshot AI, Thinking Machines, Tencent, Xiaomi, Amazon FMR, Baidu, StepFun, SenseTime, Ai2, Meituan and inclusionAI currently have no published model pages.
 
 The backlog prioritizes current open-weight language models and major changes to the language backbone, including multimodal backbones. The [Raschka gallery](https://sebastianraschka.com/llm-architecture-gallery/) is a discovery index. Model facts will be established with upstream cards, pinned configuration, reports and readable implementations. Repository and documentation links below are entry points, and every candidate still needs model-specific source review before a full atlas is published. Model aliases, post-training-only differences and quantization formats should share a model architecture page when the forward graph and execution contracts agree.
 

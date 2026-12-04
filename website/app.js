@@ -30,7 +30,7 @@
   let filter = () => {};
   if (search) {
     const cards = Array.from(document.querySelectorAll('.card[data-family]'));
-    const family = document.querySelector('#family'), mechanism = document.querySelector('#mechanism');
+    const family = document.querySelector('#family'), mechanism = document.querySelector('#mechanism'), coverage = document.querySelector('#coverage');
     const count = document.querySelector('#count'), empty = document.querySelector('#empty');
     filter = () => {
       const terms = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
@@ -38,6 +38,7 @@
       for (const card of cards) {
         const ok = (!family.value || card.dataset.family === family.value) &&
           (!mechanism.value || card.dataset.mechanisms.split('|').includes(mechanism.value)) &&
+          (!coverage || !coverage.value || card.dataset.coverage === coverage.value) &&
           terms.every(term => card.dataset.search.includes(term));
         card.hidden = !ok;
         if (ok) shown++;
@@ -46,7 +47,7 @@
       empty.style.display = shown === 0 ? 'block' : 'none';
     };
     search.addEventListener('input', filter);
-    [family, mechanism].forEach(element => element.addEventListener('change', filter));
+    [family, mechanism, coverage].filter(Boolean).forEach(element => element.addEventListener('change', filter));
   }
 
   const compare = document.querySelector('#compare-data');
@@ -78,7 +79,7 @@
         const tr=document.createElement('tr');
         for (const value of [text(label,labelZh),displayValue(a,key),displayValue(b,key)]) {
           const td=document.createElement('td');
-          td.textContent=value===undefined||value===''?'—':value;
+          td.textContent=value==null||value===''?'—':value;
           tr.appendChild(td);
         }
         body.appendChild(tr);

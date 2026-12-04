@@ -1,0 +1,1519 @@
+{
+  "schema_version": 1,
+  "title": "Qwen3.8-27B",
+  "subtitle": "Text backbone",
+  "parameter_summary": "27B",
+  "summary": "64 layers · hidden size 5,120 · configured context 262,144",
+  "main": {
+    "kind": "decoder",
+    "hidden": 5120,
+    "layers": 64,
+    "vocab": 248320,
+    "tied_embeddings": false,
+    "context": 262144,
+    "attention": {
+      "label": "Attention",
+      "sub": "Gated DeltaNet or Gated GQA",
+      "kind": "attention",
+      "refs": [
+        "gqa",
+        "gdn"
+      ]
+    },
+    "ffn": {
+      "label": "SwiGLU FFN",
+      "sub": "Intermediate 17,408",
+      "kind": "dense",
+      "refs": [
+        "dense"
+      ]
+    },
+    "schedule": [
+      "Layer pattern",
+      "3 GDN → 1 GQA",
+      "16 repeats · 48 / 16 layers"
+    ],
+    "layer_pattern": {
+      "runs": [
+        {
+          "label": "GDN",
+          "count": 3,
+          "kind": "recurrent"
+        },
+        {
+          "label": "GQA",
+          "count": 1,
+          "kind": "attention"
+        }
+      ],
+      "repeats": 16,
+      "summary": "48 GDN · 16 GQA layers",
+      "annotation": [
+        "Cache types",
+        "GDN state · GQA KV cache"
+      ]
+    }
+  },
+  "modules": [
+    {
+      "id": "dense",
+      "title": "Dense SwiGLU FFN",
+      "kind": "dense",
+      "count": "64 layers",
+      "expand": false,
+      "graph": {
+        "nodes": [
+          {
+            "id": "x",
+            "label": "x  [B, T, 5,120]",
+            "rank": 0,
+            "lane": 0.5,
+            "width": 0.65,
+            "role": "normal",
+            "shape": "text"
+          },
+          {
+            "id": "gate",
+            "label": "Gate projection",
+            "rank": 1,
+            "lane": 0.25,
+            "width": 0.4,
+            "role": "key",
+            "shape": "box",
+            "sub": "5,120 → 17,408"
+          },
+          {
+            "id": "up",
+            "label": "Up projection",
+            "rank": 1,
+            "lane": 0.75,
+            "width": 0.4,
+            "role": "key",
+            "shape": "box",
+            "sub": "5,120 → 17,408"
+          },
+          {
+            "id": "silu",
+            "label": "SiLU(gate)",
+            "rank": 2,
+            "lane": 0.25,
+            "width": 0.4,
+            "role": "normal",
+            "shape": "box"
+          },
+          {
+            "id": "multiply",
+            "label": "×",
+            "rank": 3,
+            "lane": 0.5,
+            "width": 0.65,
+            "role": "normal",
+            "shape": "op"
+          },
+          {
+            "id": "down",
+            "label": "Down projection",
+            "rank": 4,
+            "lane": 0.5,
+            "width": 0.7,
+            "role": "key",
+            "shape": "box",
+            "sub": "17,408 → 5,120"
+          },
+          {
+            "id": "out",
+            "label": "Output  [5,120]",
+            "rank": 5,
+            "lane": 0.5,
+            "width": 0.65,
+            "role": "normal",
+            "shape": "text"
+          }
+        ],
+        "edges": [
+          {
+            "from": "x",
+            "to": "gate",
+            "from_frac": 0.1,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  5120
+                ]
+              }
+            ]
+          },
+          {
+            "from": "x",
+            "to": "up",
+            "from_frac": 0.9,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  5120
+                ]
+              }
+            ]
+          },
+          {
+            "from": "gate",
+            "to": "silu",
+            "tensors": [
+              {
+                "name": "intermediate",
+                "shape": [
+                  "B",
+                  "T",
+                  17408
+                ]
+              }
+            ]
+          },
+          {
+            "from": "silu",
+            "to": "multiply",
+            "to_port": "left",
+            "tensors": [
+              {
+                "name": "intermediate",
+                "shape": [
+                  "B",
+                  "T",
+                  17408
+                ]
+              }
+            ]
+          },
+          {
+            "from": "up",
+            "to": "multiply",
+            "to_port": "right",
+            "route": "auto",
+            "tensors": [
+              {
+                "name": "intermediate",
+                "shape": [
+                  "B",
+                  "T",
+                  17408
+                ]
+              }
+            ]
+          },
+          {
+            "from": "multiply",
+            "to": "down",
+            "tensors": [
+              {
+                "name": "intermediate",
+                "shape": [
+                  "B",
+                  "T",
+                  17408
+                ]
+              }
+            ]
+          },
+          {
+            "from": "down",
+            "to": "out",
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  5120
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "cost": {
+        "kind": "ffn",
+        "layers": 64,
+        "hidden": 5120,
+        "width": 17408,
+        "projections": 3
+      },
+      "detail": {
+        "title": "FFN parameter count",
+        "expand": false,
+        "metrics": [
+          {
+            "label": "Linear weights / FFN",
+            "value": "267.39M"
+          }
+        ],
+        "notes": [
+          "3 × 5,120 × 17,408 linear weights (bias excluded).",
+          "Gate and up project independently to 17,408; down returns to 5,120."
+        ]
+      },
+      "overview": false,
+      "evidence": [
+        {
+          "ref": "Qwen3_5MLP.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/qwen3_5/modeling_qwen3_5.py",
+          "start": 911,
+          "end": 913,
+          "sha256": "80ae053db19ba6e1e7e0a2a77de13e59e0f2617e10ea3b8908ec743eaba4b17b"
+        }
+      ]
+    },
+    {
+      "id": "gqa",
+      "title": "Gated GQA",
+      "kind": "attention",
+      "count": "16 layers",
+      "graph": {
+        "nodes": [
+          {
+            "id": "x",
+            "label": "x  [B, T, 5,120]",
+            "rank": 0,
+            "lane": 0.5,
+            "width": 0.65,
+            "role": "normal",
+            "shape": "text"
+          },
+          {
+            "id": "qproj",
+            "label": "Q + gate projection",
+            "rank": 1,
+            "lane": 0.25,
+            "width": 0.43,
+            "role": "normal",
+            "shape": "box",
+            "sub": "5,120 → 12,288",
+            "runtime": [
+              {
+                "path": "q_proj",
+                "output": [
+                  "B",
+                  "T",
+                  12288
+                ]
+              }
+            ]
+          },
+          {
+            "id": "kproj",
+            "label": "K projection",
+            "rank": 1,
+            "lane": 0.62,
+            "width": 0.22,
+            "role": "normal",
+            "shape": "box",
+            "sub": "5,120 → 1,024",
+            "runtime": [
+              {
+                "path": "k_proj",
+                "output": [
+                  "B",
+                  "T",
+                  1024
+                ]
+              }
+            ]
+          },
+          {
+            "id": "vproj",
+            "label": "V projection",
+            "rank": 1,
+            "lane": 0.86,
+            "width": 0.22,
+            "role": "normal",
+            "shape": "box",
+            "sub": "5,120 → 1,024",
+            "runtime": [
+              {
+                "path": "v_proj",
+                "output": [
+                  "B",
+                  "T",
+                  1024
+                ]
+              }
+            ]
+          },
+          {
+            "id": "qnorm",
+            "label": "Q RMSNorm",
+            "rank": 2,
+            "lane": 0.38,
+            "width": 0.21,
+            "role": "normal",
+            "shape": "box",
+            "sub": "24 × 256"
+          },
+          {
+            "id": "knorm",
+            "label": "K RMSNorm",
+            "rank": 2,
+            "lane": 0.62,
+            "width": 0.21,
+            "role": "normal",
+            "shape": "box",
+            "sub": "4 × 256"
+          },
+          {
+            "id": "sigmoid",
+            "label": "Sigmoid",
+            "rank": 2,
+            "lane": 0.12,
+            "width": 0.18,
+            "role": "normal",
+            "shape": "box",
+            "sub": "output gate"
+          },
+          {
+            "id": "rope",
+            "label": "RoPE on Q / K",
+            "rank": 3,
+            "lane": 0.5,
+            "width": 0.44,
+            "role": "normal",
+            "shape": "box",
+            "sub": "64 / 256 dimensions"
+          },
+          {
+            "id": "cache",
+            "label": "K/V · cache if enabled",
+            "rank": 4,
+            "lane": 0.76,
+            "width": 0.42,
+            "role": "key",
+            "shape": "box",
+            "sub": "4 KV heads × 256"
+          },
+          {
+            "id": "attn",
+            "label": "Causal attention",
+            "rank": 5,
+            "lane": 0.59,
+            "width": 0.75,
+            "role": "key",
+            "shape": "box",
+            "sub": "24 Q heads · 6:1 sharing"
+          },
+          {
+            "id": "mul",
+            "label": "×",
+            "rank": 6,
+            "lane": 0.59,
+            "width": 0.65,
+            "role": "normal",
+            "shape": "op"
+          },
+          {
+            "id": "out",
+            "label": "Output projection",
+            "rank": 7,
+            "lane": 0.59,
+            "width": 0.58,
+            "role": "normal",
+            "shape": "box",
+            "sub": "6,144 → 5,120",
+            "runtime": [
+              {
+                "path": "o_proj",
+                "output": [
+                  "B",
+                  "T",
+                  5120
+                ]
+              }
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "from": "x",
+            "to": "qproj",
+            "from_frac": 0.12,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  5120
+                ]
+              }
+            ]
+          },
+          {
+            "from": "x",
+            "to": "kproj",
+            "from_frac": 0.63,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  5120
+                ]
+              }
+            ]
+          },
+          {
+            "from": "x",
+            "to": "vproj",
+            "from_frac": 0.95,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  5120
+                ]
+              }
+            ]
+          },
+          {
+            "from": "qproj",
+            "to": "qnorm",
+            "from_frac": 0.75,
+            "tensors": [
+              {
+                "name": "Q",
+                "shape": [
+                  "B",
+                  "T",
+                  24,
+                  256
+                ]
+              }
+            ]
+          },
+          {
+            "from": "kproj",
+            "to": "knorm",
+            "tensors": [
+              {
+                "name": "K",
+                "shape": [
+                  "B",
+                  "T",
+                  4,
+                  256
+                ]
+              }
+            ]
+          },
+          {
+            "from": "qproj",
+            "to": "sigmoid",
+            "from_frac": 0.2,
+            "tensors": [
+              {
+                "name": "gate logits",
+                "shape": [
+                  "B",
+                  "T",
+                  6144
+                ]
+              }
+            ]
+          },
+          {
+            "from": "qnorm",
+            "to": "rope",
+            "to_frac": 0.25,
+            "tensors": [
+              {
+                "name": "Q",
+                "shape": [
+                  "B",
+                  24,
+                  "T",
+                  256
+                ]
+              }
+            ]
+          },
+          {
+            "from": "knorm",
+            "to": "rope",
+            "to_frac": 0.75,
+            "tensors": [
+              {
+                "name": "K",
+                "shape": [
+                  "B",
+                  4,
+                  "T",
+                  256
+                ]
+              }
+            ]
+          },
+          {
+            "from": "rope",
+            "to": "cache",
+            "from_frac": 0.75,
+            "to_frac": 0.28,
+            "tensors": [
+              {
+                "name": "K",
+                "shape": [
+                  "B",
+                  4,
+                  "T",
+                  256
+                ]
+              }
+            ]
+          },
+          {
+            "from": "vproj",
+            "to": "cache",
+            "to_frac": 0.8,
+            "label": "V",
+            "tensors": [
+              {
+                "name": "V",
+                "shape": [
+                  "B",
+                  4,
+                  "T",
+                  256
+                ]
+              }
+            ]
+          },
+          {
+            "from": "rope",
+            "to": "attn",
+            "from_frac": 0.25,
+            "to_frac": 0.15,
+            "label": "Q",
+            "tensors": [
+              {
+                "name": "Q",
+                "shape": [
+                  "B",
+                  24,
+                  "T",
+                  256
+                ]
+              }
+            ]
+          },
+          {
+            "from": "cache",
+            "to": "attn",
+            "to_frac": 0.76,
+            "tensors": [
+              {
+                "name": "K",
+                "shape": [
+                  "B",
+                  4,
+                  "S",
+                  256
+                ]
+              },
+              {
+                "name": "V",
+                "shape": [
+                  "B",
+                  4,
+                  "S",
+                  256
+                ]
+              }
+            ]
+          },
+          {
+            "from": "attn",
+            "to": "mul",
+            "tensors": [
+              {
+                "name": "attention output",
+                "shape": [
+                  "B",
+                  "T",
+                  6144
+                ]
+              }
+            ]
+          },
+          {
+            "from": "sigmoid",
+            "to": "mul",
+            "from_port": "top",
+            "to_port": "left",
+            "route": "auto",
+            "tensors": [
+              {
+                "name": "gate",
+                "shape": [
+                  "B",
+                  "T",
+                  6144
+                ]
+              }
+            ]
+          },
+          {
+            "from": "mul",
+            "to": "out",
+            "tensors": [
+              {
+                "name": "attention output",
+                "shape": [
+                  "B",
+                  "T",
+                  6144
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "abstraction": {
+        "groups": [
+          {
+            "id": "qk",
+            "members": [
+              "qnorm",
+              "knorm",
+              "rope"
+            ],
+            "label": "Q/K RMSNorm + RoPE",
+            "sub": "64 / 256 RoPE dims",
+            "lane": 0.5,
+            "width": 0.44
+          },
+          {
+            "id": "attn",
+            "members": [
+              "cache",
+              "attn"
+            ],
+            "label": "Causal GQA",
+            "sub": "24 Q · 4 KV · 256 dims · KV cache",
+            "lane": 0.59,
+            "width": 0.76,
+            "role": "key"
+          }
+        ],
+        "edge_layout": {
+          "rope->attn": {
+            "from_frac": 0.25,
+            "to_frac": 0.18,
+            "label": "Q"
+          },
+          "rope->cache": {
+            "from_frac": 0.75,
+            "to_frac": 0.5,
+            "label": "K"
+          },
+          "vproj->cache": {
+            "to_frac": 0.84,
+            "label": "V"
+          },
+          "qproj->qnorm": {
+            "from_frac": 0.75,
+            "to_frac": 0.25
+          },
+          "kproj->knorm": {
+            "to_frac": 0.75
+          }
+        }
+      },
+      "runtime_path": "self_attn",
+      "states": [
+        {
+          "id": "kv",
+          "node": "cache",
+          "kind": "kv",
+          "count": 2,
+          "shape": [
+            "B",
+            4,
+            "S",
+            256
+          ],
+          "dtype": "activation",
+          "capacity": "growing",
+          "window": null
+        }
+      ],
+      "cost": {
+        "kind": "gqa",
+        "layers": 16,
+        "hidden": 5120,
+        "heads": 24,
+        "kv_heads": 4,
+        "head_dim": 256,
+        "gated": true
+      },
+      "detail_anchor": "cache",
+      "figure_detail": {
+        "facts": [
+          {
+            "label": "BF16 KV cache / token",
+            "value": "4 KiB/layer · 64 KiB total"
+          }
+        ]
+      },
+      "overview_detail": {
+        "title": "KV sharing & cache",
+        "metrics": [
+          {
+            "label": "Query heads per KV head",
+            "value": "6"
+          },
+          {
+            "label": "BF16 KV / layer / token",
+            "value": "4 KiB"
+          },
+          {
+            "label": "All 16 layers / token",
+            "value": "64 KiB"
+          }
+        ],
+        "lines": [
+          "K and V each [B, 4, T, 256]"
+        ]
+      },
+      "detail": {
+        "title": "Head geometry & KV cache",
+        "graph": {
+          "nodes": [
+            {
+              "id": "kv",
+              "label": "One shared K/V head",
+              "rank": 0,
+              "lane": 0.5,
+              "width": 0.72,
+              "role": "normal",
+              "shape": "box",
+              "sub": "4 KV heads total · 256 dims each"
+            },
+            {
+              "id": "qgroup",
+              "label": "6 query heads",
+              "rank": 1,
+              "lane": 0.5,
+              "width": 0.7,
+              "role": "key",
+              "shape": "box",
+              "sub": "24 Q heads total"
+            }
+          ],
+          "edges": [
+            {
+              "from": "kv",
+              "to": "qgroup"
+            }
+          ]
+        },
+        "metrics": [
+          {
+            "label": "BF16 KV / layer / token",
+            "value": "4 KiB"
+          },
+          {
+            "label": "KV / token · 16 layers",
+            "value": "64 KiB"
+          }
+        ],
+        "notes": [
+          "RoPE applies to 64 of 256 dimensions of Q/K only.",
+          "Q + gate: 12,288 · K/V: 1,024 each.",
+          "O projection: 6,144 → 5,120."
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "Qwen3_5Attention.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/qwen3_5/modeling_qwen3_5.py",
+          "start": 852,
+          "end": 897,
+          "sha256": "80ae053db19ba6e1e7e0a2a77de13e59e0f2617e10ea3b8908ec743eaba4b17b"
+        }
+      ]
+    },
+    {
+      "id": "gdn",
+      "title": "Gated DeltaNet",
+      "kind": "recurrent",
+      "count": "48 layers",
+      "graph": {
+        "nodes": [
+          {
+            "id": "x",
+            "label": "x  [B, T, 5,120]",
+            "rank": 0,
+            "lane": 0.5,
+            "width": 0.65,
+            "role": "normal",
+            "shape": "text"
+          },
+          {
+            "id": "qkv",
+            "label": "QKV projection",
+            "rank": 1,
+            "lane": 0.26,
+            "width": 0.48,
+            "role": "normal",
+            "shape": "box",
+            "sub": "5,120 → 10,240",
+            "runtime": [
+              {
+                "path": "in_proj_qkv",
+                "output": [
+                  "B",
+                  "T",
+                  10240
+                ]
+              }
+            ]
+          },
+          {
+            "id": "abproj",
+            "label": "a / b proj.",
+            "rank": 1,
+            "lane": 0.63,
+            "width": 0.22,
+            "role": "normal",
+            "shape": "box",
+            "sub": "48 each",
+            "runtime": [
+              {
+                "path": "in_proj_a",
+                "output": [
+                  "B",
+                  "T",
+                  48
+                ]
+              },
+              {
+                "path": "in_proj_b",
+                "output": [
+                  "B",
+                  "T",
+                  48
+                ]
+              }
+            ]
+          },
+          {
+            "id": "zproj",
+            "label": "z projection",
+            "rank": 1,
+            "lane": 0.86,
+            "width": 0.2,
+            "role": "normal",
+            "shape": "box",
+            "sub": "6,144",
+            "runtime": [
+              {
+                "path": "in_proj_z",
+                "output": [
+                  "B",
+                  "T",
+                  6144
+                ]
+              }
+            ]
+          },
+          {
+            "id": "pre",
+            "label": "Causal DW Conv1d + SiLU",
+            "rank": 2,
+            "lane": 0.26,
+            "width": 0.48,
+            "role": "normal",
+            "shape": "box",
+            "sub": "kernel 4 · QKV split"
+          },
+          {
+            "id": "ab",
+            "label": "Decay / write",
+            "rank": 2,
+            "lane": 0.63,
+            "width": 0.22,
+            "role": "normal",
+            "shape": "box",
+            "sub": "λ = exp(g), β = σ(b)"
+          },
+          {
+            "id": "z",
+            "label": "SiLU(z)",
+            "rank": 2,
+            "lane": 0.86,
+            "width": 0.2,
+            "role": "normal",
+            "shape": "box"
+          },
+          {
+            "id": "qk",
+            "label": "Q/K L2 norm",
+            "rank": 3,
+            "lane": 0.2,
+            "width": 0.36,
+            "role": "normal",
+            "shape": "box",
+            "sub": "16 × 128 · Q / √128"
+          },
+          {
+            "id": "v",
+            "label": "V",
+            "rank": 3,
+            "lane": 0.45,
+            "width": 0.11,
+            "role": "normal",
+            "shape": "text"
+          },
+          {
+            "id": "delta",
+            "label": "Gated Delta Rule",
+            "rank": 4,
+            "lane": 0.39,
+            "width": 0.72,
+            "role": "key",
+            "shape": "box",
+            "sub": "16 Q/K → 48 V heads · ×3"
+          },
+          {
+            "id": "norm",
+            "label": "Per-head RMSNorm",
+            "rank": 5,
+            "lane": 0.39,
+            "width": 0.47,
+            "role": "normal",
+            "shape": "box"
+          },
+          {
+            "id": "mul",
+            "label": "×",
+            "rank": 6,
+            "lane": 0.39,
+            "width": 0.65,
+            "role": "normal",
+            "shape": "op"
+          },
+          {
+            "id": "out",
+            "label": "Output projection",
+            "rank": 7,
+            "lane": 0.39,
+            "width": 0.56,
+            "role": "normal",
+            "shape": "box",
+            "sub": "6,144 → 5,120",
+            "runtime": [
+              {
+                "path": "out_proj",
+                "output": [
+                  "B",
+                  "T",
+                  5120
+                ]
+              }
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "from": "x",
+            "to": "qkv",
+            "from_frac": 0.12,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  5120
+                ]
+              }
+            ]
+          },
+          {
+            "from": "x",
+            "to": "abproj",
+            "from_frac": 0.65,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  5120
+                ]
+              }
+            ]
+          },
+          {
+            "from": "x",
+            "to": "zproj",
+            "from_frac": 0.94,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  5120
+                ]
+              }
+            ]
+          },
+          {
+            "from": "qkv",
+            "to": "pre",
+            "tensors": [
+              {
+                "name": "QKV",
+                "shape": [
+                  "B",
+                  "T",
+                  10240
+                ]
+              }
+            ]
+          },
+          {
+            "from": "abproj",
+            "to": "ab",
+            "tensors": [
+              {
+                "name": "a",
+                "shape": [
+                  "B",
+                  "T",
+                  48
+                ]
+              },
+              {
+                "name": "b",
+                "shape": [
+                  "B",
+                  "T",
+                  48
+                ]
+              }
+            ]
+          },
+          {
+            "from": "zproj",
+            "to": "z",
+            "tensors": [
+              {
+                "name": "z",
+                "shape": [
+                  "B",
+                  "T",
+                  48,
+                  128
+                ]
+              }
+            ]
+          },
+          {
+            "from": "pre",
+            "to": "qk",
+            "from_frac": 0.34,
+            "tensors": [
+              {
+                "name": "Q",
+                "shape": [
+                  "B",
+                  "T",
+                  16,
+                  128
+                ]
+              },
+              {
+                "name": "K",
+                "shape": [
+                  "B",
+                  "T",
+                  16,
+                  128
+                ]
+              }
+            ]
+          },
+          {
+            "from": "pre",
+            "to": "v",
+            "from_frac": 0.88,
+            "tensors": [
+              {
+                "name": "V",
+                "shape": [
+                  "B",
+                  "T",
+                  48,
+                  128
+                ]
+              }
+            ]
+          },
+          {
+            "from": "qk",
+            "to": "delta",
+            "to_frac": 0.24,
+            "tensors": [
+              {
+                "name": "Q",
+                "shape": [
+                  "B",
+                  "T",
+                  16,
+                  128
+                ]
+              },
+              {
+                "name": "K",
+                "shape": [
+                  "B",
+                  "T",
+                  16,
+                  128
+                ]
+              }
+            ]
+          },
+          {
+            "from": "v",
+            "to": "delta",
+            "to_frac": 0.55,
+            "tensors": [
+              {
+                "name": "V",
+                "shape": [
+                  "B",
+                  "T",
+                  48,
+                  128
+                ]
+              }
+            ]
+          },
+          {
+            "from": "ab",
+            "to": "delta",
+            "to_frac": 0.83,
+            "tensors": [
+              {
+                "name": "decay",
+                "shape": [
+                  "B",
+                  "T",
+                  48
+                ]
+              },
+              {
+                "name": "beta",
+                "shape": [
+                  "B",
+                  "T",
+                  48
+                ]
+              }
+            ]
+          },
+          {
+            "from": "delta",
+            "to": "norm",
+            "tensors": [
+              {
+                "name": "value heads",
+                "shape": [
+                  "B",
+                  "T",
+                  48,
+                  128
+                ]
+              }
+            ]
+          },
+          {
+            "from": "norm",
+            "to": "mul",
+            "tensors": [
+              {
+                "name": "value heads",
+                "shape": [
+                  "B",
+                  "T",
+                  48,
+                  128
+                ]
+              }
+            ]
+          },
+          {
+            "from": "z",
+            "to": "mul",
+            "from_port": "top",
+            "to_port": "right",
+            "route": "auto",
+            "tensors": [
+              {
+                "name": "value heads",
+                "shape": [
+                  "B",
+                  "T",
+                  48,
+                  128
+                ]
+              }
+            ]
+          },
+          {
+            "from": "mul",
+            "to": "out",
+            "tensors": [
+              {
+                "name": "value heads",
+                "shape": [
+                  "B",
+                  "T",
+                  48,
+                  128
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "runtime_path": "linear_attn",
+      "abstraction": {
+        "groups": [
+          {
+            "id": "pre",
+            "members": [
+              "pre",
+              "qk",
+              "v"
+            ],
+            "label": "DW Conv1d + SiLU",
+            "sub": "k=4 · L2 Q/K · Q / √128",
+            "lane": 0.26,
+            "width": 0.48
+          }
+        ],
+        "bundles": [
+          [
+            "qk->delta",
+            "v->delta"
+          ]
+        ],
+        "edge_layout": {
+          "qk->delta": {
+            "to_frac": 0.3
+          }
+        }
+      },
+      "states": [
+        {
+          "id": "conv",
+          "node": "pre",
+          "kind": "conv",
+          "shape": [
+            "B",
+            10240,
+            4
+          ],
+          "dtype": "activation",
+          "capacity": "fixed",
+          "count": 1
+        },
+        {
+          "id": "recurrent",
+          "node": "delta",
+          "kind": "recurrent",
+          "shape": [
+            "B",
+            48,
+            128,
+            128
+          ],
+          "dtype": "fp32_reference",
+          "capacity": "fixed",
+          "count": 1
+        }
+      ],
+      "cost": {
+        "kind": "gdn",
+        "layers": 48,
+        "hidden": 5120,
+        "key_heads": 16,
+        "value_heads": 48,
+        "key_dim": 128,
+        "value_dim": 128,
+        "kernel": 4
+      },
+      "detail_anchor": "delta",
+      "figure_detail": {
+        "title": "Delta rule · one value head",
+        "equations": [
+          {
+            "label": "Decay",
+            "formula": "S′ₜ = λₜ Sₜ₋₁",
+            "canonical_steps": [
+              0
+            ]
+          },
+          {
+            "label": "Correct & write",
+            "formula": "Sₜ = S′ₜ + βₜ kₜ(vₜ − S′ₜᵀ kₜ)ᵀ",
+            "canonical_steps": [
+              1,
+              2
+            ]
+          },
+          {
+            "label": "Read",
+            "formula": "yₜ = Sₜᵀ qₜ",
+            "canonical_steps": [
+              3
+            ]
+          }
+        ],
+        "facts": [
+          {
+            "label": "Q/K and V dimensions",
+            "value": "16 × 128 each → 48 × 128"
+          },
+          {
+            "label": "Fixed state / layer / batch",
+            "value": "48 × 128 × 128"
+          }
+        ],
+        "lines": [
+          "Per V head: gₜ = −exp(A_log) · softplus(aₜ + dt_bias)",
+          "λₜ = exp(gₜ) · βₜ = σ(bₜ) · A_log and dt_bias learned"
+        ]
+      },
+      "overview_detail": {
+        "title": "Delta Rule · state update",
+        "equation_flow": true,
+        "equations": [
+          {
+            "label": "Decay",
+            "formula": "S′ₜ = λₜ Sₜ₋₁",
+            "canonical_steps": [
+              0
+            ]
+          },
+          {
+            "label": "Correct & write",
+            "formula": "Sₜ = S′ₜ + βₜ kₜ(vₜ − S′ₜᵀ kₜ)ᵀ",
+            "canonical_steps": [
+              1,
+              2
+            ]
+          },
+          {
+            "label": "Read",
+            "formula": "yₜ = Sₜᵀ qₜ",
+            "canonical_steps": [
+              3
+            ]
+          }
+        ],
+        "metrics": [
+          {
+            "label": "Fixed state / batch · H×K×V",
+            "value": "48 × 128 × 128"
+          }
+        ],
+        "lines": [
+          "Q/K → V heads: 16 → 48",
+          "One value head · column-vector convention"
+        ]
+      },
+      "detail": {
+        "title": "Delta Rule · recurrent decode",
+        "equation_flow": true,
+        "equations": [
+          {
+            "label": "Forget",
+            "formula": "S′ₜ = λₜ Sₜ₋₁"
+          },
+          {
+            "label": "Correct",
+            "formula": "δₜ = βₜ(vₜ − S′ₜᵀ kₜ)"
+          },
+          {
+            "label": "Write",
+            "formula": "Sₜ = S′ₜ + kₜ δₜᵀ"
+          },
+          {
+            "label": "Read",
+            "formula": "yₜ = Sₜᵀ qₜ"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "Fixed state / batch · H×K×V",
+            "value": "48 × 128 × 128"
+          },
+          {
+            "label": "Q/K → V heads",
+            "value": "16 → 48"
+          },
+          {
+            "label": "Retention λₜ",
+            "value": "exp(gₜ)"
+          },
+          {
+            "label": "Correction βₜ",
+            "value": "σ(bₜ)"
+          }
+        ],
+        "notes": [
+          "Column-vector convention · one value head.",
+          "gₜ = −exp(A_log) · softplus(aₜ + dt_bias).",
+          "State [B, 48, 128, 128] + Conv state; size independent of T.",
+          "16 Q/K → 48 V heads (×3); q / √128.",
+          "QKV 10,240 · z 6,144 · a/b 48 each."
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "Qwen3_5GatedDeltaNet.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/qwen3_5/modeling_qwen3_5.py",
+          "start": 599,
+          "end": 738,
+          "sha256": "80ae053db19ba6e1e7e0a2a77de13e59e0f2617e10ea3b8908ec743eaba4b17b"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Qwen/Qwen3.8-27B config (37561816)",
+      "url": "https://huggingface.co/Qwen/Qwen3.8-27B/blob/37561816e66b5b9153b1b64c10968c18c1e6f4a0/config.json"
+    },
+    {
+      "label": "Reviewed Transformers forward",
+      "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/qwen3_5/modeling_qwen3_5.py",
+      "sha256": "80ae053db19ba6e1e7e0a2a77de13e59e0f2617e10ea3b8908ec743eaba4b17b"
+    },
+    {
+      "label": "Model overview",
+      "url": "https://huggingface.co/Qwen/Qwen3.8-27B/blob/37561816e66b5b9153b1b64c10968c18c1e6f4a0/README.md"
+    }
+  ],
+  "footnote": "16 growing KV caches + 48 fixed-size recurrent states · 64 independent layers"
+}
