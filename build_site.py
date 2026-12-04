@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import html
+import hashlib
 import json
 import shutil
 import tempfile
@@ -17,6 +18,7 @@ from site_i18n import zh, source_zh, parameter_zh, localize_model
 ROOT=Path(__file__).resolve().parent
 REPO='https://github.com/luhao-lab/llm-architecture-diagrams'
 PAGE_URL='https://luhao-lab.github.io/llm-architecture-diagrams/'
+ASSET_VERSIONS={name:hashlib.sha256((ROOT/'website'/name).read_bytes()).hexdigest()[:12] for name in ('style.css','app.js')}
 
 
 def h(value):return html.escape(str(value),quote=True)
@@ -41,7 +43,7 @@ def page(title,body,relative=''):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-zh="{h(zh(title)+' | '+zh(project))}">{h(title)} | {project}</title>
 <meta name="description" {translation_attr('content',description)}>
-<link rel="stylesheet" href="{relative}style.css"><script defer src="{relative}app.js"></script></head>
+<link rel="stylesheet" href="{relative}style.css?v={ASSET_VERSIONS['style.css']}"><script defer src="{relative}app.js?v={ASSET_VERSIONS['app.js']}"></script></head>
 <body><header><nav><a class="brand" data-page-link href="{relative}index.html">{translated(project)}</a>
 <div class="navlinks"><a data-page-link href="{relative}index.html">{translated('Models')}</a>
 <a data-page-link href="{relative}compare.html">{translated('Compare')}</a><a href="{REPO}">GitHub</a>
