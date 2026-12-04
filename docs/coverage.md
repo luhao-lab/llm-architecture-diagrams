@@ -2,6 +2,22 @@
 
 The December 4, 2026 overview cohort is recorded in [coverage_audit.json](../data/coverage_audit.json). Of the original 43 overviews, 39 fixed source references were retrieved and parsed. 31 model records now specify a checked-in Apache-licensed implementation snapshot. Eight additional implementations have fixed URLs and observed digests and remain reference-only pending license confirmation. Four have no located model-specific forward in the reviewed material.
 
+## What a full source-backed atlas covers
+
+A full source-backed atlas is a reviewed representation of the **text-backbone forward pass** at a fixed checkpoint and source revision. It has five parts.
+
+| Part | Acceptance |
+| --- | --- |
+| Main dataflow | Token IDs to logits, actual layer order and repetition, normalization, residual paths, parameter sharing |
+| Key mechanisms | Architecture-defining operations, projections, gates, branches and their tensor contracts |
+| Execution | Training, prefill and decode boundaries; persistent KV/recurrent/conv state and modeled logical arithmetic |
+| Evidence | Exact configuration or explicitly identified adapted snapshot, fixed forward source and source-linked claims |
+| Validation | Reproducible graph and configuration checks; independently reconstructed or reduced numerical results wherever those checks have actually been run |
+
+The atlas excludes checkpoint weights, multimodal encoders outside the declared text scope, auxiliary prediction heads, hardware-specific kernels and unmeasured serving performance. Architecture coverage and numerical/runtime validation are distinct. A full atlas may have untested mechanisms and unknown costs. An overview has limited evidence or an incomplete forward contract. Promotion requires a verified source-specific architecture, reproducible artifacts and successful structural validation.
+
+**完整源码图册**指针对固定模型配置和源码版本审阅过的文本主干 Forward 图册，包含模型主干、关键机制的张量数据流、训练及推理的状态契约、逻辑计算量和源码证据。数值测试单独记录实际通过的场景。硬件优化、端到端实测性能和明确排除的多模态或辅助分支在声明的覆盖范围之外。架构概览在证据和 Forward 契约通过验收后才升级。
+
 ## Upgraded text backbones
 
 | Model | Reviewed architecture distinction |
@@ -76,3 +92,17 @@ The checked-in visual report records geometry and raster review. A separate [ind
 ## Logical state scenario
 
 Full atlas pages expose an interactive state calculation. Vary prompt length, batch and activation precision. The values reproduce the declared decode calculations in the Python execution model; fixed, windowed and growing states follow their respective shape contracts. The browser arithmetic is tested against the Python implementation across hybrid, recurrent, GQA and sparse attention fixtures. This estimate includes declared logical state, not physical allocator overhead or measured device memory.
+
+## Next coverage cohort · reviewed, pending artifact validation
+
+The five remaining exact-config candidates have undergone an initial forward review. The current published coverage labels are retained until adapter replay, rendered-image and numerical checks have completed.
+
+| Model | Source-specific finding to preserve |
+| --- | --- |
+| [Ling-3.1-flash](https://huggingface.co/inclusionAI/Ling-3.1-flash/blob/c252f7838ab7192c982ec503f3a32b32bad0bd1f/modeling_bailing_moe_v3.py) | 63 KDA / 9 MLA layers. Reference attention expands K/V before its cache update. Head-wise sigmoid gate; direct KDA gate projections; group-limited sigmoid router; optional clipping after SiLU. |
+| [Ling-3.2-air](https://huggingface.co/inclusionAI/Ling-3.2-air/blob/ff099487f6f57165e6fa9386ad61fddfafc78b76/modeling_bailing_moe_v3_vl.py) | 35 KDA / 7 MLA layers. Direct Q projection, unlike Flash's low-rank Q. Routed and shared clipping schedules differ. Both wrappers delegate KDA to FLA; its installed kernel revision remains unspecified. |
+| [Hy4](https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/hy_v4_vl/modeling_hy_v4_vl.py) | Independent Hyper-Connection uses independent pre/post gates and adds original residual streams; separate learned final collapse. Sparse MLA stores normalized latent plus rotary K. The [configuration class](https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/hy_v4_vl/configuration_hy_v4_vl.py) sets effective expanded KV heads equal to Q heads, overriding the raw checkpoint field. Index token IDs can be shared across layers. |
+| [Nemotron 3.5 Bolt](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB/blob/e0590ed2f3a564fd99725d9d891cb09deb7cc201/modeling_nemotron_h_puzzle.py) | 88 blocks with heterogeneous routed expert counts (240–496) and widths (1,536–2,560); top-9 routed experts per token. The pinned base reference cache passes the model dtype for SSM allocation despite the requested FP32 config field. |
+| [Phi-4-multimodal](https://huggingface.co/microsoft/Phi-4-multimodal-instruct/blob/93f923e1a7727d1c4f446756212d9d3e8fcc5d81/modeling_phi4mm.py) | Text path: fused QKV and gate/up projections, 96 of 128 rotary dimensions, per-frequency short/long LongRoPE factors selected at 4,096 positions. Existing cached keys have their original applied rotary transform. Vision/speech adapters require a separate scope. |
+
+Next acceptance checks freeze the mechanism images and independently reconstruct the reduced math, compare exact per-layer cost sums and cache placement, verify the original checkpoint identities, then build and render the full site. Results will be recorded only after the checks run.
