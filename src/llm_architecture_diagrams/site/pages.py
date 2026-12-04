@@ -9,6 +9,7 @@ from urllib.parse import urlsplit
 from xml.etree import ElementTree
 
 from llm_architecture_diagrams.site.i18n import zh, source_zh
+from llm_architecture_diagrams.site.preview import metrics, components
 
 from llm_architecture_diagrams.paths import STATIC
 REPO='https://github.com/luhao-lab/llm-architecture-diagrams'
@@ -102,15 +103,26 @@ def claim_evidence(module):
     return f'<details class="claim-evidence"><summary>{translated("Node-level source evidence")} · {len(claims)}</summary><ul>{"".join(items)}</ul></details>'
 
 
-def model_preview(item,figure_count):
+def model_preview(item,spec,manifest,figure_count):
     """Shared model overview component at the top of every model atlas."""
     scope=item['scope'].rstrip('.')
     scope_zh=item['scope_zh'].rstrip('。')
-    parameters=(item['parameters'] or '—').split(' · ')
-    parameters_zh=(item['parameters_zh'] or '—').split(' · ')
-    parameter_details=f'<span class="fact-detail">{translated(" · ".join(parameters[1:])," · ".join(parameters_zh[1:]))}</span>' if len(parameters)>1 else ''
-    facts=''.join(f'<div class="fact"><span class="fact-label">{translated(label)}</span><b>{h(value)}</b></div>' for label,value in [('Layers / blocks',item['layers']),('Hidden size',f"{item['hidden']:,}" if isinstance(item['hidden'],int) else item['hidden']),('Reported context' if item.get('context_display') and 'report' in item['context_display'] else 'Configured context',item['context'])])
-    facts+=f'<div class="fact parameter-fact"><span class="fact-label">{translated("Parameters")}</span><b>{translated(parameters[0],parameters_zh[0])}</b>{parameter_details}</div>'
+    facts=[]
+    for label,value,value_zh,detail,detail_zh in metrics(item,spec['main']):
+        detail_html=f'<small>{translated(detail,detail_zh)}</small>' if detail else ''
+        facts.append(f'<div><dt>{translated(label)}</dt><dd>{translated(value,value_zh)}</dd>{detail_html}</div>')
+    targets={Path(view['file']).stem:view_anchor(view) for view in manifest['views'].get('mechanisms',[])}
+    cards=[]
+    for category,label,entries in components(spec):
+        rendered=[]
+        for title,detail,module_id in entries:
+            name=translated(title)
+            if module_id in targets:
+                name=f'<a href="#{h(targets[module_id])}">{name}</a>'
+            description=f'<p class="preview-module-detail">{translated(detail)}</p>' if detail else ''
+            rendered.append(f'<div class="preview-module-entry"><h4>{name}</h4>{description}</div>')
+        cards.append(f'<article class="preview-module preview-module-{h(category)}"><h3 class="preview-module-label"><span aria-hidden="true"></span>{translated(label)}</h3>{"".join(rendered)}</article>')
+    architecture=f'<h3 class="preview-components-heading">{translated("Architecture components")}</h3><div class="preview-components">{"".join(cards)}</div>'
     overview=item.get('coverage')=='overview'
     download_label='Download overview PDF' if overview else 'Download atlas PDF'
     analytical='' if overview else translated('Analytical estimates use logical tensor contracts; no measured latency or checkpoint-weight inference.')
@@ -143,7 +155,7 @@ def model_preview(item,figure_count):
     return f'''<section class="model-preview" id="model-preview" aria-labelledby="model-preview-heading"><div class="preview-topline"><h2 id="model-preview-heading">{translated('Model Preview')}</h2><span class="preview-family">{translated(item['family'],item['family_zh'])}</span></div>
 <div class="model-title"><div><h1>{h(item['name'])}</h1><p class="lede">{translated(item['architecture'],item['architecture_zh'])}</p></div>
 <div class="actions"><a class="action primary" href="learning_atlas.pdf">{translated(download_label)}</a><a class="action" data-page-link href="../../compare.html?a={h(item['id'])}">{translated('Compare')}</a><a class="action" href="spec.json">{translated('JSON spec')}</a></div></div>
-<div class="facts">{facts}</div><div class="preview-evidence"><p class="badge">{translated(item['runtime_label'],item['runtime_label_zh'])} · {translated(f'{figure_count} learning diagrams',f'{figure_count} 张学习图')}</p><p class="preview-scope">{translated(scope+'.',scope_zh+'。')} {analytical}</p>{provenance_html}{notes}</div></section>'''
+<dl class="preview-metrics" {translation_attr('aria-label','Model configuration')}>{''.join(facts)}</dl>{architecture}<details class="preview-verification"><summary>{translated(item['runtime_label'],item['runtime_label_zh'])} · {translated(f'{figure_count} learning diagrams',f'{figure_count} 张学习图')}</summary><div class="preview-evidence"><p class="preview-scope">{translated(scope+'.',scope_zh+'。')} {analytical}</p>{provenance_html}{notes}</div></details></section>'''
 
 
 def view_anchor(view):
@@ -258,7 +270,7 @@ def model_page(item,spec,manifest,destination):
     configuration=spec.get('evidence_contract',{}).get('configuration',{})
     if configuration.get('path'):
         sources.append(f'<li><a href="{REPO}/blob/main/{h(configuration["path"])}">{translated("Included configuration snapshot")}</a> · {translated(configuration["status"], "原始配置" if configuration["status"]=="exact" else "整理后的配置")}</li>')
-    preview=model_preview(item,len(cards))
+    preview=model_preview(item,spec,manifest,len(cards))
     evidence_links=f'<a href="canonical_ir.json">{translated("Canonical architecture IR")}</a>'
     if item.get('coverage')!='overview':
         evidence_links+=f' · <a href="execution.json">{translated("Execution contracts")}</a> · <a href="comparison.json">{translated("Analytical comparison data")}</a>'

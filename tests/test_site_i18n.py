@@ -58,6 +58,8 @@ class SiteI18nTests(unittest.TestCase):
             def __init__(self):
                 super().__init__()
                 self.preview=0
+                self.preview_metrics=0
+                self.preview_cards=[]
                 self.inside_source=False
                 self.links=[]
                 self.groups=0
@@ -65,6 +67,10 @@ class SiteI18nTests(unittest.TestCase):
                 attrs=dict(attrs)
                 if tag=='section' and attrs.get('id')=='model-preview':
                     self.preview+=1
+                if tag=='dl' and attrs.get('class')=='preview-metrics':
+                    self.preview_metrics+=1
+                if tag=='article' and 'preview-module' in attrs.get('class','').split():
+                    self.preview_cards.append(attrs['class'])
                 if tag=='details' and attrs.get('class')=='source-references':
                     self.assert_collapsed(attrs)
                     self.inside_source=True
@@ -80,6 +86,10 @@ class SiteI18nTests(unittest.TestCase):
             with self.subTest(model=path.parent.name):
                 parser=ModelMarkup();parser.feed(path.read_text())
                 self.assertEqual(parser.preview,1)
+                self.assertEqual(parser.preview_metrics,1)
+                self.assertIn('preview-module preview-module-backbone',parser.preview_cards)
+                self.assertIn('preview-module preview-module-attention',parser.preview_cards)
+                self.assertIn('preview-module preview-module-ffn',parser.preview_cards)
                 spec=json.loads((path.parent/'spec.json').read_text())
                 expected=[];groups=0
                 for module in spec['modules']+spec.get('learning_scopes',[]):
@@ -95,6 +105,21 @@ class SiteI18nTests(unittest.TestCase):
                     groups+=bool(links)
                 self.assertCountEqual(parser.links,expected)
                 self.assertEqual(parser.groups,groups)
+
+    def test_model_card_preserves_phase_sizes_and_special_mechanisms(self):
+        v41=(DIST/'models/deepseek_v4_1_flash/index.html').read_text()
+        self.assertIn('8B / 16B',v41)
+        self.assertIn('20 Encoder + 20 Decoder',v41)
+        self.assertIn('64 Q / 1 KV Heads',v41)
+        self.assertIn('384 + 1 Experts',v41)
+        self.assertIn('preview-module-memory',v41)
+        qwen=(DIST/'models/qwen4_35b_a3b/index.html').read_text()
+        self.assertIn('3 GDN + 1 QSA × 10',qwen)
+        self.assertIn('preview-module-recurrent',qwen)
+        loop=(DIST/'models/sensenova_loop_9b/index.html').read_text()
+        self.assertIn('32 parameter layers · 56 execution layers',loop)
+        llama=(DIST/'models/llama_3_1_8b/index.html').read_text()
+        self.assertNotIn('preview-module-memory',llama)
 
     def test_chapter_navigation_covers_each_view_once(self):
         class ChapterMarkup(HTMLParser):
