@@ -3,21 +3,24 @@
   "family": "Google",
   "name": "Gemma 4 26B-A4B",
   "parameters": "26B / 4B active",
-  "architecture": "Local/global GQA + MoE + dense FFN",
-  "architecture_zh": "局部/全局 GQA 与 MoE + Dense FFN",
+  "architecture": "Local/global GQA + parallel dense GeGLU and MoE",
+  "architecture_zh": "局部 / 全局 GQA + 并行 Dense GeGLU 和 MoE",
   "mechanisms": [
     "GQA",
     "MoE"
   ],
   "model_id": "google/gemma-4-26B-A4B",
   "config_revision": "24548b62aa021d562695c04aaf7758a1ea47990b",
-  "status": "overview-reviewed",
-  "scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
-  "notes": "",
+  "status": "source-reviewed",
+  "scope": "Reviewed text-backbone forward with exact checkpoint config and fixed source snapshots. Multimodal encoders, auxiliary training heads and serving kernels are outside this scope.",
   "repository_created": "2026-03-12",
   "repository_date_source": "https://huggingface.co/api/models/google/gemma-4-26B-A4B",
   "model_repository": "google/gemma-4-26B-A4B",
-  "coverage": "overview",
+  "coverage": "full",
   "source_file": "data/upstream/sources/9485fcd93164ece7/modeling_gemma4.py",
-  "source_sha256": "9485fcd93164ece7ec077e39c608459ad7cd02227922459f4c0516dca426f53f"
+  "source_sha256": "9485fcd93164ece7ec077e39c608459ad7cd02227922459f4c0516dca426f53f",
+  "reference": "gemma4_31b",
+  "config_origin": "public checkpoint snapshot",
+  "config_url": "https://huggingface.co/google/gemma-4-26B-A4B/blob/24548b62aa021d562695c04aaf7758a1ea47990b/config.json",
+  "source_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/gemma4/modeling_gemma4.py"
 }

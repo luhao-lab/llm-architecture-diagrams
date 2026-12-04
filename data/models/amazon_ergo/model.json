@@ -3,20 +3,25 @@
   "family": "Amazon FMR",
   "name": "Amazon Ergo",
   "parameters": "1.1T / 55B active",
-  "architecture": "Local/global GQA + squared ReLU + gated residual",
-  "architecture_zh": "局部/全局 GQA、ReLU² 专家与门控残差",
+  "architecture": "Local/global GQA + squared-ReLU MoE + learned residual gate",
+  "architecture_zh": "局部 / 全局 GQA + ReLU² MoE + 可学习残差门控",
   "mechanisms": [
-    "GQA"
+    "GQA",
+    "MoE",
+    "Gated Residual"
   ],
   "model_id": "Amazon-FMR/Ergo",
   "config_revision": "6c3135eb42c8ef2ae46eb693e1a503f57432ff26",
-  "status": "overview-reviewed",
-  "scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
-  "notes": "",
+  "status": "source-reviewed",
+  "scope": "Reviewed text-backbone forward with exact checkpoint config and fixed source snapshots. Multimodal encoders, auxiliary training heads and serving kernels are outside this scope.",
   "repository_created": "2026-11-23",
   "repository_date_source": "https://huggingface.co/api/models/Amazon-FMR/Ergo",
   "model_repository": "Amazon-FMR/Ergo",
-  "coverage": "overview",
+  "coverage": "full",
   "source_file": "data/upstream/sources/239e1fad0d0c5c3c/modeling_ergo.py",
-  "source_sha256": "239e1fad0d0c5c3cb9194a1fca183b4fd9f8e071a749bdfd747f48e551448567"
+  "source_sha256": "239e1fad0d0c5c3cb9194a1fca183b4fd9f8e071a749bdfd747f48e551448567",
+  "reference": "granite_4_1_30b",
+  "config_origin": "public checkpoint snapshot",
+  "config_url": "https://huggingface.co/Amazon-FMR/Ergo/blob/6c3135eb42c8ef2ae46eb693e1a503f57432ff26/config.json",
+  "source_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/ergo/modeling_ergo.py"
 }

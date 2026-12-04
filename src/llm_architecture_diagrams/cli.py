@@ -36,7 +36,7 @@ def main():
     registration.add_argument('--parameters',default='')
     registration.add_argument('--dry-run',action='store_true')
     benchmark=commands.add_parser('benchmark',help='Run reduced reference checks')
-    benchmark.add_argument('--suite',choices=('cross-family','backbone','qwen4','expanded','heldout','contracts','runtime','all'),default='cross-family')
+    benchmark.add_argument('--suite',choices=('cross-family','backbone','qwen4','expanded','heldout','contracts','advanced','runtime','all'),default='cross-family')
     benchmark.add_argument('--output',type=Path,help='Directory for newly generated reports')
     args=parser.parse_args()
     if args.repo:
@@ -96,9 +96,10 @@ def main():
                 'expanded':['expanded','--output',str(output/'expanded.json')],
                 'heldout':['heldout_expanded','--output',str(output/'heldout.json')],
                 'contracts':['heldout_contracts','--output',str(output/'contracts.json')],
+                'advanced':['heldout_advanced','--output',str(output/'advanced.json')],
                 'runtime':['runtime_evidence','--output',str(output/'runtime.json')],
             }
-            suites=('cross-family','backbone','qwen4','expanded','heldout','contracts') if args.suite=='all' else (args.suite,)
+            suites=('cross-family','backbone','qwen4','expanded','heldout','contracts','advanced') if args.suite=='all' else (args.suite,)
             for suite in suites:
                 name,*options=tasks[suite]
                 subprocess.run([sys.executable,'-m',module+name,*options],check=True)

@@ -1,0 +1,291 @@
+{
+  "scope": "Only frozen images and tensor interfaces supplied to independent candidate writers. Reduced CPU output, IDs and input-gradient parity.",
+  "oracle_sha256": "cd8c117c8746e9249f48dc7d8682d170eb2e5c8ab290b6bdaf3c9309978f45f2",
+  "cases": {
+    "mistral_mla": {
+      "model": "mistral_small_4",
+      "mechanism": "mla",
+      "image": "mistral_mla.png",
+      "image_sha256": "009393833eeca4db004f374476ba88c99cf1da721baffccfe8bc748109e36ae8",
+      "binding": {
+        "normalized_config_sha256": "73d08750702ff5125184dca48ccf8a1891452d8104112053afd434f937f78612",
+        "architecture_sha256": "b1f5b2184aa88883f053fd8b5a896af44625a36ee8137951126221e84cd85957",
+        "configuration_sha256": "113ea221dcf0dc7adc2af52ad84933a5830b663b679a4753a78a98f757de8737",
+        "source_sha256": "96da6d980a63dba1882921f5a725c70df52538e60fb6113e9adf2ae5a69e03d1"
+      },
+      "interface": "forward(kv_latent,rotated_key,weight,nope,value_dim,positions,beta,base)->(key,value,qscale). kv_latent [B,1,T,R] is already normalized cached latent; rotated_key [B,1,T,RoPE] already rotated; weight [H*(nope+value_dim),R], positions [B,T], beta and base supplied. Return K [B,H,T,NoPE+RoPE], V [B,H,T,V], qscale [B,1,T,1].",
+      "tests": [
+        {
+          "label": "short_context",
+          "dims": [
+            2,
+            4,
+            5,
+            3,
+            4,
+            3,
+            2
+          ],
+          "start": 0,
+          "seed": 701
+        },
+        {
+          "label": "across_scale_boundary",
+          "dims": [
+            1,
+            5,
+            7,
+            4,
+            3,
+            5,
+            4
+          ],
+          "start": 6,
+          "seed": 702
+        },
+        {
+          "label": "single_decode",
+          "dims": [
+            1,
+            1,
+            3,
+            2,
+            4,
+            2,
+            2
+          ],
+          "start": 24,
+          "seed": 703
+        }
+      ]
+    },
+    "llama_moe": {
+      "model": "llama_4_maverick",
+      "mechanism": "moe",
+      "image": "llama_moe.png",
+      "image_sha256": "069058ccd852d1645abeb8b7e73b5b4af2b706f4015ce3efcc0b4697e4b3207c",
+      "binding": {
+        "normalized_config_sha256": "7346594adfe59e81599bf3d18e289c7355a64e158d52a82b3636bfd0639ebeb5",
+        "architecture_sha256": "0aa730eeeefb69dfc8e76a70d8c8325800f6c6c35fc34c8c2921d7e21051d10e",
+        "configuration_sha256": "cdc4f783d20b7188ce66dd11f9b31d1cd59403c7cd4ee187183d068d85f92ee7",
+        "source_sha256": "92d16ea4cd206e33401239e6ebd9704d9e810d8449176f3e98fc9ec8c12aa46d"
+      },
+      "interface": "forward(x,router_weight,gate_up,down,shared_gate,shared_up,shared_down,k)->y. x [B,T,D], router_weight [E,D], gate_up [E,D,2W] gate then up, down [E,W,D], shared_gate/shared_up [W,D], shared_down [D,W], k int. Output [B,T,D].",
+      "tests": [
+        {
+          "label": "top_one",
+          "dims": [
+            2,
+            3,
+            7,
+            9,
+            5,
+            1
+          ],
+          "router_scale": 0.3,
+          "seed": 711
+        },
+        {
+          "label": "top_two",
+          "dims": [
+            1,
+            4,
+            6,
+            8,
+            4,
+            2
+          ],
+          "router_scale": 0.6,
+          "seed": 712
+        },
+        {
+          "label": "small_logits",
+          "dims": [
+            2,
+            1,
+            5,
+            7,
+            3,
+            1
+          ],
+          "router_scale": 0.03,
+          "seed": 713
+        }
+      ]
+    },
+    "gemma_router": {
+      "model": "gemma4_26b_a4b",
+      "mechanism": "moe",
+      "image": "gemma_router.png",
+      "image_sha256": "0d5e92086e294b8f1775f36af04b5deea6db80c9857581270d242d08b810d455",
+      "binding": {
+        "normalized_config_sha256": "6462e17b11f27f8a665e015aa59626b7d41660eab2132ee70dae643def768d41",
+        "architecture_sha256": "43b8c602489b102580ece8efe2b9082c6037ce0e74e590c6b5827dd1f9dc3447",
+        "configuration_sha256": "0364256c5de7863a22b5dd666043d542d42b681c02fd83eb67dc7b483d859e96",
+        "source_sha256": "9485fcd93164ece7ec077e39c608459ad7cd02227922459f4c0516dca426f53f"
+      },
+      "interface": "forward(x,proj_weight,input_scale,expert_gain,eps,k)->(weights,ids). Router only. x [B,T,D], proj_weight [E,D], input_scale [D], expert_gain [E], eps scalar, k int. Flatten output [B*T,k] weights and ids in descending selection order.",
+      "tests": [
+        {
+          "label": "selected_gain",
+          "dims": [
+            2,
+            4,
+            8,
+            10,
+            3
+          ],
+          "x_scale": 1.0,
+          "seed": 721
+        },
+        {
+          "label": "near_zero",
+          "dims": [
+            1,
+            3,
+            5,
+            6,
+            2
+          ],
+          "x_scale": 1e-05,
+          "seed": 722
+        },
+        {
+          "label": "top_one",
+          "dims": [
+            1,
+            1,
+            9,
+            8,
+            1
+          ],
+          "x_scale": 0.5,
+          "seed": 723
+        }
+      ]
+    },
+    "ergo_gate": {
+      "model": "amazon_ergo",
+      "mechanism": "residual_gate",
+      "image": "ergo_gate.png",
+      "image_sha256": "2504644f974dfed43cf24b45837f56aa711c3310ba44ebf9b92eff6d41691366",
+      "binding": {
+        "normalized_config_sha256": "25a0bae089c22b08492228ab43294565efe9394c6584c17aae8392f2bbd74638",
+        "architecture_sha256": "6949be6a782750a335fbc5a2d8c720d881266b15f6a98e90c54030cc4d54c938",
+        "configuration_sha256": "898f80bc1fd903ea427308eba3c1f0a67bc30f6e58cf31455ccbdf76ec9538f5",
+        "source_sha256": "239e1fad0d0c5c3cb9194a1fca183b4fd9f8e071a749bdfd747f48e551448567"
+      },
+      "interface": "forward(branch,residual,weight)->y. branch [B,T,D] is already normalized, residual [B,T,D], weight [D] is the learned vector. Output [B,T,D].",
+      "tests": [
+        {
+          "label": "mixed_gates",
+          "dims": [
+            2,
+            3,
+            7
+          ],
+          "weight_scale": 1.0,
+          "seed": 731
+        },
+        {
+          "label": "zero_initialization",
+          "dims": [
+            1,
+            4,
+            5
+          ],
+          "weight_scale": 0.0,
+          "seed": 732
+        },
+        {
+          "label": "large_magnitude",
+          "dims": [
+            1,
+            2,
+            9
+          ],
+          "weight_scale": 5.0,
+          "seed": 733
+        }
+      ]
+    },
+    "nemotron_latent": {
+      "model": "nemotron_3_ultra",
+      "mechanism": "moe",
+      "image": "nemotron_latent.png",
+      "image_sha256": "63d6c1ee3d488cf90c27d704d00e6f9ef2fc9fd01edfc7d9e624bd518aa6d740",
+      "binding": {
+        "normalized_config_sha256": "496d818cbaaa689dba76468aa02e7df3e1dfc9e4ead8cb8cf6f68ffb5eeed436",
+        "architecture_sha256": "f3586d7e0da604486b559cfa8ae2124e5237f8bdca93a5b693b996229a97a5bb",
+        "configuration_sha256": "0c939f324c8910f5ebdafbe2a56d7e4e074c50042a3b4f26326bf71a3fe33929",
+        "source_sha256": "a49ac88809f5935d2a25224e0f38c808dfb82a7d5129a8f5e41e6866b3d0a133"
+      },
+      "interface": "forward(x,router_w,expert_bias,latent_down,latent_up,expert_up,expert_down,shared_up,shared_down,k,scale)->y. x [B,T,D], router_w [E,D], bias [E], latent_down [R,D], latent_up [D,R], expert_up [E,W,R], expert_down [E,R,W], shared_up [Ws,D], shared_down [D,Ws]. k int, scale float. Output [B,T,D].",
+      "tests": [
+        {
+          "label": "latent_ultra",
+          "model": "nemotron_3_ultra",
+          "dims": [
+            2,
+            3,
+            8,
+            3,
+            7,
+            6,
+            2
+          ],
+          "scale": 2.5,
+          "seed": 741,
+          "binding": {
+            "normalized_config_sha256": "496d818cbaaa689dba76468aa02e7df3e1dfc9e4ead8cb8cf6f68ffb5eeed436",
+            "architecture_sha256": "f3586d7e0da604486b559cfa8ae2124e5237f8bdca93a5b693b996229a97a5bb",
+            "configuration_sha256": "0c939f324c8910f5ebdafbe2a56d7e4e074c50042a3b4f26326bf71a3fe33929",
+            "source_sha256": "a49ac88809f5935d2a25224e0f38c808dfb82a7d5129a8f5e41e6866b3d0a133"
+          }
+        },
+        {
+          "label": "latent_super",
+          "model": "nemotron_3_5_super_vl",
+          "dims": [
+            1,
+            4,
+            7,
+            4,
+            6,
+            5,
+            3
+          ],
+          "scale": 2.5,
+          "seed": 742,
+          "binding": {
+            "normalized_config_sha256": "3bfbdd449f17728c462bc4e7d2ef08e6b1c17bcba4a62f7f2c9e06e80ef0ef2f",
+            "architecture_sha256": "eea9d755b00b9d2df7324c4556fcfc3045e4111cf58eb45d882e50ef305345cf",
+            "configuration_sha256": "be121eafe4c174c8bc7204da2cd063baa0392c0adfd41dd82fc9e0bba5b0f9a0",
+            "source_sha256": "a49ac88809f5935d2a25224e0f38c808dfb82a7d5129a8f5e41e6866b3d0a133"
+          }
+        },
+        {
+          "label": "identity_latent_lightning",
+          "model": "nemotron_3_5_lightning",
+          "dims": [
+            1,
+            2,
+            6,
+            6,
+            5,
+            4,
+            2
+          ],
+          "scale": 2.5,
+          "seed": 743,
+          "binding": {
+            "normalized_config_sha256": "9720502b96f6281b3e0ce74b8129148735d471a60975958b200249edf722874e",
+            "architecture_sha256": "65aad01812e9c5f3aa51ad3800106033dadb3f07734562b2f1f2af400042fa00",
+            "configuration_sha256": "a3827a0f5e311547b40943dc081e3ff2f8a277466e8c1a3df2291e8db8a7617c",
+            "source_sha256": "a49ac88809f5935d2a25224e0f38c808dfb82a7d5129a8f5e41e6866b3d0a133"
+          }
+        }
+      ]
+    }
+  }
+}

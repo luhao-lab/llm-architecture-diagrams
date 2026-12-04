@@ -7,12 +7,116 @@
     "status": "exact"
   },
   "module_scope": {
-    "gqa": "context",
-    "moe": "context"
+    "gqa": "module",
+    "moe": "module",
+    "dense": "module"
   },
   "source_snapshot": {
     "path": "data/upstream/sources/92d16ea4cd206e33/modeling_llama4.py",
     "sha256": "92d16ea4cd206e33401239e6ebd9704d9e810d8449176f3e98fc9ec8c12aa46d",
     "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/llama4/modeling_llama4.py"
+  },
+  "supplemental_snapshots": [
+    {
+      "path": "data/upstream/sources/f488c0362b52e4e2/configuration_llama4.py",
+      "sha256": "f488c0362b52e4e204174e50af13595e590809f9ae5e0643af798cb76f759b79",
+      "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/llama4/configuration_llama4.py"
+    }
+  ],
+  "claims": {
+    "gqa": [
+      {
+        "targets": [
+          "rope",
+          "attn"
+        ],
+        "statement": "RoPE for the chunked path; global queries instead receive position-dependent scaling.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Llama4TextAttention.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/llama4/modeling_llama4.py",
+          "start": 338,
+          "end": 394,
+          "sha256": "92d16ea4cd206e33401239e6ebd9704d9e810d8449176f3e98fc9ec8c12aa46d"
+        }
+      },
+      {
+        "targets": [
+          "attn"
+        ],
+        "statement": "Select chunked or full causal mask per layer.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Llama4TextModel.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/llama4/modeling_llama4.py",
+          "start": 509,
+          "end": 572,
+          "sha256": "92d16ea4cd206e33401239e6ebd9704d9e810d8449176f3e98fc9ec8c12aa46d"
+        }
+      }
+    ],
+    "moe": [
+      {
+        "targets": [
+          "router",
+          "select",
+          "sigmoid"
+        ],
+        "statement": "Select raw logits, apply sigmoid with zeros for other experts.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Llama4Router.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/llama4/modeling_llama4.py",
+          "start": 151,
+          "end": 156,
+          "sha256": "92d16ea4cd206e33401239e6ebd9704d9e810d8449176f3e98fc9ec8c12aa46d"
+        }
+      },
+      {
+        "targets": [
+          "scale",
+          "expert",
+          "sum",
+          "shared"
+        ],
+        "statement": "Multiply inputs by router scores before SwiGLU; sum expert and shared outputs.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Llama4TextMoe.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/llama4/modeling_llama4.py",
+          "start": 169,
+          "end": 177,
+          "sha256": "92d16ea4cd206e33401239e6ebd9704d9e810d8449176f3e98fc9ec8c12aa46d"
+        }
+      }
+    ],
+    "dense": [
+      {
+        "targets": [
+          "gate",
+          "up",
+          "silu",
+          "multiply",
+          "down"
+        ],
+        "statement": "Dense SwiGLU MLP.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Llama4TextMLP.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/llama4/modeling_llama4.py",
+          "start": 101,
+          "end": 103,
+          "sha256": "92d16ea4cd206e33401239e6ebd9704d9e810d8449176f3e98fc9ec8c12aa46d"
+        }
+      }
+    ]
+  },
+  "architecture_review": {
+    "version": 1,
+    "mode": "adapter-replay",
+    "normalized_config_sha256": "7346594adfe59e81599bf3d18e289c7355a64e158d52a82b3636bfd0639ebeb5",
+    "architecture_sha256": "f062a12f4d40065c2c1750d8a33404df824f96ae04bf7a0e9a0c19a4b1005318",
+    "configuration_sha256": "cdc4f783d20b7188ce66dd11f9b31d1cd59403c7cd4ee187183d068d85f92ee7",
+    "source_sha256": "92d16ea4cd206e33401239e6ebd9704d9e810d8449176f3e98fc9ec8c12aa46d"
   }
 }

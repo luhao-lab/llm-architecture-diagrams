@@ -3,23 +3,27 @@
   "family": "NVIDIA",
   "name": "Nemotron-3-Ultra",
   "parameters": "550B / 55B active",
-  "architecture": "Mamba-2 + GQA + LatentMoE",
-  "architecture_zh": "Mamba-2、GQA 与 LatentMoE",
+  "architecture": "Mamba-2 + NoPE GQA + LatentMoE",
+  "architecture_zh": "Mamba-2 + NoPE GQA + LatentMoE",
   "mechanisms": [
     "GQA",
     "MoE",
-    "Mamba-2"
+    "Mamba-2",
+    "LatentMoE"
   ],
   "model_id": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4",
   "config_revision": "02462641f13d3af838b904f48195b9bb8a1e4ebc",
-  "status": "overview-reviewed",
-  "scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
-  "notes": "",
+  "status": "source-reviewed",
+  "scope": "Reviewed text-backbone forward with exact checkpoint config and fixed source snapshots. Multimodal encoders, auxiliary training heads and serving kernels are outside this scope.",
   "context_display": "262,144",
   "repository_created": "2026-06-03",
   "repository_date_source": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4",
   "model_repository": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4",
-  "coverage": "overview",
+  "coverage": "full",
   "source_file": "data/upstream/sources/a49ac88809f5935d/modeling_nemotron_h.py",
-  "source_sha256": "a49ac88809f5935d2a25224e0f38c808dfb82a7d5129a8f5e41e6866b3d0a133"
+  "source_sha256": "a49ac88809f5935d2a25224e0f38c808dfb82a7d5129a8f5e41e6866b3d0a133",
+  "reference": "nemotron_3_nano",
+  "config_origin": "public checkpoint snapshot",
+  "config_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4/blob/02462641f13d3af838b904f48195b9bb8a1e4ebc/config.json",
+  "source_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/nemotron_h/modeling_nemotron_h.py"
 }

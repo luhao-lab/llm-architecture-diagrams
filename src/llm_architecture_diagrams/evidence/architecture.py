@@ -56,8 +56,9 @@ def verify_review(spec, row, root, record):
     raw = json.loads((root / record['configuration']['path']).read_text())
     def logical_config(value):
         result = {key: item for key, item in value.items() if key not in {'_diagram', 'quantization_config'}}
-        if 'text_config' in result:
-            result['text_config'] = logical_config(result['text_config'])
+        for key in ('text_config','llm_config'):
+            if key in result:
+                result[key] = logical_config(result[key])
         return result
     if logical_config(config) != logical_config(raw):
         raise SpecError(f'{slug}: normalized configuration differs from snapshot')

@@ -36,11 +36,12 @@ def validate_activation(config):
 
 def validate_variant(reference, candidate):
     """Reject unreviewed structural changes, including new flags and source classes."""
-    wrapped = 'text_config' in reference
-    if wrapped != ('text_config' in candidate):
+    wrapped = next((key for key in ('text_config','llm_config') if key in reference), None)
+    candidate_wrapped = next((key for key in ('text_config','llm_config') if key in candidate), None)
+    if wrapped != candidate_wrapped:
         raise SpecError('Checkpoint configuration nesting differs from the reviewed template')
-    old = reference.get('text_config', reference)
-    new = candidate.get('text_config', candidate)
+    old = reference[wrapped] if wrapped else reference
+    new = candidate[wrapped] if wrapped else candidate
     kind = old.get('model_type')
     if kind != new.get('model_type'):
         raise SpecError('Model type differs from reviewed adapter')
@@ -51,7 +52,7 @@ def validate_variant(reference, candidate):
     unsupported = changed - allowed
     if wrapped:
         unsupported |= {key for key in reference.keys() | candidate.keys()
-                        if key not in METADATA | {'text_config'}
+                        if key not in METADATA | {wrapped}
                         and reference.get(key, missing) != candidate.get(key, missing)}
     if unsupported:
         raise SpecError('Unreviewed configuration changes: ' + ', '.join(sorted(unsupported)))

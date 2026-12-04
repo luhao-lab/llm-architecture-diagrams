@@ -17,7 +17,24 @@ The December 4, 2026 overview cohort is recorded in [coverage_audit.json](../dat
 
 All nine have real reduced source-parity tests. Three also have independent diagram-only code reconstruction from frozen mechanism images. See [source parity](../benchmarks/expanded/report.json) and [image-only protocol](../benchmarks/diagram_to_code/expanded/protocol.json). The source-parity tests read pinned forward code; the clean-room candidate writers received only rendered diagrams and a tensor interface. These scope differences are recorded in the results.
 
-The remaining 34 overview models retain their declared coverage. A downloaded file is source identity evidence, not automatic verification of each operator. Models with more complex auxiliary streams, cross-layer KV reuse, multimodal paths or incomplete public forwards need further source-specific review before promotion.
+## Second coverage cohort · v0.5
+
+| Model | Reviewed architecture distinction |
+| --- | --- |
+| Mistral Small 4 | Cache normalized KV latent and rotated shared K; expand K/V after cache and scale Q by position |
+| Llama 4 Maverick | 36 chunked RoPE layers and 12 global NoPE layers; 24 dense and 24 input-gated MoE layers |
+| Gemma 4 26B-A4B | Separate dense GeGLU and routed GeGLU pre/post norms; per-expert learned routing gain |
+| Amazon Ergo | Learned feature gains with unit squared sum, fused QKV, local/global GQA, squared-ReLU experts |
+| Nemotron 3.5 Lightning | Exact 52-block sequence with non-latent ReLU² MoE |
+| Nemotron 3 Ultra | 108 blocks, shared full-width expert and routed 2,048-dimensional latent experts |
+| Nemotron 3.5 Super-VL | 88 text blocks, nested exact LLM config and 1,024-dimensional routed expert space |
+
+The five frozen mechanism images are evaluated against pinned forward methods.
+The [second round](../benchmarks/diagram_to_code/advanced/results_round2.json) passes 16/16 reduced cases, and the first-round evidence is retained in the [evaluation directory](../benchmarks/diagram_to_code/advanced/README.md).
+Supplemental pinned configuration classes establish derived layer schedules and
+config aliases. The reviewed cache implementation is linked with its observed digest.
+
+The remaining 27 overview models retain their declared coverage. Fourteen have both an exact configuration and a checked-in source snapshot, one has a snapshot but lacks the exact configuration, eleven have an exact configuration without a checked-in source, and one lacks both. A downloaded file is source identity evidence, not automatic verification of each operator. Models with more complex auxiliary streams, cross-layer KV reuse, multimodal paths or incomplete public forwards need further source-specific review before promotion.
 
 ## Visual review
 

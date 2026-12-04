@@ -583,10 +583,13 @@ SOURCES={
 
 def from_config(config:dict,name=None):
     meta=config.get("_diagram",{})
-    c=config.get("text_config",config)
+    c=config.get("text_config",config.get("llm_config",config))
     kind=c.get("model_type",config.get("model_type"))
     from llm_architecture_diagrams.adapters.compatibility import validate_activation
     validate_activation(c)
+    from llm_architecture_diagrams.adapters.advanced import FAMILIES as ADVANCED, build as advanced_build
+    if kind in ADVANCED or (kind=="nemotron_h" and c.get("layers_block_type") and config.get("_diagram",{}).get("source_sha256")):
+        return advanced_build(config,name)
     if kind=="qwen3_5_moe":
         kind="qwen3_5_moe_text"
     if kind not in SOURCES:

@@ -129,8 +129,11 @@ def model_preview(item,figure_count):
     if item.get('blind_cases'):
         if item.get('frozen_blind_image'):
             report=item.get('blind_report','benchmarks/diagram_to_code/expanded/results_round1.json')
-            scope=' version-bound frozen-image cases' if item.get('bound_blind_image') else ' historical frozen-image cases'
-            scope_zh=' 个版本绑定的冻结图重建案例' if item.get('bound_blind_image') else ' 个历史冻结图重建案例'
+            if item.get('related_blind_image'):
+                scope=' related-variant frozen-image cases';scope_zh=' 个相关变体冻结图重建案例'
+            else:
+                scope=' version-bound frozen-image cases' if item.get('bound_blind_image') else ' historical frozen-image cases'
+                scope_zh=' 个版本绑定的冻结图重建案例' if item.get('bound_blind_image') else ' 个历史冻结图重建案例'
             provenance.append(f'<a href="{REPO}/blob/main/{h(report)}">{translated(item["blind_cases"]+scope,item["blind_cases"]+scope_zh)}</a>')
         else:
             provenance.append(translated(f'{item["blind_cases"]} historical image-to-code cases',f'{item["blind_cases"]} 个历史图到代码案例'))

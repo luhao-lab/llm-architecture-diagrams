@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.0 — 2026-12-04
+
+- Promote seven exact-config text backbones: Mistral Small 4, Llama 4 Maverick, Gemma 4 26B-A4B, Amazon Ergo, and Nemotron 3.5 Lightning, 3 Ultra and 3.5 Super-VL. Coverage is now 49 complete atlases and 27 overviews.
+- Model compressed MLA history and position-dependent query scaling, input-gated MoE, parallel GeGLU/MoE, stable learned residual mixing and low-dimensional routed experts.
+- Extend logical cost accounting for chunked causal attention and shared latent expert projections, and verify 737 configuration facts.
+- Freeze five new mechanism images and independently reconstruct their computation. A second round resolves input-gating labels, latent-branch wiring and Ergo's saturation-sensitive residual gain, passing all 16 reduced cases.
+- Publish model-specific and explicitly related-variant reconstruction evidence, with supplemental pinned configuration-source references.
+
 ## 0.4.0 — 2026-12-04
 
 - Bind all 42 full atlases to exact normalized configuration, source and architecture identities. Rebuild 38 adapter-backed architecture specifications and pin four explicitly reviewed source specifications.

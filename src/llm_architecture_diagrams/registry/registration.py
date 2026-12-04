@@ -57,8 +57,8 @@ def register_variant(args, root=ROOT):
         # A changed dimension must be consumed by the adapter. Test it in the
         # new configuration so a second changed field cannot hide an ignored one.
         probe=deepcopy(config)
-        target=probe.get('text_config',probe)
-        old=template_raw.get('text_config',template_raw)
+        target=probe.get('text_config',probe.get('llm_config',probe))
+        old=template_raw.get('text_config',template_raw.get('llm_config',template_raw))
         if field in old:
             target[field]=old[field]
         else:
@@ -83,6 +83,8 @@ def register_variant(args, root=ROOT):
                              'label':config['_diagram']['config_label'],
                              'sha256':hashlib.sha256(raw).hexdigest()},
             'source_snapshot':snapshot}
+    if template_record.get('supplemental_snapshots'):
+        record['supplemental_snapshots']=template_record['supplemental_snapshots']
     claims={module['id']:module.pop('claims') for module in spec['modules'] if module.get('claims')}
     if claims:
         record['claims']=claims
@@ -96,8 +98,9 @@ def register_variant(args, root=ROOT):
         write_json(model/'architecture.json',spec)
         write_json(model/'model.json',row)
         write_json(model/'evidence.json',record)
-        target=staging/snapshot['path'];target.parent.mkdir(parents=True,exist_ok=True)
-        shutil.copy2(root/snapshot['path'],target)
+        for source_snapshot in [snapshot]+record.get('supplemental_snapshots',[]):
+            target=staging/source_snapshot['path'];target.parent.mkdir(parents=True,exist_ok=True)
+            shutil.copy2(root/source_snapshot['path'],target)
         enriched=load_model_spec(row,staging)
         manifest=publish_model(enriched,row,reference,staging/'rendered',render_environment())
         if not args.dry_run:

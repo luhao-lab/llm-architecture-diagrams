@@ -1,0 +1,226 @@
+{
+  "scope": "Frozen-image clean-room code; reduced CPU outputs, routing IDs and input gradients against pinned source methods.",
+  "torch": "2.6.0.dev20241112",
+  "oracle_sha256": "cd8c117c8746e9249f48dc7d8682d170eb2e5c8ab290b6bdaf3c9309978f45f2",
+  "protocol_sha256": "801a0ecd2edcaf9d680b8499b3aa2370198ff7c845e463522331d721dadc3894",
+  "bindings": {
+    "mistral_mla": {
+      "normalized_config_sha256": "73d08750702ff5125184dca48ccf8a1891452d8104112053afd434f937f78612",
+      "architecture_sha256": "b1f5b2184aa88883f053fd8b5a896af44625a36ee8137951126221e84cd85957",
+      "configuration_sha256": "113ea221dcf0dc7adc2af52ad84933a5830b663b679a4753a78a98f757de8737",
+      "source_sha256": "96da6d980a63dba1882921f5a725c70df52538e60fb6113e9adf2ae5a69e03d1"
+    },
+    "llama_moe": {
+      "normalized_config_sha256": "7346594adfe59e81599bf3d18e289c7355a64e158d52a82b3636bfd0639ebeb5",
+      "architecture_sha256": "0aa730eeeefb69dfc8e76a70d8c8325800f6c6c35fc34c8c2921d7e21051d10e",
+      "configuration_sha256": "cdc4f783d20b7188ce66dd11f9b31d1cd59403c7cd4ee187183d068d85f92ee7",
+      "source_sha256": "92d16ea4cd206e33401239e6ebd9704d9e810d8449176f3e98fc9ec8c12aa46d"
+    },
+    "gemma_router": {
+      "normalized_config_sha256": "6462e17b11f27f8a665e015aa59626b7d41660eab2132ee70dae643def768d41",
+      "architecture_sha256": "43b8c602489b102580ece8efe2b9082c6037ce0e74e590c6b5827dd1f9dc3447",
+      "configuration_sha256": "0364256c5de7863a22b5dd666043d542d42b681c02fd83eb67dc7b483d859e96",
+      "source_sha256": "9485fcd93164ece7ec077e39c608459ad7cd02227922459f4c0516dca426f53f"
+    },
+    "ergo_gate": {
+      "normalized_config_sha256": "25a0bae089c22b08492228ab43294565efe9394c6584c17aae8392f2bbd74638",
+      "architecture_sha256": "6949be6a782750a335fbc5a2d8c720d881266b15f6a98e90c54030cc4d54c938",
+      "configuration_sha256": "898f80bc1fd903ea427308eba3c1f0a67bc30f6e58cf31455ccbdf76ec9538f5",
+      "source_sha256": "239e1fad0d0c5c3cb9194a1fca183b4fd9f8e071a749bdfd747f48e551448567"
+    },
+    "nemotron_latent": {
+      "normalized_config_sha256": "496d818cbaaa689dba76468aa02e7df3e1dfc9e4ead8cb8cf6f68ffb5eeed436",
+      "architecture_sha256": "f3586d7e0da604486b559cfa8ae2124e5237f8bdca93a5b693b996229a97a5bb",
+      "configuration_sha256": "0c939f324c8910f5ebdafbe2a56d7e4e074c50042a3b4f26326bf71a3fe33929",
+      "source_sha256": "a49ac88809f5935d2a25224e0f38c808dfb82a7d5129a8f5e41e6866b3d0a133"
+    }
+  },
+  "candidate_sha256": {
+    "mistral_mla": "24605b21aa3d7613cea1c23f8395cd655b23d3ec6784ad1325ac2dbab9dc3dfa",
+    "llama_moe": "a4d2891310766ba311ab5445ea92b71c476f9a9acb498e81d4c59cba13dcad57",
+    "gemma_router": "e914f77f7a29836418514fcdc8fb15b26a60bca45e7c80532d2509d7dbf4a92f",
+    "ergo_gate": "c87e7d0031c8708c5fd4346c4ef1b62def4b572abc76267e04036868edcffa5f",
+    "nemotron_latent": "670bc00ea82c3094d0e2ec0b9e9f857d7333053f51ad4c5a269862e38edbf9e8"
+  },
+  "cases": [
+    {
+      "mechanism": "mistral_mla",
+      "case": "short_context",
+      "model": "mistral_small_4",
+      "passed": true,
+      "max_abs_error": 0.0,
+      "gradient_max_abs_error": 0.0
+    },
+    {
+      "mechanism": "mistral_mla",
+      "case": "across_scale_boundary",
+      "model": "mistral_small_4",
+      "passed": true,
+      "max_abs_error": 0.0,
+      "gradient_max_abs_error": 0.0
+    },
+    {
+      "mechanism": "mistral_mla",
+      "case": "single_decode",
+      "model": "mistral_small_4",
+      "passed": true,
+      "max_abs_error": 0.0,
+      "gradient_max_abs_error": 0.0
+    },
+    {
+      "mechanism": "llama_moe",
+      "case": "top_one",
+      "model": "llama_4_maverick",
+      "passed": true,
+      "output_shape": [
+        2,
+        3,
+        7
+      ],
+      "max_abs_error": 2.9802322387695312e-08,
+      "gradient_max_abs_error": 7.450580596923828e-09
+    },
+    {
+      "mechanism": "llama_moe",
+      "case": "top_two",
+      "model": "llama_4_maverick",
+      "passed": true,
+      "output_shape": [
+        1,
+        4,
+        6
+      ],
+      "max_abs_error": 1.4901161193847656e-08,
+      "gradient_max_abs_error": 7.450580596923828e-09
+    },
+    {
+      "mechanism": "llama_moe",
+      "case": "small_logits",
+      "model": "llama_4_maverick",
+      "passed": true,
+      "output_shape": [
+        2,
+        1,
+        5
+      ],
+      "max_abs_error": 3.725290298461914e-09,
+      "gradient_max_abs_error": 1.1641532182693481e-10
+    },
+    {
+      "mechanism": "gemma_router",
+      "case": "selected_gain",
+      "model": "gemma4_26b_a4b",
+      "passed": true,
+      "output_shape": [
+        8,
+        3
+      ],
+      "max_abs_error": 2.9802322387695312e-08,
+      "gradient_max_abs_error": 9.313225746154785e-10
+    },
+    {
+      "mechanism": "gemma_router",
+      "case": "near_zero",
+      "model": "gemma4_26b_a4b",
+      "passed": true,
+      "output_shape": [
+        3,
+        2
+      ],
+      "max_abs_error": 0.0,
+      "gradient_max_abs_error": 9.5367431640625e-07
+    },
+    {
+      "mechanism": "gemma_router",
+      "case": "top_one",
+      "model": "gemma4_26b_a4b",
+      "passed": true,
+      "output_shape": [
+        1,
+        1
+      ],
+      "max_abs_error": 0.0,
+      "gradient_max_abs_error": 0.0
+    },
+    {
+      "mechanism": "ergo_gate",
+      "case": "mixed_gates",
+      "model": "amazon_ergo",
+      "passed": true,
+      "output_shape": [
+        2,
+        3,
+        7
+      ],
+      "max_abs_error": 1.1920928955078125e-07,
+      "gradient_max_abs_error": 3.725290298461914e-09
+    },
+    {
+      "mechanism": "ergo_gate",
+      "case": "zero_initialization",
+      "model": "amazon_ergo",
+      "passed": true,
+      "output_shape": [
+        1,
+        4,
+        5
+      ],
+      "max_abs_error": 2.384185791015625e-07,
+      "gradient_max_abs_error": 7.450580596923828e-09
+    },
+    {
+      "mechanism": "ergo_gate",
+      "case": "large_magnitude",
+      "model": "amazon_ergo",
+      "passed": true,
+      "output_shape": [
+        1,
+        2,
+        9
+      ],
+      "max_abs_error": 2.384185791015625e-07,
+      "gradient_max_abs_error": 2.9802322387695312e-08
+    },
+    {
+      "mechanism": "nemotron_latent",
+      "case": "latent_ultra",
+      "model": "nemotron_3_ultra",
+      "passed": true,
+      "output_shape": [
+        2,
+        3,
+        8
+      ],
+      "max_abs_error": 5.960464477539063e-08,
+      "gradient_max_abs_error": 3.725290298461914e-09
+    },
+    {
+      "mechanism": "nemotron_latent",
+      "case": "latent_super",
+      "model": "nemotron_3_5_super_vl",
+      "passed": true,
+      "output_shape": [
+        1,
+        4,
+        7
+      ],
+      "max_abs_error": 2.384185791015625e-07,
+      "gradient_max_abs_error": 1.1920928955078125e-07
+    },
+    {
+      "mechanism": "nemotron_latent",
+      "case": "identity_latent_lightning",
+      "model": "nemotron_3_5_lightning",
+      "passed": true,
+      "output_shape": [
+        1,
+        2,
+        6
+      ],
+      "max_abs_error": 1.7881393432617188e-07,
+      "gradient_max_abs_error": 1.1920928955078125e-07
+    }
+  ],
+  "passed": 15,
+  "total": 15
+}

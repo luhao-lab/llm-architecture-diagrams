@@ -139,16 +139,16 @@ def bound_benchmark(path, specs, runner):
     return {**report,'models':models}
 
 
-def bound_reconstructions(directory, specs):
+def bound_reconstructions(directory, specs, runner_name="heldout_contracts", report_name="results_round1.json"):
     """Verify the frozen image, candidate, oracle and current source contract."""
     from llm_architecture_diagrams.evidence.architecture import benchmark_binding
-    if not (directory/'results_round1.json').is_file():
+    if not (directory/report_name).is_file():
         return {}
     protocol=read(directory/'protocol.json')
-    report=read(directory/'results_round1.json')
+    report=read(directory/report_name)
     def sha(path):
         return hashlib.sha256(path.read_bytes()).hexdigest()
-    runner=ROOT/'src/llm_architecture_diagrams/benchmarks/heldout_contracts.py'
+    runner=ROOT/'src/llm_architecture_diagrams/benchmarks'/f'{runner_name}.py'
     if (report.get('protocol_sha256')!=sha(directory/'protocol.json')
             or report.get('oracle_sha256')!=sha(runner)
             or protocol['oracle_sha256']!=sha(runner)):
@@ -164,9 +164,20 @@ def bound_reconstructions(directory, specs):
         cases=[case for case in report['cases'] if case['mechanism']==key]
         if sorted(case['case'] for case in cases)!=sorted(case['label'] for case in entry['tests']):
             continue
-        results[slug]={'passed':sum(case['passed'] for case in cases),'total':len(cases),
-                       'frozen':True,'report':'benchmarks/diagram_to_code/contracts/results_round1.json',
-                       'bound':True}
+        targets={}
+        fixtures={case['label']:case for case in entry['tests']}
+        for result in cases:
+            fixture=fixtures[result['case']]
+            target=fixture.get('model',slug)
+            if result.get('model',slug)!=target or target not in specs:
+                continue
+            if target!=slug and fixture.get('binding')!=benchmark_binding(target,ROOT):
+                continue
+            targets.setdefault(target,[]).append(result)
+        for target,checks in targets.items():
+            results[target]={'passed':sum(case['passed'] for case in checks),'total':len(checks),
+                'frozen':True,'report':str((directory/report_name).relative_to(ROOT)),
+                'bound':True,'related':target!=slug}
     return results
 
 
@@ -195,6 +206,7 @@ def build_staged(output, previous, only, web_only, incremental):
             if cases and heldout_report.get('source_sha256',{}).get(entry['model'])==resolved:
                 blind_by_model[entry['model']]={'passed':sum(case['passed'] for case in cases),'total':len(cases),'frozen':True}
     blind_by_model.update(bound_reconstructions(BENCHMARKS/'diagram_to_code/contracts',specs))
+    blind_by_model.update(bound_reconstructions(BENCHMARKS/'diagram_to_code/advanced',specs,'heldout_advanced','results_round2.json'))
     backbone=read(cross_family/'backbone.json').get('models',{}) if (cross_family/'backbone.json').is_file() else {}
     output.mkdir(parents=True,exist_ok=True)
     for asset in ['style.css','app.js']:shutil.copy2(STATIC/asset,output/asset)
@@ -254,6 +266,7 @@ def build_staged(output, previous, only, web_only, incremental):
             row['blind_cases']=f"{blind_result['passed']}/{blind_result['total']}"
             if blind_result.get('frozen'):row['frozen_blind_image']=True
             if blind_result.get('bound'):row['bound_blind_image']=True
+            if blind_result.get('related'):row['related_blind_image']=True
             if blind_result.get('report'):row['blind_report']=blind_result['report']
         if backbone_result:=backbone.get(slug):
             passed=int(backbone_result['schedule'])+sum(c['passed'] for c in backbone_result['cases'])

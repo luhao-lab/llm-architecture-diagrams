@@ -24,6 +24,16 @@ def causal_pairs(tokens, past=0, window=None):
     return growing*past+growing*(growing+1)//2+(tokens-growing)*window
 
 
+def chunked_causal_pairs(tokens, past, chunk):
+    """Count causal pairs within non-overlapping token chunks."""
+    if min(tokens,chunk)<1 or past<0:
+        raise SpecError("Invalid chunked attention dimensions")
+    def prefix(length):
+        complete, remainder=divmod(length,chunk)
+        return complete*chunk*(chunk+1)//2+remainder*(remainder+1)//2
+    return prefix(past+tokens)-prefix(past)
+
+
 def grouped_attention_pairs(tokens, past, group_size, topk_groups):
     """Logical causal index scores and selected original-token pairs, unpadded."""
     if min(tokens,group_size,topk_groups)<1 or past<0:
@@ -65,7 +75,8 @@ def module_compute(module,batch,tokens,past,phase):
             window=group.get("window")
             if kind=="indexed_attention":
                 window=min(window,cost["topk"]) if window else cost["topk"]
-            pairs+=group["layers"]*causal_pairs(tokens,past,window)
+            pairs+=group["layers"]*(chunked_causal_pairs(tokens,past,group["chunk_size"])
+                                     if group.get("chunk_size") else causal_pairs(tokens,past,window))
         core=4*batch*h*dim*pairs
         notes.append("Logical causal score/value matmuls; softmax, masks, normalization and padding excluded.")
         if kind=="indexed_attention":
@@ -105,12 +116,16 @@ def module_compute(module,batch,tokens,past,phase):
     elif kind=="ffn":
         weight_params=cost["projections"]*d*cost["width"]
     elif kind=="moe":
-        expert=cost["projections"]*d*cost["width"]
+        latent_dim=cost.get("latent_dim")
+        expert=cost["projections"]*(latent_dim or d)*cost["width"]
+        latent=2*d*latent_dim if latent_dim else 0
         shared=cost["projections"]*d*cost["shared_width"]
         router=d*cost["experts"]+(d if cost.get("shared_gate") else 0)
-        weight_params=expert*cost["experts"]+shared+router
-        active_params=expert*cost["topk"]+shared+router
+        weight_params=expert*cost["experts"]+shared+router+latent
+        active_params=expert*cost["topk"]+shared+router+latent
         notes.append("Per-token active expert and router linear arithmetic; dispatch, activation and communication excluded.")
+        if latent_dim:
+            notes.append("Shared down/up latent projections counted once per token around routed experts.")
     elif kind=="mla":
         h,qr,kr=cost["heads"],cost["qrank"],cost["kvrank"]
         qdim=cost["nope"]+cost["rope"]
@@ -240,6 +255,8 @@ def phase_report(spec,phase,prompt_tokens=4096,batch=1,activation_bytes=2):
             context_length=past+tokens
             if phase=="decode" and variant.get("window"):
                 context_length=min(context_length,variant["window"])
+            if phase=="decode" and variant.get("chunk_size"):
+                context_length=(context_length-1)%variant["chunk_size"]+1
             values={"B":batch,"T":tokens,"S":context_length}
             if module.get('cost',{}).get('group_size'):
                 values['G']=context_length//module['cost']['group_size']

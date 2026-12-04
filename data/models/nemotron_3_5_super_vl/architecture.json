@@ -1,17 +1,113 @@
 {
   "schema_version": 1,
-  "coverage": "overview",
   "title": "Nemotron-3.5-Super-VL",
-  "subtitle": "Mamba-2 + GQA + LatentMoE",
+  "subtitle": "Text backbone · Mamba-2 + NoPE GQA + LatentMoE",
   "parameter_summary": "120B / 12B active",
-  "summary": "88 layers / blocks · D = 4,096",
+  "summary": "88 layers · D = 4,096",
   "main": {
+    "kind": "graph",
     "hidden": 4096,
     "vocab": 131072,
     "layers": 88,
     "context": 1048576,
-    "tied_embeddings": false,
-    "kind": "graph",
+    "execution": {
+      "unit": "block",
+      "independent_parameter_layers": 88,
+      "executed_layers": 88,
+      "motif": "MEMEMEM*EMEMEMEM*EMEMEMEM*EMEMEMEMEM*EMEMEMEMEM*EMEMEMEMEM*EMEMEMEMEM*EMEMEMEM*EMEMEMEME",
+      "parameter_sharing": false,
+      "embedding_head_shared": false,
+      "layer_types": [
+        "linear_attention",
+        "moe",
+        "linear_attention",
+        "moe",
+        "linear_attention",
+        "moe",
+        "linear_attention",
+        "full_attention",
+        "moe",
+        "linear_attention",
+        "moe",
+        "linear_attention",
+        "moe",
+        "linear_attention",
+        "moe",
+        "linear_attention",
+        "full_attention",
+        "moe",
+        "linear_attention",
+        "moe",
+        "linear_attention",
+        "moe",
+        "linear_attention",
+        "moe",
+        "linear_attention",
+        "full_attention",
+        "moe",
+        "linear_attention",
+        "moe",
+        "linear_attention",
+        "moe",
+        "linear_attention",
+        "moe",
+        "linear_attention",
+        "moe",
+        "linear_attention",
+        "full_attention",
+        "moe",
+        "linear_attention",
+        "moe",
+        "linear_attention",
+        "moe",
+        "linear_attention",
+        "moe",
+        "linear_attention",
+        "moe",
+        "linear_attention",
+        "full_attention",
+        "moe",
+        "linear_attention",
+        "moe",
+        "linear_attention",
+        "moe",
+        "linear_attention",
+        "moe",
+        "linear_attention",
+        "moe",
+        "linear_attention",
+        "full_attention",
+        "moe",
+        "linear_attention",
+        "moe",
+        "linear_attention",
+        "moe",
+        "linear_attention",
+        "moe",
+        "linear_attention",
+        "moe",
+        "linear_attention",
+        "full_attention",
+        "moe",
+        "linear_attention",
+        "moe",
+        "linear_attention",
+        "moe",
+        "linear_attention",
+        "moe",
+        "linear_attention",
+        "full_attention",
+        "moe",
+        "linear_attention",
+        "moe",
+        "linear_attention",
+        "moe",
+        "linear_attention",
+        "moe",
+        "linear_attention",
+        "moe"
+      ]
+    },
     "layer_segments": [
       {
         "label": "1–27",
@@ -49,13 +145,6 @@
         "repeat": 4
       }
     ],
-    "execution": {
-      "unit": "block",
-      "independent_parameter_layers": 88,
-      "executed_layers": 88,
-      "motif": "MEMEMEM*EMEMEMEM*EMEMEMEM*EMEMEMEMEM*EMEMEMEMEM*EMEMEMEMEM*EMEMEMEMEM*EMEMEMEM*EMEMEMEME",
-      "parameter_sharing": false
-    },
     "graph": {
       "nodes": [
         {
@@ -68,21 +157,21 @@
           "shape": "text"
         },
         {
-          "id": "embedding",
+          "id": "embed",
           "label": "Token embedding",
           "rank": 1,
           "lane": 0.5,
-          "width": 0.72,
+          "width": 0.65,
           "role": "normal",
           "shape": "box",
           "sub": "D = 4,096"
         },
         {
-          "id": "stage0",
-          "label": "Blocks 1–27",
+          "id": "stage_0",
+          "label": "Layers 1–27",
           "rank": 2,
           "lane": 0.5,
-          "width": 0.86,
+          "width": 0.87,
           "role": "normal",
           "shape": "sequence",
           "pattern_repeat": 3,
@@ -96,7 +185,7 @@
                   "code": "M"
                 },
                 {
-                  "label": "MoE",
+                  "label": "LatentMoE",
                   "kind": "expert",
                   "code": "E"
                 }
@@ -116,23 +205,24 @@
                   "code": "*"
                 },
                 {
-                  "label": "MoE",
+                  "label": "LatentMoE",
                   "kind": "expert",
                   "code": "E"
                 }
               ]
             }
           ],
+          "kind": "other",
           "refs": [
             "moe"
           ]
         },
         {
-          "id": "stage1",
-          "label": "Blocks 28–35",
+          "id": "stage_1",
+          "label": "Layers 28–35",
           "rank": 3,
           "lane": 0.5,
-          "width": 0.86,
+          "width": 0.87,
           "role": "normal",
           "shape": "sequence",
           "pattern_repeat": 1,
@@ -146,20 +236,21 @@
                   "code": "M"
                 },
                 {
-                  "label": "MoE",
+                  "label": "LatentMoE",
                   "kind": "expert",
                   "code": "E"
                 }
               ]
             }
-          ]
+          ],
+          "kind": "other"
         },
         {
-          "id": "stage2",
-          "label": "Blocks 36–44",
+          "id": "stage_2",
+          "label": "Layers 36–44",
           "rank": 4,
           "lane": 0.5,
-          "width": 0.86,
+          "width": 0.87,
           "role": "normal",
           "shape": "sequence",
           "pattern_repeat": 1,
@@ -178,7 +269,7 @@
                   "code": "*"
                 },
                 {
-                  "label": "MoE",
+                  "label": "LatentMoE",
                   "kind": "expert",
                   "code": "E"
                 }
@@ -193,20 +284,21 @@
                   "code": "M"
                 },
                 {
-                  "label": "MoE",
+                  "label": "LatentMoE",
                   "kind": "expert",
                   "code": "E"
                 }
               ]
             }
-          ]
+          ],
+          "kind": "other"
         },
         {
-          "id": "stage3",
-          "label": "Blocks 45–53",
+          "id": "stage_3",
+          "label": "Layers 45–53",
           "rank": 5,
           "lane": 0.5,
-          "width": 0.86,
+          "width": 0.87,
           "role": "normal",
           "shape": "sequence",
           "pattern_repeat": 1,
@@ -220,7 +312,7 @@
                   "code": "M"
                 },
                 {
-                  "label": "MoE",
+                  "label": "LatentMoE",
                   "kind": "expert",
                   "code": "E"
                 }
@@ -240,7 +332,7 @@
                   "code": "*"
                 },
                 {
-                  "label": "MoE",
+                  "label": "LatentMoE",
                   "kind": "expert",
                   "code": "E"
                 }
@@ -255,20 +347,21 @@
                   "code": "M"
                 },
                 {
-                  "label": "MoE",
+                  "label": "LatentMoE",
                   "kind": "expert",
                   "code": "E"
                 }
               ]
             }
-          ]
+          ],
+          "kind": "other"
         },
         {
-          "id": "stage4",
-          "label": "Blocks 54–62",
+          "id": "stage_4",
+          "label": "Layers 54–62",
           "rank": 6,
           "lane": 0.5,
-          "width": 0.86,
+          "width": 0.87,
           "role": "normal",
           "shape": "sequence",
           "pattern_repeat": 1,
@@ -282,7 +375,7 @@
                   "code": "M"
                 },
                 {
-                  "label": "MoE",
+                  "label": "LatentMoE",
                   "kind": "expert",
                   "code": "E"
                 }
@@ -302,7 +395,7 @@
                   "code": "*"
                 },
                 {
-                  "label": "MoE",
+                  "label": "LatentMoE",
                   "kind": "expert",
                   "code": "E"
                 }
@@ -317,20 +410,21 @@
                   "code": "M"
                 },
                 {
-                  "label": "MoE",
+                  "label": "LatentMoE",
                   "kind": "expert",
                   "code": "E"
                 }
               ]
             }
-          ]
+          ],
+          "kind": "other"
         },
         {
-          "id": "stage5",
-          "label": "Blocks 63–80",
+          "id": "stage_5",
+          "label": "Layers 63–80",
           "rank": 7,
           "lane": 0.5,
-          "width": 0.86,
+          "width": 0.87,
           "role": "normal",
           "shape": "sequence",
           "pattern_repeat": 2,
@@ -344,7 +438,7 @@
                   "code": "M"
                 },
                 {
-                  "label": "MoE",
+                  "label": "LatentMoE",
                   "kind": "expert",
                   "code": "E"
                 }
@@ -364,23 +458,24 @@
                   "code": "*"
                 },
                 {
-                  "label": "MoE",
+                  "label": "LatentMoE",
                   "kind": "expert",
                   "code": "E"
                 }
               ]
             }
           ],
+          "kind": "other",
           "refs": [
             "gqa"
           ]
         },
         {
-          "id": "stage6",
-          "label": "Blocks 81–88",
+          "id": "stage_6",
+          "label": "Layers 81–88",
           "rank": 8,
           "lane": 0.5,
-          "width": 0.86,
+          "width": 0.87,
           "role": "normal",
           "shape": "sequence",
           "pattern_repeat": 1,
@@ -394,23 +489,24 @@
                   "code": "M"
                 },
                 {
-                  "label": "MoE",
+                  "label": "LatentMoE",
                   "kind": "expert",
                   "code": "E"
                 }
               ]
             }
           ],
+          "kind": "other",
           "refs": [
             "mamba"
           ]
         },
         {
-          "id": "final",
+          "id": "norm",
           "label": "Final RMSNorm",
           "rank": 9,
           "lane": 0.5,
-          "width": 0.65,
+          "width": 0.56,
           "role": "normal",
           "shape": "box"
         },
@@ -419,7 +515,7 @@
           "label": "LM head",
           "rank": 10,
           "lane": 0.5,
-          "width": 0.72,
+          "width": 0.65,
           "role": "normal",
           "shape": "box",
           "sub": "4,096 → 131,072"
@@ -437,42 +533,42 @@
       "edges": [
         {
           "from": "tokens",
-          "to": "embedding"
+          "to": "embed"
         },
         {
-          "from": "embedding",
-          "to": "stage0"
+          "from": "embed",
+          "to": "stage_0"
         },
         {
-          "from": "stage0",
-          "to": "stage1"
+          "from": "stage_0",
+          "to": "stage_1"
         },
         {
-          "from": "stage1",
-          "to": "stage2"
+          "from": "stage_1",
+          "to": "stage_2"
         },
         {
-          "from": "stage2",
-          "to": "stage3"
+          "from": "stage_2",
+          "to": "stage_3"
         },
         {
-          "from": "stage3",
-          "to": "stage4"
+          "from": "stage_3",
+          "to": "stage_4"
         },
         {
-          "from": "stage4",
-          "to": "stage5"
+          "from": "stage_4",
+          "to": "stage_5"
         },
         {
-          "from": "stage5",
-          "to": "stage6"
+          "from": "stage_5",
+          "to": "stage_6"
         },
         {
-          "from": "stage6",
-          "to": "final"
+          "from": "stage_6",
+          "to": "norm"
         },
         {
-          "from": "final",
+          "from": "norm",
           "to": "head"
         },
         {
@@ -482,112 +578,305 @@
       ],
       "spine": [
         "tokens",
-        "embedding",
-        "stage0",
-        "stage1",
-        "stage2",
-        "stage3",
-        "stage4",
-        "stage5",
-        "stage6",
-        "final",
+        "embed",
+        "stage_0",
+        "stage_1",
+        "stage_2",
+        "stage_3",
+        "stage_4",
+        "stage_5",
+        "stage_6",
+        "norm",
         "head",
         "logits"
       ],
       "groups": [
         {
           "nodes": [
-            "stage0",
-            "stage1",
-            "stage2",
-            "stage3",
-            "stage4",
-            "stage5",
-            "stage6"
+            "stage_0",
+            "stage_1",
+            "stage_2",
+            "stage_3",
+            "stage_4",
+            "stage_5",
+            "stage_6"
           ],
           "label": "88 independent blocks",
           "label_right": "x + Op(RMSNorm(x))"
         }
       ]
-    }
+    },
+    "evidence": [
+      {
+        "ref": "NemotronHBlock.forward",
+        "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/nemotron_h/modeling_nemotron_h.py",
+        "start": 1060,
+        "end": 1093,
+        "sha256": "a49ac88809f5935d2a25224e0f38c808dfb82a7d5129a8f5e41e6866b3d0a133"
+      },
+      {
+        "ref": "NemotronHModel.forward",
+        "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/nemotron_h/modeling_nemotron_h.py",
+        "start": 1195,
+        "end": 1253,
+        "sha256": "a49ac88809f5935d2a25224e0f38c808dfb82a7d5129a8f5e41e6866b3d0a133"
+      }
+    ]
   },
   "modules": [
     {
       "id": "mamba",
-      "title": "Mamba-2 state-space block",
+      "title": "Mamba-2",
       "kind": "recurrent",
+      "count": "40 blocks",
       "graph": {
         "nodes": [
           {
-            "id": "n0",
-            "label": "Hidden states",
+            "id": "x",
+            "label": "x  [B, T, 4,096]",
             "rank": 0,
             "lane": 0.5,
-            "width": 0.76,
+            "width": 0.65,
             "role": "normal",
-            "shape": "box",
-            "kind": "other"
+            "shape": "text"
           },
           {
-            "id": "n1",
-            "label": "Projection + short convolution",
+            "id": "proj",
+            "label": "Input projection + split",
             "rank": 1,
             "lane": 0.5,
-            "width": 0.76,
-            "role": "key",
-            "shape": "box",
-            "sub": "Input, B/C, time step",
-            "kind": "recurrent"
-          },
-          {
-            "id": "n2",
-            "label": "Selective state-space scan",
-            "rank": 2,
-            "lane": 0.5,
-            "width": 0.76,
-            "role": "key",
-            "shape": "box",
-            "sub": "State update and read",
-            "kind": "recurrent"
-          },
-          {
-            "id": "n3",
-            "label": "Gated output projection",
-            "rank": 3,
-            "lane": 0.5,
-            "width": 0.76,
+            "width": 0.92,
             "role": "normal",
             "shape": "box",
-            "kind": "other"
+            "sub": "4,096 → 18,560 · z / xBC / Δ"
+          },
+          {
+            "id": "conv",
+            "label": "Causal DW Conv1d + SiLU",
+            "rank": 2,
+            "lane": 0.25,
+            "width": 0.44,
+            "role": "normal",
+            "shape": "box",
+            "sub": "kernel 4 · x, B, C"
+          },
+          {
+            "id": "dt",
+            "label": "Time step Δ",
+            "rank": 2,
+            "lane": 0.61,
+            "width": 0.24,
+            "role": "normal",
+            "shape": "box",
+            "sub": "bias + softplus"
+          },
+          {
+            "id": "z",
+            "label": "SiLU(z)",
+            "rank": 2,
+            "lane": 0.85,
+            "width": 0.2,
+            "role": "normal",
+            "shape": "box"
+          },
+          {
+            "id": "ssm",
+            "label": "Selective SSM scan",
+            "rank": 3,
+            "lane": 0.37,
+            "width": 0.7,
+            "role": "key",
+            "shape": "box",
+            "sub": "128 heads × 64 · 8 B/C groups"
+          },
+          {
+            "id": "mul",
+            "label": "×",
+            "rank": 4,
+            "lane": 0.37,
+            "width": 0.65,
+            "role": "normal",
+            "shape": "op"
+          },
+          {
+            "id": "norm",
+            "label": "Grouped RMSNorm",
+            "rank": 5,
+            "lane": 0.37,
+            "width": 0.48,
+            "role": "normal",
+            "shape": "box",
+            "sub": "8 groups"
+          },
+          {
+            "id": "out",
+            "label": "Output projection",
+            "rank": 6,
+            "lane": 0.37,
+            "width": 0.58,
+            "role": "normal",
+            "shape": "box",
+            "sub": "8,192 → 4,096"
           }
         ],
         "edges": [
           {
-            "from": "n0",
-            "to": "n1"
+            "from": "x",
+            "to": "proj"
           },
           {
-            "from": "n1",
-            "to": "n2"
+            "from": "proj",
+            "to": "conv",
+            "from_frac": 0.2
           },
           {
-            "from": "n2",
-            "to": "n3"
+            "from": "proj",
+            "to": "dt",
+            "from_frac": 0.62
+          },
+          {
+            "from": "proj",
+            "to": "z",
+            "from_frac": 0.88
+          },
+          {
+            "from": "conv",
+            "to": "ssm",
+            "to_frac": 0.25
+          },
+          {
+            "from": "dt",
+            "to": "ssm",
+            "to_frac": 0.82
+          },
+          {
+            "from": "ssm",
+            "to": "mul"
+          },
+          {
+            "from": "z",
+            "to": "mul",
+            "from_port": "top",
+            "to_port": "right",
+            "route": "auto"
+          },
+          {
+            "from": "mul",
+            "to": "norm"
+          },
+          {
+            "from": "norm",
+            "to": "out"
           }
-        ],
-        "spine": [
-          "n0",
-          "n1",
-          "n2",
-          "n3"
         ]
       },
-      "overview_level": 2,
-      "overview": true,
+      "states": [
+        {
+          "id": "conv",
+          "node": "conv",
+          "kind": "conv",
+          "shape": [
+            "B",
+            10240,
+            4
+          ],
+          "count": 1,
+          "dtype": "activation",
+          "capacity": "fixed"
+        },
+        {
+          "id": "ssm",
+          "node": "ssm",
+          "kind": "recurrent",
+          "shape": [
+            "B",
+            128,
+            64,
+            128
+          ],
+          "dtype": "fp32_reference",
+          "capacity": "fixed",
+          "logical": true,
+          "count": 1
+        }
+      ],
+      "cost": {
+        "kind": "mamba",
+        "layers": 40,
+        "hidden": 4096,
+        "heads": 128,
+        "head_dim": 64,
+        "groups": 8,
+        "state_size": 128,
+        "kernel": 4
+      },
+      "figure_detail": {
+        "title": "Selective state update · one head",
+        "equations": [
+          {
+            "label": "Update",
+            "formula": "Sₜ = exp(Δₜ A) Sₜ₋₁ + Δₜ xₜ Bₜᵀ"
+          },
+          {
+            "label": "Read + skip",
+            "formula": "yₜ = Sₜ Cₜ + Dₛ xₜ"
+          }
+        ],
+        "facts": [
+          {
+            "label": "Fixed state / batch",
+            "value": "128 × 64 × 128"
+          },
+          {
+            "label": "B/C group sharing",
+            "value": "16 heads per group"
+          }
+        ],
+        "lines": [
+          "A = −exp(A_log) · Dₛ learned skip · Δ from bias + softplus",
+          "Declared SSM cache precision: FP32."
+        ]
+      },
+      "detail_anchor": "ssm",
+      "detail": {
+        "title": "Fixed recurrent state",
+        "metrics": [
+          {
+            "label": "SSM state / batch · H×P×N",
+            "value": "128 × 64 × 128"
+          },
+          {
+            "label": "B/C group count",
+            "value": "8"
+          },
+          {
+            "label": "Conv channels",
+            "value": "10,240"
+          }
+        ],
+        "lines": [
+          "State independent of sequence length",
+          "Prefill: chunked scan · decode: state update"
+        ],
+        "notes": [
+          "A and D are learned input-independent parameters; Δ, B and C depend on the input.",
+          "The SiLU gate is applied before grouped RMSNorm."
+        ]
+      },
       "evidence": [
         {
-          "ref": "Model overview",
-          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16/blob/fb0ee0bc6b3f70342afd8d84cb80dbadbaa8a1fe/README.md"
+          "ref": "NemotronHMamba2Mixer.__init__",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/nemotron_h/modeling_nemotron_h.py",
+          "start": 591,
+          "end": 649,
+          "sha256": "a49ac88809f5935d2a25224e0f38c808dfb82a7d5129a8f5e41e6866b3d0a133"
+        },
+        {
+          "ref": "NemotronHMamba2Mixer.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/nemotron_h/modeling_nemotron_h.py",
+          "start": 660,
+          "end": 728,
+          "sha256": "a49ac88809f5935d2a25224e0f38c808dfb82a7d5129a8f5e41e6866b3d0a133"
         }
       ]
     },
@@ -595,11 +884,12 @@
       "id": "gqa",
       "title": "Grouped-query attention · NoPE",
       "kind": "attention",
+      "count": "8 blocks",
       "graph": {
         "nodes": [
           {
             "id": "x",
-            "label": "Hidden states",
+            "label": "x  [B, T, 4,096]",
             "rank": 0,
             "lane": 0.5,
             "width": 0.65,
@@ -607,79 +897,396 @@
             "shape": "text"
           },
           {
-            "id": "b0_0",
-            "label": "Query projection",
+            "id": "qproj",
+            "label": "Q projection",
             "rank": 1,
-            "lane": 0.25,
-            "width": 0.44,
+            "lane": 0.18,
+            "width": 0.27,
             "role": "normal",
             "shape": "box",
-            "sub": "Q heads"
+            "sub": "4,096 → 4,096",
+            "runtime": [
+              {
+                "path": "q_proj",
+                "output": [
+                  "B",
+                  "T",
+                  4096
+                ]
+              }
+            ]
           },
           {
-            "id": "b1_0",
-            "label": "Key / value path",
+            "id": "kproj",
+            "label": "K projection",
             "rank": 1,
-            "lane": 0.75,
-            "width": 0.44,
-            "role": "normal",
-            "shape": "box",
-            "sub": "KV heads"
-          },
-          {
-            "id": "merge",
-            "label": "Causal attention",
-            "rank": 2,
             "lane": 0.5,
-            "width": 0.78,
+            "width": 0.27,
+            "role": "normal",
+            "shape": "box",
+            "sub": "4,096 → 256",
+            "runtime": [
+              {
+                "path": "k_proj",
+                "output": [
+                  "B",
+                  "T",
+                  256
+                ]
+              }
+            ]
+          },
+          {
+            "id": "vproj",
+            "label": "V projection",
+            "rank": 1,
+            "lane": 0.82,
+            "width": 0.27,
+            "role": "normal",
+            "shape": "box",
+            "sub": "4,096 → 256",
+            "runtime": [
+              {
+                "path": "v_proj",
+                "output": [
+                  "B",
+                  "T",
+                  256
+                ]
+              }
+            ]
+          },
+          {
+            "id": "cache",
+            "label": "K/V · cache if enabled",
+            "rank": 2,
+            "lane": 0.7,
+            "width": 0.42,
             "role": "key",
             "shape": "box",
-            "sub": "Causal visibility"
+            "sub": "2 KV heads × 128"
+          },
+          {
+            "id": "attn",
+            "label": "Causal attention · NoPE",
+            "rank": 3,
+            "lane": 0.5,
+            "width": 0.8,
+            "role": "key",
+            "shape": "box",
+            "sub": "32 Q heads · 16:1 sharing"
           },
           {
             "id": "out",
             "label": "Output projection",
-            "rank": 3,
+            "rank": 4,
             "lane": 0.5,
-            "width": 0.72,
+            "width": 0.58,
             "role": "normal",
             "shape": "box",
-            "sub": "Back to hidden size"
+            "sub": "4,096 → 4,096",
+            "runtime": [
+              {
+                "path": "o_proj",
+                "output": [
+                  "B",
+                  "T",
+                  4096
+                ]
+              }
+            ]
           }
         ],
         "edges": [
           {
             "from": "x",
-            "to": "b0_0",
-            "from_frac": 0.25
-          },
-          {
-            "from": "b0_0",
-            "to": "merge",
-            "to_frac": 0.25
+            "to": "qproj",
+            "from_frac": 0.12,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  4096
+                ]
+              }
+            ]
           },
           {
             "from": "x",
-            "to": "b1_0",
-            "from_frac": 0.75
+            "to": "kproj",
+            "from_frac": 0.63,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  4096
+                ]
+              }
+            ]
           },
           {
-            "from": "b1_0",
-            "to": "merge",
-            "to_frac": 0.75
+            "from": "x",
+            "to": "vproj",
+            "from_frac": 0.95,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  4096
+                ]
+              }
+            ]
           },
           {
-            "from": "merge",
-            "to": "out"
+            "from": "kproj",
+            "to": "cache",
+            "from_frac": 0.5,
+            "to_frac": 0.28,
+            "tensors": [
+              {
+                "name": "K",
+                "shape": [
+                  "B",
+                  2,
+                  "T",
+                  128
+                ]
+              }
+            ]
+          },
+          {
+            "from": "vproj",
+            "to": "cache",
+            "to_frac": 0.8,
+            "label": null,
+            "tensors": [
+              {
+                "name": "V",
+                "shape": [
+                  "B",
+                  2,
+                  "T",
+                  128
+                ]
+              }
+            ]
+          },
+          {
+            "from": "qproj",
+            "to": "attn",
+            "from_frac": 0.5,
+            "to_frac": 0.15,
+            "label": "Q",
+            "tensors": [
+              {
+                "name": "Q",
+                "shape": [
+                  "B",
+                  32,
+                  "T",
+                  128
+                ]
+              }
+            ]
+          },
+          {
+            "from": "cache",
+            "to": "attn",
+            "to_frac": 0.76,
+            "tensors": [
+              {
+                "name": "K",
+                "shape": [
+                  "B",
+                  2,
+                  "S",
+                  128
+                ]
+              },
+              {
+                "name": "V",
+                "shape": [
+                  "B",
+                  2,
+                  "S",
+                  128
+                ]
+              }
+            ]
+          },
+          {
+            "from": "attn",
+            "to": "out",
+            "tensors": [
+              {
+                "name": "attention output",
+                "shape": [
+                  "B",
+                  "T",
+                  4096
+                ]
+              }
+            ]
           }
         ]
       },
-      "overview_level": 2,
-      "overview": true,
+      "abstraction": {
+        "groups": [
+          {
+            "id": "attn",
+            "members": [
+              "cache",
+              "attn"
+            ],
+            "label": "Causal attention · NoPE",
+            "sub": "32 Q · 2 KV · 128 dims · KV cache",
+            "lane": 0.5,
+            "width": 0.76,
+            "role": "key"
+          }
+        ],
+        "edge_layout": {
+          "qproj->attn": {
+            "from_frac": 0.5,
+            "to_frac": 0.18,
+            "label": "Q"
+          },
+          "kproj->cache": {
+            "from_frac": 0.5,
+            "to_frac": 0.5,
+            "label": "K"
+          },
+          "vproj->cache": {
+            "to_frac": 0.84,
+            "label": "V"
+          }
+        }
+      },
+      "runtime_path": "self_attn",
+      "states": [
+        {
+          "id": "kv",
+          "node": "cache",
+          "kind": "kv",
+          "count": 2,
+          "shape": [
+            "B",
+            2,
+            "S",
+            128
+          ],
+          "dtype": "activation",
+          "capacity": "growing",
+          "window": null,
+          "logical": true
+        }
+      ],
+      "cost": {
+        "kind": "gqa",
+        "layers": 8,
+        "hidden": 4096,
+        "heads": 32,
+        "kv_heads": 2,
+        "head_dim": 128,
+        "gated": false
+      },
+      "detail_anchor": "cache",
+      "figure_detail": {
+        "facts": [
+          {
+            "label": "BF16 KV cache / token",
+            "value": "1 KiB/layer · 8 KiB total"
+          }
+        ]
+      },
+      "overview_detail": {
+        "title": "KV sharing & cache",
+        "metrics": [
+          {
+            "label": "Query heads per KV head",
+            "value": "16"
+          },
+          {
+            "label": "BF16 KV / layer / token",
+            "value": "1 KiB"
+          },
+          {
+            "label": "All 8 layers / token",
+            "value": "8 KiB"
+          }
+        ],
+        "lines": [
+          "K and V each [B, 2, T, 128]"
+        ]
+      },
+      "detail": {
+        "title": "Head geometry & KV cache",
+        "graph": {
+          "nodes": [
+            {
+              "id": "kv",
+              "label": "One shared K/V head",
+              "rank": 0,
+              "lane": 0.5,
+              "width": 0.72,
+              "role": "normal",
+              "shape": "box",
+              "sub": "2 KV heads total · 128 dims each"
+            },
+            {
+              "id": "qgroup",
+              "label": "16 query heads",
+              "rank": 1,
+              "lane": 0.5,
+              "width": 0.7,
+              "role": "key",
+              "shape": "box",
+              "sub": "32 Q heads total"
+            }
+          ],
+          "edges": [
+            {
+              "from": "kv",
+              "to": "qgroup"
+            }
+          ]
+        },
+        "metrics": [
+          {
+            "label": "BF16 KV / layer / token",
+            "value": "1 KiB"
+          },
+          {
+            "label": "KV / token · 8 layers",
+            "value": "8 KiB"
+          }
+        ],
+        "notes": [
+          "No positional encoding in this attention implementation.",
+          "Q: 4,096 · K/V: 256 each.",
+          "O projection: 4,096 → 4,096."
+        ]
+      },
       "evidence": [
         {
-          "ref": "Model overview",
-          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16/blob/fb0ee0bc6b3f70342afd8d84cb80dbadbaa8a1fe/README.md"
+          "ref": "NemotronHAttention.__init__",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/nemotron_h/modeling_nemotron_h.py",
+          "start": 974,
+          "end": 986,
+          "sha256": "a49ac88809f5935d2a25224e0f38c808dfb82a7d5129a8f5e41e6866b3d0a133"
+        },
+        {
+          "ref": "NemotronHAttention.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/nemotron_h/modeling_nemotron_h.py",
+          "start": 989,
+          "end": 1023,
+          "sha256": "a49ac88809f5935d2a25224e0f38c808dfb82a7d5129a8f5e41e6866b3d0a133"
         }
       ]
     },
@@ -687,11 +1294,12 @@
       "id": "moe",
       "title": "Latent Mixture of Experts",
       "kind": "expert",
+      "count": "40 blocks",
       "graph": {
         "nodes": [
           {
             "id": "x",
-            "label": "Hidden states",
+            "label": "x  [B, T, 4,096]",
             "rank": 0,
             "lane": 0.5,
             "width": 0.65,
@@ -699,165 +1307,517 @@
             "shape": "text"
           },
           {
-            "id": "router",
-            "label": "Router",
+            "id": "logits",
+            "label": "Router logits",
             "rank": 1,
-            "lane": 0.17,
+            "lane": 0.2,
             "width": 0.27,
             "role": "normal",
             "shape": "box",
-            "sub": "22 / 512"
+            "sub": "4,096 → 512"
           },
           {
-            "id": "latent",
-            "label": "Down to latent",
-            "rank": 1,
-            "lane": 0.53,
-            "width": 0.35,
+            "id": "expert_in",
+            "label": "Select routed expert inputs",
+            "rank": 4,
+            "lane": 0.54,
+            "width": 0.29,
             "role": "normal",
             "shape": "box",
-            "sub": "4,096 → 1,024"
-          },
-          {
-            "id": "expert",
-            "label": "Routed expert MLP",
-            "rank": 2,
-            "lane": 0.53,
-            "width": 0.35,
-            "role": "normal",
-            "shape": "box",
-            "sub": "2,688 · ReLU²"
-          },
-          {
-            "id": "shared",
-            "label": "Shared FFN",
-            "rank": 1,
-            "lane": 0.86,
-            "width": 0.22,
-            "role": "normal",
-            "shape": "box",
-            "sub": "Always active"
-          },
-          {
-            "id": "weighted",
-            "label": "Weighted latent sum",
-            "rank": 3,
-            "lane": 0.53,
-            "width": 0.4,
-            "role": "key",
-            "shape": "box",
-            "sub": "D = 1,024"
+            "sub": "Top 22/512 · latent 1,024"
           },
           {
             "id": "up",
-            "label": "Back to hidden",
-            "rank": 4,
-            "lane": 0.53,
-            "width": 0.4,
+            "label": "Up projection",
+            "rank": 5,
+            "lane": 0.54,
+            "width": 0.29,
             "role": "normal",
             "shape": "box",
-            "sub": "1,024 → 4,096"
+            "sub": "1,024 → 2,688"
+          },
+          {
+            "id": "act",
+            "label": "ReLU²",
+            "rank": 6,
+            "lane": 0.54,
+            "width": 0.29,
+            "role": "normal",
+            "shape": "box",
+            "sub": "max(x, 0)²"
+          },
+          {
+            "id": "down",
+            "label": "Down projection",
+            "rank": 7,
+            "lane": 0.54,
+            "width": 0.29,
+            "role": "normal",
+            "shape": "box",
+            "sub": "2,688 → 1,024"
+          },
+          {
+            "id": "merge",
+            "label": "Weighted expert sum",
+            "rank": 8,
+            "lane": 0.54,
+            "width": 0.32,
+            "role": "key",
+            "shape": "box",
+            "sub": "Weighted latent output"
+          },
+          {
+            "id": "scores",
+            "label": "Sigmoid scores",
+            "rank": 2,
+            "lane": 0.2,
+            "width": 0.27,
+            "role": "normal",
+            "shape": "box",
+            "sub": "s = σ(logits)"
+          },
+          {
+            "id": "select",
+            "label": "Top-22 by s + bias",
+            "rank": 3,
+            "lane": 0.2,
+            "width": 0.27,
+            "role": "normal",
+            "shape": "box",
+            "sub": "Bias selects only"
+          },
+          {
+            "id": "weights",
+            "label": "Gather original scores",
+            "rank": 4,
+            "lane": 0.2,
+            "width": 0.27,
+            "role": "normal",
+            "shape": "box",
+            "sub": "Normalize × 5"
+          },
+          {
+            "id": "shared",
+            "label": "Shared ReLU² expert",
+            "rank": 1,
+            "lane": 0.88,
+            "width": 0.23,
+            "role": "key",
+            "shape": "box",
+            "sub": "Width 5,376"
           },
           {
             "id": "sum",
             "label": "+",
-            "rank": 5,
-            "lane": 0.53,
+            "rank": 10,
+            "lane": 0.63,
             "width": 0.65,
             "role": "normal",
             "shape": "op"
           },
           {
             "id": "out",
-            "label": "FFN output",
-            "rank": 6,
-            "lane": 0.53,
-            "width": 0.6,
+            "label": "MoE output",
+            "rank": 11,
+            "lane": 0.63,
+            "width": 0.55,
             "role": "normal",
-            "shape": "text"
+            "shape": "text",
+            "sub": "[B,T,4,096]"
+          },
+          {
+            "id": "latent_in",
+            "label": "Down to latent",
+            "rank": 1,
+            "lane": 0.54,
+            "width": 0.29,
+            "role": "key",
+            "shape": "box",
+            "sub": "4,096 → 1,024"
+          },
+          {
+            "id": "latent_out",
+            "label": "Restore hidden width",
+            "rank": 9,
+            "lane": 0.54,
+            "width": 0.29,
+            "role": "key",
+            "shape": "box",
+            "sub": "1,024 → 4,096"
           }
         ],
         "edges": [
           {
             "from": "x",
-            "to": "router",
-            "from_frac": 0.16
+            "to": "logits",
+            "from_frac": 0.15,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  4096
+                ]
+              }
+            ]
           },
           {
-            "from": "x",
-            "to": "latent",
-            "from_frac": 0.53
+            "from": "expert_in",
+            "to": "up",
+            "tensors": [
+              {
+                "name": "routed",
+                "shape": [
+                  "B",
+                  "T",
+                  22,
+                  1024
+                ]
+              }
+            ]
+          },
+          {
+            "from": "up",
+            "to": "act",
+            "tensors": [
+              {
+                "name": "intermediate",
+                "shape": [
+                  "B",
+                  "T",
+                  22,
+                  2688
+                ]
+              }
+            ]
+          },
+          {
+            "from": "act",
+            "to": "down",
+            "tensors": [
+              {
+                "name": "activated",
+                "shape": [
+                  "B",
+                  "T",
+                  22,
+                  2688
+                ]
+              }
+            ]
+          },
+          {
+            "from": "down",
+            "to": "merge",
+            "tensors": [
+              {
+                "name": "expert output",
+                "shape": [
+                  "B",
+                  "T",
+                  22,
+                  1024
+                ]
+              }
+            ]
+          },
+          {
+            "from": "logits",
+            "to": "scores",
+            "tensors": [
+              {
+                "name": "logits",
+                "shape": [
+                  "B",
+                  "T",
+                  512
+                ]
+              }
+            ]
+          },
+          {
+            "from": "scores",
+            "to": "select",
+            "tensors": [
+              {
+                "name": "scores",
+                "shape": [
+                  "B",
+                  "T",
+                  512
+                ]
+              }
+            ]
+          },
+          {
+            "from": "select",
+            "to": "weights",
+            "tensors": [
+              {
+                "name": "selected",
+                "shape": [
+                  "B",
+                  "T",
+                  22
+                ]
+              }
+            ]
+          },
+          {
+            "from": "scores",
+            "to": "weights",
+            "route": "left",
+            "from_port": "left",
+            "to_port": "left",
+            "tensors": [
+              {
+                "name": "scores",
+                "shape": [
+                  "B",
+                  "T",
+                  512
+                ]
+              }
+            ]
+          },
+          {
+            "from": "select",
+            "to": "expert_in",
+            "kind": "control",
+            "label": "IDs",
+            "tensors": [
+              {
+                "name": "expert IDs",
+                "shape": [
+                  "B",
+                  "T",
+                  22
+                ],
+                "dtype": "int64"
+              }
+            ]
+          },
+          {
+            "from": "weights",
+            "to": "merge",
+            "label": "pⱼ",
+            "from_port": "top",
+            "to_port": "left",
+            "route": "auto",
+            "tensors": [
+              {
+                "name": "routing weights",
+                "shape": [
+                  "B",
+                  "T",
+                  22
+                ]
+              }
+            ]
           },
           {
             "from": "x",
             "to": "shared",
-            "from_frac": 0.92
-          },
-          {
-            "from": "latent",
-            "to": "expert"
-          },
-          {
-            "from": "router",
-            "to": "expert",
-            "kind": "control",
-            "from_port": "top",
-            "to_port": "left",
-            "route": "auto"
-          },
-          {
-            "from": "expert",
-            "to": "weighted"
-          },
-          {
-            "from": "router",
-            "to": "weighted",
-            "route": "left",
-            "from_port": "left",
-            "to_port": "left",
-            "label": "weights"
-          },
-          {
-            "from": "weighted",
-            "to": "up"
-          },
-          {
-            "from": "up",
-            "to": "sum"
+            "from_frac": 0.94,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  4096
+                ]
+              }
+            ]
           },
           {
             "from": "shared",
             "to": "sum",
             "route": "right",
-            "to_port": "right"
+            "to_port": "right",
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  4096
+                ]
+              }
+            ]
           },
           {
             "from": "sum",
-            "to": "out"
+            "to": "out",
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  4096
+                ]
+              }
+            ]
+          },
+          {
+            "from": "x",
+            "to": "latent_in",
+            "from_frac": 0.65,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  4096
+                ]
+              }
+            ]
+          },
+          {
+            "from": "latent_in",
+            "to": "expert_in",
+            "tensors": [
+              {
+                "name": "latent",
+                "shape": [
+                  "B",
+                  "T",
+                  1024
+                ]
+              }
+            ]
+          },
+          {
+            "from": "merge",
+            "to": "latent_out",
+            "tensors": [
+              {
+                "name": "latent",
+                "shape": [
+                  "B",
+                  "T",
+                  1024
+                ]
+              }
+            ]
+          },
+          {
+            "from": "latent_out",
+            "to": "sum",
+            "to_port": "left",
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  4096
+                ]
+              }
+            ]
           }
         ]
       },
-      "overview_level": 2,
-      "overview": true,
+      "abstraction": {
+        "groups": [
+          {
+            "id": "router",
+            "members": [
+              "logits",
+              "scores",
+              "select",
+              "weights"
+            ],
+            "label": "Router · Top 22/512",
+            "sub": "Sigmoid · bias-corrected Top-K",
+            "lane": 0.16,
+            "width": 0.29
+          },
+          {
+            "id": "routed",
+            "members": [
+              "expert_in",
+              "up",
+              "act",
+              "down",
+              "merge",
+              "latent_in",
+              "latent_out"
+            ],
+            "label": "22 routed ReLU² experts",
+            "sub": "4,096 → 1,024 → experts → 4,096",
+            "lane": 0.55,
+            "width": 0.38,
+            "role": "key"
+          }
+        ]
+      },
+      "states": [],
+      "cost": {
+        "kind": "moe",
+        "layers": 40,
+        "hidden": 4096,
+        "experts": 512,
+        "topk": 22,
+        "width": 2688,
+        "shared_width": 5376,
+        "shared_gate": false,
+        "projections": 2,
+        "latent_dim": 1024
+      },
+      "figure_detail": {
+        "lines": [
+          "Sigmoid routing · unbiased weights × 5",
+          "ReLU² FFN · width 2,688 · latent 1,024"
+        ]
+      },
+      "learning_detail": {
+        "title": "Routing and expert mathematics",
+        "lines": [
+          "Selection uses corrected scores. Weights use original sigmoid scores.",
+          "Normalize selected scores: p_j = scale × s_j / (Σ selected s + 1e-20).",
+          "Routed and shared experts use squared ReLU between two linear projections.",
+          "Router and shared expert receive full hidden x.",
+          "Shared down-projection → routed experts → weighted sum → shared up-projection."
+        ]
+      },
       "evidence": [
         {
-          "ref": "Model overview",
-          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16/blob/fb0ee0bc6b3f70342afd8d84cb80dbadbaa8a1fe/README.md"
+          "ref": "NemotronHTopkRouter.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/nemotron_h/modeling_nemotron_h.py",
+          "start": 872,
+          "end": 897,
+          "sha256": "a49ac88809f5935d2a25224e0f38c808dfb82a7d5129a8f5e41e6866b3d0a133"
+        },
+        {
+          "ref": "NemotronHExperts.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/nemotron_h/modeling_nemotron_h.py",
+          "start": 793,
+          "end": 812,
+          "sha256": "a49ac88809f5935d2a25224e0f38c808dfb82a7d5129a8f5e41e6866b3d0a133"
+        },
+        {
+          "ref": "NemotronHMoE.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/nemotron_h/modeling_nemotron_h.py",
+          "start": 843,
+          "end": 856,
+          "sha256": "a49ac88809f5935d2a25224e0f38c808dfb82a7d5129a8f5e41e6866b3d0a133"
         }
-      ],
-      "learning_detail": {
-        "title": "Published mechanism overview",
-        "lines": [
-          "The routed output is reduced in latent space before a shared up-projection. The shared expert runs directly in the original hidden space."
-        ]
-      }
+      ]
     }
   ],
   "sources": [
     {
       "label": "Model config",
-      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16/blob/fb0ee0bc6b3f70342afd8d84cb80dbadbaa8a1fe/config.json",
-      "sha256": "be121eafe4c174c8bc7204da2cd063baa0392c0adfd41dd82fc9e0bba5b0f9a0"
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16/blob/fb0ee0bc6b3f70342afd8d84cb80dbadbaa8a1fe/config.json"
+    },
+    {
+      "label": "Pinned reference forward",
+      "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/nemotron_h/modeling_nemotron_h.py",
+      "sha256": "a49ac88809f5935d2a25224e0f38c808dfb82a7d5129a8f5e41e6866b3d0a133"
     },
     {
       "label": "Model overview",
@@ -865,10 +1825,15 @@
       "sha256": "5314d0e464ebb95a4e84a29736b0297a32a0c9eea814a65d8f1791e4cb3f91fb"
     },
     {
-      "label": "Reference forward",
-      "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/nemotron_h/modeling_nemotron_h.py",
-      "sha256": "a49ac88809f5935d2a25224e0f38c808dfb82a7d5129a8f5e41e6866b3d0a133"
+      "label": "Pinned configuration class",
+      "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/nemotron_h/configuration_nemotron_h.py",
+      "sha256": "9ef5d8329720aedc02956e180d1c131fffe7e1390ef4606de508f6275324f532"
+    },
+    {
+      "label": "Pinned cache implementation",
+      "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/cache_utils.py",
+      "sha256": "ecba41a19b244632e40e74569747deaa3128ea3ac16c1271dd07da6e0dfb6a2f"
     }
   ],
-  "footnote": "Architecture overview · operator and execution contracts are pending"
+  "footnote": "Reviewed text backbone; auxiliary MTP, multimodal encoders, checkpoint weights and hardware kernels are outside this scope."
 }

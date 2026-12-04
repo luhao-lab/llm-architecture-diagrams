@@ -7,12 +7,165 @@
     "status": "exact"
   },
   "module_scope": {
-    "gqa": "context",
-    "moe": "context"
+    "gqa": "module",
+    "moe": "module",
+    "dense": "module",
+    "residual_gate": "module"
   },
   "source_snapshot": {
     "path": "data/upstream/sources/239e1fad0d0c5c3c/modeling_ergo.py",
     "sha256": "239e1fad0d0c5c3cb9194a1fca183b4fd9f8e071a749bdfd747f48e551448567",
     "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/ergo/modeling_ergo.py"
+  },
+  "supplemental_snapshots": [
+    {
+      "path": "data/upstream/sources/b168ae94cdbd82cc/configuration_ergo.py",
+      "sha256": "b168ae94cdbd82cc8e06d10e78b6f7b5c2bf726300596becaa0aecf2c75a1de5",
+      "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/ergo/configuration_ergo.py"
+    }
+  ],
+  "claims": {
+    "gqa": [
+      {
+        "targets": [
+          "qproj",
+          "kproj",
+          "vproj"
+        ],
+        "statement": "Split a fused QKV projection into query, key and value heads.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "ErgoAttention.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/ergo/modeling_ergo.py",
+          "start": 221,
+          "end": 272,
+          "sha256": "239e1fad0d0c5c3cb9194a1fca183b4fd9f8e071a749bdfd747f48e551448567"
+        }
+      },
+      {
+        "targets": [
+          "qnorm",
+          "knorm",
+          "rope"
+        ],
+        "statement": "Per-head Q/K normalization before optional RoPE.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "ErgoAttention.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/ergo/modeling_ergo.py",
+          "start": 221,
+          "end": 272,
+          "sha256": "239e1fad0d0c5c3cb9194a1fca183b4fd9f8e071a749bdfd747f48e551448567"
+        }
+      },
+      {
+        "targets": [
+          "attn"
+        ],
+        "statement": "Select local sliding or full causal attention.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "ErgoModel.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/ergo/modeling_ergo.py",
+          "start": 552,
+          "end": 609,
+          "sha256": "239e1fad0d0c5c3cb9194a1fca183b4fd9f8e071a749bdfd747f48e551448567"
+        }
+      }
+    ],
+    "moe": [
+      {
+        "targets": [
+          "logits",
+          "scores",
+          "select",
+          "weights"
+        ],
+        "statement": "Bias affects selection; gather original sigmoid probabilities, normalize and scale.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "ErgoTopkRouter.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/ergo/modeling_ergo.py",
+          "start": 385,
+          "end": 392,
+          "sha256": "239e1fad0d0c5c3cb9194a1fca183b4fd9f8e071a749bdfd747f48e551448567"
+        }
+      },
+      {
+        "targets": [
+          "up",
+          "act",
+          "down"
+        ],
+        "statement": "Two linear projections with squared ReLU.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "ErgoExperts.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/ergo/modeling_ergo.py",
+          "start": 328,
+          "end": 349,
+          "sha256": "239e1fad0d0c5c3cb9194a1fca183b4fd9f8e071a749bdfd747f48e551448567"
+        }
+      },
+      {
+        "targets": [
+          "shared",
+          "sum"
+        ],
+        "statement": "Add the full-width shared expert to the routed result; latent projections surround routed experts when configured.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "ErgoMoE.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/ergo/modeling_ergo.py",
+          "start": 407,
+          "end": 414,
+          "sha256": "239e1fad0d0c5c3cb9194a1fca183b4fd9f8e071a749bdfd747f48e551448567"
+        }
+      }
+    ],
+    "dense": [
+      {
+        "targets": [
+          "up",
+          "relu",
+          "down"
+        ],
+        "statement": "Dense up projection, squared ReLU, down projection.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "ErgoMLP.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/ergo/modeling_ergo.py",
+          "start": 284,
+          "end": 285,
+          "sha256": "239e1fad0d0c5c3cb9194a1fca183b4fd9f8e071a749bdfd747f48e551448567"
+        }
+      }
+    ],
+    "residual_gate": [
+      {
+        "targets": [
+          "a",
+          "b",
+          "merge"
+        ],
+        "statement": "Learned feature-wise branch and residual gains.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "ErgoResidualGate.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/ergo/modeling_ergo.py",
+          "start": 424,
+          "end": 428,
+          "sha256": "239e1fad0d0c5c3cb9194a1fca183b4fd9f8e071a749bdfd747f48e551448567"
+        }
+      }
+    ]
+  },
+  "architecture_review": {
+    "version": 1,
+    "mode": "adapter-replay",
+    "normalized_config_sha256": "25a0bae089c22b08492228ab43294565efe9394c6584c17aae8392f2bbd74638",
+    "architecture_sha256": "3872a65e469211a5e84de348da90fd072085eff81e119625c884807444a16cfa",
+    "configuration_sha256": "898f80bc1fd903ea427308eba3c1f0a67bc30f6e58cf31455ccbdf76ec9538f5",
+    "source_sha256": "239e1fad0d0c5c3cb9194a1fca183b4fd9f8e071a749bdfd747f48e551448567"
   }
 }

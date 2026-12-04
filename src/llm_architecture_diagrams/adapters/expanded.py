@@ -147,7 +147,7 @@ def pattern_text(types):
 
 
 def serial_main(c, types, attention, feedforward, *, norm="RMSNorm", post=False,
-                residual_scale=None, embedding=None, head_suffix=None, ffn_types=None, layer_suffix=None):
+                residual_scale=None, embedding=None, head_suffix=None, ffn_types=None, layer_suffix=None, ffn_pre_norm=True):
     d, vocab, layers = c["hidden_size"], c["vocab_size"], c["num_hidden_layers"]
     if len(types) != layers:
         raise SpecError("Layer schedule must cover all parameter layers")
@@ -164,8 +164,10 @@ def serial_main(c, types, attention, feedforward, *, norm="RMSNorm", post=False,
         steps.append(step("apost", norm + " (post)"))
     if residual_scale is not None:
         steps.append(step("ascale", "Scale branch output", f"× {residual_scale:g}"))
-    steps += [step("sum1", "+", shape="op"), step("fnorm", norm + (" (pre)" if post else "")),
-              step("ffn", feedforward[0], feedforward[1], feedforward[2], "expert" if "moe" in feedforward[2] else "dense")]
+    steps.append(step("sum1", "+", shape="op"))
+    if ffn_pre_norm:
+        steps.append(step("fnorm", norm + (" (pre)" if post else "")))
+    steps += [step("ffn", feedforward[0], feedforward[1], feedforward[2], "expert" if "moe" in feedforward[2] else "dense")]
     if post:
         steps.append(step("fpost", norm + " (post)"))
     if residual_scale is not None:
@@ -433,7 +435,7 @@ def gemma_attention(c,source,prefix,full,layers):
 
 
 def gemma(c,source):
-    if c.get("num_kv_shared_layers",0) or c.get("hidden_size_per_layer_input",0) or c.get("enable_moe_block",False):
+    if c.get("num_kv_shared_layers",0) or c.get("hidden_size_per_layer_input",0):
         raise SpecError("This adapter requires the dense Gemma 4 variant without cross-layer KV reuse or PLE")
     if not c["attention_k_eq_v"] or c.get("use_double_wide_mlp",False) or c.get("use_bidirectional_attention")=="all":
         raise SpecError("Unsupported Gemma 4 variant")
@@ -441,6 +443,8 @@ def gemma(c,source):
     types=c["layer_types"];layers=c["num_hidden_layers"];d=c["hidden_size"]
     local=gemma_attention(c,source,prefix,False,types.count("sliding_attention"))
     full=gemma_attention(c,source,prefix,True,types.count("full_attention"))
+    if c.get("enable_moe_block"):
+        return gemma_moe(c,source,local,full)
     f=ffn(c,layers,activate=c["hidden_activation"])
     attach(f,source,[prefix+"TextMLP.forward"],[
         (["gate","up","silu","multiply","down"],"Tanh-approximate GELU gate, multiply by up projection, then down-project.",prefix+"TextMLP.forward")])
@@ -451,6 +455,37 @@ def gemma(c,source):
         layer_suffix=[("layer_scale","Layer scalar","Checkpoint buffer")])
     main["evidence"]=[reference(source,prefix+s) for s in ("TextDecoderLayer.forward","TextModel.forward","ForCausalLM.forward")]
     return main,[local,full,f]
+
+
+def gemma_moe(c,source,local,full):
+    d,l,k,experts=(c[key] for key in ("hidden_size","num_hidden_layers","top_k_experts","num_experts"))
+    m=routed_moe(d,l,experts,k,c["moe_intermediate_size"],c["intermediate_size"],"softmax")
+    node(m,"logits").update(label="Router norm + projection",sub=f"Unscaled RMSNorm · scale / √{d}")
+    node(m,"weights").update(label="Normalize + expert gain",sub="Learned per-expert scalar")
+    node(m,"expert_in")["label"]="RMSNorm · routed inputs"
+    node(m,"act").update(label="GeGLU",sub="GELU(gate) × up")
+    node(m,"shared").update(label="Dense GeGLU branch",sub=f"Width {fmt(c['intermediate_size'])} · pre/post norm")
+    node(m,"merge")["sub"]="Weighted sum → RMSNorm"
+    m["title"]="Parallel dense FFN + sparse MoE"
+    m["cost"]["shared_branch"]="dense"
+    m["abstraction"]["groups"][0]["sub"]="Normalize x · Softmax → Top-K"
+    m["abstraction"]["groups"][1].update(label=f"{k} routed GeGLU experts",sub="Separate pre/post RMSNorm")
+    m["figure_detail"]={"lines":["Router reads the branch input before dense or expert pre-norm.","Combine separately normalized dense and routed outputs."]}
+    m["learning_detail"]={"title":"Parallel GeGLU branches","lines":[
+        "Router: RMSNorm without gain, learned input scale / √D, project to expert scores.",
+        "Softmax all scores, select Top-K, renormalize, multiply by learned per-expert gain.",
+        "Independent pre-normalized residual inputs feed dense and routed GeGLU branches.",
+        "RMSNorm each branch output, add them, then apply the common post-FFN RMSNorm before the residual add."]}
+    attach(m,source,["Gemma4TextRouter.forward","Gemma4TextExperts.forward","Gemma4TextMLP.forward","Gemma4TextDecoderLayer.forward"],[
+        (["logits","scores","select","weights"],"Normalize router input and selected probabilities, then scale each expert weight.","Gemma4TextRouter.forward"),
+        (["expert_in","act","shared","merge","sum"],"Separate dense and expert branch norms and combine the two outputs.","Gemma4TextDecoderLayer.forward")])
+    main=serial_main(c,c["layer_types"],("Attention","Local / global (different head widths)",["local_gqa","global_gqa"]),
+        ("Parallel GeGLU + MoE",f"{k}/{experts} routed + dense",["moe"]),post=True,ffn_pre_norm=False,
+        embedding=[("embscale","Scale embedding",f"× √{d:,}")],
+        head_suffix=[("softcap","Tanh soft cap",f"cap {c['final_logit_softcapping']:g}")],
+        layer_suffix=[("layer_scale","Layer scalar","Checkpoint buffer")],ffn_types=["dense+moe"]*l)
+    main["evidence"]=[reference(source,"Gemma4TextDecoderLayer.forward"),reference(source,"Gemma4TextModel.forward"),reference(source,"Gemma4ForCausalLM.forward")]
+    return main,[local,full,m]
 
 
 def cohere(c,source):

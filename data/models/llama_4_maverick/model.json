@@ -3,22 +3,25 @@
   "family": "Meta",
   "name": "Llama 4 Maverick",
   "parameters": "400B / 17B active",
-  "architecture": "GQA + interleaved MoE",
-  "architecture_zh": "GQA 与 MoE 交替",
+  "architecture": "Chunked RoPE / global NoPE + input-gated MoE",
+  "architecture_zh": "分块 RoPE / 全局 NoPE + 输入门控 MoE",
   "mechanisms": [
     "GQA",
     "MoE"
   ],
   "model_id": "meta-llama/Llama-4-Maverick-17B-128E",
   "config_revision": "10751cb97a4d7c90f7ed89196b98eb8220cfa1c2",
-  "status": "overview-reviewed",
-  "scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
-  "notes": " Config from a public architecture-compatible mirror; official checkpoint config is gated.",
+  "status": "source-reviewed",
+  "scope": "Reviewed text-backbone forward with exact checkpoint config and fixed source snapshots. Multimodal encoders, auxiliary training heads and serving kernels are outside this scope.",
   "notes_zh": "官方 checkpoint 配置受限，使用公开兼容架构镜像的配置。",
   "repository_created": "2025-04-06",
   "repository_date_source": "https://huggingface.co/api/models/unsloth/Llama-4-Maverick-17B-128E-Instruct",
   "model_repository": "unsloth/Llama-4-Maverick-17B-128E-Instruct",
-  "coverage": "overview",
+  "coverage": "full",
   "source_file": "data/upstream/sources/92d16ea4cd206e33/modeling_llama4.py",
-  "source_sha256": "92d16ea4cd206e33401239e6ebd9704d9e810d8449176f3e98fc9ec8c12aa46d"
+  "source_sha256": "92d16ea4cd206e33401239e6ebd9704d9e810d8449176f3e98fc9ec8c12aa46d",
+  "reference": "llama_3_1_8b",
+  "config_origin": "public checkpoint snapshot",
+  "config_url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct/blob/86c5ecb6f2fbddf604c60120125fb202e09f2556/config.json",
+  "source_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/llama4/modeling_llama4.py"
 }

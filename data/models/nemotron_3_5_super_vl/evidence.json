@@ -7,13 +7,121 @@
     "status": "exact"
   },
   "module_scope": {
-    "mamba": "context",
-    "gqa": "context",
-    "moe": "context"
+    "mamba": "module",
+    "gqa": "module",
+    "moe": "module"
   },
   "source_snapshot": {
     "path": "data/upstream/sources/a49ac88809f5935d/modeling_nemotron_h.py",
     "sha256": "a49ac88809f5935d2a25224e0f38c808dfb82a7d5129a8f5e41e6866b3d0a133",
     "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/nemotron_h/modeling_nemotron_h.py"
+  },
+  "supplemental_snapshots": [
+    {
+      "path": "data/upstream/sources/9ef5d8329720aedc/configuration_nemotron_h.py",
+      "sha256": "9ef5d8329720aedc02956e180d1c131fffe7e1390ef4606de508f6275324f532",
+      "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/nemotron_h/configuration_nemotron_h.py"
+    }
+  ],
+  "claims": {
+    "mamba": [
+      {
+        "targets": [
+          "proj",
+          "conv",
+          "ssm",
+          "norm",
+          "out"
+        ],
+        "statement": "Project, causal convolution, selective state-space scan, gated normalization and output.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "NemotronHMamba2Mixer.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/nemotron_h/modeling_nemotron_h.py",
+          "start": 660,
+          "end": 728,
+          "sha256": "a49ac88809f5935d2a25224e0f38c808dfb82a7d5129a8f5e41e6866b3d0a133"
+        }
+      }
+    ],
+    "gqa": [
+      {
+        "targets": [
+          "qproj",
+          "kproj",
+          "vproj",
+          "attn"
+        ],
+        "statement": "NoPE grouped-query attention; cache K/V.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "NemotronHAttention.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/nemotron_h/modeling_nemotron_h.py",
+          "start": 989,
+          "end": 1023,
+          "sha256": "a49ac88809f5935d2a25224e0f38c808dfb82a7d5129a8f5e41e6866b3d0a133"
+        }
+      }
+    ],
+    "moe": [
+      {
+        "targets": [
+          "logits",
+          "scores",
+          "select",
+          "weights"
+        ],
+        "statement": "Bias affects selection; gather original sigmoid probabilities, normalize and scale.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "NemotronHTopkRouter.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/nemotron_h/modeling_nemotron_h.py",
+          "start": 872,
+          "end": 897,
+          "sha256": "a49ac88809f5935d2a25224e0f38c808dfb82a7d5129a8f5e41e6866b3d0a133"
+        }
+      },
+      {
+        "targets": [
+          "up",
+          "act",
+          "down"
+        ],
+        "statement": "Two linear projections with squared ReLU.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "NemotronHExperts.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/nemotron_h/modeling_nemotron_h.py",
+          "start": 793,
+          "end": 812,
+          "sha256": "a49ac88809f5935d2a25224e0f38c808dfb82a7d5129a8f5e41e6866b3d0a133"
+        }
+      },
+      {
+        "targets": [
+          "shared",
+          "sum",
+          "latent_in",
+          "latent_out"
+        ],
+        "statement": "Add the full-width shared expert to the routed result; latent projections surround routed experts when configured.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "NemotronHMoE.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/nemotron_h/modeling_nemotron_h.py",
+          "start": 843,
+          "end": 856,
+          "sha256": "a49ac88809f5935d2a25224e0f38c808dfb82a7d5129a8f5e41e6866b3d0a133"
+        }
+      }
+    ]
+  },
+  "architecture_review": {
+    "version": 1,
+    "mode": "adapter-replay",
+    "normalized_config_sha256": "3bfbdd449f17728c462bc4e7d2ef08e6b1c17bcba4a62f7f2c9e06e80ef0ef2f",
+    "architecture_sha256": "af3b52ac9d3fbc803d54a5f2c6f0cd499eaaa658e91635034eeaad2862d85cc2",
+    "configuration_sha256": "be121eafe4c174c8bc7204da2cd063baa0392c0adfd41dd82fc9e0bba5b0f9a0",
+    "source_sha256": "a49ac88809f5935d2a25224e0f38c808dfb82a7d5129a8f5e41e6866b3d0a133"
   }
 }

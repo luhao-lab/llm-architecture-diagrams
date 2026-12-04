@@ -1,0 +1,15 @@
+{
+  "scope": "Additional diagnostic after round 1; not an original frozen test.",
+  "candidate_sha256": "c87e7d0031c8708c5fd4346c4ef1b62def4b572abc76267e04036868edcffa5f",
+  "fixture": {
+    "dims": [
+      2,
+      3,
+      8
+    ],
+    "weight_scale": 20.0,
+    "seed": 734
+  },
+  "passed": false,
+  "error": "Tensor-likes are not close!\n\nMismatched elements: 1 / 48 (2.1%)\nGreatest absolute difference: 3.1962990760803223e-06 at index (0, 2, 3) (up to 2e-06 allowed)\nGreatest relative difference: 7.224240835057572e-05 at index (0, 2, 3) (up to 2e-05 allowed)"
+}

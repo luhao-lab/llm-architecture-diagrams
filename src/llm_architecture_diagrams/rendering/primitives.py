@@ -196,7 +196,19 @@ def _gqa(c,r,obj):
     windows=[g.get("window") for g in obj.get("layer_groups",[]) if g.get("window")]
     if obj.get("window"):
         windows.append(obj["window"])
-    if windows:
+    chunks=[g["chunk_size"] for g in obj.get("layer_groups",[]) if g.get("chunk_size")]
+    if chunks:
+        c.text(x,gy-33,"Chunked vs full causal mask",16,700,TEAL,"start")
+        size=6; cell=27
+        left=x+34; right=x+w/2+34
+        visible={(i,j) for i in range(size) for j in range(i+1) if i//3==j//3}
+        cell_matrix(c,left,gy,size,size,cell=cell,selected=visible,
+                    row_labels=list("123456"),col_labels=list("123456"))
+        cell_matrix(c,right,gy,size,size,cell=cell,selected=causal_cells(size),
+                    row_labels=list("123456"),col_labels=list("123456"))
+        fit_text(c,left+size*cell/2,gy+size*cell+23,f"Chunk {chunks[0]:,} (shown 3)",w/2-12,13,600)
+        c.text(right+size*cell/2,gy+size*cell+23,"Full causal reference",13,600)
+    elif windows:
         c.text(x,gy-33,"Causal visibility · miniature sequence",16,700,TEAL,"start")
         size=5; cell=31
         left=x+34; right=x+w/2+34
@@ -298,11 +310,18 @@ def _moe(c,r,obj):
                        row_labels=["Token A","Token B","Token C"],col_labels=[f"E{i+1}" for i in range(cols)],kind="expert")
     c.text(x,y+matrix.h+26,f"Illustration: each token chooses {k} of {cols} experts.",13,500,MUTED,"start")
     yy=y+matrix.h+58
-    box_label(c,Box(x+36,yy,w-72,45),"Route → expert FFN → weighted merge",kind="expert")
+    if obj.get("routing_weight_location")=="input":
+        flow="Weight inputs → expert FFN → sum"
+    elif obj.get("latent_dim"):
+        flow="Down to latent → expert FFN → weighted sum"
+    else:
+        flow="Route → expert FFN → weighted merge"
+    box_label(c,Box(x+36,yy,w-72,45),flow,kind="expert")
     arrow(c,(x+w/2,yy+45),(x+w/2,yy+81))
-    box_label(c,Box(x+62,yy+82,w-124,42),"Return token to residual dimension")
+    box_label(c,Box(x+62,yy+82,w-124,42),"Restore original hidden width" if obj.get("latent_dim") else "Return token to residual dimension")
     if obj.get("shared_width",0)>0:
-        c.text(x,yy+157,f"Shared expert width {obj['shared_width']:,} · present for every token",14,600,TEAL,"start")
+        label="Dense FFN branch" if obj.get("shared_branch")=="dense" else "Shared expert"
+        c.text(x,yy+157,f"{label} width {obj['shared_width']:,} · present for every token",14,600,TEAL,"start")
 
 
 def _ffn(c,r,obj):

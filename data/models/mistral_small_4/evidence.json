@@ -7,12 +7,108 @@
     "status": "exact"
   },
   "module_scope": {
-    "mla": "context",
-    "moe": "context"
+    "mla": "module",
+    "moe": "module"
   },
   "source_snapshot": {
     "path": "data/upstream/sources/96da6d980a63dba1/modeling_mistral4.py",
     "sha256": "96da6d980a63dba1882921f5a725c70df52538e60fb6113e9adf2ae5a69e03d1",
     "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/mistral4/modeling_mistral4.py"
+  },
+  "supplemental_snapshots": [
+    {
+      "path": "data/upstream/sources/2fbbf00e033ec8e7/configuration_mistral4.py",
+      "sha256": "2fbbf00e033ec8e7d9bfdeb2f7847343faf43a7aaaa612a3de6948c2838065df",
+      "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/mistral4/configuration_mistral4.py"
+    }
+  ],
+  "claims": {
+    "mla": [
+      {
+        "targets": [
+          "cache",
+          "expand"
+        ],
+        "statement": "Cache normalized latent and rotated positional key before K/V expansion.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Mistral4Attention.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/mistral4/modeling_mistral4.py",
+          "start": 425,
+          "end": 488,
+          "sha256": "96da6d980a63dba1882921f5a725c70df52538e60fb6113e9adf2ae5a69e03d1"
+        }
+      },
+      {
+        "targets": [
+          "expand"
+        ],
+        "statement": "Expand nonrotary K and V; broadcast positional K to all heads.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Mistral4Attention.expand_kv",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/mistral4/modeling_mistral4.py",
+          "start": 405,
+          "end": 422,
+          "sha256": "96da6d980a63dba1882921f5a725c70df52538e60fb6113e9adf2ae5a69e03d1"
+        }
+      },
+      {
+        "targets": [
+          "qrot"
+        ],
+        "statement": "Multiply Q by the position-dependent scale.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "get_llama_4_attn_scale",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/mistral4/modeling_mistral4.py",
+          "start": 342,
+          "end": 344,
+          "sha256": "96da6d980a63dba1882921f5a725c70df52538e60fb6113e9adf2ae5a69e03d1"
+        }
+      }
+    ],
+    "moe": [
+      {
+        "targets": [
+          "logits",
+          "scores",
+          "select",
+          "weights"
+        ],
+        "statement": "Softmax all experts, select and renormalize original probabilities.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Mistral4TopkRouter.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/mistral4/modeling_mistral4.py",
+          "start": 144,
+          "end": 166,
+          "sha256": "96da6d980a63dba1882921f5a725c70df52538e60fb6113e9adf2ae5a69e03d1"
+        }
+      },
+      {
+        "targets": [
+          "shared",
+          "sum"
+        ],
+        "statement": "Add the shared expert output to the weighted routed result.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Mistral4MoE.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/mistral4/modeling_mistral4.py",
+          "start": 223,
+          "end": 230,
+          "sha256": "96da6d980a63dba1882921f5a725c70df52538e60fb6113e9adf2ae5a69e03d1"
+        }
+      }
+    ]
+  },
+  "architecture_review": {
+    "version": 1,
+    "mode": "adapter-replay",
+    "normalized_config_sha256": "73d08750702ff5125184dca48ccf8a1891452d8104112053afd434f937f78612",
+    "architecture_sha256": "b1f5b2184aa88883f053fd8b5a896af44625a36ee8137951126221e84cd85957",
+    "configuration_sha256": "113ea221dcf0dc7adc2af52ad84933a5830b663b679a4753a78a98f757de8737",
+    "source_sha256": "96da6d980a63dba1882921f5a725c70df52538e60fb6113e9adf2ae5a69e03d1"
   }
 }

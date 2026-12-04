@@ -30,7 +30,7 @@ COST_FIELDS = {
             'key_dim': ('linear_key_head_dim',), 'value_dim': ('linear_value_head_dim',), 'kernel': ('linear_conv_kernel_dim',)},
     'ffn': {'width': ('intermediate_size',)},
     'moe': {'experts': ('num_experts', 'n_routed_experts', 'num_local_experts'),
-            'topk': ('num_experts_per_tok',), 'width': ('moe_intermediate_size', 'expert_intermediate_size')},
+            'topk': ('num_experts_per_tok', 'top_k_experts'), 'width': ('moe_intermediate_size', 'expert_intermediate_size')},
     'residual_streams': {'streams': ('hc_count',), 'bottleneck': ('hc_lowrank',)},
     'ngram_embedding': {'embedding_dim': ('ple_embed_dim',), 'kernel': ('ple_conv_kernel_size',)},
     'mamba': {'heads': ('mamba_num_heads',), 'head_dim': ('mamba_head_dim',),
@@ -42,8 +42,9 @@ COST_FIELDS = {
 
 
 def operator_facts(spec, raw, status):
-    config = raw.get('text_config', raw)
-    prefix = 'text_config.' if 'text_config' in raw else ''
+    text_key = next((key for key in ('text_config','llm_config') if key in raw),None)
+    config = raw[text_key] if text_key else raw
+    prefix = text_key+'.' if text_key else ''
     facts = []
     for module in spec['modules']:
         cost = module.get('cost', {})
@@ -51,6 +52,18 @@ def operator_facts(spec, raw, status):
         fields['hidden'] = ('hidden_size',)
         if cost.get('kind') == 'moe':
             fields['shared_width'] = ('shared_expert_intermediate_size', 'moe_shared_expert_intermediate_size')
+            if config.get('model_type') in {'gemma4_text','llama4_text'}:
+                fields['shared_width'] = ('intermediate_size',)
+            if config.get('model_type')=='llama4_text':
+                fields['width']=('intermediate_size',)
+            if config.get('model_type')=='ergo':
+                fields['shared_width']=('shared_intermediate_size',)
+            if 'latent_dim' in cost:
+                fields['latent_dim']=('moe_latent_size',)
+        if cost.get('kind')=='ffn' and config.get('model_type')=='llama4_text':
+            fields['width']=('intermediate_size_mlp',)
+        if cost.get('kind')=='ffn' and config.get('model_type')=='ergo':
+            fields['width']=('first_dense_intermediate_size',)
         if module['id'] == 'global_gqa':
             fields['kv_heads'] = ('num_global_key_value_heads',)
             fields['head_dim'] = ('global_head_dim',)
@@ -71,6 +84,19 @@ def operator_facts(spec, raw, status):
             layer_type = 'linear_attention' if kind == 'gdn' else 'full_attention' if kind in {'gqa', 'grouped_index_attention'} else None
             if layer_type:
                 derived.append(('layers', layer_types.count(layer_type), 'layer_types', f'count({layer_type})'))
+        if layer_types and module['id'] in {'local_gqa','global_gqa'}:
+            layer_type='sliding_attention' if module['id']=='local_gqa' else 'full_attention'
+            derived.append(('layers',layer_types.count(layer_type),'layer_types',f'count({layer_type})'))
+        blocks=config.get('layers_block_type',[])
+        if blocks:
+            names={'mamba':{'mamba','linear_attention'},'gqa':{'attention','full_attention'},'moe':{'moe'}}
+            if cost.get('kind') in names:
+                derived.append(('layers',sum(x in names[cost['kind']] for x in blocks),'layers_block_type',f'count({cost["kind"]} blocks)'))
+        if config.get('model_type')=='llama4_text':
+            if cost.get('kind')=='moe':
+                derived.append(('layers',len(config['moe_layers']),'moe_layers','len(moe_layers)'))
+            if cost.get('kind')=='ffn':
+                derived.append(('layers',config['num_hidden_layers']-len(config['moe_layers']),'moe_layers','num_hidden_layers − len(moe_layers)'))
         if cost.get('kind') == 'grouped_index_attention' and all(field in config for field in ('indexer_budget', 'indexer_compress_ratio')):
             derived.append(('topk_groups', config['indexer_budget']//config['indexer_compress_ratio'],
                             'indexer_budget', 'indexer_budget / indexer_compress_ratio'))
@@ -132,15 +158,18 @@ def config_facts(spec, row, root, configuration):
     path=checked_snapshot(root,configuration,row['id'])
     config=json.loads(path.read_text())
     facts=[]
-    text=config.get('text_config',{})
+    text_key=next((key for key in ('text_config','llm_config') if key in config),None)
+    text=config[text_key] if text_key else {}
     for key,field in CONFIG_FIELDS.items():
         value=spec['main'].get(key)
         if value is None:
             continue
         if field in text and text[field]==value:
-            location=f'text_config.{field}'
+            location=f'{text_key}.{field}'
         elif field in config and config[field]==value:
             location=field
+        elif key=='layers' and len((text or config).get('layers_block_type',[]))==value:
+            location=(text_key+'.' if text_key else '')+'layers_block_type'
         else:
             location=None
         facts.append({'path':f'main.{key}','value':value,
