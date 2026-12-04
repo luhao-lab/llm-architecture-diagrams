@@ -129,6 +129,9 @@ def run(output, selected=None):
     from llm_architecture_diagrams.evidence.architecture import benchmark_binding
     results={}
     for slug in selected or FIXTURES:
+        # Transformers may compile helpers even when attention uses eager mode.
+        # Independent architectures must not consume each other's Dynamo cache.
+        torch.compiler.reset()
         try:results[slug]=check_fixture(slug)
         except Exception as e:results[slug]={'status':'failed','family':FIXTURES[slug],'error':f'{type(e).__name__}: {e}'}
         results[slug]['binding']=benchmark_binding(slug,ROOT)
