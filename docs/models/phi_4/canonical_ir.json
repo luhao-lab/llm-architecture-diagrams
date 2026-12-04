@@ -1,0 +1,2999 @@
+{
+  "ir_version": 1,
+  "title": "Phi-4",
+  "sources": [
+    {
+      "label": "microsoft/phi-4 config (2db69c1c)",
+      "url": "https://huggingface.co/microsoft/phi-4/blob/2db69c1c3e91a05d2c64a3185acfbaf36f744e25/config.json"
+    },
+    {
+      "label": "Transformers phi3 (c7dbc44b)",
+      "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py",
+      "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60"
+    }
+  ],
+  "main": {
+    "nodes": [
+      {
+        "id": "tokens",
+        "label": "Token IDs [B, T]",
+        "rank": 0,
+        "lane": 0.5,
+        "width": 0.68,
+        "evidence": [
+          {
+            "ref": "Phi3DecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py"
+          }
+        ]
+      },
+      {
+        "id": "embed",
+        "label": "Token embedding",
+        "rank": 1,
+        "lane": 0.5,
+        "width": 0.68,
+        "evidence": [
+          {
+            "ref": "Phi3DecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py"
+          }
+        ]
+      },
+      {
+        "id": "norm1",
+        "label": "RMSNorm",
+        "rank": 2,
+        "lane": 0.5,
+        "width": 0.68,
+        "evidence": [
+          {
+            "ref": "Phi3DecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py"
+          }
+        ]
+      },
+      {
+        "id": "attention",
+        "label": "Attention",
+        "rank": 3,
+        "lane": 0.5,
+        "width": 0.68,
+        "evidence": [
+          {
+            "ref": "Phi3DecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py"
+          }
+        ],
+        "sub": "Grouped-query attention",
+        "kind": "attention",
+        "refs": [
+          "gqa"
+        ],
+        "role": "strong"
+      },
+      {
+        "id": "sum1",
+        "label": "+",
+        "rank": 4,
+        "lane": 0.5,
+        "width": 0.68,
+        "evidence": [
+          {
+            "ref": "Phi3DecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py"
+          }
+        ],
+        "shape": "op"
+      },
+      {
+        "id": "norm2",
+        "label": "RMSNorm",
+        "rank": 5,
+        "lane": 0.5,
+        "width": 0.68,
+        "evidence": [
+          {
+            "ref": "Phi3DecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py"
+          }
+        ]
+      },
+      {
+        "id": "ffn",
+        "label": "SwiGLU FFN",
+        "rank": 6,
+        "lane": 0.5,
+        "width": 0.68,
+        "evidence": [
+          {
+            "ref": "Phi3DecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py"
+          }
+        ],
+        "sub": "Intermediate 17,920",
+        "kind": "dense",
+        "refs": [
+          "dense"
+        ],
+        "role": "key"
+      },
+      {
+        "id": "sum2",
+        "label": "+",
+        "rank": 7,
+        "lane": 0.5,
+        "width": 0.68,
+        "evidence": [
+          {
+            "ref": "Phi3DecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py"
+          }
+        ],
+        "shape": "op"
+      },
+      {
+        "id": "final",
+        "label": "Final RMSNorm",
+        "rank": 8,
+        "lane": 0.5,
+        "width": 0.68,
+        "evidence": [
+          {
+            "ref": "Phi3DecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py"
+          }
+        ]
+      },
+      {
+        "id": "head",
+        "label": "LM head",
+        "rank": 9,
+        "lane": 0.5,
+        "width": 0.68,
+        "evidence": [
+          {
+            "ref": "Phi3DecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py"
+          }
+        ]
+      },
+      {
+        "id": "logits",
+        "label": "Logits  [B, T, 100,352]",
+        "rank": 10,
+        "lane": 0.5,
+        "width": 0.68,
+        "evidence": [
+          {
+            "ref": "Phi3DecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py"
+          }
+        ],
+        "shape": "text"
+      }
+    ],
+    "edges": [
+      {
+        "from": "tokens",
+        "to": "embed",
+        "tensors": [
+          {
+            "name": "token_ids",
+            "shape": [
+              "B",
+              "T"
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "ref": "Phi3DecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py"
+          }
+        ],
+        "id": "tokens->embed",
+        "kind": "data"
+      },
+      {
+        "from": "embed",
+        "to": "norm1",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              5120
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "ref": "Phi3DecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py"
+          }
+        ],
+        "id": "embed->norm1",
+        "kind": "data"
+      },
+      {
+        "from": "norm1",
+        "to": "attention",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              5120
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "ref": "Phi3DecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py"
+          }
+        ],
+        "id": "norm1->attention",
+        "kind": "data"
+      },
+      {
+        "from": "attention",
+        "to": "sum1",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              5120
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "ref": "Phi3DecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py"
+          }
+        ],
+        "id": "attention->sum1",
+        "kind": "data"
+      },
+      {
+        "from": "sum1",
+        "to": "norm2",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              5120
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "ref": "Phi3DecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py"
+          }
+        ],
+        "id": "sum1->norm2",
+        "kind": "data"
+      },
+      {
+        "from": "norm2",
+        "to": "ffn",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              5120
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "ref": "Phi3DecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py"
+          }
+        ],
+        "id": "norm2->ffn",
+        "kind": "data"
+      },
+      {
+        "from": "ffn",
+        "to": "sum2",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              5120
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "ref": "Phi3DecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py"
+          }
+        ],
+        "id": "ffn->sum2",
+        "kind": "data"
+      },
+      {
+        "from": "sum2",
+        "to": "final",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              5120
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "ref": "Phi3DecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py"
+          }
+        ],
+        "id": "sum2->final",
+        "kind": "data"
+      },
+      {
+        "from": "final",
+        "to": "head",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              5120
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "ref": "Phi3DecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py"
+          }
+        ],
+        "id": "final->head",
+        "kind": "data"
+      },
+      {
+        "from": "head",
+        "to": "logits",
+        "tensors": [
+          {
+            "name": "logits",
+            "shape": [
+              "B",
+              "T",
+              100352
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "ref": "Phi3DecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py"
+          }
+        ],
+        "id": "head->logits",
+        "kind": "data"
+      },
+      {
+        "from": "embed",
+        "to": "sum1",
+        "residual": true,
+        "tensors": [
+          {
+            "name": "residual",
+            "shape": [
+              "B",
+              "T",
+              5120
+            ]
+          }
+        ],
+        "route": "right",
+        "from_port": "top",
+        "to_port": "right",
+        "evidence": [
+          {
+            "ref": "Phi3DecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py"
+          }
+        ],
+        "id": "embed->sum1",
+        "kind": "residual"
+      },
+      {
+        "from": "sum1",
+        "to": "sum2",
+        "residual": true,
+        "tensors": [
+          {
+            "name": "residual",
+            "shape": [
+              "B",
+              "T",
+              5120
+            ]
+          }
+        ],
+        "route": "right",
+        "from_port": "top",
+        "to_port": "right",
+        "evidence": [
+          {
+            "ref": "Phi3DecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py"
+          }
+        ],
+        "id": "sum1->sum2",
+        "kind": "residual"
+      }
+    ],
+    "inputs": [
+      "tokens"
+    ],
+    "outputs": [
+      "logits"
+    ],
+    "groups": [
+      {
+        "nodes": [
+          "norm1",
+          "attention",
+          "sum1",
+          "norm2",
+          "ffn",
+          "sum2"
+        ],
+        "label": "40 independent layers",
+        "repeat": 40,
+        "parameter_sharing": false
+      }
+    ]
+  },
+  "execution": {
+    "unit": "decoder layer",
+    "independent_parameter_layers": 40,
+    "executed_layers": 40,
+    "motif": null,
+    "parameter_sharing": false,
+    "embedding_head_shared": false
+  },
+  "training": null,
+  "modules": [
+    {
+      "id": "gqa",
+      "title": "Grouped-query attention",
+      "kind": "attention",
+      "graph": {
+        "nodes": [
+          {
+            "id": "x",
+            "label": "x  [B, T, 5,120]",
+            "rank": 0,
+            "lane": 0.5,
+            "width": 0.65,
+            "role": "normal",
+            "shape": "text",
+            "evidence": [
+              {
+                "ref": "Phi3Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L208-L253",
+                "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                "start": 208,
+                "end": 253
+              }
+            ]
+          },
+          {
+            "id": "qproj",
+            "label": "Q slice",
+            "rank": 2,
+            "lane": 0.18,
+            "width": 0.27,
+            "role": "normal",
+            "shape": "box",
+            "sub": "5,120 → 5,120",
+            "runtime": [],
+            "evidence": [
+              {
+                "ref": "Phi3Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L208-L253",
+                "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                "start": 208,
+                "end": 253
+              }
+            ]
+          },
+          {
+            "id": "kproj",
+            "label": "K slice",
+            "rank": 2,
+            "lane": 0.5,
+            "width": 0.27,
+            "role": "normal",
+            "shape": "box",
+            "sub": "5,120 → 1,280",
+            "runtime": [],
+            "evidence": [
+              {
+                "ref": "Phi3Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L208-L253",
+                "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                "start": 208,
+                "end": 253
+              }
+            ]
+          },
+          {
+            "id": "vproj",
+            "label": "V slice",
+            "rank": 2,
+            "lane": 0.82,
+            "width": 0.27,
+            "role": "normal",
+            "shape": "box",
+            "sub": "5,120 → 1,280",
+            "runtime": [],
+            "evidence": [
+              {
+                "ref": "Phi3Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L208-L253",
+                "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                "start": 208,
+                "end": 253
+              }
+            ]
+          },
+          {
+            "id": "rope",
+            "label": "RoPE on Q / K",
+            "rank": 3,
+            "lane": 0.33999999999999997,
+            "width": 0.6,
+            "role": "normal",
+            "shape": "box",
+            "sub": "128 / 128 dimensions",
+            "evidence": [
+              {
+                "ref": "Phi3Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L208-L253",
+                "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                "start": 208,
+                "end": 253
+              }
+            ]
+          },
+          {
+            "id": "cache",
+            "label": "K/V · cache if enabled",
+            "rank": 4,
+            "lane": 0.7,
+            "width": 0.42,
+            "role": "key",
+            "shape": "box",
+            "sub": "10 KV heads × 128",
+            "evidence": [
+              {
+                "ref": "Phi3Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L208-L253",
+                "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                "start": 208,
+                "end": 253
+              }
+            ]
+          },
+          {
+            "id": "attn",
+            "label": "Causal attention",
+            "rank": 5,
+            "lane": 0.5,
+            "width": 0.8,
+            "role": "key",
+            "shape": "box",
+            "sub": "40 Q heads · 4:1 sharing",
+            "evidence": [
+              {
+                "ref": "Phi3Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L208-L253",
+                "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                "start": 208,
+                "end": 253
+              }
+            ]
+          },
+          {
+            "id": "out",
+            "label": "Output projection",
+            "rank": 6,
+            "lane": 0.5,
+            "width": 0.58,
+            "role": "normal",
+            "shape": "box",
+            "sub": "5,120 → 5,120",
+            "runtime": [
+              {
+                "path": "o_proj",
+                "output": [
+                  "B",
+                  "T",
+                  5120
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Phi3Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L208-L253",
+                "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                "start": 208,
+                "end": 253
+              }
+            ]
+          },
+          {
+            "id": "qkv",
+            "label": "Fused QKV linear",
+            "rank": 1,
+            "lane": 0.5,
+            "width": 0.76,
+            "role": "key",
+            "shape": "box",
+            "sub": "5,120 → 7,680",
+            "runtime": [
+              {
+                "path": "qkv_proj",
+                "output": [
+                  "B",
+                  "T",
+                  7680
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Phi3Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L208-L253",
+                "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                "start": 208,
+                "end": 253
+              }
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "from": "qproj",
+            "to": "rope",
+            "to_frac": 0.25,
+            "tensors": [
+              {
+                "name": "Q",
+                "shape": [
+                  "B",
+                  40,
+                  "T",
+                  128
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Phi3Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L208-L253",
+                "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                "start": 208,
+                "end": 253
+              }
+            ],
+            "id": "qproj->rope",
+            "kind": "data"
+          },
+          {
+            "from": "kproj",
+            "to": "rope",
+            "to_frac": 0.75,
+            "tensors": [
+              {
+                "name": "K",
+                "shape": [
+                  "B",
+                  10,
+                  "T",
+                  128
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Phi3Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L208-L253",
+                "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                "start": 208,
+                "end": 253
+              }
+            ],
+            "id": "kproj->rope",
+            "kind": "data"
+          },
+          {
+            "from": "rope",
+            "to": "cache",
+            "from_frac": 0.75,
+            "to_frac": 0.28,
+            "tensors": [
+              {
+                "name": "K",
+                "shape": [
+                  "B",
+                  10,
+                  "T",
+                  128
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Phi3Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L208-L253",
+                "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                "start": 208,
+                "end": 253
+              }
+            ],
+            "id": "rope->cache",
+            "kind": "data"
+          },
+          {
+            "from": "vproj",
+            "to": "cache",
+            "to_frac": 0.8,
+            "label": "V",
+            "tensors": [
+              {
+                "name": "V",
+                "shape": [
+                  "B",
+                  10,
+                  "T",
+                  128
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Phi3Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L208-L253",
+                "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                "start": 208,
+                "end": 253
+              }
+            ],
+            "id": "vproj->cache",
+            "kind": "data"
+          },
+          {
+            "from": "rope",
+            "to": "attn",
+            "from_frac": 0.25,
+            "to_frac": 0.15,
+            "label": "Q",
+            "tensors": [
+              {
+                "name": "Q",
+                "shape": [
+                  "B",
+                  40,
+                  "T",
+                  128
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Phi3Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L208-L253",
+                "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                "start": 208,
+                "end": 253
+              }
+            ],
+            "id": "rope->attn",
+            "kind": "data"
+          },
+          {
+            "from": "cache",
+            "to": "attn",
+            "to_frac": 0.76,
+            "tensors": [
+              {
+                "name": "K",
+                "shape": [
+                  "B",
+                  10,
+                  "S",
+                  128
+                ]
+              },
+              {
+                "name": "V",
+                "shape": [
+                  "B",
+                  10,
+                  "S",
+                  128
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Phi3Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L208-L253",
+                "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                "start": 208,
+                "end": 253
+              }
+            ],
+            "id": "cache->attn",
+            "kind": "data"
+          },
+          {
+            "from": "attn",
+            "to": "out",
+            "tensors": [
+              {
+                "name": "attention output",
+                "shape": [
+                  "B",
+                  "T",
+                  5120
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Phi3Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L208-L253",
+                "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                "start": 208,
+                "end": 253
+              }
+            ],
+            "id": "attn->out",
+            "kind": "data"
+          },
+          {
+            "from": "x",
+            "to": "qkv",
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  5120
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Phi3Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L208-L253",
+                "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                "start": 208,
+                "end": 253
+              }
+            ],
+            "id": "x->qkv",
+            "kind": "data"
+          },
+          {
+            "from": "qkv",
+            "to": "qproj",
+            "tensors": [
+              {
+                "name": "qproj",
+                "shape": [
+                  "B",
+                  "T",
+                  5120
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Phi3Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L208-L253",
+                "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                "start": 208,
+                "end": 253
+              }
+            ],
+            "id": "qkv->qproj",
+            "kind": "data"
+          },
+          {
+            "from": "qkv",
+            "to": "kproj",
+            "tensors": [
+              {
+                "name": "kproj",
+                "shape": [
+                  "B",
+                  "T",
+                  1280
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Phi3Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L208-L253",
+                "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                "start": 208,
+                "end": 253
+              }
+            ],
+            "id": "qkv->kproj",
+            "kind": "data"
+          },
+          {
+            "from": "qkv",
+            "to": "vproj",
+            "tensors": [
+              {
+                "name": "vproj",
+                "shape": [
+                  "B",
+                  "T",
+                  1280
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Phi3Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L208-L253",
+                "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                "start": 208,
+                "end": 253
+              }
+            ],
+            "id": "qkv->vproj",
+            "kind": "data"
+          }
+        ],
+        "inputs": [
+          "x"
+        ],
+        "outputs": [
+          "out"
+        ],
+        "state_ports": [
+          {
+            "id": "kv",
+            "node": "cache",
+            "kind": "kv",
+            "count": 2,
+            "shape": [
+              "B",
+              10,
+              "S",
+              128
+            ],
+            "dtype": "activation",
+            "capacity": "growing",
+            "window": null,
+            "canonical_node": "cache"
+          }
+        ]
+      },
+      "abstraction": {
+        "groups": [
+          {
+            "id": "qk",
+            "members": [
+              "rope"
+            ],
+            "label": "RoPE on Q/K",
+            "sub": "128 / 128 RoPE dims",
+            "lane": 0.33999999999999997,
+            "width": 0.6
+          },
+          {
+            "id": "attn",
+            "members": [
+              "cache",
+              "attn"
+            ],
+            "label": "Causal GQA",
+            "sub": "40 Q · 10 KV · 128 dims · KV cache",
+            "lane": 0.5,
+            "width": 0.76,
+            "role": "key"
+          }
+        ],
+        "edge_layout": {
+          "rope->attn": {
+            "from_frac": 0.25,
+            "to_frac": 0.18,
+            "label": "Q"
+          },
+          "rope->cache": {
+            "from_frac": 0.75,
+            "to_frac": 0.5,
+            "label": "K"
+          },
+          "vproj->cache": {
+            "to_frac": 0.84,
+            "label": "V"
+          },
+          "qproj->rope": {
+            "from_frac": 0.5,
+            "to_frac": 0.25
+          },
+          "kproj->rope": {
+            "to_frac": 0.75
+          }
+        }
+      },
+      "views": {
+        "L1": {
+          "nodes": [
+            {
+              "id": "__module__",
+              "label": "Grouped-query attention",
+              "rank": 1,
+              "lane": 0.5,
+              "width": 0.75,
+              "role": "key",
+              "shape": "box",
+              "sub": "40 layers",
+              "evidence": [
+                {
+                  "ref": "Phi3Attention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L208-L253",
+                  "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                  "start": 208,
+                  "end": 253
+                }
+              ],
+              "canonical_nodes": [
+                "qproj",
+                "kproj",
+                "vproj",
+                "rope",
+                "cache",
+                "attn",
+                "qkv"
+              ],
+              "internal_edges": [
+                "qproj->rope",
+                "kproj->rope",
+                "rope->cache",
+                "vproj->cache",
+                "rope->attn",
+                "cache->attn",
+                "qkv->qproj",
+                "qkv->kproj",
+                "qkv->vproj"
+              ],
+              "boundary_inputs": [
+                "x->qkv"
+              ],
+              "boundary_outputs": [
+                "attn->out"
+              ],
+              "input_tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    5120
+                  ]
+                }
+              ],
+              "output_tensors": [
+                {
+                  "name": "attention output",
+                  "shape": [
+                    "B",
+                    "T",
+                    5120
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "x",
+              "label": "x  [B, T, 5,120]",
+              "rank": 0,
+              "lane": 0.5,
+              "width": 0.65,
+              "role": "normal",
+              "shape": "text",
+              "evidence": [
+                {
+                  "ref": "Phi3Attention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L208-L253",
+                  "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                  "start": 208,
+                  "end": 253
+                }
+              ],
+              "canonical_nodes": [
+                "x"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [],
+              "boundary_outputs": [
+                "x->qkv"
+              ],
+              "input_tensors": [],
+              "output_tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    5120
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "out",
+              "label": "Output projection",
+              "rank": 2,
+              "lane": 0.5,
+              "width": 0.58,
+              "role": "normal",
+              "shape": "box",
+              "sub": "5,120 → 5,120",
+              "runtime": [
+                {
+                  "path": "o_proj",
+                  "output": [
+                    "B",
+                    "T",
+                    5120
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "Phi3Attention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L208-L253",
+                  "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                  "start": 208,
+                  "end": 253
+                }
+              ],
+              "canonical_nodes": [
+                "out"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "attn->out"
+              ],
+              "boundary_outputs": [],
+              "input_tensors": [
+                {
+                  "name": "attention output",
+                  "shape": [
+                    "B",
+                    "T",
+                    5120
+                  ]
+                }
+              ],
+              "output_tensors": []
+            }
+          ],
+          "edges": [
+            {
+              "from": "__module__",
+              "to": "out",
+              "tensors": [
+                {
+                  "name": "attention output",
+                  "shape": [
+                    "B",
+                    "T",
+                    5120
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "Phi3Attention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L208-L253",
+                  "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                  "start": 208,
+                  "end": 253
+                }
+              ],
+              "id": "attn->out",
+              "kind": "data",
+              "canonical_edges": [
+                "attn->out"
+              ]
+            },
+            {
+              "from": "x",
+              "to": "__module__",
+              "tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    5120
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "Phi3Attention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L208-L253",
+                  "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                  "start": 208,
+                  "end": 253
+                }
+              ],
+              "id": "x->qkv",
+              "kind": "data",
+              "canonical_edges": [
+                "x->qkv"
+              ]
+            }
+          ],
+          "inputs": [
+            "x"
+          ],
+          "outputs": [
+            "out"
+          ],
+          "canonical_partition": {
+            "x": "x",
+            "qproj": "__module__",
+            "kproj": "__module__",
+            "vproj": "__module__",
+            "rope": "__module__",
+            "cache": "__module__",
+            "attn": "__module__",
+            "out": "out",
+            "qkv": "__module__"
+          },
+          "state_ports": [
+            {
+              "id": "kv",
+              "node": "__module__",
+              "kind": "kv",
+              "count": 2,
+              "shape": [
+                "B",
+                10,
+                "S",
+                128
+              ],
+              "dtype": "activation",
+              "capacity": "growing",
+              "window": null,
+              "canonical_node": "cache"
+            }
+          ]
+        },
+        "L2": {
+          "nodes": [
+            {
+              "id": "qk",
+              "label": "RoPE on Q/K",
+              "rank": 3,
+              "lane": 0.33999999999999997,
+              "width": 0.6,
+              "role": "normal",
+              "shape": "box",
+              "sub": "128 / 128 RoPE dims",
+              "evidence": [
+                {
+                  "ref": "Phi3Attention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L208-L253",
+                  "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                  "start": 208,
+                  "end": 253
+                }
+              ],
+              "canonical_nodes": [
+                "rope"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "qproj->rope",
+                "kproj->rope"
+              ],
+              "boundary_outputs": [
+                "rope->cache",
+                "rope->attn"
+              ],
+              "input_tensors": [
+                {
+                  "name": "Q",
+                  "shape": [
+                    "B",
+                    40,
+                    "T",
+                    128
+                  ]
+                },
+                {
+                  "name": "K",
+                  "shape": [
+                    "B",
+                    10,
+                    "T",
+                    128
+                  ]
+                }
+              ],
+              "output_tensors": [
+                {
+                  "name": "K",
+                  "shape": [
+                    "B",
+                    10,
+                    "T",
+                    128
+                  ]
+                },
+                {
+                  "name": "Q",
+                  "shape": [
+                    "B",
+                    40,
+                    "T",
+                    128
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "attn",
+              "label": "Causal GQA",
+              "rank": 4,
+              "lane": 0.5,
+              "width": 0.76,
+              "role": "key",
+              "shape": "box",
+              "sub": "40 Q · 10 KV · 128 dims · KV cache",
+              "evidence": [
+                {
+                  "ref": "Phi3Attention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L208-L253",
+                  "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                  "start": 208,
+                  "end": 253
+                }
+              ],
+              "canonical_nodes": [
+                "cache",
+                "attn"
+              ],
+              "internal_edges": [
+                "cache->attn"
+              ],
+              "boundary_inputs": [
+                "rope->cache",
+                "vproj->cache",
+                "rope->attn"
+              ],
+              "boundary_outputs": [
+                "attn->out"
+              ],
+              "input_tensors": [
+                {
+                  "name": "K",
+                  "shape": [
+                    "B",
+                    10,
+                    "T",
+                    128
+                  ]
+                },
+                {
+                  "name": "V",
+                  "shape": [
+                    "B",
+                    10,
+                    "T",
+                    128
+                  ]
+                },
+                {
+                  "name": "Q",
+                  "shape": [
+                    "B",
+                    40,
+                    "T",
+                    128
+                  ]
+                }
+              ],
+              "output_tensors": [
+                {
+                  "name": "attention output",
+                  "shape": [
+                    "B",
+                    "T",
+                    5120
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "x",
+              "label": "x  [B, T, 5,120]",
+              "rank": 0,
+              "lane": 0.5,
+              "width": 0.65,
+              "role": "normal",
+              "shape": "text",
+              "evidence": [
+                {
+                  "ref": "Phi3Attention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L208-L253",
+                  "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                  "start": 208,
+                  "end": 253
+                }
+              ],
+              "canonical_nodes": [
+                "x"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [],
+              "boundary_outputs": [
+                "x->qkv"
+              ],
+              "input_tensors": [],
+              "output_tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    5120
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "qproj",
+              "label": "Q slice",
+              "rank": 2,
+              "lane": 0.18,
+              "width": 0.27,
+              "role": "normal",
+              "shape": "box",
+              "sub": "5,120 → 5,120",
+              "runtime": [],
+              "evidence": [
+                {
+                  "ref": "Phi3Attention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L208-L253",
+                  "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                  "start": 208,
+                  "end": 253
+                }
+              ],
+              "canonical_nodes": [
+                "qproj"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "qkv->qproj"
+              ],
+              "boundary_outputs": [
+                "qproj->rope"
+              ],
+              "input_tensors": [
+                {
+                  "name": "qproj",
+                  "shape": [
+                    "B",
+                    "T",
+                    5120
+                  ]
+                }
+              ],
+              "output_tensors": [
+                {
+                  "name": "Q",
+                  "shape": [
+                    "B",
+                    40,
+                    "T",
+                    128
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "kproj",
+              "label": "K slice",
+              "rank": 2,
+              "lane": 0.5,
+              "width": 0.27,
+              "role": "normal",
+              "shape": "box",
+              "sub": "5,120 → 1,280",
+              "runtime": [],
+              "evidence": [
+                {
+                  "ref": "Phi3Attention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L208-L253",
+                  "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                  "start": 208,
+                  "end": 253
+                }
+              ],
+              "canonical_nodes": [
+                "kproj"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "qkv->kproj"
+              ],
+              "boundary_outputs": [
+                "kproj->rope"
+              ],
+              "input_tensors": [
+                {
+                  "name": "kproj",
+                  "shape": [
+                    "B",
+                    "T",
+                    1280
+                  ]
+                }
+              ],
+              "output_tensors": [
+                {
+                  "name": "K",
+                  "shape": [
+                    "B",
+                    10,
+                    "T",
+                    128
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "vproj",
+              "label": "V slice",
+              "rank": 2,
+              "lane": 0.82,
+              "width": 0.27,
+              "role": "normal",
+              "shape": "box",
+              "sub": "5,120 → 1,280",
+              "runtime": [],
+              "evidence": [
+                {
+                  "ref": "Phi3Attention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L208-L253",
+                  "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                  "start": 208,
+                  "end": 253
+                }
+              ],
+              "canonical_nodes": [
+                "vproj"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "qkv->vproj"
+              ],
+              "boundary_outputs": [
+                "vproj->cache"
+              ],
+              "input_tensors": [
+                {
+                  "name": "vproj",
+                  "shape": [
+                    "B",
+                    "T",
+                    1280
+                  ]
+                }
+              ],
+              "output_tensors": [
+                {
+                  "name": "V",
+                  "shape": [
+                    "B",
+                    10,
+                    "T",
+                    128
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "out",
+              "label": "Output projection",
+              "rank": 5,
+              "lane": 0.5,
+              "width": 0.58,
+              "role": "normal",
+              "shape": "box",
+              "sub": "5,120 → 5,120",
+              "runtime": [
+                {
+                  "path": "o_proj",
+                  "output": [
+                    "B",
+                    "T",
+                    5120
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "Phi3Attention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L208-L253",
+                  "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                  "start": 208,
+                  "end": 253
+                }
+              ],
+              "canonical_nodes": [
+                "out"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "attn->out"
+              ],
+              "boundary_outputs": [],
+              "input_tensors": [
+                {
+                  "name": "attention output",
+                  "shape": [
+                    "B",
+                    "T",
+                    5120
+                  ]
+                }
+              ],
+              "output_tensors": []
+            },
+            {
+              "id": "qkv",
+              "label": "Fused QKV linear",
+              "rank": 1,
+              "lane": 0.5,
+              "width": 0.76,
+              "role": "key",
+              "shape": "box",
+              "sub": "5,120 → 7,680",
+              "runtime": [
+                {
+                  "path": "qkv_proj",
+                  "output": [
+                    "B",
+                    "T",
+                    7680
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "Phi3Attention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L208-L253",
+                  "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                  "start": 208,
+                  "end": 253
+                }
+              ],
+              "canonical_nodes": [
+                "qkv"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "x->qkv"
+              ],
+              "boundary_outputs": [
+                "qkv->qproj",
+                "qkv->kproj",
+                "qkv->vproj"
+              ],
+              "input_tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    5120
+                  ]
+                }
+              ],
+              "output_tensors": [
+                {
+                  "name": "qproj",
+                  "shape": [
+                    "B",
+                    "T",
+                    5120
+                  ]
+                },
+                {
+                  "name": "kproj",
+                  "shape": [
+                    "B",
+                    "T",
+                    1280
+                  ]
+                },
+                {
+                  "name": "vproj",
+                  "shape": [
+                    "B",
+                    "T",
+                    1280
+                  ]
+                }
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "from": "qproj",
+              "to": "qk",
+              "to_frac": 0.25,
+              "tensors": [
+                {
+                  "name": "Q",
+                  "shape": [
+                    "B",
+                    40,
+                    "T",
+                    128
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "Phi3Attention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L208-L253",
+                  "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                  "start": 208,
+                  "end": 253
+                }
+              ],
+              "id": "qproj->rope",
+              "kind": "data",
+              "canonical_edges": [
+                "qproj->rope"
+              ],
+              "from_frac": 0.5
+            },
+            {
+              "from": "kproj",
+              "to": "qk",
+              "to_frac": 0.75,
+              "tensors": [
+                {
+                  "name": "K",
+                  "shape": [
+                    "B",
+                    10,
+                    "T",
+                    128
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "Phi3Attention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L208-L253",
+                  "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                  "start": 208,
+                  "end": 253
+                }
+              ],
+              "id": "kproj->rope",
+              "kind": "data",
+              "canonical_edges": [
+                "kproj->rope"
+              ]
+            },
+            {
+              "from": "qk",
+              "to": "attn",
+              "from_frac": 0.75,
+              "to_frac": 0.5,
+              "tensors": [
+                {
+                  "name": "K",
+                  "shape": [
+                    "B",
+                    10,
+                    "T",
+                    128
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "Phi3Attention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L208-L253",
+                  "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                  "start": 208,
+                  "end": 253
+                }
+              ],
+              "id": "rope->cache",
+              "kind": "data",
+              "canonical_edges": [
+                "rope->cache"
+              ],
+              "label": "K"
+            },
+            {
+              "from": "vproj",
+              "to": "attn",
+              "to_frac": 0.84,
+              "label": "V",
+              "tensors": [
+                {
+                  "name": "V",
+                  "shape": [
+                    "B",
+                    10,
+                    "T",
+                    128
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "Phi3Attention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L208-L253",
+                  "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                  "start": 208,
+                  "end": 253
+                }
+              ],
+              "id": "vproj->cache",
+              "kind": "data",
+              "canonical_edges": [
+                "vproj->cache"
+              ]
+            },
+            {
+              "from": "qk",
+              "to": "attn",
+              "from_frac": 0.25,
+              "to_frac": 0.18,
+              "label": "Q",
+              "tensors": [
+                {
+                  "name": "Q",
+                  "shape": [
+                    "B",
+                    40,
+                    "T",
+                    128
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "Phi3Attention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L208-L253",
+                  "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                  "start": 208,
+                  "end": 253
+                }
+              ],
+              "id": "rope->attn",
+              "kind": "data",
+              "canonical_edges": [
+                "rope->attn"
+              ]
+            },
+            {
+              "from": "attn",
+              "to": "out",
+              "tensors": [
+                {
+                  "name": "attention output",
+                  "shape": [
+                    "B",
+                    "T",
+                    5120
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "Phi3Attention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L208-L253",
+                  "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                  "start": 208,
+                  "end": 253
+                }
+              ],
+              "id": "attn->out",
+              "kind": "data",
+              "canonical_edges": [
+                "attn->out"
+              ]
+            },
+            {
+              "from": "x",
+              "to": "qkv",
+              "tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    5120
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "Phi3Attention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L208-L253",
+                  "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                  "start": 208,
+                  "end": 253
+                }
+              ],
+              "id": "x->qkv",
+              "kind": "data",
+              "canonical_edges": [
+                "x->qkv"
+              ]
+            },
+            {
+              "from": "qkv",
+              "to": "qproj",
+              "tensors": [
+                {
+                  "name": "qproj",
+                  "shape": [
+                    "B",
+                    "T",
+                    5120
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "Phi3Attention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L208-L253",
+                  "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                  "start": 208,
+                  "end": 253
+                }
+              ],
+              "id": "qkv->qproj",
+              "kind": "data",
+              "canonical_edges": [
+                "qkv->qproj"
+              ]
+            },
+            {
+              "from": "qkv",
+              "to": "kproj",
+              "tensors": [
+                {
+                  "name": "kproj",
+                  "shape": [
+                    "B",
+                    "T",
+                    1280
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "Phi3Attention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L208-L253",
+                  "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                  "start": 208,
+                  "end": 253
+                }
+              ],
+              "id": "qkv->kproj",
+              "kind": "data",
+              "canonical_edges": [
+                "qkv->kproj"
+              ]
+            },
+            {
+              "from": "qkv",
+              "to": "vproj",
+              "tensors": [
+                {
+                  "name": "vproj",
+                  "shape": [
+                    "B",
+                    "T",
+                    1280
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "Phi3Attention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L208-L253",
+                  "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                  "start": 208,
+                  "end": 253
+                }
+              ],
+              "id": "qkv->vproj",
+              "kind": "data",
+              "canonical_edges": [
+                "qkv->vproj"
+              ]
+            }
+          ],
+          "inputs": [
+            "x"
+          ],
+          "outputs": [
+            "out"
+          ],
+          "canonical_partition": {
+            "x": "x",
+            "qproj": "qproj",
+            "kproj": "kproj",
+            "vproj": "vproj",
+            "rope": "qk",
+            "cache": "attn",
+            "attn": "attn",
+            "out": "out",
+            "qkv": "qkv"
+          },
+          "state_ports": [
+            {
+              "id": "kv",
+              "node": "attn",
+              "kind": "kv",
+              "count": 2,
+              "shape": [
+                "B",
+                10,
+                "S",
+                128
+              ],
+              "dtype": "activation",
+              "capacity": "growing",
+              "window": null,
+              "canonical_node": "cache"
+            }
+          ]
+        }
+      },
+      "states": [
+        {
+          "id": "kv",
+          "node": "cache",
+          "kind": "kv",
+          "count": 2,
+          "shape": [
+            "B",
+            10,
+            "S",
+            128
+          ],
+          "dtype": "activation",
+          "capacity": "growing",
+          "window": null
+        }
+      ],
+      "cost": {
+        "kind": "gqa",
+        "layers": 40,
+        "hidden": 5120,
+        "heads": 40,
+        "kv_heads": 10,
+        "head_dim": 128,
+        "gated": false
+      },
+      "execution": null,
+      "runtime_path": "self_attn",
+      "operator_detail": {
+        "title": "Head geometry & KV cache",
+        "graph": {
+          "nodes": [
+            {
+              "id": "kv",
+              "label": "One shared K/V head",
+              "rank": 0,
+              "lane": 0.5,
+              "width": 0.72,
+              "role": "normal",
+              "shape": "box",
+              "sub": "10 KV heads total · 128 dims each"
+            },
+            {
+              "id": "qgroup",
+              "label": "4 query heads",
+              "rank": 1,
+              "lane": 0.5,
+              "width": 0.7,
+              "role": "key",
+              "shape": "box",
+              "sub": "40 Q heads total"
+            }
+          ],
+          "edges": [
+            {
+              "from": "kv",
+              "to": "qgroup"
+            }
+          ]
+        },
+        "metrics": [
+          {
+            "label": "BF16 KV / layer / token",
+            "value": "5 KiB"
+          },
+          {
+            "label": "KV / token · 40 layers",
+            "value": "200 KiB"
+          }
+        ],
+        "notes": [
+          "RoPE applies to 128 of 128 dimensions of Q/K only.",
+          "Q: 5,120 · K/V: 1,280 each.",
+          "O projection: 5,120 → 5,120."
+        ]
+      },
+      "learning_detail": {
+        "title": "Fused projection",
+        "lines": [
+          "One linear QKV projection, sliced into Q, K and V before head reshape; the attention arithmetic is unchanged."
+        ]
+      },
+      "detail_anchor": "cache",
+      "learning_illustration": null
+    },
+    {
+      "id": "dense",
+      "title": "Dense SwiGLU FFN",
+      "kind": "dense",
+      "graph": {
+        "nodes": [
+          {
+            "id": "x",
+            "label": "x  [B, T, 5,120]",
+            "rank": 0,
+            "lane": 0.5,
+            "width": 0.65,
+            "role": "normal",
+            "shape": "text",
+            "evidence": [
+              {
+                "ref": "Phi3MLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L58-L64",
+                "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                "start": 58,
+                "end": 64
+              }
+            ]
+          },
+          {
+            "id": "gate_up",
+            "label": "Fused gate/up linear",
+            "rank": 1,
+            "lane": 0.5,
+            "width": 0.7,
+            "role": "normal",
+            "shape": "box",
+            "sub": "5,120 → 35,840",
+            "evidence": [
+              {
+                "ref": "Phi3MLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L58-L64",
+                "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                "start": 58,
+                "end": 64
+              }
+            ]
+          },
+          {
+            "id": "gate",
+            "label": "Gate → SiLU",
+            "rank": 2,
+            "lane": 0.25,
+            "width": 0.42,
+            "role": "normal",
+            "shape": "box",
+            "sub": "17,920",
+            "evidence": [
+              {
+                "ref": "Phi3MLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L58-L64",
+                "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                "start": 58,
+                "end": 64
+              }
+            ]
+          },
+          {
+            "id": "up",
+            "label": "Up slice",
+            "rank": 2,
+            "lane": 0.75,
+            "width": 0.42,
+            "role": "normal",
+            "shape": "box",
+            "sub": "17,920",
+            "evidence": [
+              {
+                "ref": "Phi3MLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L58-L64",
+                "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                "start": 58,
+                "end": 64
+              }
+            ]
+          },
+          {
+            "id": "mul",
+            "label": "×",
+            "rank": 3,
+            "lane": 0.5,
+            "width": 0.65,
+            "role": "normal",
+            "shape": "op",
+            "evidence": [
+              {
+                "ref": "Phi3MLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L58-L64",
+                "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                "start": 58,
+                "end": 64
+              }
+            ]
+          },
+          {
+            "id": "down",
+            "label": "Down projection",
+            "rank": 4,
+            "lane": 0.5,
+            "width": 0.63,
+            "role": "normal",
+            "shape": "box",
+            "sub": "17,920 → 5,120",
+            "evidence": [
+              {
+                "ref": "Phi3MLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L58-L64",
+                "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                "start": 58,
+                "end": 64
+              }
+            ]
+          },
+          {
+            "id": "out",
+            "label": "Output",
+            "rank": 5,
+            "lane": 0.5,
+            "width": 0.65,
+            "role": "normal",
+            "shape": "text",
+            "evidence": [
+              {
+                "ref": "Phi3MLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L58-L64",
+                "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                "start": 58,
+                "end": 64
+              }
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "from": "x",
+            "to": "gate_up",
+            "evidence": [
+              {
+                "ref": "Phi3MLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L58-L64",
+                "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                "start": 58,
+                "end": 64
+              }
+            ],
+            "id": "x->gate_up",
+            "kind": "data"
+          },
+          {
+            "from": "gate_up",
+            "to": "gate",
+            "evidence": [
+              {
+                "ref": "Phi3MLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L58-L64",
+                "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                "start": 58,
+                "end": 64
+              }
+            ],
+            "id": "gate_up->gate",
+            "kind": "data"
+          },
+          {
+            "from": "gate_up",
+            "to": "up",
+            "evidence": [
+              {
+                "ref": "Phi3MLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L58-L64",
+                "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                "start": 58,
+                "end": 64
+              }
+            ],
+            "id": "gate_up->up",
+            "kind": "data"
+          },
+          {
+            "from": "gate",
+            "to": "mul",
+            "to_port": "left",
+            "evidence": [
+              {
+                "ref": "Phi3MLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L58-L64",
+                "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                "start": 58,
+                "end": 64
+              }
+            ],
+            "id": "gate->mul",
+            "kind": "data"
+          },
+          {
+            "from": "up",
+            "to": "mul",
+            "to_port": "right",
+            "evidence": [
+              {
+                "ref": "Phi3MLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L58-L64",
+                "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                "start": 58,
+                "end": 64
+              }
+            ],
+            "id": "up->mul",
+            "kind": "data"
+          },
+          {
+            "from": "mul",
+            "to": "down",
+            "evidence": [
+              {
+                "ref": "Phi3MLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L58-L64",
+                "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                "start": 58,
+                "end": 64
+              }
+            ],
+            "id": "mul->down",
+            "kind": "data"
+          },
+          {
+            "from": "down",
+            "to": "out",
+            "evidence": [
+              {
+                "ref": "Phi3MLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L58-L64",
+                "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                "start": 58,
+                "end": 64
+              }
+            ],
+            "id": "down->out",
+            "kind": "data"
+          }
+        ],
+        "inputs": [
+          "x"
+        ],
+        "outputs": [
+          "out"
+        ],
+        "state_ports": []
+      },
+      "abstraction": {},
+      "views": {
+        "L1": {
+          "nodes": [
+            {
+              "id": "__module__",
+              "label": "Dense SwiGLU FFN",
+              "rank": 1,
+              "lane": 0.5,
+              "width": 0.75,
+              "role": "key",
+              "shape": "box",
+              "sub": "40 layers",
+              "evidence": [
+                {
+                  "ref": "Phi3MLP.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L58-L64",
+                  "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                  "start": 58,
+                  "end": 64
+                }
+              ],
+              "canonical_nodes": [
+                "gate_up",
+                "gate",
+                "up",
+                "mul",
+                "down"
+              ],
+              "internal_edges": [
+                "gate_up->gate",
+                "gate_up->up",
+                "gate->mul",
+                "up->mul",
+                "mul->down"
+              ],
+              "boundary_inputs": [
+                "x->gate_up"
+              ],
+              "boundary_outputs": [
+                "down->out"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "x",
+              "label": "x  [B, T, 5,120]",
+              "rank": 0,
+              "lane": 0.5,
+              "width": 0.65,
+              "role": "normal",
+              "shape": "text",
+              "evidence": [
+                {
+                  "ref": "Phi3MLP.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L58-L64",
+                  "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                  "start": 58,
+                  "end": 64
+                }
+              ],
+              "canonical_nodes": [
+                "x"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [],
+              "boundary_outputs": [
+                "x->gate_up"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "out",
+              "label": "Output",
+              "rank": 2,
+              "lane": 0.5,
+              "width": 0.65,
+              "role": "normal",
+              "shape": "text",
+              "evidence": [
+                {
+                  "ref": "Phi3MLP.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L58-L64",
+                  "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                  "start": 58,
+                  "end": 64
+                }
+              ],
+              "canonical_nodes": [
+                "out"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "down->out"
+              ],
+              "boundary_outputs": [],
+              "input_tensors": [],
+              "output_tensors": []
+            }
+          ],
+          "edges": [
+            {
+              "from": "x",
+              "to": "__module__",
+              "evidence": [
+                {
+                  "ref": "Phi3MLP.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L58-L64",
+                  "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                  "start": 58,
+                  "end": 64
+                }
+              ],
+              "id": "x->gate_up",
+              "kind": "data",
+              "canonical_edges": [
+                "x->gate_up"
+              ],
+              "tensors": []
+            },
+            {
+              "from": "__module__",
+              "to": "out",
+              "evidence": [
+                {
+                  "ref": "Phi3MLP.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L58-L64",
+                  "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                  "start": 58,
+                  "end": 64
+                }
+              ],
+              "id": "down->out",
+              "kind": "data",
+              "canonical_edges": [
+                "down->out"
+              ],
+              "tensors": []
+            }
+          ],
+          "inputs": [
+            "x"
+          ],
+          "outputs": [
+            "out"
+          ],
+          "canonical_partition": {
+            "x": "x",
+            "gate_up": "__module__",
+            "gate": "__module__",
+            "up": "__module__",
+            "mul": "__module__",
+            "down": "__module__",
+            "out": "out"
+          },
+          "state_ports": []
+        },
+        "L2": {
+          "nodes": [
+            {
+              "id": "x",
+              "label": "x  [B, T, 5,120]",
+              "rank": 0,
+              "lane": 0.5,
+              "width": 0.65,
+              "role": "normal",
+              "shape": "text",
+              "evidence": [
+                {
+                  "ref": "Phi3MLP.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L58-L64",
+                  "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                  "start": 58,
+                  "end": 64
+                }
+              ],
+              "canonical_nodes": [
+                "x"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [],
+              "boundary_outputs": [
+                "x->gate_up"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "gate_up",
+              "label": "Fused gate/up linear",
+              "rank": 1,
+              "lane": 0.5,
+              "width": 0.7,
+              "role": "normal",
+              "shape": "box",
+              "sub": "5,120 → 35,840",
+              "evidence": [
+                {
+                  "ref": "Phi3MLP.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L58-L64",
+                  "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                  "start": 58,
+                  "end": 64
+                }
+              ],
+              "canonical_nodes": [
+                "gate_up"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "x->gate_up"
+              ],
+              "boundary_outputs": [
+                "gate_up->gate",
+                "gate_up->up"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "gate",
+              "label": "Gate → SiLU",
+              "rank": 2,
+              "lane": 0.25,
+              "width": 0.42,
+              "role": "normal",
+              "shape": "box",
+              "sub": "17,920",
+              "evidence": [
+                {
+                  "ref": "Phi3MLP.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L58-L64",
+                  "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                  "start": 58,
+                  "end": 64
+                }
+              ],
+              "canonical_nodes": [
+                "gate"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "gate_up->gate"
+              ],
+              "boundary_outputs": [
+                "gate->mul"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "up",
+              "label": "Up slice",
+              "rank": 2,
+              "lane": 0.75,
+              "width": 0.42,
+              "role": "normal",
+              "shape": "box",
+              "sub": "17,920",
+              "evidence": [
+                {
+                  "ref": "Phi3MLP.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L58-L64",
+                  "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                  "start": 58,
+                  "end": 64
+                }
+              ],
+              "canonical_nodes": [
+                "up"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "gate_up->up"
+              ],
+              "boundary_outputs": [
+                "up->mul"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "mul",
+              "label": "×",
+              "rank": 3,
+              "lane": 0.5,
+              "width": 0.65,
+              "role": "normal",
+              "shape": "op",
+              "evidence": [
+                {
+                  "ref": "Phi3MLP.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L58-L64",
+                  "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                  "start": 58,
+                  "end": 64
+                }
+              ],
+              "canonical_nodes": [
+                "mul"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "gate->mul",
+                "up->mul"
+              ],
+              "boundary_outputs": [
+                "mul->down"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "down",
+              "label": "Down projection",
+              "rank": 4,
+              "lane": 0.5,
+              "width": 0.63,
+              "role": "normal",
+              "shape": "box",
+              "sub": "17,920 → 5,120",
+              "evidence": [
+                {
+                  "ref": "Phi3MLP.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L58-L64",
+                  "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                  "start": 58,
+                  "end": 64
+                }
+              ],
+              "canonical_nodes": [
+                "down"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "mul->down"
+              ],
+              "boundary_outputs": [
+                "down->out"
+              ],
+              "input_tensors": [],
+              "output_tensors": []
+            },
+            {
+              "id": "out",
+              "label": "Output",
+              "rank": 5,
+              "lane": 0.5,
+              "width": 0.65,
+              "role": "normal",
+              "shape": "text",
+              "evidence": [
+                {
+                  "ref": "Phi3MLP.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L58-L64",
+                  "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                  "start": 58,
+                  "end": 64
+                }
+              ],
+              "canonical_nodes": [
+                "out"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "down->out"
+              ],
+              "boundary_outputs": [],
+              "input_tensors": [],
+              "output_tensors": []
+            }
+          ],
+          "edges": [
+            {
+              "from": "x",
+              "to": "gate_up",
+              "evidence": [
+                {
+                  "ref": "Phi3MLP.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L58-L64",
+                  "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                  "start": 58,
+                  "end": 64
+                }
+              ],
+              "id": "x->gate_up",
+              "kind": "data",
+              "canonical_edges": [
+                "x->gate_up"
+              ],
+              "tensors": []
+            },
+            {
+              "from": "gate_up",
+              "to": "gate",
+              "evidence": [
+                {
+                  "ref": "Phi3MLP.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L58-L64",
+                  "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                  "start": 58,
+                  "end": 64
+                }
+              ],
+              "id": "gate_up->gate",
+              "kind": "data",
+              "canonical_edges": [
+                "gate_up->gate"
+              ],
+              "tensors": []
+            },
+            {
+              "from": "gate_up",
+              "to": "up",
+              "evidence": [
+                {
+                  "ref": "Phi3MLP.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L58-L64",
+                  "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                  "start": 58,
+                  "end": 64
+                }
+              ],
+              "id": "gate_up->up",
+              "kind": "data",
+              "canonical_edges": [
+                "gate_up->up"
+              ],
+              "tensors": []
+            },
+            {
+              "from": "gate",
+              "to": "mul",
+              "to_port": "left",
+              "evidence": [
+                {
+                  "ref": "Phi3MLP.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L58-L64",
+                  "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                  "start": 58,
+                  "end": 64
+                }
+              ],
+              "id": "gate->mul",
+              "kind": "data",
+              "canonical_edges": [
+                "gate->mul"
+              ],
+              "tensors": []
+            },
+            {
+              "from": "up",
+              "to": "mul",
+              "to_port": "right",
+              "evidence": [
+                {
+                  "ref": "Phi3MLP.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L58-L64",
+                  "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                  "start": 58,
+                  "end": 64
+                }
+              ],
+              "id": "up->mul",
+              "kind": "data",
+              "canonical_edges": [
+                "up->mul"
+              ],
+              "tensors": []
+            },
+            {
+              "from": "mul",
+              "to": "down",
+              "evidence": [
+                {
+                  "ref": "Phi3MLP.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L58-L64",
+                  "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                  "start": 58,
+                  "end": 64
+                }
+              ],
+              "id": "mul->down",
+              "kind": "data",
+              "canonical_edges": [
+                "mul->down"
+              ],
+              "tensors": []
+            },
+            {
+              "from": "down",
+              "to": "out",
+              "evidence": [
+                {
+                  "ref": "Phi3MLP.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py#L58-L64",
+                  "sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+                  "start": 58,
+                  "end": 64
+                }
+              ],
+              "id": "down->out",
+              "kind": "data",
+              "canonical_edges": [
+                "down->out"
+              ],
+              "tensors": []
+            }
+          ],
+          "inputs": [
+            "x"
+          ],
+          "outputs": [
+            "out"
+          ],
+          "canonical_partition": {
+            "x": "x",
+            "gate_up": "gate_up",
+            "gate": "gate",
+            "up": "up",
+            "mul": "mul",
+            "down": "down",
+            "out": "out"
+          },
+          "state_ports": []
+        }
+      },
+      "states": [],
+      "cost": {
+        "kind": "ffn",
+        "layers": 40,
+        "hidden": 5120,
+        "width": 17920,
+        "projections": 3
+      },
+      "execution": null,
+      "runtime_path": null,
+      "operator_detail": {
+        "title": "FFN parameter count",
+        "expand": false,
+        "metrics": [
+          {
+            "label": "Linear weights / FFN",
+            "value": "275.25M"
+          }
+        ],
+        "notes": [
+          "3 × 5,120 × 17,920 linear weights (bias excluded).",
+          "Gate and up project independently to 17,920; down returns to 5,120."
+        ]
+      },
+      "learning_detail": null,
+      "detail_anchor": null,
+      "learning_illustration": null
+    }
+  ]
+}

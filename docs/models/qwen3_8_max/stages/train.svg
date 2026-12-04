@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1250" height="817" viewBox="0 0 1250 817">
+<rect x="0" y="0" width="1250" height="817" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="42" y="49" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="700" fill="#235A5F" text-anchor="start">Training dataflow</text>
+<text x="42" y="78" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="500" fill="#51666D" text-anchor="start">Qwen3.8-Max  ·  B=1 · T=4,096 · cache-off reference scenario</text>
+<polyline points="42,95 1208,95" fill="none" stroke="#BBC8C8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="42" y="135" width="273.5" height="68" rx="6" fill="#FFFFFF" stroke="#BBC8C8" stroke-width="1.2"/>
+<text x="178.75" y="167" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="600" fill="#25383F" text-anchor="middle">Token IDs</text>
+<text x="178.75" y="185" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#51666D" text-anchor="middle">[B,4096]</text>
+<rect x="339.5" y="135" width="273.5" height="68" rx="6" fill="#C8D8F1" stroke="#4C6494" stroke-width="1.2"/>
+<text x="476.25" y="167" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="600" fill="#25383F" text-anchor="middle">Decoder forward</text>
+<text x="476.25" y="185" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#51666D" text-anchor="middle">All executed layers</text>
+<rect x="637" y="135" width="273.5" height="68" rx="6" fill="#FFFFFF" stroke="#BBC8C8" stroke-width="1.2"/>
+<text x="773.75" y="167" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="600" fill="#25383F" text-anchor="middle">LM head</text>
+<text x="773.75" y="185" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#51666D" text-anchor="middle">D → 248,320</text>
+<rect x="934.5" y="135" width="273.5" height="68" rx="6" fill="#E3DDF0" stroke="#6B6590" stroke-width="1.2"/>
+<text x="1071.25" y="167" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="600" fill="#25383F" text-anchor="middle">Next-token loss</text>
+<text x="1071.25" y="185" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#51666D" text-anchor="middle">Shifted labels</text>
+<polyline points="315.5,169 339.5,169" fill="none" stroke="#25383F" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="339.5,169 330.5,164.95 330.5,173.05" fill="#25383F"/>
+<polyline points="613,169 637,169" fill="none" stroke="#25383F" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="637,169 628,164.95 628,173.05" fill="#25383F"/>
+<polyline points="910.5,169 934.5,169" fill="none" stroke="#25383F" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="934.5,169 925.5,164.95 925.5,173.05" fill="#25383F"/>
+<text x="1071.25" y="112" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="500" fill="#51666D" text-anchor="middle">Labels [B,T]</text>
+<polyline points="1071.25,116 1071.25,135" fill="none" stroke="#25383F" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1071.25,135 1075.3,126 1067.2,126" fill="#25383F"/>
+<rect x="339.5" y="245" width="273.5" height="62" rx="6" fill="#EBBFAE" stroke="#A75D46" stroke-width="1.2"/>
+<text x="476.25" y="274" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="600" fill="#25383F" text-anchor="middle">Router load-balancing loss</text>
+<text x="476.25" y="292" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#51666D" text-anchor="middle">When output_router_logits is enabled</text>
+<polyline points="476.25,203 476.25,245" fill="none" stroke="#A75D46" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="476.25,245 480.3,236 472.2,236" fill="#A75D46"/>
+<text x="484.25" y="226" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="500" fill="#51666D" text-anchor="start">router logits</text>
+<rect x="934.5" y="245" width="273.5" height="62" rx="6" fill="#E3DDF0" stroke="#6B6590" stroke-width="1.2"/>
+<text x="1071.25" y="274" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="600" fill="#25383F" text-anchor="middle">Total loss</text>
+<text x="1071.25" y="292" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#51666D" text-anchor="middle">CE + weighted auxiliary</text>
+<polyline points="1071.25,203 1071.25,245" fill="none" stroke="#6B6590" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1071.25,245 1075.3,236 1067.2,236" fill="#6B6590"/>
+<polyline points="613,276 934.5,276" fill="none" stroke="#A75D46" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="934.5,276 925.5,271.95 925.5,280.05" fill="#A75D46"/>
+<rect x="934.5" y="337" width="273.5" height="62" rx="6" fill="#E3DDF0" stroke="#6B6590" stroke-width="1.2"/>
+<text x="1071.25" y="366" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="600" fill="#25383F" text-anchor="middle">Backward</text>
+<text x="1071.25" y="384" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#51666D" text-anchor="middle">Differentiable adjoints</text>
+<polyline points="1071.25,307 1071.25,337" fill="none" stroke="#6B6590" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1071.25,337 1075.3,328 1067.2,328" fill="#6B6590"/>
+<rect x="42" y="337" width="571" height="62" rx="6" fill="#E3DDF0" stroke="#6B6590" stroke-width="1.2"/>
+<text x="327.5" y="366" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="600" fill="#25383F" text-anchor="middle">Parameter gradients</text>
+<text x="327.5" y="384" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#51666D" text-anchor="middle">Embedding, decoder and LM head</text>
+<polyline points="934.5,368 613,368" fill="none" stroke="#6B6590" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="613,368 622,372.05 622,363.95" fill="#6B6590"/>
+<polyline points="42,425 1208,425" fill="none" stroke="#BBC8C8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="42" y="455" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="700" fill="#235A5F" text-anchor="start">What changes in training</text>
+<rect x="42" y="481" width="571" height="96" rx="8" fill="#EBBFAE" stroke="#A75D46" stroke-width="1"/>
+<text x="54" y="508" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="700" fill="#A75D46" text-anchor="start">MoE routing gradients</text>
+<text x="54" y="529" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#25383F" text-anchor="start">Top-K IDs select experts; selected probability weights and expert</text>
+<text x="54" y="545" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#25383F" text-anchor="start">operations carry gradients.</text>
+<rect x="629" y="481" width="571" height="96" rx="8" fill="#F0D49D" stroke="#956921" stroke-width="1"/>
+<text x="641" y="508" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="700" fill="#956921" text-anchor="start">Sequence computation</text>
+<text x="641" y="529" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#25383F" text-anchor="start">GDN sequence evaluation implements the recurrent-equivalent update</text>
+<text x="641" y="545" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#25383F" text-anchor="start">across T tokens.</text>
+<rect x="42" y="593" width="571" height="96" rx="8" fill="#E3DDF0" stroke="#6B6590" stroke-width="1"/>
+<text x="54" y="620" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="700" fill="#6B6590" text-anchor="start">Activation and gradient memory</text>
+<text x="54" y="641" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#25383F" text-anchor="start">Persistent decode caches are off in this scenario; saved activations</text>
+<text x="54" y="657" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#25383F" text-anchor="start">and backward workspace are separate.</text>
+<polyline points="42,768 1208,768" fill="none" stroke="#BBC8C8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="42" y="788" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="400" fill="#51666D" text-anchor="start">Sources: Model config @b15b863 [sha:ff23aa6] · modeling_qwen3_5_moe [sha:5b94f3a]</text>
+<text x="42" y="805" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="400" fill="#51666D" text-anchor="start">Backward dependencies are logical; saved activations, optimizer state, MTP and measured memory require separate evidence.</text>
+</svg>

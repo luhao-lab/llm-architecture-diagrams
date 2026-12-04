@@ -1,0 +1,256 @@
+{
+  "scenario": {
+    "batch": 1,
+    "prompt_tokens": 4096,
+    "activation_bytes": 2
+  },
+  "state_series": [
+    {
+      "context": 128,
+      "capacity_bytes": {
+        "growing": 32505856
+      },
+      "known_bytes": 32505856,
+      "complete": true
+    },
+    {
+      "context": 512,
+      "capacity_bytes": {
+        "growing": 130023424
+      },
+      "known_bytes": 130023424,
+      "complete": true
+    },
+    {
+      "context": 2048,
+      "capacity_bytes": {
+        "growing": 520093696
+      },
+      "known_bytes": 520093696,
+      "complete": true
+    },
+    {
+      "context": 4097,
+      "capacity_bytes": {
+        "growing": 1040441344
+      },
+      "known_bytes": 1040441344,
+      "complete": true
+    },
+    {
+      "context": 8192,
+      "capacity_bytes": {
+        "growing": 2080374784
+      },
+      "known_bytes": 2080374784,
+      "complete": true
+    },
+    {
+      "context": 32768,
+      "capacity_bytes": {
+        "growing": 8321499136
+      },
+      "known_bytes": 8321499136,
+      "complete": true
+    },
+    {
+      "context": 131072,
+      "capacity_bytes": {
+        "growing": 33285996544
+      },
+      "known_bytes": 33285996544,
+      "complete": true
+    },
+    {
+      "context": 196608,
+      "capacity_bytes": {
+        "growing": 49928994816
+      },
+      "known_bytes": 49928994816,
+      "complete": true
+    }
+  ],
+  "coverage": {
+    "persistent_state": {
+      "status": "declared",
+      "declared_modules": [
+        "gqa",
+        "moe"
+      ],
+      "unknown_modules": []
+    },
+    "forward_cost": {
+      "status": "partial",
+      "modeled_modules": [
+        "gqa",
+        "moe"
+      ],
+      "unknown_modules": [],
+      "complete_forward": false
+    },
+    "tensors": {
+      "main": {
+        "total_edges": 12,
+        "annotated_edges": 12,
+        "missing_edges": []
+      },
+      "modules": {
+        "gqa": {
+          "total_edges": 12,
+          "annotated_edges": 12,
+          "missing_edges": []
+        },
+        "moe": {
+          "total_edges": 13,
+          "annotated_edges": 13,
+          "missing_edges": []
+        }
+      }
+    }
+  },
+  "scope": "Logical declared state; forward FLOPs are modeled portions only.",
+  "compute": [
+    {
+      "phase": "train",
+      "tokens": 4096,
+      "known_forward_flops": 98105542311936,
+      "flops_per_current_token": 23951548416.0,
+      "modeled_modules": [
+        "gqa",
+        "moe"
+      ]
+    },
+    {
+      "phase": "prefill",
+      "tokens": 4096,
+      "known_forward_flops": 98105542311936,
+      "flops_per_current_token": 23951548416.0,
+      "modeled_modules": [
+        "gqa",
+        "moe"
+      ]
+    },
+    {
+      "phase": "decode",
+      "tokens": 1,
+      "known_forward_flops": 27072872448,
+      "flops_per_current_token": 27072872448.0,
+      "modeled_modules": [
+        "gqa",
+        "moe"
+      ]
+    }
+  ],
+  "module_rows": [
+    {
+      "id": "gqa",
+      "title": "Grouped-query attention",
+      "modeled_flops_per_token": {
+        "train": 8582307840.0,
+        "prefill": 8582307840.0,
+        "decode": 11703631872.0
+      },
+      "state_bytes": 1040441344,
+      "state_status": "declared",
+      "interpretation": "Attention pair count and declared K/V representation determine logical work and state."
+    },
+    {
+      "id": "moe",
+      "title": "Sparse Mixture of Experts",
+      "modeled_flops_per_token": {
+        "train": 14140047360.0,
+        "prefill": 14140047360.0,
+        "decode": 14140047360.0
+      },
+      "state_bytes": 0,
+      "state_status": "stateless",
+      "interpretation": "8 of 256 routed experts plus shared branch; dispatch traffic depends on placement."
+    },
+    {
+      "id": "lm_head",
+      "title": "LM head",
+      "modeled_flops_per_token": {
+        "train": 1229193216.0,
+        "prefill": 1229193216.0,
+        "decode": 1229193216.0
+      },
+      "state_bytes": 0,
+      "state_status": "stateless",
+      "interpretation": "Vocabulary projection; serving may compute selected logits only."
+    }
+  ],
+  "structure": {
+    "reference": "MiniMax-M2",
+    "method": "Canonical node/edge and state topology comparison",
+    "modules": {
+      "gqa": "same_topology",
+      "moe": "same_topology"
+    },
+    "removed": [],
+    "current_execution": {
+      "unit": "decoder layer",
+      "independent_parameter_layers": 62,
+      "executed_layers": 62,
+      "motif": null,
+      "parameter_sharing": false,
+      "embedding_head_shared": false
+    },
+    "reference_execution": {
+      "unit": "decoder layer",
+      "independent_parameter_layers": 62,
+      "executed_layers": 62,
+      "motif": null,
+      "parameter_sharing": false,
+      "embedding_head_shared": false
+    }
+  },
+  "reference_sources": [
+    {
+      "label": "MiniMaxAI/MiniMax-M2 config (2a610462)",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-M2/blob/2a6104622dd83ee7e424e7d218736021a56745bd/config.json"
+    },
+    {
+      "label": "Transformers minimax_m2 (c7dbc44b)",
+      "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/minimax_m2/modeling_minimax_m2.py",
+      "sha256": "d735307df382a41ec35d7deccd6a8aa1bec848f491996453e6e7f40fc7265282"
+    }
+  ],
+  "module_titles": {
+    "gqa": "Grouped-query attention",
+    "moe": "Sparse Mixture of Experts"
+  },
+  "models": [
+    {
+      "name": "MiniMax-M2",
+      "declared_state_bytes": 1040441344,
+      "state_complete": true,
+      "modeled_forward_flops": 27072872448,
+      "modeled_modules": [
+        "gqa",
+        "moe"
+      ]
+    },
+    {
+      "name": "MiniMax-M2.5",
+      "declared_state_bytes": 1040441344,
+      "state_complete": true,
+      "modeled_forward_flops": 27072872448,
+      "modeled_modules": [
+        "gqa",
+        "moe"
+      ]
+    }
+  ],
+  "dimension_changes": [
+    {
+      "id": "gqa",
+      "title": "Grouped-query attention",
+      "changes": []
+    },
+    {
+      "id": "moe",
+      "title": "Sparse Mixture of Experts",
+      "changes": []
+    }
+  ]
+}

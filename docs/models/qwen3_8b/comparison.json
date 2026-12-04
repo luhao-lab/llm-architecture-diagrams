@@ -1,0 +1,265 @@
+{
+  "scenario": {
+    "batch": 1,
+    "prompt_tokens": 4096,
+    "activation_bytes": 2
+  },
+  "state_series": [
+    {
+      "context": 128,
+      "capacity_bytes": {
+        "growing": 18874368
+      },
+      "known_bytes": 18874368,
+      "complete": true
+    },
+    {
+      "context": 512,
+      "capacity_bytes": {
+        "growing": 75497472
+      },
+      "known_bytes": 75497472,
+      "complete": true
+    },
+    {
+      "context": 2048,
+      "capacity_bytes": {
+        "growing": 301989888
+      },
+      "known_bytes": 301989888,
+      "complete": true
+    },
+    {
+      "context": 4097,
+      "capacity_bytes": {
+        "growing": 604127232
+      },
+      "known_bytes": 604127232,
+      "complete": true
+    },
+    {
+      "context": 8192,
+      "capacity_bytes": {
+        "growing": 1207959552
+      },
+      "known_bytes": 1207959552,
+      "complete": true
+    },
+    {
+      "context": 32768,
+      "capacity_bytes": {
+        "growing": 4831838208
+      },
+      "known_bytes": 4831838208,
+      "complete": true
+    },
+    {
+      "context": 40960,
+      "capacity_bytes": {
+        "growing": 6039797760
+      },
+      "known_bytes": 6039797760,
+      "complete": true
+    }
+  ],
+  "coverage": {
+    "persistent_state": {
+      "status": "declared",
+      "declared_modules": [
+        "dense",
+        "gqa"
+      ],
+      "unknown_modules": []
+    },
+    "forward_cost": {
+      "status": "partial",
+      "modeled_modules": [
+        "dense",
+        "gqa"
+      ],
+      "unknown_modules": [],
+      "complete_forward": false
+    },
+    "tensors": {
+      "main": {
+        "total_edges": 12,
+        "annotated_edges": 12,
+        "missing_edges": []
+      },
+      "modules": {
+        "dense": {
+          "total_edges": 7,
+          "annotated_edges": 7,
+          "missing_edges": []
+        },
+        "gqa": {
+          "total_edges": 12,
+          "annotated_edges": 12,
+          "missing_edges": []
+        }
+      }
+    }
+  },
+  "scope": "Logical declared state; forward FLOPs are modeled portions only.",
+  "compute": [
+    {
+      "phase": "train",
+      "tokens": 4096,
+      "known_forward_flops": 66946863202304,
+      "flops_per_current_token": 16344449024.0,
+      "modeled_modules": [
+        "dense",
+        "gqa"
+      ]
+    },
+    {
+      "phase": "prefill",
+      "tokens": 4096,
+      "known_forward_flops": 66946863202304,
+      "flops_per_current_token": 16344449024.0,
+      "modeled_modules": [
+        "dense",
+        "gqa"
+      ]
+    },
+    {
+      "phase": "decode",
+      "tokens": 1,
+      "known_forward_flops": 17552703488,
+      "flops_per_current_token": 17552703488.0,
+      "modeled_modules": [
+        "dense",
+        "gqa"
+      ]
+    }
+  ],
+  "module_rows": [
+    {
+      "id": "dense",
+      "title": "Dense SwiGLU FFN",
+      "modeled_flops_per_token": {
+        "train": 10871635968.0,
+        "prefill": 10871635968.0,
+        "decode": 10871635968.0
+      },
+      "state_bytes": 0,
+      "state_status": "stateless",
+      "interpretation": "No declared persistent sequence state."
+    },
+    {
+      "id": "gqa",
+      "title": "Grouped-query attention",
+      "modeled_flops_per_token": {
+        "train": 4228153344.0,
+        "prefill": 4228153344.0,
+        "decode": 5436407808.0
+      },
+      "state_bytes": 604127232,
+      "state_status": "declared",
+      "interpretation": "Attention pair count and declared K/V representation determine logical work and state."
+    },
+    {
+      "id": "lm_head",
+      "title": "LM head",
+      "modeled_flops_per_token": {
+        "train": 1244659712.0,
+        "prefill": 1244659712.0,
+        "decode": 1244659712.0
+      },
+      "state_bytes": 0,
+      "state_status": "stateless",
+      "interpretation": "Vocabulary projection; serving may compute selected logits only."
+    }
+  ],
+  "structure": {
+    "reference": "Qwen3-4B",
+    "method": "Canonical node/edge and state topology comparison",
+    "modules": {
+      "dense": "resized",
+      "gqa": "resized"
+    },
+    "removed": [],
+    "current_execution": {
+      "unit": "decoder layer",
+      "independent_parameter_layers": 36,
+      "executed_layers": 36,
+      "motif": null,
+      "parameter_sharing": false,
+      "embedding_head_shared": false
+    },
+    "reference_execution": {
+      "unit": "decoder layer",
+      "independent_parameter_layers": 36,
+      "executed_layers": 36,
+      "motif": null,
+      "parameter_sharing": false,
+      "embedding_head_shared": true
+    }
+  },
+  "reference_sources": [
+    {
+      "label": "Qwen/Qwen3-4B config (1cfa9a72)",
+      "url": "https://huggingface.co/Qwen/Qwen3-4B/blob/1cfa9a7208912126459214e8b04321603b3df60c/config.json"
+    },
+    {
+      "label": "Transformers qwen3 (c7dbc44b)",
+      "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3/modeling_qwen3.py",
+      "sha256": "49acd3901cf143ef59bdedecde6dde2389b3b2b36e82edfda7d0bd8e2f2b14d4"
+    }
+  ],
+  "module_titles": {
+    "dense": "Dense SwiGLU FFN",
+    "gqa": "Grouped-query attention"
+  },
+  "models": [
+    {
+      "name": "Qwen3-4B",
+      "declared_state_bytes": 604127232,
+      "state_complete": true,
+      "modeled_forward_flops": 10461052928,
+      "modeled_modules": [
+        "dense",
+        "gqa"
+      ]
+    },
+    {
+      "name": "Qwen3-8B",
+      "declared_state_bytes": 604127232,
+      "state_complete": true,
+      "modeled_forward_flops": 17552703488,
+      "modeled_modules": [
+        "dense",
+        "gqa"
+      ]
+    }
+  ],
+  "dimension_changes": [
+    {
+      "id": "dense",
+      "title": "Dense SwiGLU FFN",
+      "changes": [
+        {
+          "label": "D",
+          "before": 2560,
+          "after": 4096
+        },
+        {
+          "label": "expert width",
+          "before": 9728,
+          "after": 12288
+        }
+      ]
+    },
+    {
+      "id": "gqa",
+      "title": "Grouped-query attention",
+      "changes": [
+        {
+          "label": "D",
+          "before": 2560,
+          "after": 4096
+        }
+      ]
+    }
+  ]
+}

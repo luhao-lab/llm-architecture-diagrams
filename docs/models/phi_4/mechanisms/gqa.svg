@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1464" height="841" viewBox="0 0 1464 841">
+<rect x="0" y="0" width="1464" height="841" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="42" y="49" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="700" fill="#235A5F" text-anchor="start">Grouped-query attention</text>
+<text x="42" y="78" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="500" fill="#51666D" text-anchor="start">Phi-4  ·  40 layers</text>
+<polyline points="42,95 1422,95" fill="none" stroke="#BBC8C8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="42" y="136" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#4C6494" text-anchor="start">Calculation graph · mathematical operations</text>
+<rect x="42" y="150" width="760" height="627" rx="9" fill="#FAFCFC" stroke="#BBC8C8" stroke-width="1"/>
+<polyline points="196.94,506 196.94,486" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="196.94,486 192.89,495 200.99,495" fill="#25383F"/>
+<polyline points="414.74,506 414.74,486" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="414.74,486 410.69,495 418.79,495" fill="#25383F"/>
+<polyline points="414.74,442 414.74,432 500.118,432 500.118,422" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="500.118,422 496.293,430.5 503.943,430.5" fill="#25383F"/>
+<polyline points="656.498,506 656.498,422" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="656.498,422 652.448,431 660.548,431" fill="#25383F"/>
+<text x="663.498" y="468" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="600" fill="#51666D" text-anchor="start">V</text>
+<polyline points="207.83,442 207.83,358" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="207.83,358 203.78,367 211.88,367" fill="#25383F"/>
+<text x="214.83" y="404" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="600" fill="#51666D" text-anchor="start">Q</text>
+<polyline points="573.008,378 573.008,358" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="573.008,358 568.958,367 577.058,367" fill="#25383F"/>
+<polyline points="422,314 422,294" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="422,294 417.95,303 426.05,303" fill="#25383F"/>
+<polyline points="422,645 422,614" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="422,614 417.95,623 426.05,623" fill="#25383F"/>
+<polyline points="422,570 422,560 189.68,560 189.68,550" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="189.68,550 185.855,558.5 193.505,558.5" fill="#25383F"/>
+<polyline points="422,570 422,550" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="422,550 417.95,559 426.05,559" fill="#25383F"/>
+<polyline points="422,570 422,560 654.32,560 654.32,550" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="654.32,550 650.495,558.5 658.145,558.5" fill="#25383F"/>
+<text x="422" y="660" font-family="Arial,Helvetica,sans-serif" font-size="13.5" font-weight="600" fill="#617075" text-anchor="middle">x  [B, T, 5,120]</text>
+<rect x="91.67" y="506" width="196.02" height="44" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="189.68" y="527" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">Q slice</text>
+<text x="189.68" y="542" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">5,120 → 5,120</text>
+<rect x="323.99" y="506" width="196.02" height="44" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="422" y="527" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">K slice</text>
+<text x="422" y="542" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">5,120 → 1,280</text>
+<rect x="556.31" y="506" width="196.02" height="44" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="654.32" y="527" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">V slice</text>
+<text x="654.32" y="542" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">5,120 → 1,280</text>
+<rect x="88.04" y="442" width="435.6" height="44" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="305.84" y="463" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">RoPE on Q / K</text>
+<text x="305.84" y="478" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">128 / 128 dimensions</text>
+<rect x="414.74" y="378" width="304.92" height="44" rx="6" fill="#C8D8F1" stroke="#4C6494" stroke-width="1.25"/>
+<text x="567.2" y="399" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="600" fill="#30383C" text-anchor="middle">K/V · cache if enabled</text>
+<text x="567.2" y="414" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">10 KV heads × 128</text>
+<rect x="131.6" y="314" width="580.8" height="44" rx="6" fill="#C8D8F1" stroke="#4C6494" stroke-width="1.25"/>
+<text x="422" y="335" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="600" fill="#30383C" text-anchor="middle">Causal attention</text>
+<text x="422" y="350" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">40 Q heads · 4:1 sharing</text>
+<rect x="211.46" y="250" width="421.08" height="44" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="422" y="271" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">Output projection</text>
+<text x="422" y="286" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">5,120 → 5,120</text>
+<rect x="146.12" y="570" width="551.76" height="44" rx="6" fill="#C8D8F1" stroke="#4C6494" stroke-width="1.25"/>
+<text x="422" y="591" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="600" fill="#30383C" text-anchor="middle">Fused QKV linear</text>
+<text x="422" y="606" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">5,120 → 7,680</text>
+<rect x="842" y="150" width="580" height="627" rx="9" fill="#FFFFFF" stroke="#BBC8C8" stroke-width="1"/>
+<text x="862" y="182" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="700" fill="#235A5F" text-anchor="start">Head sharing</text>
+<text x="862" y="206" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="400" fill="#51666D" text-anchor="start">40 Q heads · 10 K/V heads · head_dim 128</text>
+<rect x="906" y="240" width="21" height="21" rx="3" fill="#C8D8F1" stroke="#4C6494" stroke-width="1"/>
+<rect x="929" y="240" width="21" height="21" rx="3" fill="#C8D8F1" stroke="#4C6494" stroke-width="1"/>
+<rect x="952" y="240" width="21" height="21" rx="3" fill="#C8D8F1" stroke="#4C6494" stroke-width="1"/>
+<rect x="975" y="240" width="21" height="21" rx="3" fill="#C8D8F1" stroke="#4C6494" stroke-width="1"/>
+<text x="952" y="233" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="600" fill="#51666D" text-anchor="middle">4 Q heads</text>
+<polyline points="952,264 952,300" fill="none" stroke="#25383F" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="952,300 956.05,291 947.95,291" fill="#25383F"/>
+<rect x="906" y="301" width="92" height="29" rx="6" fill="#C9E5DB" stroke="#317C72" stroke-width="1.2"/>
+<text x="952" y="320.5" font-family="Arial,Helvetica,sans-serif" font-size="13.9286" font-weight="600" fill="#25383F" text-anchor="middle">1 K/V head</text>
+<rect x="1086" y="240" width="21" height="21" rx="3" fill="#C8D8F1" stroke="#4C6494" stroke-width="1"/>
+<rect x="1109" y="240" width="21" height="21" rx="3" fill="#C8D8F1" stroke="#4C6494" stroke-width="1"/>
+<rect x="1132" y="240" width="21" height="21" rx="3" fill="#C8D8F1" stroke="#4C6494" stroke-width="1"/>
+<rect x="1155" y="240" width="21" height="21" rx="3" fill="#C8D8F1" stroke="#4C6494" stroke-width="1"/>
+<text x="1132" y="233" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="600" fill="#51666D" text-anchor="middle">4 Q heads</text>
+<polyline points="1132,264 1132,300" fill="none" stroke="#25383F" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1132,300 1136.05,291 1127.95,291" fill="#25383F"/>
+<rect x="1086" y="301" width="92" height="29" rx="6" fill="#C9E5DB" stroke="#317C72" stroke-width="1.2"/>
+<text x="1132" y="320.5" font-family="Arial,Helvetica,sans-serif" font-size="13.9286" font-weight="600" fill="#25383F" text-anchor="middle">1 K/V head</text>
+<rect x="1266" y="240" width="21" height="21" rx="3" fill="#C8D8F1" stroke="#4C6494" stroke-width="1"/>
+<rect x="1289" y="240" width="21" height="21" rx="3" fill="#C8D8F1" stroke="#4C6494" stroke-width="1"/>
+<rect x="1312" y="240" width="21" height="21" rx="3" fill="#C8D8F1" stroke="#4C6494" stroke-width="1"/>
+<rect x="1335" y="240" width="21" height="21" rx="3" fill="#C8D8F1" stroke="#4C6494" stroke-width="1"/>
+<text x="1312" y="233" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="600" fill="#51666D" text-anchor="middle">4 Q heads</text>
+<polyline points="1312,264 1312,300" fill="none" stroke="#25383F" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1312,300 1316.05,291 1307.95,291" fill="#25383F"/>
+<rect x="1266" y="301" width="92" height="29" rx="6" fill="#C9E5DB" stroke="#317C72" stroke-width="1.2"/>
+<text x="1312" y="320.5" font-family="Arial,Helvetica,sans-serif" font-size="13.9286" font-weight="600" fill="#25383F" text-anchor="middle">1 K/V head</text>
+<text x="1398" y="346" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="500" fill="#51666D" text-anchor="end">10 groups total</text>
+<text x="862" y="373" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="700" fill="#235A5F" text-anchor="start">Causal mask</text>
+<text x="943.5" y="385" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="500" fill="#51666D" text-anchor="middle">1</text>
+<text x="976.5" y="385" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="500" fill="#51666D" text-anchor="middle">2</text>
+<text x="1009.5" y="385" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="500" fill="#51666D" text-anchor="middle">3</text>
+<text x="1042.5" y="385" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="500" fill="#51666D" text-anchor="middle">4</text>
+<text x="1075.5" y="385" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="500" fill="#51666D" text-anchor="middle">5</text>
+<text x="919" y="412.46" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="500" fill="#51666D" text-anchor="end">1</text>
+<rect x="927" y="392" width="31.5" height="31.5" rx="2" fill="#C8D8F1" stroke="#4C6494" stroke-width="1"/>
+<rect x="960" y="392" width="31.5" height="31.5" rx="2" fill="#E9EEEE" stroke="#BBC8C8" stroke-width="1"/>
+<rect x="993" y="392" width="31.5" height="31.5" rx="2" fill="#E9EEEE" stroke="#BBC8C8" stroke-width="1"/>
+<rect x="1026" y="392" width="31.5" height="31.5" rx="2" fill="#E9EEEE" stroke="#BBC8C8" stroke-width="1"/>
+<rect x="1059" y="392" width="31.5" height="31.5" rx="2" fill="#E9EEEE" stroke="#BBC8C8" stroke-width="1"/>
+<text x="919" y="445.46" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="500" fill="#51666D" text-anchor="end">2</text>
+<rect x="927" y="425" width="31.5" height="31.5" rx="2" fill="#C8D8F1" stroke="#4C6494" stroke-width="1"/>
+<rect x="960" y="425" width="31.5" height="31.5" rx="2" fill="#C8D8F1" stroke="#4C6494" stroke-width="1"/>
+<rect x="993" y="425" width="31.5" height="31.5" rx="2" fill="#E9EEEE" stroke="#BBC8C8" stroke-width="1"/>
+<rect x="1026" y="425" width="31.5" height="31.5" rx="2" fill="#E9EEEE" stroke="#BBC8C8" stroke-width="1"/>
+<rect x="1059" y="425" width="31.5" height="31.5" rx="2" fill="#E9EEEE" stroke="#BBC8C8" stroke-width="1"/>
+<text x="919" y="478.46" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="500" fill="#51666D" text-anchor="end">3</text>
+<rect x="927" y="458" width="31.5" height="31.5" rx="2" fill="#C8D8F1" stroke="#4C6494" stroke-width="1"/>
+<rect x="960" y="458" width="31.5" height="31.5" rx="2" fill="#C8D8F1" stroke="#4C6494" stroke-width="1"/>
+<rect x="993" y="458" width="31.5" height="31.5" rx="2" fill="#C8D8F1" stroke="#4C6494" stroke-width="1"/>
+<rect x="1026" y="458" width="31.5" height="31.5" rx="2" fill="#E9EEEE" stroke="#BBC8C8" stroke-width="1"/>
+<rect x="1059" y="458" width="31.5" height="31.5" rx="2" fill="#E9EEEE" stroke="#BBC8C8" stroke-width="1"/>
+<text x="919" y="511.46" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="500" fill="#51666D" text-anchor="end">4</text>
+<rect x="927" y="491" width="31.5" height="31.5" rx="2" fill="#C8D8F1" stroke="#4C6494" stroke-width="1"/>
+<rect x="960" y="491" width="31.5" height="31.5" rx="2" fill="#C8D8F1" stroke="#4C6494" stroke-width="1"/>
+<rect x="993" y="491" width="31.5" height="31.5" rx="2" fill="#C8D8F1" stroke="#4C6494" stroke-width="1"/>
+<rect x="1026" y="491" width="31.5" height="31.5" rx="2" fill="#C8D8F1" stroke="#4C6494" stroke-width="1"/>
+<rect x="1059" y="491" width="31.5" height="31.5" rx="2" fill="#E9EEEE" stroke="#BBC8C8" stroke-width="1"/>
+<text x="919" y="544.46" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="500" fill="#51666D" text-anchor="end">5</text>
+<rect x="927" y="524" width="31.5" height="31.5" rx="2" fill="#C8D8F1" stroke="#4C6494" stroke-width="1"/>
+<rect x="960" y="524" width="31.5" height="31.5" rx="2" fill="#C8D8F1" stroke="#4C6494" stroke-width="1"/>
+<rect x="993" y="524" width="31.5" height="31.5" rx="2" fill="#C8D8F1" stroke="#4C6494" stroke-width="1"/>
+<rect x="1026" y="524" width="31.5" height="31.5" rx="2" fill="#C8D8F1" stroke="#4C6494" stroke-width="1"/>
+<rect x="1059" y="524" width="31.5" height="31.5" rx="2" fill="#C8D8F1" stroke="#4C6494" stroke-width="1"/>
+<text x="1116" y="439" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="500" fill="#51666D" text-anchor="start">Rows: query tokens</text>
+<text x="1116" y="464" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="500" fill="#51666D" text-anchor="start">Columns: key tokens</text>
+<text x="1116" y="489" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="600" fill="#235A5F" text-anchor="start">Colored: visible</text>
+<polyline points="859,726 1405,726" fill="none" stroke="#BBC8C8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="862" y="744" font-family="Arial,Helvetica,sans-serif" font-size="9.27817" font-weight="400" fill="#617075" text-anchor="start">One linear QKV projection, sliced into Q, K and V before head reshape; the attention arithmetic is unchanged.</text>
+<polyline points="42,792 1422,792" fill="none" stroke="#BBC8C8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="42" y="812" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="400" fill="#51666D" text-anchor="start">Sources: microsoft/phi-4 config (2db69c1c) · Transformers phi3 (c7dbc44b) [sha:050b56e]</text>
+<text x="42" y="829" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="400" fill="#51666D" text-anchor="start">Right-panel examples use schematic inputs or reduced shapes. Model dimensions are from the source specification.</text>
+</svg>

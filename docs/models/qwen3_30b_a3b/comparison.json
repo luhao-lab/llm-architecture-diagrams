@@ -1,0 +1,262 @@
+{
+  "scenario": {
+    "batch": 1,
+    "prompt_tokens": 4096,
+    "activation_bytes": 2
+  },
+  "state_series": [
+    {
+      "context": 128,
+      "capacity_bytes": {
+        "growing": 12582912
+      },
+      "known_bytes": 12582912,
+      "complete": true
+    },
+    {
+      "context": 512,
+      "capacity_bytes": {
+        "growing": 50331648
+      },
+      "known_bytes": 50331648,
+      "complete": true
+    },
+    {
+      "context": 2048,
+      "capacity_bytes": {
+        "growing": 201326592
+      },
+      "known_bytes": 201326592,
+      "complete": true
+    },
+    {
+      "context": 4097,
+      "capacity_bytes": {
+        "growing": 402751488
+      },
+      "known_bytes": 402751488,
+      "complete": true
+    },
+    {
+      "context": 8192,
+      "capacity_bytes": {
+        "growing": 805306368
+      },
+      "known_bytes": 805306368,
+      "complete": true
+    },
+    {
+      "context": 32768,
+      "capacity_bytes": {
+        "growing": 3221225472
+      },
+      "known_bytes": 3221225472,
+      "complete": true
+    },
+    {
+      "context": 40960,
+      "capacity_bytes": {
+        "growing": 4026531840
+      },
+      "known_bytes": 4026531840,
+      "complete": true
+    }
+  ],
+  "coverage": {
+    "persistent_state": {
+      "status": "declared",
+      "declared_modules": [
+        "gqa",
+        "moe"
+      ],
+      "unknown_modules": []
+    },
+    "forward_cost": {
+      "status": "partial",
+      "modeled_modules": [
+        "gqa",
+        "moe"
+      ],
+      "unknown_modules": [],
+      "complete_forward": false
+    },
+    "tensors": {
+      "main": {
+        "total_edges": 12,
+        "annotated_edges": 12,
+        "missing_edges": []
+      },
+      "modules": {
+        "gqa": {
+          "total_edges": 12,
+          "annotated_edges": 12,
+          "missing_edges": []
+        },
+        "moe": {
+          "total_edges": 12,
+          "annotated_edges": 12,
+          "missing_edges": []
+        }
+      }
+    }
+  },
+  "scope": "Logical declared state; forward FLOPs are modeled portions only.",
+  "compute": [
+    {
+      "phase": "train",
+      "tokens": 4096,
+      "known_forward_flops": 31515933147136,
+      "flops_per_current_token": 7694319616.0,
+      "modeled_modules": [
+        "gqa",
+        "moe"
+      ]
+    },
+    {
+      "phase": "prefill",
+      "tokens": 4096,
+      "known_forward_flops": 31515933147136,
+      "flops_per_current_token": 7694319616.0,
+      "modeled_modules": [
+        "gqa",
+        "moe"
+      ]
+    },
+    {
+      "phase": "decode",
+      "tokens": 1,
+      "known_forward_flops": 9305325568,
+      "flops_per_current_token": 9305325568.0,
+      "modeled_modules": [
+        "gqa",
+        "moe"
+      ]
+    }
+  ],
+  "module_rows": [
+    {
+      "id": "gqa",
+      "title": "Grouped-query attention",
+      "modeled_flops_per_token": {
+        "train": 3422945280.0,
+        "prefill": 3422945280.0,
+        "decode": 5033951232.0
+      },
+      "state_bytes": 402751488,
+      "state_status": "declared",
+      "interpretation": "Attention pair count and declared K/V representation determine logical work and state."
+    },
+    {
+      "id": "moe",
+      "title": "Sparse Mixture of Experts",
+      "modeled_flops_per_token": {
+        "train": 3649044480.0,
+        "prefill": 3649044480.0,
+        "decode": 3649044480.0
+      },
+      "state_bytes": 0,
+      "state_status": "stateless",
+      "interpretation": "8 of 128 routed experts plus shared branch; dispatch traffic depends on placement."
+    },
+    {
+      "id": "lm_head",
+      "title": "LM head",
+      "modeled_flops_per_token": {
+        "train": 622329856.0,
+        "prefill": 622329856.0,
+        "decode": 622329856.0
+      },
+      "state_bytes": 0,
+      "state_status": "stateless",
+      "interpretation": "Vocabulary projection; serving may compute selected logits only."
+    }
+  ],
+  "structure": {
+    "reference": "Qwen3-8B",
+    "method": "Canonical node/edge and state topology comparison",
+    "modules": {
+      "gqa": "resized",
+      "moe": "added"
+    },
+    "removed": [
+      "dense"
+    ],
+    "current_execution": {
+      "unit": "decoder layer",
+      "independent_parameter_layers": 48,
+      "executed_layers": 48,
+      "motif": null,
+      "parameter_sharing": false,
+      "embedding_head_shared": false
+    },
+    "reference_execution": {
+      "unit": "decoder layer",
+      "independent_parameter_layers": 36,
+      "executed_layers": 36,
+      "motif": null,
+      "parameter_sharing": false,
+      "embedding_head_shared": false
+    }
+  },
+  "reference_sources": [
+    {
+      "label": "Qwen3-8B config (47719a2)",
+      "url": "https://huggingface.co/Qwen/Qwen3-8B/blob/47719a2/config.json"
+    },
+    {
+      "label": "Transformers Qwen3 forward",
+      "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3/modeling_qwen3.py",
+      "sha256": "49acd3901cf143ef59bdedecde6dde2389b3b2b36e82edfda7d0bd8e2f2b14d4"
+    }
+  ],
+  "module_titles": {
+    "dense": "Dense SwiGLU FFN",
+    "gqa": "Grouped-query attention",
+    "moe": "Sparse Mixture of Experts"
+  },
+  "models": [
+    {
+      "name": "Qwen3-8B",
+      "declared_state_bytes": 604127232,
+      "state_complete": true,
+      "modeled_forward_flops": 17552703488,
+      "modeled_modules": [
+        "dense",
+        "gqa"
+      ]
+    },
+    {
+      "name": "Qwen3-30B-A3B",
+      "declared_state_bytes": 402751488,
+      "state_complete": true,
+      "modeled_forward_flops": 9305325568,
+      "modeled_modules": [
+        "gqa",
+        "moe"
+      ]
+    }
+  ],
+  "dimension_changes": [
+    {
+      "id": "gqa",
+      "title": "Grouped-query attention",
+      "changes": [
+        {
+          "label": "D",
+          "before": 4096,
+          "after": 2048
+        },
+        {
+          "label": "KV heads",
+          "before": 8,
+          "after": 4
+        },
+        {
+          "label": "instances",
+          "before": 36,
+          "after": 48
+        }
+      ]
+    }
+  ]
+}

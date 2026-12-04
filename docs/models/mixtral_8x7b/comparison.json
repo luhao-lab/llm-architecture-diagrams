@@ -1,0 +1,238 @@
+{
+  "scenario": {
+    "batch": 1,
+    "prompt_tokens": 4096,
+    "activation_bytes": 2
+  },
+  "state_series": [
+    {
+      "context": 128,
+      "capacity_bytes": {
+        "growing": 16777216
+      },
+      "known_bytes": 16777216,
+      "complete": true
+    },
+    {
+      "context": 512,
+      "capacity_bytes": {
+        "growing": 67108864
+      },
+      "known_bytes": 67108864,
+      "complete": true
+    },
+    {
+      "context": 2048,
+      "capacity_bytes": {
+        "growing": 268435456
+      },
+      "known_bytes": 268435456,
+      "complete": true
+    },
+    {
+      "context": 4097,
+      "capacity_bytes": {
+        "growing": 537001984
+      },
+      "known_bytes": 537001984,
+      "complete": true
+    },
+    {
+      "context": 8192,
+      "capacity_bytes": {
+        "growing": 1073741824
+      },
+      "known_bytes": 1073741824,
+      "complete": true
+    },
+    {
+      "context": 32768,
+      "capacity_bytes": {
+        "growing": 4294967296
+      },
+      "known_bytes": 4294967296,
+      "complete": true
+    }
+  ],
+  "coverage": {
+    "persistent_state": {
+      "status": "declared",
+      "declared_modules": [
+        "gqa",
+        "moe"
+      ],
+      "unknown_modules": []
+    },
+    "forward_cost": {
+      "status": "partial",
+      "modeled_modules": [
+        "gqa",
+        "moe"
+      ],
+      "unknown_modules": [],
+      "complete_forward": false
+    },
+    "tensors": {
+      "main": {
+        "total_edges": 12,
+        "annotated_edges": 12,
+        "missing_edges": []
+      },
+      "modules": {
+        "gqa": {
+          "total_edges": 10,
+          "annotated_edges": 10,
+          "missing_edges": []
+        },
+        "moe": {
+          "total_edges": 12,
+          "annotated_edges": 12,
+          "missing_edges": []
+        }
+      }
+    }
+  },
+  "scope": "Logical declared state; forward FLOPs are modeled portions only.",
+  "compute": [
+    {
+      "phase": "train",
+      "tokens": 4096,
+      "known_forward_flops": 108835545022464,
+      "flops_per_current_token": 26571177984.0,
+      "modeled_modules": [
+        "gqa",
+        "moe"
+      ]
+    },
+    {
+      "phase": "prefill",
+      "tokens": 4096,
+      "known_forward_flops": 108835545022464,
+      "flops_per_current_token": 26571177984.0,
+      "modeled_modules": [
+        "gqa",
+        "moe"
+      ]
+    },
+    {
+      "phase": "decode",
+      "tokens": 1,
+      "known_forward_flops": 27645181952,
+      "flops_per_current_token": 27645181952.0,
+      "modeled_modules": [
+        "gqa",
+        "moe"
+      ]
+    }
+  ],
+  "module_rows": [
+    {
+      "id": "gqa",
+      "title": "Grouped-query attention",
+      "modeled_flops_per_token": {
+        "train": 3758358528.0,
+        "prefill": 3758358528.0,
+        "decode": 4832362496.0
+      },
+      "state_bytes": 537001984,
+      "state_status": "declared",
+      "interpretation": "Attention pair count and declared K/V representation determine logical work and state."
+    },
+    {
+      "id": "moe",
+      "title": "Sparse Mixture of Experts",
+      "modeled_flops_per_token": {
+        "train": 22550675456.0,
+        "prefill": 22550675456.0,
+        "decode": 22550675456.0
+      },
+      "state_bytes": 0,
+      "state_status": "stateless",
+      "interpretation": "2 of 8 routed experts plus shared branch; dispatch traffic depends on placement."
+    },
+    {
+      "id": "lm_head",
+      "title": "LM head",
+      "modeled_flops_per_token": {
+        "train": 262144000.0,
+        "prefill": 262144000.0,
+        "decode": 262144000.0
+      },
+      "state_bytes": 0,
+      "state_status": "stateless",
+      "interpretation": "Vocabulary projection; serving may compute selected logits only."
+    }
+  ],
+  "structure": {
+    "reference": "Mistral 7B Instruct v0.3",
+    "method": "Canonical node/edge and state topology comparison",
+    "modules": {
+      "gqa": "same_topology",
+      "moe": "added"
+    },
+    "removed": [
+      "dense"
+    ],
+    "current_execution": {
+      "unit": "decoder layer",
+      "independent_parameter_layers": 32,
+      "executed_layers": 32,
+      "motif": null,
+      "parameter_sharing": false,
+      "embedding_head_shared": false
+    },
+    "reference_execution": {
+      "unit": "decoder layer",
+      "independent_parameter_layers": 32,
+      "executed_layers": 32,
+      "motif": null,
+      "parameter_sharing": false,
+      "embedding_head_shared": false
+    }
+  },
+  "reference_sources": [
+    {
+      "label": "mistralai/Mistral-7B-Instruct-v0.3 config (c170c708)",
+      "url": "https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3/blob/c170c708c41dac9275d15a8fff4eca08d52bab71/config.json"
+    },
+    {
+      "label": "Transformers mistral (c7dbc44b)",
+      "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/mistral/modeling_mistral.py",
+      "sha256": "28da84fbf15a182ed8dd0288035678d77ba0cdb263269f876e7c809e3f57d265"
+    }
+  ],
+  "module_titles": {
+    "gqa": "Grouped-query attention",
+    "dense": "Dense SwiGLU FFN",
+    "moe": "Sparse Mixture of Experts"
+  },
+  "models": [
+    {
+      "name": "Mistral 7B Instruct v0.3",
+      "declared_state_bytes": 537001984,
+      "state_complete": true,
+      "modeled_forward_flops": 16375087104,
+      "modeled_modules": [
+        "gqa",
+        "dense"
+      ]
+    },
+    {
+      "name": "Mixtral 8×7B",
+      "declared_state_bytes": 537001984,
+      "state_complete": true,
+      "modeled_forward_flops": 27645181952,
+      "modeled_modules": [
+        "gqa",
+        "moe"
+      ]
+    }
+  ],
+  "dimension_changes": [
+    {
+      "id": "gqa",
+      "title": "Grouped-query attention",
+      "changes": []
+    }
+  ]
+}

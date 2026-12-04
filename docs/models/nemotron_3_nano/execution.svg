@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1330" height="835" viewBox="0 0 1330 835">
+<rect x="0" y="0" width="1330" height="835" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="42" y="49" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="700" fill="#235A5F" text-anchor="start">Execution phases</text>
+<text x="42" y="78" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="500" fill="#51666D" text-anchor="start">Nemotron 3 Nano (30B-A3B)  ·  Batch 1 · prompt 4,096 tokens · state activation 2 B/element</text>
+<polyline points="42,95 1288,95" fill="none" stroke="#BBC8C8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="42" y="122" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="600" fill="#235A5F" text-anchor="start">52 executed blocks · 52 independent parameter blocks</text>
+<text x="1288" y="122" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="500" fill="#51666D" text-anchor="end">Logical order · horizontal spacing is not duration</text>
+<rect x="42" y="147" width="404.667" height="235" rx="10" fill="#F6F9F9" stroke="#BBC8C8" stroke-width="1.2"/>
+<text x="58" y="175" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#235A5F" text-anchor="start">Training</text>
+<text x="430.667" y="174" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="600" fill="#25383F" text-anchor="end">T=4,096</text>
+<rect x="53" y="203" width="119.556" height="46" rx="6" fill="#FFFFFF" stroke="#BBC8C8" stroke-width="1.2"/>
+<text x="112.778" y="224" font-family="Arial,Helvetica,sans-serif" font-size="12.5661" font-weight="600" fill="#25383F" text-anchor="middle">Training tokens</text>
+<text x="112.778" y="242" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#51666D" text-anchor="middle">B×4,096</text>
+<rect x="184.556" y="203" width="119.556" height="46" rx="6" fill="#C8D8F1" stroke="#4C6494" stroke-width="1.2"/>
+<text x="244.333" y="224" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="600" fill="#25383F" text-anchor="middle">Decoder</text>
+<text x="244.333" y="242" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#51666D" text-anchor="middle">52 steps</text>
+<rect x="316.111" y="203" width="119.556" height="46" rx="6" fill="#FFFFFF" stroke="#BBC8C8" stroke-width="1.2"/>
+<text x="375.889" y="224" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="600" fill="#25383F" text-anchor="middle">Logits</text>
+<text x="375.889" y="242" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#51666D" text-anchor="middle">LM head</text>
+<polyline points="172.556,226 184.556,226" fill="none" stroke="#25383F" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="184.556,226 175.556,221.95 175.556,230.05" fill="#25383F"/>
+<polyline points="304.111,226 316.111,226" fill="none" stroke="#25383F" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="316.111,226 307.111,221.95 307.111,230.05" fill="#25383F"/>
+<rect x="78" y="287" width="332.667" height="53" rx="6" fill="#E3DDF0" stroke="#6B6590" stroke-width="1.2"/>
+<text x="244.333" y="311.5" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="600" fill="#25383F" text-anchor="middle">Potential backward dependencies</text>
+<text x="244.333" y="329.5" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#51666D" text-anchor="middle">Training objective unspecified</text>
+<polyline points="375.889,249 375.889,279 244.333,279 244.333,287" fill="none" stroke="#6B6590" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="244.333,287 247.393,280.2 241.273,280.2" fill="#6B6590"/>
+<text x="244.333" y="366" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="500" fill="#51666D" text-anchor="middle">Known persistent state: 0 B</text>
+<rect x="462.667" y="147" width="404.667" height="235" rx="10" fill="#F6F9F9" stroke="#BBC8C8" stroke-width="1.2"/>
+<text x="478.667" y="175" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#235A5F" text-anchor="start">Prefill</text>
+<text x="851.333" y="174" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="600" fill="#25383F" text-anchor="end">T=4,096</text>
+<rect x="473.667" y="203" width="119.556" height="46" rx="6" fill="#FFFFFF" stroke="#BBC8C8" stroke-width="1.2"/>
+<text x="533.444" y="224" font-family="Arial,Helvetica,sans-serif" font-size="14.4994" font-weight="600" fill="#25383F" text-anchor="middle">Prompt tokens</text>
+<text x="533.444" y="242" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#51666D" text-anchor="middle">B×4,096</text>
+<rect x="605.222" y="203" width="119.556" height="46" rx="6" fill="#C8D8F1" stroke="#4C6494" stroke-width="1.2"/>
+<text x="665" y="224" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="600" fill="#25383F" text-anchor="middle">Decoder</text>
+<text x="665" y="242" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#51666D" text-anchor="middle">52 steps</text>
+<rect x="736.778" y="203" width="119.556" height="46" rx="6" fill="#FFFFFF" stroke="#BBC8C8" stroke-width="1.2"/>
+<text x="796.556" y="224" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="600" fill="#25383F" text-anchor="middle">Logits</text>
+<text x="796.556" y="242" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#51666D" text-anchor="middle">LM head</text>
+<polyline points="593.222,226 605.222,226" fill="none" stroke="#25383F" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="605.222,226 596.222,221.95 596.222,230.05" fill="#25383F"/>
+<polyline points="724.778,226 736.778,226" fill="none" stroke="#25383F" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="736.778,226 727.778,221.95 727.778,230.05" fill="#25383F"/>
+<rect x="498.667" y="287" width="332.667" height="53" rx="6" fill="#C9E5DB" stroke="#317C72" stroke-width="1.2"/>
+<text x="665" y="311.5" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="600" fill="#25383F" text-anchor="middle">State writes</text>
+<text x="665" y="329.5" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#51666D" text-anchor="middle">48.08 MiB</text>
+<polyline points="665,249 665,287" fill="none" stroke="#317C72" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="665,287 669.05,278 660.95,278" fill="#317C72"/>
+<text x="665" y="366" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="500" fill="#51666D" text-anchor="middle">Known persistent state: 48.08 MiB</text>
+<rect x="883.333" y="147" width="404.667" height="235" rx="10" fill="#F6F9F9" stroke="#BBC8C8" stroke-width="1.2"/>
+<text x="899.333" y="175" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#235A5F" text-anchor="start">Decode</text>
+<text x="1272" y="174" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="600" fill="#25383F" text-anchor="end">T=1</text>
+<rect x="894.333" y="203" width="119.556" height="46" rx="6" fill="#FFFFFF" stroke="#BBC8C8" stroke-width="1.2"/>
+<text x="954.111" y="224" font-family="Arial,Helvetica,sans-serif" font-size="14.4994" font-weight="600" fill="#25383F" text-anchor="middle">Current token</text>
+<text x="954.111" y="242" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#51666D" text-anchor="middle">B×1</text>
+<rect x="1025.89" y="203" width="119.556" height="46" rx="6" fill="#C8D8F1" stroke="#4C6494" stroke-width="1.2"/>
+<text x="1085.67" y="224" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="600" fill="#25383F" text-anchor="middle">Decoder</text>
+<text x="1085.67" y="242" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#51666D" text-anchor="middle">52 steps</text>
+<rect x="1157.44" y="203" width="119.556" height="46" rx="6" fill="#FFFFFF" stroke="#BBC8C8" stroke-width="1.2"/>
+<text x="1217.22" y="224" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="600" fill="#25383F" text-anchor="middle">Logits</text>
+<text x="1217.22" y="242" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#51666D" text-anchor="middle">LM head</text>
+<polyline points="1013.89,226 1025.89,226" fill="none" stroke="#25383F" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1025.89,226 1016.89,221.95 1016.89,230.05" fill="#25383F"/>
+<polyline points="1145.44,226 1157.44,226" fill="none" stroke="#25383F" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1157.44,226 1148.44,221.95 1148.44,230.05" fill="#25383F"/>
+<rect x="919.333" y="287" width="332.667" height="53" rx="6" fill="#C9E5DB" stroke="#317C72" stroke-width="1.2"/>
+<text x="1085.67" y="311.5" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="600" fill="#25383F" text-anchor="middle">Prior state → updated state</text>
+<text x="1085.67" y="329.5" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#51666D" text-anchor="middle">48.08 MiB → 48.08 MiB</text>
+<polyline points="1058.17,287 1058.17,249" fill="none" stroke="#317C72" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1058.17,249 1054.12,258 1062.22,258" fill="#317C72"/>
+<text x="1053.17" y="278" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="500" fill="#51666D" text-anchor="end">read</text>
+<polyline points="1113.16,249 1113.16,287" fill="none" stroke="#317C72" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1113.16,287 1117.21,278 1109.11,278" fill="#317C72"/>
+<text x="1119.16" y="278" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="500" fill="#51666D" text-anchor="start">write</text>
+<text x="1085.67" y="366" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="500" fill="#51666D" text-anchor="middle">Known persistent state: 48.08 MiB</text>
+<text x="42" y="423" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="700" fill="#235A5F" text-anchor="start">Persistent state contracts</text>
+<text x="1288" y="423" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="500" fill="#51666D" text-anchor="end">Shapes per layer · byte totals across participating layers</text>
+<text x="474.667" y="459" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="600" fill="#235A5F" text-anchor="middle">Training</text>
+<text x="800" y="459" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="600" fill="#235A5F" text-anchor="middle">Prefill</text>
+<text x="1125.33" y="459" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="600" fill="#235A5F" text-anchor="middle">Decode</text>
+<rect x="42" y="473" width="1246" height="78" rx="5" fill="#FFFFFF" stroke="#BBC8C8" stroke-width="0.8"/>
+<text x="54" y="497" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="700" fill="#25383F" text-anchor="start">Mamba-2</text>
+<text x="54" y="518" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="500" fill="#51666D" text-anchor="start">conv · 23 layers · fixed</text>
+<text x="54" y="536" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="400" fill="#51666D" text-anchor="start">activation · 2 B</text>
+<text x="474.667" y="508" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="500" fill="#51666D" text-anchor="middle">Off</text>
+<text x="800" y="493" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" fill="#235A5F" text-anchor="middle">write</text>
+<text x="800" y="514" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="500" fill="#25383F" text-anchor="middle">1 × 6,144 × 4</text>
+<text x="800" y="535" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="500" fill="#51666D" text-anchor="middle">1.08 MiB</text>
+<text x="1125.33" y="493" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" fill="#235A5F" text-anchor="middle">read / update</text>
+<text x="1125.33" y="514" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="500" fill="#25383F" text-anchor="middle">1 × 6,144 × 4</text>
+<text x="1125.33" y="535" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="500" fill="#51666D" text-anchor="middle">1.08 MiB</text>
+<rect x="42" y="555" width="1246" height="78" rx="5" fill="#FFFFFF" stroke="#BBC8C8" stroke-width="0.8"/>
+<text x="54" y="579" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="700" fill="#25383F" text-anchor="start">Mamba-2</text>
+<text x="54" y="600" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="500" fill="#51666D" text-anchor="start">ssm · 23 layers · fixed</text>
+<text x="54" y="618" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="400" fill="#51666D" text-anchor="start">activation · 2 B</text>
+<text x="474.667" y="590" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="500" fill="#51666D" text-anchor="middle">Off</text>
+<text x="800" y="575" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" fill="#235A5F" text-anchor="middle">write</text>
+<text x="800" y="596" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="500" fill="#25383F" text-anchor="middle">1 × 64 × 64 × 128</text>
+<text x="800" y="617" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="500" fill="#51666D" text-anchor="middle">Logical 23.00 MiB</text>
+<text x="1125.33" y="575" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" fill="#235A5F" text-anchor="middle">read / update</text>
+<text x="1125.33" y="596" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="500" fill="#25383F" text-anchor="middle">1 × 64 × 64 × 128</text>
+<text x="1125.33" y="617" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="500" fill="#51666D" text-anchor="middle">Logical 23.00 MiB</text>
+<rect x="42" y="637" width="1246" height="78" rx="5" fill="#FFFFFF" stroke="#BBC8C8" stroke-width="0.8"/>
+<text x="54" y="661" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="700" fill="#25383F" text-anchor="start">Grouped-query attention · NoPE</text>
+<text x="54" y="682" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="500" fill="#51666D" text-anchor="start">kv · 6 layers · growing</text>
+<text x="54" y="700" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="400" fill="#51666D" text-anchor="start">activation · 2 B</text>
+<text x="474.667" y="672" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="500" fill="#51666D" text-anchor="middle">Off</text>
+<text x="800" y="657" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" fill="#235A5F" text-anchor="middle">write</text>
+<text x="800" y="678" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="500" fill="#25383F" text-anchor="middle">1 × 2 × 4,096 × 128</text>
+<text x="800" y="699" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="500" fill="#51666D" text-anchor="middle">24.00 MiB · 2 tensors</text>
+<text x="1125.33" y="657" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" fill="#235A5F" text-anchor="middle">read / update</text>
+<text x="1125.33" y="678" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="500" fill="#25383F" text-anchor="middle">1 × 2 × 4,097 × 128</text>
+<text x="1125.33" y="699" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="500" fill="#51666D" text-anchor="middle">24.01 MiB · 2 tensors</text>
+<polyline points="42,786 1288,786" fill="none" stroke="#BBC8C8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="42" y="806" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="400" fill="#51666D" text-anchor="start">Sources: NVIDIA Nemotron 3 Nano Base BF16 config (9cd006e) · Nemotron-H source (74b3ff8) [sha:e469efa]</text>
+<text x="42" y="823" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="400" fill="#51666D" text-anchor="start">Logical state bytes exclude allocator overhead, saved activations, gradients and communication.</text>
+</svg>

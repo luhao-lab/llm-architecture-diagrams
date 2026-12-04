@@ -1,0 +1,231 @@
+{
+  "scenario": {
+    "batch": 1,
+    "prompt_tokens": 4096,
+    "activation_bytes": 2
+  },
+  "state_series": [
+    {
+      "context": 128,
+      "capacity_bytes": {
+        "fixed": 25247744,
+        "growing": 786432
+      },
+      "known_bytes": 26034176,
+      "complete": true
+    },
+    {
+      "context": 512,
+      "capacity_bytes": {
+        "fixed": 25247744,
+        "growing": 3145728
+      },
+      "known_bytes": 28393472,
+      "complete": true
+    },
+    {
+      "context": 2048,
+      "capacity_bytes": {
+        "fixed": 25247744,
+        "growing": 12582912
+      },
+      "known_bytes": 37830656,
+      "complete": true
+    },
+    {
+      "context": 4097,
+      "capacity_bytes": {
+        "fixed": 25247744,
+        "growing": 25171968
+      },
+      "known_bytes": 50419712,
+      "complete": true
+    },
+    {
+      "context": 8192,
+      "capacity_bytes": {
+        "fixed": 25247744,
+        "growing": 50331648
+      },
+      "known_bytes": 75579392,
+      "complete": true
+    },
+    {
+      "context": 32768,
+      "capacity_bytes": {
+        "fixed": 25247744,
+        "growing": 201326592
+      },
+      "known_bytes": 226574336,
+      "complete": true
+    },
+    {
+      "context": 131072,
+      "capacity_bytes": {
+        "fixed": 25247744,
+        "growing": 805306368
+      },
+      "known_bytes": 830554112,
+      "complete": true
+    },
+    {
+      "context": 262144,
+      "capacity_bytes": {
+        "fixed": 25247744,
+        "growing": 1610612736
+      },
+      "known_bytes": 1635860480,
+      "complete": true
+    }
+  ],
+  "coverage": {
+    "persistent_state": {
+      "status": "declared",
+      "declared_modules": [
+        "mamba",
+        "gqa",
+        "moe"
+      ],
+      "unknown_modules": []
+    },
+    "forward_cost": {
+      "status": "partial",
+      "modeled_modules": [
+        "mamba",
+        "gqa",
+        "moe"
+      ],
+      "unknown_modules": [],
+      "complete_forward": false
+    },
+    "tensors": {
+      "main": {
+        "total_edges": 7,
+        "annotated_edges": 0,
+        "missing_edges": [
+          "tokens->embed",
+          "embed->stage_0",
+          "stage_0->stage_1",
+          "stage_1->stage_2",
+          "stage_2->norm",
+          "norm->head",
+          "head->logits"
+        ]
+      },
+      "modules": {
+        "mamba": {
+          "total_edges": 10,
+          "annotated_edges": 0,
+          "missing_edges": [
+            "x->proj",
+            "proj->conv",
+            "proj->dt",
+            "proj->z",
+            "conv->ssm",
+            "dt->ssm",
+            "ssm->mul",
+            "z->mul",
+            "mul->norm",
+            "norm->out"
+          ]
+        },
+        "gqa": {
+          "total_edges": 8,
+          "annotated_edges": 8,
+          "missing_edges": []
+        },
+        "moe": {
+          "total_edges": 7,
+          "annotated_edges": 7,
+          "missing_edges": []
+        }
+      }
+    }
+  },
+  "scope": "Logical declared state; forward FLOPs are modeled portions only.",
+  "compute": [
+    {
+      "phase": "train",
+      "tokens": 4096,
+      "known_forward_flops": 27263445762048,
+      "flops_per_current_token": 6656114688.0,
+      "modeled_modules": [
+        "mamba",
+        "gqa",
+        "moe"
+      ]
+    },
+    {
+      "phase": "prefill",
+      "tokens": 4096,
+      "known_forward_flops": 27263445762048,
+      "flops_per_current_token": 6656114688.0,
+      "modeled_modules": [
+        "mamba",
+        "gqa",
+        "moe"
+      ]
+    },
+    {
+      "phase": "decode",
+      "tokens": 1,
+      "known_forward_flops": 6857490432,
+      "flops_per_current_token": 6857490432.0,
+      "modeled_modules": [
+        "mamba",
+        "gqa",
+        "moe"
+      ]
+    }
+  ],
+  "module_rows": [
+    {
+      "id": "mamba",
+      "title": "Mamba-2",
+      "modeled_flops_per_token": {
+        "train": 1781661696.0,
+        "prefill": 1781661696.0,
+        "decode": 1781661696.0
+      },
+      "state_bytes": 25247744,
+      "state_status": "declared",
+      "interpretation": "Use declared shapes and modeled operations; implementation costs require evidence."
+    },
+    {
+      "id": "gqa",
+      "title": "Grouped-query attention · NoPE",
+      "modeled_flops_per_token": {
+        "train": 482131968.0,
+        "prefill": 482131968.0,
+        "decode": 683507712.0
+      },
+      "state_bytes": 25171968,
+      "state_status": "declared",
+      "interpretation": "Attention pair count and declared K/V representation determine logical work and state."
+    },
+    {
+      "id": "moe",
+      "title": "Sparse Mixture of Experts",
+      "modeled_flops_per_token": {
+        "train": 3687677952.0,
+        "prefill": 3687677952.0,
+        "decode": 3687677952.0
+      },
+      "state_bytes": 0,
+      "state_status": "stateless",
+      "interpretation": "6 of 128 routed experts plus shared branch; dispatch traffic depends on placement."
+    },
+    {
+      "id": "lm_head",
+      "title": "LM head",
+      "modeled_flops_per_token": {
+        "train": 704643072.0,
+        "prefill": 704643072.0,
+        "decode": 704643072.0
+      },
+      "state_bytes": 0,
+      "state_status": "stateless",
+      "interpretation": "Vocabulary projection; serving may compute selected logits only."
+    }
+  ]
+}

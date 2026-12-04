@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1464" height="877" viewBox="0 0 1464 877">
+<rect x="0" y="0" width="1464" height="877" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="42" y="49" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="700" fill="#235A5F" text-anchor="start">MLA with DeepSeek Sparse Attention</text>
+<text x="42" y="78" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="500" fill="#51666D" text-anchor="start">DeepSeek-V3.2  ·  61 layers</text>
+<polyline points="42,95 1422,95" fill="none" stroke="#BBC8C8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="42" y="136" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#4C6494" text-anchor="start">Calculation graph · mathematical operations</text>
+<rect x="42" y="150" width="760" height="663" rx="9" fill="#FAFCFC" stroke="#BBC8C8" stroke-width="1"/>
+<polyline points="367.624,639 476.376,639" fill="none" stroke="#30383C" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="367.624,639 367.624,608" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="367.624,608 363.574,617 371.674,617" fill="#25383F"/>
+<polyline points="476.376,639 476.376,608" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="476.376,608 472.326,617 480.426,617" fill="#25383F"/>
+<polyline points="240.5,564 240.5,544" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="240.5,544 236.45,553 244.55,553" fill="#25383F"/>
+<polyline points="603.5,564 603.5,544" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="603.5,544 599.45,553 607.55,553" fill="#25383F"/>
+<polyline points="323.99,500 323.99,471" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="323.99,471 319.94,480 328.04,480" fill="#25383F"/>
+<polyline points="628.91,500 628.91,476" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="628.91,476 624.86,485 632.96,485" fill="#25383F"/>
+<polyline points="407.48,437 407.48,420.5 260.828,420.5 260.828,404" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="260.828,404 256.778,413 264.878,413" fill="#25383F"/>
+<polyline points="583.172,432 583.172,404" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="583.172,404 579.122,413 587.222,413" fill="#25383F"/>
+<polyline points="422,360 422,336" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="422,336 417.95,345 426.05,345" fill="#25383F"/>
+<polyline points="195.561,432 195.561,404" fill="none" stroke="#317C72" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="195.561,404 191.511,413 199.611,413" fill="#317C72"/>
+<text x="202.561" y="422" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="600" fill="#51666D" text-anchor="start">IDs</text>
+<text x="422" y="654" font-family="Arial,Helvetica,sans-serif" font-size="13.5" font-weight="600" fill="#617075" text-anchor="middle">x  [B, T, 7,168]</text>
+<rect x="88.04" y="564" width="304.92" height="44" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="240.5" y="585" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">Q low-rank projection</text>
+<text x="240.5" y="600" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">7,168 → 1,536</text>
+<rect x="451.04" y="564" width="304.92" height="44" rx="6" fill="#C8D8F1" stroke="#4C6494" stroke-width="1.25"/>
+<text x="603.5" y="585" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="600" fill="#30383C" text-anchor="middle">Compressed KV + RoPE key</text>
+<text x="603.5" y="600" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">7,168 → 512 + 64</text>
+<rect x="88.04" y="500" width="304.92" height="44" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="240.5" y="521" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">Q RMSNorm + expand</text>
+<text x="240.5" y="536" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">128 × (128 + 64)</text>
+<rect x="451.04" y="500" width="304.92" height="44" rx="6" fill="#C8D8F1" stroke="#4C6494" stroke-width="1.25"/>
+<text x="603.5" y="521" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="600" fill="#30383C" text-anchor="middle">KV norm + RoPE · cache</text>
+<text x="603.5" y="536" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">512 latent + 64 shared key</text>
+<rect x="302.21" y="437" width="210.54" height="34" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="407.48" y="459.27" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">Q RoPE + NoPE</text>
+<rect x="549.05" y="432" width="210.54" height="44" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="654.32" y="453" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">Expand K/V</text>
+<text x="654.32" y="468" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">K: 128+64 · V: 128</text>
+<rect x="153.38" y="360" width="537.24" height="44" rx="6" fill="#C8D8F1" stroke="#4C6494" stroke-width="1.25"/>
+<text x="422" y="381" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="600" fill="#30383C" text-anchor="middle">Sparse causal attention</text>
+<text x="422" y="396" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">128 heads · Top-2048 tokens</text>
+<rect x="211.46" y="292" width="421.08" height="44" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="422" y="313" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">Output projection</text>
+<text x="422" y="328" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">16,384 → 7,168</text>
+<rect x="77.15" y="432" width="181.5" height="44" rx="6" fill="#C8D8F1" stroke="#4C6494" stroke-width="1.25"/>
+<text x="167.9" y="453" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="600" fill="#30383C" text-anchor="middle">DSA token indices</text>
+<text x="167.9" y="468" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">Top-2048 per query</text>
+<rect x="842" y="150" width="580" height="663" rx="9" fill="#FFFFFF" stroke="#BBC8C8" stroke-width="1"/>
+<text x="862" y="182" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="700" fill="#235A5F" text-anchor="start">Compressed KV representation</text>
+<text x="862" y="206" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="400" fill="#51666D" text-anchor="start">128 query heads · latent rank 512</text>
+<text x="862" y="242" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="600" fill="#51666D" text-anchor="start">Logical cached vector per token</text>
+<rect x="862" y="251" width="268.5" height="32" rx="3" fill="#D8E4F2" stroke="#BBC8C8" stroke-width="1"/>
+<text x="996.25" y="271.48" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="600" fill="#25383F" text-anchor="middle">latent c_KV · 512</text>
+<rect x="1133.5" y="251" width="268.5" height="32" rx="3" fill="#F0D49D" stroke="#BBC8C8" stroke-width="1"/>
+<text x="1267.75" y="271.48" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="600" fill="#25383F" text-anchor="middle">rotary key · 64</text>
+<polyline points="1132,285 1132,334" fill="none" stroke="#25383F" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1132,334 1136.05,325 1127.95,325" fill="#25383F"/>
+<rect x="922" y="335" width="420" height="46" rx="6" fill="#FFFFFF" stroke="#BBC8C8" stroke-width="1.2"/>
+<text x="1132" y="356" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="600" fill="#25383F" text-anchor="middle">Expanded K/V reference</text>
+<text x="1132" y="374" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#51666D" text-anchor="middle">Backend may keep compressed representation</text>
+<polyline points="1132,381 1132,423" fill="none" stroke="#25383F" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1132,423 1136.05,414 1127.95,414" fill="#25383F"/>
+<text x="862" y="416" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="600" fill="#51666D" text-anchor="start">Per-head logical attention vectors</text>
+<rect x="862" y="425" width="178" height="32" rx="3" fill="#D8E4F2" stroke="#BBC8C8" stroke-width="1"/>
+<text x="951" y="445.48" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="600" fill="#25383F" text-anchor="middle">K (NoPE) 128</text>
+<rect x="1043" y="425" width="178" height="32" rx="3" fill="#F0D49D" stroke="#BBC8C8" stroke-width="1"/>
+<text x="1132" y="445.48" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="600" fill="#25383F" text-anchor="middle">K (RoPE) 64</text>
+<rect x="1224" y="425" width="178" height="32" rx="3" fill="#CDE7DB" stroke="#BBC8C8" stroke-width="1"/>
+<text x="1313" y="445.48" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="600" fill="#25383F" text-anchor="middle">V 128</text>
+<text x="862" y="507" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="700" fill="#235A5F" text-anchor="start">Dimensions per token</text>
+<text x="862" y="533" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="600" fill="#25383F" text-anchor="start">Compressed: 576 scalars</text>
+<text x="862" y="556" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="500" fill="#51666D" text-anchor="start">Expanded K/V reference: 40,960 scalars</text>
+<text x="862" y="584" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="400" fill="#51666D" text-anchor="start">Expanded shape is a mathematical reference, not physical cache allocation.</text>
+<polyline points="859,726 1405,726" fill="none" stroke="#BBC8C8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="862" y="744" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="start">Indexer uses the same normalized low-rank Q input and original hidden states.</text>
+<text x="862" y="762" font-family="Arial,Helvetica,sans-serif" font-size="9.111" font-weight="400" fill="#617075" text-anchor="start">Index IDs select causal positions in the full compressed latent cache; sparse kernels may consume IDs directly.</text>
+<text x="862" y="780" font-family="Arial,Helvetica,sans-serif" font-size="7.96316" font-weight="400" fill="#617075" text-anchor="start">Reference expands latent KV and applies an index mask. The logical selected-pair estimate excludes physical expansion overhead.</text>
+<polyline points="42,828 1422,828" fill="none" stroke="#BBC8C8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="42" y="848" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="400" fill="#51666D" text-anchor="start">Sources: deepseek-ai/DeepSeek-V3.2 config (a7e62ac0) · Transformers deepseek_v32 (c7dbc44b) [sha:9b9d9ea]</text>
+<text x="42" y="865" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="400" fill="#51666D" text-anchor="start">Right-panel examples use schematic inputs or reduced shapes. Model dimensions are from the source specification.</text>
+</svg>

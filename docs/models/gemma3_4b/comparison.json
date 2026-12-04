@@ -1,0 +1,302 @@
+{
+  "scenario": {
+    "batch": 1,
+    "prompt_tokens": 4096,
+    "activation_bytes": 2
+  },
+  "state_series": [
+    {
+      "context": 128,
+      "capacity_bytes": {
+        "window": 15204352,
+        "growing": 2621440
+      },
+      "known_bytes": 17825792,
+      "complete": true
+    },
+    {
+      "context": 512,
+      "capacity_bytes": {
+        "window": 60817408,
+        "growing": 10485760
+      },
+      "known_bytes": 71303168,
+      "complete": true
+    },
+    {
+      "context": 2048,
+      "capacity_bytes": {
+        "window": 121634816,
+        "growing": 41943040
+      },
+      "known_bytes": 163577856,
+      "complete": true
+    },
+    {
+      "context": 4097,
+      "capacity_bytes": {
+        "window": 121634816,
+        "growing": 83906560
+      },
+      "known_bytes": 205541376,
+      "complete": true
+    },
+    {
+      "context": 8192,
+      "capacity_bytes": {
+        "window": 121634816,
+        "growing": 167772160
+      },
+      "known_bytes": 289406976,
+      "complete": true
+    },
+    {
+      "context": 32768,
+      "capacity_bytes": {
+        "window": 121634816,
+        "growing": 671088640
+      },
+      "known_bytes": 792723456,
+      "complete": true
+    },
+    {
+      "context": 131072,
+      "capacity_bytes": {
+        "window": 121634816,
+        "growing": 2684354560
+      },
+      "known_bytes": 2805989376,
+      "complete": true
+    }
+  ],
+  "coverage": {
+    "persistent_state": {
+      "status": "declared",
+      "declared_modules": [
+        "gqa",
+        "geglu"
+      ],
+      "unknown_modules": []
+    },
+    "forward_cost": {
+      "status": "partial",
+      "modeled_modules": [
+        "gqa",
+        "geglu"
+      ],
+      "unknown_modules": [],
+      "complete_forward": false
+    },
+    "tensors": {
+      "main": {
+        "total_edges": 15,
+        "annotated_edges": 15,
+        "missing_edges": []
+      },
+      "modules": {
+        "gqa": {
+          "total_edges": 12,
+          "annotated_edges": 12,
+          "missing_edges": []
+        },
+        "geglu": {
+          "total_edges": 7,
+          "annotated_edges": 7,
+          "missing_edges": []
+        }
+      }
+    }
+  },
+  "scope": "Logical declared state; forward FLOPs are modeled portions only.",
+  "compute": [
+    {
+      "phase": "train",
+      "tokens": 4096,
+      "known_forward_flops": 32999781433344,
+      "flops_per_current_token": 8056587264.0,
+      "modeled_modules": [
+        "gqa",
+        "geglu"
+      ]
+    },
+    {
+      "phase": "prefill",
+      "tokens": 4096,
+      "known_forward_flops": 32999781433344,
+      "flops_per_current_token": 8056587264.0,
+      "modeled_modules": [
+        "gqa",
+        "geglu"
+      ]
+    },
+    {
+      "phase": "decode",
+      "tokens": 1,
+      "known_forward_flops": 8170872832,
+      "flops_per_current_token": 8170872832.0,
+      "modeled_modules": [
+        "gqa",
+        "geglu"
+      ]
+    }
+  ],
+  "module_rows": [
+    {
+      "id": "gqa",
+      "title": "Local and global grouped-query attention",
+      "modeled_flops_per_token": {
+        "train": 1366344704.0,
+        "prefill": 1366344704.0,
+        "decode": 1480630272.0
+      },
+      "state_bytes": 205541376,
+      "state_status": "declared",
+      "interpretation": "Attention pair count and declared K/V representation determine logical work and state."
+    },
+    {
+      "id": "geglu",
+      "title": "GeGLU FFN",
+      "modeled_flops_per_token": {
+        "train": 5347737600.0,
+        "prefill": 5347737600.0,
+        "decode": 5347737600.0
+      },
+      "state_bytes": 0,
+      "state_status": "stateless",
+      "interpretation": "No declared persistent sequence state."
+    },
+    {
+      "id": "lm_head",
+      "title": "LM head",
+      "modeled_flops_per_token": {
+        "train": 1342504960.0,
+        "prefill": 1342504960.0,
+        "decode": 1342504960.0
+      },
+      "state_bytes": 0,
+      "state_status": "stateless",
+      "interpretation": "Vocabulary projection; serving may compute selected logits only."
+    }
+  ],
+  "structure": {
+    "reference": "Gemma 2 (9B)",
+    "method": "Canonical node/edge and state topology comparison",
+    "modules": {
+      "gqa": "changed",
+      "geglu": "changed"
+    },
+    "removed": [],
+    "current_execution": {
+      "unit": "unspecified",
+      "independent_parameter_layers": null,
+      "executed_layers": null
+    },
+    "reference_execution": {
+      "unit": "decoder layer",
+      "independent_parameter_layers": 42,
+      "executed_layers": 42,
+      "parameter_sharing": false,
+      "embedding_head_shared": null,
+      "motif": {
+        "runs": [
+          {
+            "label": "Local GQA",
+            "count": 1
+          },
+          {
+            "label": "Global GQA",
+            "count": 1
+          }
+        ],
+        "repeats": 21
+      }
+    }
+  },
+  "reference_sources": [
+    {
+      "label": "Model config",
+      "url": "https://huggingface.co/unsloth/gemma-2-9b-it/blob/main/config.json",
+      "sha256": "254c9ec00ccbe74996e1926f2629e6a4e4a1b5ebd97ed5f0cb7a6ab726689d3b"
+    },
+    {
+      "label": "modeling_gemma2",
+      "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+      "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+    }
+  ],
+  "module_titles": {
+    "gqa": "Local and global grouped-query attention",
+    "geglu": "GeGLU FFN"
+  },
+  "models": [
+    {
+      "name": "Gemma 2 (9B)",
+      "declared_state_bytes": 1409458176,
+      "state_complete": true,
+      "modeled_forward_flops": 21301116928,
+      "modeled_modules": [
+        "gqa",
+        "geglu"
+      ]
+    },
+    {
+      "name": "Gemma 3 (4B)",
+      "declared_state_bytes": 205541376,
+      "state_complete": true,
+      "modeled_forward_flops": 8170872832,
+      "modeled_modules": [
+        "gqa",
+        "geglu"
+      ]
+    }
+  ],
+  "dimension_changes": [
+    {
+      "id": "gqa",
+      "title": "Local and global grouped-query attention",
+      "changes": [
+        {
+          "label": "D",
+          "before": 3584,
+          "after": 2560
+        },
+        {
+          "label": "Q heads",
+          "before": 16,
+          "after": 8
+        },
+        {
+          "label": "KV heads",
+          "before": 8,
+          "after": 4
+        },
+        {
+          "label": "instances",
+          "before": 42,
+          "after": 34
+        }
+      ]
+    },
+    {
+      "id": "geglu",
+      "title": "GeGLU FFN",
+      "changes": [
+        {
+          "label": "D",
+          "before": 3584,
+          "after": 2560
+        },
+        {
+          "label": "expert width",
+          "before": 14336,
+          "after": 10240
+        },
+        {
+          "label": "instances",
+          "before": 42,
+          "after": 34
+        }
+      ]
+    }
+  ]
+}

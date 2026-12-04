@@ -1,0 +1,307 @@
+{
+  "scope": "Reduced unpadded mathematical forward; PLE EOS boundaries; both router normalization settings; input gradients and selected indices/state; supplied synthetic weights. No production kernels, checkpoint values, MTP or distributed execution.",
+  "modules": {
+    "hc": {
+      "cases": [
+        {
+          "case": "hc_0",
+          "checks": {
+            "output": true,
+            "input_gradient": true
+          },
+          "max_abs_error": {
+            "output": 0.0,
+            "input_gradient": 2.384185791015625e-07
+          },
+          "passed": true
+        },
+        {
+          "case": "final_0",
+          "checks": {
+            "output": true,
+            "input_gradient": true
+          },
+          "max_abs_error": {
+            "output": 0.0,
+            "input_gradient": 0.0
+          },
+          "passed": true
+        },
+        {
+          "case": "hc_1",
+          "checks": {
+            "output": true,
+            "input_gradient": true
+          },
+          "max_abs_error": {
+            "output": 0.0,
+            "input_gradient": 4.76837158203125e-07
+          },
+          "passed": true
+        },
+        {
+          "case": "final_1",
+          "checks": {
+            "output": true,
+            "input_gradient": true
+          },
+          "max_abs_error": {
+            "output": 0.0,
+            "input_gradient": 0.0
+          },
+          "passed": true
+        },
+        {
+          "case": "hc_2",
+          "checks": {
+            "output": true,
+            "input_gradient": true
+          },
+          "max_abs_error": {
+            "output": 0.0,
+            "input_gradient": 2.384185791015625e-07
+          },
+          "passed": true
+        },
+        {
+          "case": "final_2",
+          "checks": {
+            "output": true,
+            "input_gradient": true
+          },
+          "max_abs_error": {
+            "output": 0.0,
+            "input_gradient": 0.0
+          },
+          "passed": true
+        }
+      ],
+      "passed": 6,
+      "total": 6
+    },
+    "gdn": {
+      "cases": [
+        {
+          "case": "gdn_0",
+          "checks": {
+            "output": true,
+            "state_or_indices": true,
+            "input_gradient": true
+          },
+          "max_abs_error": {
+            "output": 0.0,
+            "state_or_indices": 0.0,
+            "input_gradient": 4.76837158203125e-07
+          },
+          "passed": true
+        },
+        {
+          "case": "gdn_1",
+          "checks": {
+            "output": true,
+            "state_or_indices": true,
+            "input_gradient": true
+          },
+          "max_abs_error": {
+            "output": 0.0,
+            "state_or_indices": 0.0,
+            "input_gradient": 1.9073486328125e-06
+          },
+          "passed": true
+        },
+        {
+          "case": "gdn_2",
+          "checks": {
+            "output": true,
+            "state_or_indices": true,
+            "input_gradient": true
+          },
+          "max_abs_error": {
+            "output": 0.0,
+            "state_or_indices": 0.0,
+            "input_gradient": 9.5367431640625e-07
+          },
+          "passed": true
+        }
+      ],
+      "passed": 3,
+      "total": 3
+    },
+    "qsa": {
+      "cases": [
+        {
+          "case": "qsa_0",
+          "checks": {
+            "output": true,
+            "state_or_indices": true,
+            "input_gradient": true
+          },
+          "max_abs_error": {
+            "output": 0.0,
+            "state_or_indices": 0,
+            "input_gradient": 0.0
+          },
+          "passed": true
+        },
+        {
+          "case": "qsa_1",
+          "checks": {
+            "output": true,
+            "state_or_indices": true,
+            "input_gradient": true
+          },
+          "max_abs_error": {
+            "output": 0.0,
+            "state_or_indices": 0,
+            "input_gradient": 0.0
+          },
+          "passed": true
+        },
+        {
+          "case": "qsa_2",
+          "checks": {
+            "output": true,
+            "state_or_indices": true,
+            "input_gradient": true
+          },
+          "max_abs_error": {
+            "output": 0.0,
+            "state_or_indices": 0,
+            "input_gradient": 0.0
+          },
+          "passed": true
+        }
+      ],
+      "passed": 3,
+      "total": 3
+    },
+    "ple": {
+      "cases": [
+        {
+          "case": "ple_0",
+          "checks": {
+            "output": true,
+            "state_or_indices": true,
+            "input_gradient": true
+          },
+          "max_abs_error": {
+            "output": 0.0,
+            "state_or_indices": 0,
+            "input_gradient": 0.0
+          },
+          "passed": true
+        },
+        {
+          "case": "ple_1",
+          "checks": {
+            "output": true,
+            "state_or_indices": true,
+            "input_gradient": true
+          },
+          "max_abs_error": {
+            "output": 0.0,
+            "state_or_indices": 0,
+            "input_gradient": 0.0
+          },
+          "passed": true
+        },
+        {
+          "case": "ple_2",
+          "checks": {
+            "output": true,
+            "state_or_indices": true,
+            "input_gradient": true
+          },
+          "max_abs_error": {
+            "output": 0.0,
+            "state_or_indices": 0,
+            "input_gradient": 0.0
+          },
+          "passed": true
+        }
+      ],
+      "passed": 3,
+      "total": 3
+    },
+    "moe": {
+      "cases": [
+        {
+          "case": "moe_0_False",
+          "checks": {
+            "output": true,
+            "input_gradient": true
+          },
+          "max_abs_error": {
+            "output": 1.1641532182693481e-09,
+            "input_gradient": 2.3283064365386963e-10
+          },
+          "passed": true
+        },
+        {
+          "case": "moe_0_True",
+          "checks": {
+            "output": true,
+            "input_gradient": true
+          },
+          "max_abs_error": {
+            "output": 1.862645149230957e-09,
+            "input_gradient": 4.656612873077393e-10
+          },
+          "passed": true
+        },
+        {
+          "case": "moe_1_False",
+          "checks": {
+            "output": true,
+            "input_gradient": true
+          },
+          "max_abs_error": {
+            "output": 9.313225746154785e-10,
+            "input_gradient": 5.820766091346741e-11
+          },
+          "passed": true
+        },
+        {
+          "case": "moe_1_True",
+          "checks": {
+            "output": true,
+            "input_gradient": true
+          },
+          "max_abs_error": {
+            "output": 1.862645149230957e-09,
+            "input_gradient": 2.3283064365386963e-10
+          },
+          "passed": true
+        },
+        {
+          "case": "moe_2_False",
+          "checks": {
+            "output": true,
+            "input_gradient": true
+          },
+          "max_abs_error": {
+            "output": 1.3969838619232178e-09,
+            "input_gradient": 2.3283064365386963e-10
+          },
+          "passed": true
+        },
+        {
+          "case": "moe_2_True",
+          "checks": {
+            "output": true,
+            "input_gradient": true
+          },
+          "max_abs_error": {
+            "output": 3.725290298461914e-09,
+            "input_gradient": 9.313225746154785e-10
+          },
+          "passed": true
+        }
+      ],
+      "passed": 6,
+      "total": 6
+    }
+  },
+  "passed": 21,
+  "total": 21
+}

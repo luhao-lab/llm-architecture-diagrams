@@ -1,0 +1,4420 @@
+{
+  "schema_version": 1,
+  "title": "Qwen3.8-Max",
+  "subtitle": "Text backbone",
+  "parameter_summary": "2.4T total / 95B active",
+  "main": {
+    "kind": "decoder",
+    "layers": 92,
+    "hidden": 8192,
+    "vocab": 248320,
+    "context": 262144,
+    "tied_embeddings": false,
+    "attention": {
+      "label": "Attention",
+      "sub": "Gated DeltaNet or Gated GQA",
+      "kind": "attention",
+      "refs": [
+        "gqa",
+        "gdn"
+      ],
+      "evidence": [
+        {
+          "ref": "modeling_qwen3_5_moe:Qwen3_5MoeDecoderLayer.forward",
+          "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+          "start": 1051,
+          "end": 1094,
+          "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+        }
+      ]
+    },
+    "ffn": {
+      "label": "Sparse MoE",
+      "sub": "10 / 512 routed + 1 gated shared",
+      "kind": "expert",
+      "refs": [
+        "moe"
+      ],
+      "callout": {
+        "label": "Expert FFN",
+        "value": "2,048"
+      },
+      "evidence": [
+        {
+          "ref": "modeling_qwen3_5_moe:Qwen3_5MoeDecoderLayer.forward",
+          "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+          "start": 1051,
+          "end": 1094,
+          "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+        },
+        {
+          "ref": "modeling_qwen3_5_moe:Qwen3_5MoeSparseMoeBlock.forward",
+          "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+          "start": 1002,
+          "end": 1013,
+          "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+        }
+      ]
+    },
+    "layer_sequence": {
+      "config": "layer_types",
+      "labels": {
+        "full_attention": {
+          "label": "GQA",
+          "kind": "attention"
+        },
+        "linear_attention": {
+          "label": "GDN",
+          "kind": "recurrent"
+        }
+      }
+    },
+    "evidence": [
+      {
+        "ref": "modeling_qwen3_5_moe:Qwen3_5MoeForCausalLM.forward",
+        "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+        "start": 1940,
+        "end": 2014,
+        "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+      },
+      {
+        "ref": "modeling_qwen3_5_moe:Qwen3_5MoeTextModel.forward",
+        "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+        "start": 1412,
+        "end": 1479,
+        "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+      },
+      {
+        "ref": "modeling_qwen3_5_moe:Qwen3_5MoeDecoderLayer.forward",
+        "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+        "start": 1051,
+        "end": 1094,
+        "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+      },
+      {
+        "ref": "modeling_qwen3_5_moe:Qwen3_5MoeTextModel.__init__",
+        "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+        "start": 1396,
+        "end": 1406,
+        "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+      }
+    ],
+    "schedule": [
+      "Layer pattern",
+      "69 GDN · 23 GQA"
+    ],
+    "layer_pattern": {
+      "runs": [
+        {
+          "label": "GDN",
+          "kind": "recurrent",
+          "count": 3
+        },
+        {
+          "label": "GQA",
+          "kind": "attention",
+          "count": 1
+        }
+      ],
+      "repeats": 23,
+      "summary": "69 GDN · 23 GQA"
+    },
+    "training": {
+      "loss": "Causal LM loss",
+      "evidence": [
+        {
+          "ref": "modeling_qwen3_5_moe:Qwen3_5MoeForCausalLM.forward",
+          "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+          "start": 1940,
+          "end": 2014,
+          "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+        }
+      ],
+      "auxiliary": "Router load-balance loss when output_router_logits is enabled; default fixture disables it."
+    }
+  },
+  "modules": [
+    {
+      "id": "moe",
+      "title": "Sparse Mixture of Experts",
+      "kind": "expert",
+      "count": "92 layers",
+      "graph": {
+        "nodes": [
+          {
+            "id": "x",
+            "label": "x  [B, T, 8,192]",
+            "rank": 0,
+            "lane": 0.5,
+            "width": 0.65,
+            "role": "normal",
+            "shape": "text",
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeSparseMoeBlock.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 1002,
+                "end": 1013,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeTopKRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 983,
+                "end": 991,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeExperts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 947,
+                "end": 971,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeMLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 929,
+                "end": 931,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "id": "router",
+            "label": "Router",
+            "rank": 1,
+            "lane": 0.14,
+            "width": 0.23,
+            "role": "normal",
+            "shape": "box",
+            "sub": "Softmax · Top-K",
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeSparseMoeBlock.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 1002,
+                "end": 1013,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeTopKRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 983,
+                "end": 991,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeExperts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 947,
+                "end": 971,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeMLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 929,
+                "end": 931,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "id": "routed",
+            "label": "10 of 512 experts",
+            "rank": 1,
+            "lane": 0.48,
+            "width": 0.3,
+            "role": "key",
+            "shape": "box",
+            "sub": "SwiGLU 2,048 · weighted sum",
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeSparseMoeBlock.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 1002,
+                "end": 1013,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeTopKRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 983,
+                "end": 991,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeExperts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 947,
+                "end": 971,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeMLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 929,
+                "end": 931,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "id": "shared",
+            "label": "Shared expert",
+            "rank": 1,
+            "lane": 0.82,
+            "width": 0.29,
+            "role": "key",
+            "shape": "box",
+            "sub": "Width 2,048 · sigmoid gate",
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeSparseMoeBlock.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 1002,
+                "end": 1013,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeTopKRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 983,
+                "end": 991,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeExperts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 947,
+                "end": 971,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeMLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 929,
+                "end": 931,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "id": "sum",
+            "label": "+",
+            "rank": 2,
+            "lane": 0.65,
+            "width": 0.65,
+            "role": "normal",
+            "shape": "op",
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeSparseMoeBlock.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 1002,
+                "end": 1013,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeTopKRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 983,
+                "end": 991,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeExperts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 947,
+                "end": 971,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeMLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 929,
+                "end": 931,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "id": "out",
+            "label": "MoE output  [8,192]",
+            "rank": 3,
+            "lane": 0.65,
+            "width": 0.65,
+            "role": "normal",
+            "shape": "text",
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeSparseMoeBlock.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 1002,
+                "end": 1013,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeTopKRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 983,
+                "end": 991,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeExperts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 947,
+                "end": 971,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeMLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 929,
+                "end": 931,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "from": "x",
+            "to": "router",
+            "from_frac": 0.05,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  8192
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeSparseMoeBlock.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 1002,
+                "end": 1013,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeTopKRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 983,
+                "end": 991,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeExperts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 947,
+                "end": 971,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeMLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 929,
+                "end": 931,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "from": "x",
+            "to": "routed",
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  8192
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeSparseMoeBlock.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 1002,
+                "end": 1013,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeTopKRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 983,
+                "end": 991,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeExperts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 947,
+                "end": 971,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeMLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 929,
+                "end": 931,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "from": "x",
+            "to": "shared",
+            "from_frac": 0.95,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  8192
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeSparseMoeBlock.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 1002,
+                "end": 1013,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeTopKRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 983,
+                "end": 991,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeExperts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 947,
+                "end": 971,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeMLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 929,
+                "end": 931,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "from": "router",
+            "to": "routed",
+            "tensors": [
+              {
+                "name": "expert indices",
+                "shape": [
+                  "B",
+                  "T",
+                  10
+                ]
+              },
+              {
+                "name": "routing weights",
+                "shape": [
+                  "B",
+                  "T",
+                  10
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeSparseMoeBlock.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 1002,
+                "end": 1013,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeTopKRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 983,
+                "end": 991,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeExperts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 947,
+                "end": 971,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeMLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 929,
+                "end": 931,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "from": "routed",
+            "to": "sum",
+            "to_port": "left",
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  8192
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeSparseMoeBlock.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 1002,
+                "end": 1013,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeTopKRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 983,
+                "end": 991,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeExperts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 947,
+                "end": 971,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeMLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 929,
+                "end": 931,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "from": "shared",
+            "to": "sum",
+            "to_port": "right",
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  8192
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeSparseMoeBlock.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 1002,
+                "end": 1013,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeTopKRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 983,
+                "end": 991,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeExperts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 947,
+                "end": 971,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeMLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 929,
+                "end": 931,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "from": "sum",
+            "to": "out",
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  8192
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeSparseMoeBlock.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 1002,
+                "end": 1013,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeTopKRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 983,
+                "end": 991,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeExperts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 947,
+                "end": 971,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeMLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 929,
+                "end": 931,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          }
+        ]
+      },
+      "detail_anchor": "shared",
+      "detail": {
+        "title": "Shared expert gate",
+        "graph": {
+          "nodes": [
+            {
+              "id": "x",
+              "label": "x  [B, T, 8,192]",
+              "rank": 0,
+              "lane": 0.5,
+              "width": 0.65,
+              "role": "normal",
+              "shape": "text"
+            },
+            {
+              "id": "shared",
+              "label": "Shared SwiGLU",
+              "rank": 1,
+              "lane": 0.25,
+              "width": 0.44,
+              "role": "key",
+              "shape": "box",
+              "sub": "8,192 → 2,048 → 8,192"
+            },
+            {
+              "id": "gate",
+              "label": "Linear + sigmoid",
+              "rank": 1,
+              "lane": 0.75,
+              "width": 0.44,
+              "role": "normal",
+              "shape": "box",
+              "sub": "8,192 → 1"
+            },
+            {
+              "id": "multiply",
+              "label": "×",
+              "rank": 2,
+              "lane": 0.5,
+              "width": 0.65,
+              "role": "normal",
+              "shape": "op"
+            },
+            {
+              "id": "output",
+              "label": "Gated shared output  [8,192]",
+              "rank": 3,
+              "lane": 0.5,
+              "width": 0.85,
+              "role": "normal",
+              "shape": "text"
+            }
+          ],
+          "edges": [
+            {
+              "from": "x",
+              "to": "shared",
+              "from_frac": 0.15
+            },
+            {
+              "from": "x",
+              "to": "gate",
+              "from_frac": 0.85
+            },
+            {
+              "from": "shared",
+              "to": "multiply",
+              "to_port": "left"
+            },
+            {
+              "from": "gate",
+              "to": "multiply",
+              "to_port": "right"
+            },
+            {
+              "from": "multiply",
+              "to": "output"
+            }
+          ]
+        },
+        "notes": [
+          "A scalar input-dependent sigmoid gate scales the shared FFN output per token."
+        ]
+      },
+      "cost": {
+        "kind": "moe",
+        "layers": 92,
+        "hidden": 8192,
+        "experts": 512,
+        "topk": 10,
+        "width": 2048,
+        "shared_width": 2048,
+        "shared_gate": true,
+        "projections": 3,
+        "evidence": [
+          {
+            "ref": "modeling_qwen3_5_moe:Qwen3_5MoeSparseMoeBlock.forward",
+            "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+            "start": 1002,
+            "end": 1013,
+            "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+          },
+          {
+            "ref": "modeling_qwen3_5_moe:Qwen3_5MoeTopKRouter.forward",
+            "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+            "start": 983,
+            "end": 991,
+            "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+          },
+          {
+            "ref": "modeling_qwen3_5_moe:Qwen3_5MoeExperts.forward",
+            "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+            "start": 947,
+            "end": 971,
+            "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+          },
+          {
+            "ref": "modeling_qwen3_5_moe:Qwen3_5MoeMLP.forward",
+            "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+            "start": 929,
+            "end": 931,
+            "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "modeling_qwen3_5_moe:Qwen3_5MoeSparseMoeBlock.forward",
+          "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+          "start": 1002,
+          "end": 1013,
+          "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+        },
+        {
+          "ref": "modeling_qwen3_5_moe:Qwen3_5MoeTopKRouter.forward",
+          "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+          "start": 983,
+          "end": 991,
+          "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+        },
+        {
+          "ref": "modeling_qwen3_5_moe:Qwen3_5MoeExperts.forward",
+          "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+          "start": 947,
+          "end": 971,
+          "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+        },
+        {
+          "ref": "modeling_qwen3_5_moe:Qwen3_5MoeMLP.forward",
+          "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+          "start": 929,
+          "end": 931,
+          "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+        }
+      ],
+      "expand": true,
+      "overview": false
+    },
+    {
+      "id": "gqa",
+      "title": "Gated GQA",
+      "kind": "attention",
+      "count": "23 layers",
+      "graph": {
+        "nodes": [
+          {
+            "id": "x",
+            "label": "x  [B, T, 8,192]",
+            "rank": 0,
+            "lane": 0.5,
+            "width": 0.65,
+            "role": "normal",
+            "shape": "text",
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 843,
+                "end": 867,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 870,
+                "end": 915,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:eager_attention_forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 815,
+                "end": 837,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:apply_rotary_pos_emb",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 765,
+                "end": 800,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "id": "qproj",
+            "label": "Q + gate projection",
+            "rank": 1,
+            "lane": 0.25,
+            "width": 0.43,
+            "role": "normal",
+            "shape": "box",
+            "sub": "8,192 → 32,768",
+            "runtime": [
+              {
+                "path": "q_proj",
+                "output": [
+                  "B",
+                  "T",
+                  32768
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 843,
+                "end": 867,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 870,
+                "end": 915,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:eager_attention_forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 815,
+                "end": 837,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:apply_rotary_pos_emb",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 765,
+                "end": 800,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "id": "kproj",
+            "label": "K projection",
+            "rank": 1,
+            "lane": 0.62,
+            "width": 0.22,
+            "role": "normal",
+            "shape": "box",
+            "sub": "8,192 → 1,024",
+            "runtime": [
+              {
+                "path": "k_proj",
+                "output": [
+                  "B",
+                  "T",
+                  1024
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 843,
+                "end": 867,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 870,
+                "end": 915,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:eager_attention_forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 815,
+                "end": 837,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:apply_rotary_pos_emb",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 765,
+                "end": 800,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "id": "vproj",
+            "label": "V projection",
+            "rank": 1,
+            "lane": 0.86,
+            "width": 0.22,
+            "role": "normal",
+            "shape": "box",
+            "sub": "8,192 → 1,024",
+            "runtime": [
+              {
+                "path": "v_proj",
+                "output": [
+                  "B",
+                  "T",
+                  1024
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 843,
+                "end": 867,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 870,
+                "end": 915,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:eager_attention_forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 815,
+                "end": 837,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:apply_rotary_pos_emb",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 765,
+                "end": 800,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "id": "qnorm",
+            "label": "Q RMSNorm",
+            "rank": 2,
+            "lane": 0.38,
+            "width": 0.21,
+            "role": "normal",
+            "shape": "box",
+            "sub": "64 × 256",
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 843,
+                "end": 867,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 870,
+                "end": 915,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:eager_attention_forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 815,
+                "end": 837,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:apply_rotary_pos_emb",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 765,
+                "end": 800,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "id": "knorm",
+            "label": "K RMSNorm",
+            "rank": 2,
+            "lane": 0.62,
+            "width": 0.21,
+            "role": "normal",
+            "shape": "box",
+            "sub": "4 × 256",
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 843,
+                "end": 867,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 870,
+                "end": 915,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:eager_attention_forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 815,
+                "end": 837,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:apply_rotary_pos_emb",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 765,
+                "end": 800,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "id": "sigmoid",
+            "label": "Sigmoid",
+            "rank": 2,
+            "lane": 0.12,
+            "width": 0.18,
+            "role": "normal",
+            "shape": "box",
+            "sub": "output gate",
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 843,
+                "end": 867,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 870,
+                "end": 915,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:eager_attention_forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 815,
+                "end": 837,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:apply_rotary_pos_emb",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 765,
+                "end": 800,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "id": "rope",
+            "label": "RoPE on Q / K",
+            "rank": 3,
+            "lane": 0.5,
+            "width": 0.44,
+            "role": "normal",
+            "shape": "box",
+            "sub": "64 / 256 dimensions",
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 843,
+                "end": 867,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 870,
+                "end": 915,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:eager_attention_forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 815,
+                "end": 837,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:apply_rotary_pos_emb",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 765,
+                "end": 800,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "id": "cache",
+            "label": "K/V · cache if enabled",
+            "rank": 4,
+            "lane": 0.76,
+            "width": 0.42,
+            "role": "key",
+            "shape": "box",
+            "sub": "4 KV heads × 256",
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 843,
+                "end": 867,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 870,
+                "end": 915,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:eager_attention_forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 815,
+                "end": 837,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:apply_rotary_pos_emb",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 765,
+                "end": 800,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "id": "attn",
+            "label": "Causal attention",
+            "rank": 5,
+            "lane": 0.59,
+            "width": 0.75,
+            "role": "key",
+            "shape": "box",
+            "sub": "64 Q heads · 16:1 sharing",
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 843,
+                "end": 867,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 870,
+                "end": 915,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:eager_attention_forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 815,
+                "end": 837,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:apply_rotary_pos_emb",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 765,
+                "end": 800,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "id": "mul",
+            "label": "×",
+            "rank": 6,
+            "lane": 0.59,
+            "width": 0.65,
+            "role": "normal",
+            "shape": "op",
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 843,
+                "end": 867,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 870,
+                "end": 915,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:eager_attention_forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 815,
+                "end": 837,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:apply_rotary_pos_emb",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 765,
+                "end": 800,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "id": "out",
+            "label": "Output projection",
+            "rank": 7,
+            "lane": 0.59,
+            "width": 0.58,
+            "role": "normal",
+            "shape": "box",
+            "sub": "16,384 → 8,192",
+            "runtime": [
+              {
+                "path": "o_proj",
+                "output": [
+                  "B",
+                  "T",
+                  8192
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 843,
+                "end": 867,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 870,
+                "end": 915,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:eager_attention_forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 815,
+                "end": 837,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:apply_rotary_pos_emb",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 765,
+                "end": 800,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "from": "x",
+            "to": "qproj",
+            "from_frac": 0.12,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  8192
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 843,
+                "end": 867,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 870,
+                "end": 915,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:eager_attention_forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 815,
+                "end": 837,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:apply_rotary_pos_emb",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 765,
+                "end": 800,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "from": "x",
+            "to": "kproj",
+            "from_frac": 0.63,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  8192
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 843,
+                "end": 867,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 870,
+                "end": 915,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:eager_attention_forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 815,
+                "end": 837,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:apply_rotary_pos_emb",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 765,
+                "end": 800,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "from": "x",
+            "to": "vproj",
+            "from_frac": 0.95,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  8192
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 843,
+                "end": 867,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 870,
+                "end": 915,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:eager_attention_forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 815,
+                "end": 837,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:apply_rotary_pos_emb",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 765,
+                "end": 800,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "from": "qproj",
+            "to": "qnorm",
+            "from_frac": 0.75,
+            "tensors": [
+              {
+                "name": "Q",
+                "shape": [
+                  "B",
+                  "T",
+                  64,
+                  256
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 843,
+                "end": 867,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 870,
+                "end": 915,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:eager_attention_forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 815,
+                "end": 837,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:apply_rotary_pos_emb",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 765,
+                "end": 800,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "from": "kproj",
+            "to": "knorm",
+            "tensors": [
+              {
+                "name": "K",
+                "shape": [
+                  "B",
+                  "T",
+                  4,
+                  256
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 843,
+                "end": 867,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 870,
+                "end": 915,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:eager_attention_forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 815,
+                "end": 837,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:apply_rotary_pos_emb",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 765,
+                "end": 800,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "from": "qproj",
+            "to": "sigmoid",
+            "from_frac": 0.2,
+            "tensors": [
+              {
+                "name": "gate logits",
+                "shape": [
+                  "B",
+                  "T",
+                  16384
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 843,
+                "end": 867,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 870,
+                "end": 915,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:eager_attention_forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 815,
+                "end": 837,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:apply_rotary_pos_emb",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 765,
+                "end": 800,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "from": "qnorm",
+            "to": "rope",
+            "to_frac": 0.25,
+            "tensors": [
+              {
+                "name": "Q",
+                "shape": [
+                  "B",
+                  64,
+                  "T",
+                  256
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 843,
+                "end": 867,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 870,
+                "end": 915,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:eager_attention_forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 815,
+                "end": 837,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:apply_rotary_pos_emb",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 765,
+                "end": 800,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "from": "knorm",
+            "to": "rope",
+            "to_frac": 0.75,
+            "tensors": [
+              {
+                "name": "K",
+                "shape": [
+                  "B",
+                  4,
+                  "T",
+                  256
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 843,
+                "end": 867,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 870,
+                "end": 915,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:eager_attention_forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 815,
+                "end": 837,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:apply_rotary_pos_emb",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 765,
+                "end": 800,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "from": "rope",
+            "to": "cache",
+            "from_frac": 0.75,
+            "to_frac": 0.28,
+            "tensors": [
+              {
+                "name": "K",
+                "shape": [
+                  "B",
+                  4,
+                  "T",
+                  256
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 843,
+                "end": 867,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 870,
+                "end": 915,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:eager_attention_forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 815,
+                "end": 837,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:apply_rotary_pos_emb",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 765,
+                "end": 800,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "from": "vproj",
+            "to": "cache",
+            "to_frac": 0.8,
+            "label": "V",
+            "tensors": [
+              {
+                "name": "V",
+                "shape": [
+                  "B",
+                  4,
+                  "T",
+                  256
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 843,
+                "end": 867,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 870,
+                "end": 915,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:eager_attention_forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 815,
+                "end": 837,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:apply_rotary_pos_emb",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 765,
+                "end": 800,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "from": "rope",
+            "to": "attn",
+            "from_frac": 0.25,
+            "to_frac": 0.15,
+            "label": "Q",
+            "tensors": [
+              {
+                "name": "Q",
+                "shape": [
+                  "B",
+                  64,
+                  "T",
+                  256
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 843,
+                "end": 867,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 870,
+                "end": 915,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:eager_attention_forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 815,
+                "end": 837,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:apply_rotary_pos_emb",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 765,
+                "end": 800,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "from": "cache",
+            "to": "attn",
+            "to_frac": 0.76,
+            "tensors": [
+              {
+                "name": "K",
+                "shape": [
+                  "B",
+                  4,
+                  "S",
+                  256
+                ]
+              },
+              {
+                "name": "V",
+                "shape": [
+                  "B",
+                  4,
+                  "S",
+                  256
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 843,
+                "end": 867,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 870,
+                "end": 915,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:eager_attention_forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 815,
+                "end": 837,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:apply_rotary_pos_emb",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 765,
+                "end": 800,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "from": "attn",
+            "to": "mul",
+            "tensors": [
+              {
+                "name": "attention output",
+                "shape": [
+                  "B",
+                  "T",
+                  16384
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 843,
+                "end": 867,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 870,
+                "end": 915,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:eager_attention_forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 815,
+                "end": 837,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:apply_rotary_pos_emb",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 765,
+                "end": 800,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "from": "sigmoid",
+            "to": "mul",
+            "from_port": "top",
+            "to_port": "left",
+            "route": "auto",
+            "tensors": [
+              {
+                "name": "gate",
+                "shape": [
+                  "B",
+                  "T",
+                  16384
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 843,
+                "end": 867,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 870,
+                "end": 915,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:eager_attention_forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 815,
+                "end": 837,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:apply_rotary_pos_emb",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 765,
+                "end": 800,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "from": "mul",
+            "to": "out",
+            "tensors": [
+              {
+                "name": "attention output",
+                "shape": [
+                  "B",
+                  "T",
+                  16384
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 843,
+                "end": 867,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 870,
+                "end": 915,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:eager_attention_forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 815,
+                "end": 837,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:apply_rotary_pos_emb",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 765,
+                "end": 800,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          }
+        ]
+      },
+      "abstraction": {
+        "groups": [
+          {
+            "id": "qk",
+            "members": [
+              "qnorm",
+              "knorm",
+              "rope"
+            ],
+            "label": "Q/K RMSNorm + RoPE",
+            "sub": "64 / 256 RoPE dims",
+            "lane": 0.5,
+            "width": 0.44
+          },
+          {
+            "id": "attn",
+            "members": [
+              "cache",
+              "attn"
+            ],
+            "label": "Causal GQA",
+            "sub": "64 Q · 4 KV · 256 dims · KV cache",
+            "lane": 0.59,
+            "width": 0.76,
+            "role": "key"
+          }
+        ],
+        "edge_layout": {
+          "rope->attn": {
+            "from_frac": 0.25,
+            "to_frac": 0.18,
+            "label": "Q"
+          },
+          "rope->cache": {
+            "from_frac": 0.75,
+            "to_frac": 0.5,
+            "label": "K"
+          },
+          "vproj->cache": {
+            "to_frac": 0.84,
+            "label": "V"
+          },
+          "qproj->qnorm": {
+            "from_frac": 0.75,
+            "to_frac": 0.25
+          },
+          "kproj->knorm": {
+            "to_frac": 0.75
+          }
+        }
+      },
+      "runtime_path": "self_attn",
+      "states": [
+        {
+          "id": "kv",
+          "node": "cache",
+          "kind": "kv",
+          "count": 2,
+          "shape": [
+            "B",
+            4,
+            "S",
+            256
+          ],
+          "dtype": "activation",
+          "capacity": "growing",
+          "window": null,
+          "evidence": [
+            {
+              "ref": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.__init__",
+              "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+              "start": 843,
+              "end": 867,
+              "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+            },
+            {
+              "ref": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.forward",
+              "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+              "start": 870,
+              "end": 915,
+              "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+            },
+            {
+              "ref": "modeling_qwen3_5_moe:eager_attention_forward",
+              "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+              "start": 815,
+              "end": 837,
+              "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+            },
+            {
+              "ref": "modeling_qwen3_5_moe:apply_rotary_pos_emb",
+              "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+              "start": 765,
+              "end": 800,
+              "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+            }
+          ]
+        }
+      ],
+      "cost": {
+        "kind": "gqa",
+        "layers": 23,
+        "hidden": 8192,
+        "heads": 64,
+        "kv_heads": 4,
+        "head_dim": 256,
+        "gated": true,
+        "evidence": [
+          {
+            "ref": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.__init__",
+            "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+            "start": 843,
+            "end": 867,
+            "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+          },
+          {
+            "ref": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.forward",
+            "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+            "start": 870,
+            "end": 915,
+            "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+          },
+          {
+            "ref": "modeling_qwen3_5_moe:eager_attention_forward",
+            "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+            "start": 815,
+            "end": 837,
+            "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+          },
+          {
+            "ref": "modeling_qwen3_5_moe:apply_rotary_pos_emb",
+            "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+            "start": 765,
+            "end": 800,
+            "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+          }
+        ]
+      },
+      "detail_anchor": "cache",
+      "figure_detail": {
+        "facts": [
+          {
+            "label": "BF16 KV cache / token",
+            "value": "4 KiB/layer · 92 KiB total"
+          }
+        ]
+      },
+      "overview_detail": {
+        "title": "KV sharing & cache",
+        "metrics": [
+          {
+            "label": "Query heads per KV head",
+            "value": "16"
+          },
+          {
+            "label": "BF16 KV / layer / token",
+            "value": "4 KiB"
+          },
+          {
+            "label": "All 23 layers / token",
+            "value": "92 KiB"
+          }
+        ],
+        "lines": [
+          "K and V each [B, 4, T, 256]"
+        ]
+      },
+      "detail": {
+        "title": "Head geometry & KV cache",
+        "graph": {
+          "nodes": [
+            {
+              "id": "kv",
+              "label": "One shared K/V head",
+              "rank": 0,
+              "lane": 0.5,
+              "width": 0.72,
+              "role": "normal",
+              "shape": "box",
+              "sub": "4 KV heads total · 256 dims each"
+            },
+            {
+              "id": "qgroup",
+              "label": "16 query heads",
+              "rank": 1,
+              "lane": 0.5,
+              "width": 0.7,
+              "role": "key",
+              "shape": "box",
+              "sub": "64 Q heads total"
+            }
+          ],
+          "edges": [
+            {
+              "from": "kv",
+              "to": "qgroup"
+            }
+          ]
+        },
+        "metrics": [
+          {
+            "label": "BF16 KV / layer / token",
+            "value": "4 KiB"
+          },
+          {
+            "label": "KV / token · 23 layers",
+            "value": "92 KiB"
+          }
+        ],
+        "notes": [
+          "RoPE applies to 64 of 256 dimensions of Q/K only.",
+          "Q + gate: 32,768 · K/V: 1,024 each.",
+          "O projection: 16,384 → 8,192."
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.__init__",
+          "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+          "start": 843,
+          "end": 867,
+          "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+        },
+        {
+          "ref": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.forward",
+          "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+          "start": 870,
+          "end": 915,
+          "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+        },
+        {
+          "ref": "modeling_qwen3_5_moe:eager_attention_forward",
+          "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+          "start": 815,
+          "end": 837,
+          "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+        },
+        {
+          "ref": "modeling_qwen3_5_moe:apply_rotary_pos_emb",
+          "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+          "start": 765,
+          "end": 800,
+          "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+        }
+      ],
+      "expand": true,
+      "overview": true,
+      "overview_level": 2
+    },
+    {
+      "id": "gdn",
+      "title": "Gated DeltaNet",
+      "kind": "recurrent",
+      "count": "69 layers",
+      "graph": {
+        "nodes": [
+          {
+            "id": "x",
+            "label": "x  [B, T, 8,192]",
+            "rank": 0,
+            "lane": 0.5,
+            "width": 0.65,
+            "role": "normal",
+            "shape": "text",
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 572,
+                "end": 614,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 618,
+                "end": 754,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:torch_recurrent_gated_delta_rule",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 494,
+                "end": 558,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeRMSNormGated.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 222,
+                "end": 231,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "id": "qkv",
+            "label": "QKV projection",
+            "rank": 1,
+            "lane": 0.26,
+            "width": 0.48,
+            "role": "normal",
+            "shape": "box",
+            "sub": "8,192 → 20,480",
+            "runtime": [
+              {
+                "path": "in_proj_qkv",
+                "output": [
+                  "B",
+                  "T",
+                  20480
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 572,
+                "end": 614,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 618,
+                "end": 754,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:torch_recurrent_gated_delta_rule",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 494,
+                "end": 558,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeRMSNormGated.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 222,
+                "end": 231,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "id": "abproj",
+            "label": "a / b proj.",
+            "rank": 1,
+            "lane": 0.63,
+            "width": 0.22,
+            "role": "normal",
+            "shape": "box",
+            "sub": "128 each",
+            "runtime": [
+              {
+                "path": "in_proj_a",
+                "output": [
+                  "B",
+                  "T",
+                  128
+                ]
+              },
+              {
+                "path": "in_proj_b",
+                "output": [
+                  "B",
+                  "T",
+                  128
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 572,
+                "end": 614,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 618,
+                "end": 754,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:torch_recurrent_gated_delta_rule",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 494,
+                "end": 558,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeRMSNormGated.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 222,
+                "end": 231,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "id": "zproj",
+            "label": "z projection",
+            "rank": 1,
+            "lane": 0.86,
+            "width": 0.2,
+            "role": "normal",
+            "shape": "box",
+            "sub": "16,384",
+            "runtime": [
+              {
+                "path": "in_proj_z",
+                "output": [
+                  "B",
+                  "T",
+                  16384
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 572,
+                "end": 614,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 618,
+                "end": 754,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:torch_recurrent_gated_delta_rule",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 494,
+                "end": 558,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeRMSNormGated.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 222,
+                "end": 231,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "id": "pre",
+            "label": "Causal DW Conv1d + SiLU",
+            "rank": 2,
+            "lane": 0.26,
+            "width": 0.48,
+            "role": "normal",
+            "shape": "box",
+            "sub": "kernel 4 · QKV split",
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 572,
+                "end": 614,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 618,
+                "end": 754,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:torch_recurrent_gated_delta_rule",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 494,
+                "end": 558,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeRMSNormGated.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 222,
+                "end": 231,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "id": "ab",
+            "label": "Decay / write",
+            "rank": 2,
+            "lane": 0.63,
+            "width": 0.22,
+            "role": "normal",
+            "shape": "box",
+            "sub": "λ = exp(g), β = σ(b)",
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 572,
+                "end": 614,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 618,
+                "end": 754,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:torch_recurrent_gated_delta_rule",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 494,
+                "end": 558,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeRMSNormGated.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 222,
+                "end": 231,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "id": "z",
+            "label": "SiLU(z)",
+            "rank": 2,
+            "lane": 0.86,
+            "width": 0.2,
+            "role": "normal",
+            "shape": "box",
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 572,
+                "end": 614,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 618,
+                "end": 754,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:torch_recurrent_gated_delta_rule",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 494,
+                "end": 558,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeRMSNormGated.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 222,
+                "end": 231,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "id": "qk",
+            "label": "Q/K L2 norm",
+            "rank": 3,
+            "lane": 0.2,
+            "width": 0.36,
+            "role": "normal",
+            "shape": "box",
+            "sub": "16 × 128 · Q / √128",
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 572,
+                "end": 614,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 618,
+                "end": 754,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:torch_recurrent_gated_delta_rule",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 494,
+                "end": 558,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeRMSNormGated.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 222,
+                "end": 231,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "id": "v",
+            "label": "V",
+            "rank": 3,
+            "lane": 0.45,
+            "width": 0.11,
+            "role": "normal",
+            "shape": "text",
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 572,
+                "end": 614,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 618,
+                "end": 754,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:torch_recurrent_gated_delta_rule",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 494,
+                "end": 558,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeRMSNormGated.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 222,
+                "end": 231,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "id": "delta",
+            "label": "Gated Delta Rule",
+            "rank": 4,
+            "lane": 0.39,
+            "width": 0.72,
+            "role": "key",
+            "shape": "box",
+            "sub": "16 Q/K → 128 V heads · ×8",
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 572,
+                "end": 614,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 618,
+                "end": 754,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:torch_recurrent_gated_delta_rule",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 494,
+                "end": 558,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeRMSNormGated.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 222,
+                "end": 231,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "id": "norm",
+            "label": "Per-head RMSNorm",
+            "rank": 5,
+            "lane": 0.39,
+            "width": 0.47,
+            "role": "normal",
+            "shape": "box",
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 572,
+                "end": 614,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 618,
+                "end": 754,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:torch_recurrent_gated_delta_rule",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 494,
+                "end": 558,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeRMSNormGated.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 222,
+                "end": 231,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "id": "mul",
+            "label": "×",
+            "rank": 6,
+            "lane": 0.39,
+            "width": 0.65,
+            "role": "normal",
+            "shape": "op",
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 572,
+                "end": 614,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 618,
+                "end": 754,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:torch_recurrent_gated_delta_rule",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 494,
+                "end": 558,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeRMSNormGated.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 222,
+                "end": 231,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "id": "out",
+            "label": "Output projection",
+            "rank": 7,
+            "lane": 0.39,
+            "width": 0.56,
+            "role": "normal",
+            "shape": "box",
+            "sub": "16,384 → 8,192",
+            "runtime": [
+              {
+                "path": "out_proj",
+                "output": [
+                  "B",
+                  "T",
+                  8192
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 572,
+                "end": 614,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 618,
+                "end": 754,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:torch_recurrent_gated_delta_rule",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 494,
+                "end": 558,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeRMSNormGated.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 222,
+                "end": 231,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "from": "x",
+            "to": "qkv",
+            "from_frac": 0.12,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  8192
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 572,
+                "end": 614,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 618,
+                "end": 754,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:torch_recurrent_gated_delta_rule",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 494,
+                "end": 558,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeRMSNormGated.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 222,
+                "end": 231,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "from": "x",
+            "to": "abproj",
+            "from_frac": 0.65,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  8192
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 572,
+                "end": 614,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 618,
+                "end": 754,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:torch_recurrent_gated_delta_rule",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 494,
+                "end": 558,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeRMSNormGated.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 222,
+                "end": 231,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "from": "x",
+            "to": "zproj",
+            "from_frac": 0.94,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  8192
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 572,
+                "end": 614,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 618,
+                "end": 754,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:torch_recurrent_gated_delta_rule",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 494,
+                "end": 558,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeRMSNormGated.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 222,
+                "end": 231,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "from": "qkv",
+            "to": "pre",
+            "tensors": [
+              {
+                "name": "QKV",
+                "shape": [
+                  "B",
+                  "T",
+                  20480
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 572,
+                "end": 614,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 618,
+                "end": 754,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:torch_recurrent_gated_delta_rule",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 494,
+                "end": 558,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeRMSNormGated.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 222,
+                "end": 231,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "from": "abproj",
+            "to": "ab",
+            "tensors": [
+              {
+                "name": "a",
+                "shape": [
+                  "B",
+                  "T",
+                  128
+                ]
+              },
+              {
+                "name": "b",
+                "shape": [
+                  "B",
+                  "T",
+                  128
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 572,
+                "end": 614,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 618,
+                "end": 754,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:torch_recurrent_gated_delta_rule",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 494,
+                "end": 558,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeRMSNormGated.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 222,
+                "end": 231,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "from": "zproj",
+            "to": "z",
+            "tensors": [
+              {
+                "name": "z",
+                "shape": [
+                  "B",
+                  "T",
+                  128,
+                  128
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 572,
+                "end": 614,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 618,
+                "end": 754,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:torch_recurrent_gated_delta_rule",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 494,
+                "end": 558,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeRMSNormGated.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 222,
+                "end": 231,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "from": "pre",
+            "to": "qk",
+            "from_frac": 0.34,
+            "tensors": [
+              {
+                "name": "Q",
+                "shape": [
+                  "B",
+                  "T",
+                  16,
+                  128
+                ]
+              },
+              {
+                "name": "K",
+                "shape": [
+                  "B",
+                  "T",
+                  16,
+                  128
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 572,
+                "end": 614,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 618,
+                "end": 754,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:torch_recurrent_gated_delta_rule",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 494,
+                "end": 558,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeRMSNormGated.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 222,
+                "end": 231,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "from": "pre",
+            "to": "v",
+            "from_frac": 0.88,
+            "tensors": [
+              {
+                "name": "V",
+                "shape": [
+                  "B",
+                  "T",
+                  128,
+                  128
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 572,
+                "end": 614,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 618,
+                "end": 754,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:torch_recurrent_gated_delta_rule",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 494,
+                "end": 558,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeRMSNormGated.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 222,
+                "end": 231,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "from": "qk",
+            "to": "delta",
+            "to_frac": 0.24,
+            "tensors": [
+              {
+                "name": "Q",
+                "shape": [
+                  "B",
+                  "T",
+                  16,
+                  128
+                ]
+              },
+              {
+                "name": "K",
+                "shape": [
+                  "B",
+                  "T",
+                  16,
+                  128
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 572,
+                "end": 614,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 618,
+                "end": 754,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:torch_recurrent_gated_delta_rule",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 494,
+                "end": 558,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeRMSNormGated.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 222,
+                "end": 231,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "from": "v",
+            "to": "delta",
+            "to_frac": 0.55,
+            "tensors": [
+              {
+                "name": "V",
+                "shape": [
+                  "B",
+                  "T",
+                  128,
+                  128
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 572,
+                "end": 614,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 618,
+                "end": 754,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:torch_recurrent_gated_delta_rule",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 494,
+                "end": 558,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeRMSNormGated.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 222,
+                "end": 231,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "from": "ab",
+            "to": "delta",
+            "to_frac": 0.83,
+            "tensors": [
+              {
+                "name": "decay",
+                "shape": [
+                  "B",
+                  "T",
+                  128
+                ]
+              },
+              {
+                "name": "beta",
+                "shape": [
+                  "B",
+                  "T",
+                  128
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 572,
+                "end": 614,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 618,
+                "end": 754,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:torch_recurrent_gated_delta_rule",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 494,
+                "end": 558,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeRMSNormGated.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 222,
+                "end": 231,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "from": "delta",
+            "to": "norm",
+            "tensors": [
+              {
+                "name": "value heads",
+                "shape": [
+                  "B",
+                  "T",
+                  128,
+                  128
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 572,
+                "end": 614,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 618,
+                "end": 754,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:torch_recurrent_gated_delta_rule",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 494,
+                "end": 558,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeRMSNormGated.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 222,
+                "end": 231,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "from": "norm",
+            "to": "mul",
+            "tensors": [
+              {
+                "name": "value heads",
+                "shape": [
+                  "B",
+                  "T",
+                  128,
+                  128
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 572,
+                "end": 614,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 618,
+                "end": 754,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:torch_recurrent_gated_delta_rule",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 494,
+                "end": 558,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeRMSNormGated.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 222,
+                "end": 231,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "from": "z",
+            "to": "mul",
+            "from_port": "top",
+            "to_port": "right",
+            "route": "auto",
+            "tensors": [
+              {
+                "name": "value heads",
+                "shape": [
+                  "B",
+                  "T",
+                  128,
+                  128
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 572,
+                "end": 614,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 618,
+                "end": 754,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:torch_recurrent_gated_delta_rule",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 494,
+                "end": 558,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeRMSNormGated.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 222,
+                "end": 231,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          },
+          {
+            "from": "mul",
+            "to": "out",
+            "tensors": [
+              {
+                "name": "value heads",
+                "shape": [
+                  "B",
+                  "T",
+                  128,
+                  128
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 572,
+                "end": 614,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 618,
+                "end": 754,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:torch_recurrent_gated_delta_rule",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 494,
+                "end": 558,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              },
+              {
+                "ref": "modeling_qwen3_5_moe:Qwen3_5MoeRMSNormGated.forward",
+                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+                "start": 222,
+                "end": 231,
+                "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+              }
+            ]
+          }
+        ]
+      },
+      "runtime_path": "linear_attn",
+      "abstraction": {
+        "groups": [
+          {
+            "id": "pre",
+            "members": [
+              "pre",
+              "qk",
+              "v"
+            ],
+            "label": "DW Conv1d + SiLU",
+            "sub": "k=4 · L2 Q/K · Q / √128",
+            "lane": 0.26,
+            "width": 0.48
+          }
+        ],
+        "bundles": [
+          [
+            "qk->delta",
+            "v->delta"
+          ]
+        ],
+        "edge_layout": {
+          "qk->delta": {
+            "to_frac": 0.3
+          }
+        }
+      },
+      "states": [
+        {
+          "id": "conv",
+          "node": "pre",
+          "kind": "conv",
+          "shape": [
+            "B",
+            20480,
+            4
+          ],
+          "dtype": "activation",
+          "capacity": "fixed",
+          "count": 1,
+          "evidence": [
+            {
+              "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.__init__",
+              "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+              "start": 572,
+              "end": 614,
+              "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+            },
+            {
+              "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.forward",
+              "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+              "start": 618,
+              "end": 754,
+              "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+            },
+            {
+              "ref": "modeling_qwen3_5_moe:torch_recurrent_gated_delta_rule",
+              "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+              "start": 494,
+              "end": 558,
+              "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+            },
+            {
+              "ref": "modeling_qwen3_5_moe:Qwen3_5MoeRMSNormGated.forward",
+              "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+              "start": 222,
+              "end": 231,
+              "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+            }
+          ]
+        },
+        {
+          "id": "recurrent",
+          "node": "delta",
+          "kind": "recurrent",
+          "shape": [
+            "B",
+            128,
+            128,
+            128
+          ],
+          "dtype": "fp32_reference",
+          "capacity": "fixed",
+          "count": 1,
+          "evidence": [
+            {
+              "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.__init__",
+              "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+              "start": 572,
+              "end": 614,
+              "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+            },
+            {
+              "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.forward",
+              "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+              "start": 618,
+              "end": 754,
+              "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+            },
+            {
+              "ref": "modeling_qwen3_5_moe:torch_recurrent_gated_delta_rule",
+              "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+              "start": 494,
+              "end": 558,
+              "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+            },
+            {
+              "ref": "modeling_qwen3_5_moe:Qwen3_5MoeRMSNormGated.forward",
+              "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+              "start": 222,
+              "end": 231,
+              "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+            }
+          ]
+        }
+      ],
+      "cost": {
+        "kind": "gdn",
+        "layers": 69,
+        "hidden": 8192,
+        "key_heads": 16,
+        "value_heads": 128,
+        "key_dim": 128,
+        "value_dim": 128,
+        "kernel": 4,
+        "evidence": [
+          {
+            "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.__init__",
+            "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+            "start": 572,
+            "end": 614,
+            "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+          },
+          {
+            "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.forward",
+            "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+            "start": 618,
+            "end": 754,
+            "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+          },
+          {
+            "ref": "modeling_qwen3_5_moe:torch_recurrent_gated_delta_rule",
+            "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+            "start": 494,
+            "end": 558,
+            "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+          },
+          {
+            "ref": "modeling_qwen3_5_moe:Qwen3_5MoeRMSNormGated.forward",
+            "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+            "start": 222,
+            "end": 231,
+            "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+          }
+        ]
+      },
+      "detail_anchor": "delta",
+      "figure_detail": {
+        "title": "Delta rule · one value head",
+        "equations": [
+          {
+            "label": "Decay",
+            "formula": "S′ₜ = λₜ Sₜ₋₁",
+            "canonical_steps": [
+              0
+            ]
+          },
+          {
+            "label": "Correct & write",
+            "formula": "Sₜ = S′ₜ + βₜ kₜ(vₜ − S′ₜᵀ kₜ)ᵀ",
+            "canonical_steps": [
+              1,
+              2
+            ]
+          },
+          {
+            "label": "Read",
+            "formula": "yₜ = Sₜᵀ qₜ",
+            "canonical_steps": [
+              3
+            ]
+          }
+        ],
+        "facts": [
+          {
+            "label": "Q/K and V dimensions",
+            "value": "16 × 128 each → 128 × 128"
+          },
+          {
+            "label": "Fixed state / layer / batch",
+            "value": "128 × 128 × 128"
+          }
+        ],
+        "lines": [
+          "Per V head: gₜ = −exp(A_log) · softplus(aₜ + dt_bias)",
+          "λₜ = exp(gₜ) · βₜ = σ(bₜ) · A_log and dt_bias learned"
+        ]
+      },
+      "overview_detail": {
+        "title": "Delta Rule · state update",
+        "equation_flow": true,
+        "equations": [
+          {
+            "label": "Decay",
+            "formula": "S′ₜ = λₜ Sₜ₋₁",
+            "canonical_steps": [
+              0
+            ]
+          },
+          {
+            "label": "Correct & write",
+            "formula": "Sₜ = S′ₜ + βₜ kₜ(vₜ − S′ₜᵀ kₜ)ᵀ",
+            "canonical_steps": [
+              1,
+              2
+            ]
+          },
+          {
+            "label": "Read",
+            "formula": "yₜ = Sₜᵀ qₜ",
+            "canonical_steps": [
+              3
+            ]
+          }
+        ],
+        "metrics": [
+          {
+            "label": "Fixed state / batch · H×K×V",
+            "value": "128 × 128 × 128"
+          }
+        ],
+        "lines": [
+          "Q/K → V heads: 16 → 128",
+          "One value head · column-vector convention"
+        ]
+      },
+      "detail": {
+        "title": "Delta Rule · recurrent decode",
+        "equation_flow": true,
+        "equations": [
+          {
+            "label": "Forget",
+            "formula": "S′ₜ = λₜ Sₜ₋₁"
+          },
+          {
+            "label": "Correct",
+            "formula": "δₜ = βₜ(vₜ − S′ₜᵀ kₜ)"
+          },
+          {
+            "label": "Write",
+            "formula": "Sₜ = S′ₜ + kₜ δₜᵀ"
+          },
+          {
+            "label": "Read",
+            "formula": "yₜ = Sₜᵀ qₜ"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "Fixed state / batch · H×K×V",
+            "value": "128 × 128 × 128"
+          },
+          {
+            "label": "Q/K → V heads",
+            "value": "16 → 128"
+          },
+          {
+            "label": "Retention λₜ",
+            "value": "exp(gₜ)"
+          },
+          {
+            "label": "Correction βₜ",
+            "value": "σ(bₜ)"
+          }
+        ],
+        "notes": [
+          "Column-vector convention · one value head.",
+          "gₜ = −exp(A_log) · softplus(aₜ + dt_bias).",
+          "State [B, 128, 128, 128] + Conv state; size independent of T.",
+          "16 Q/K → 128 V heads (×8); q / √128.",
+          "QKV 20,480 · z 16,384 · a/b 128 each."
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.__init__",
+          "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+          "start": 572,
+          "end": 614,
+          "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+        },
+        {
+          "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.forward",
+          "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+          "start": 618,
+          "end": 754,
+          "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+        },
+        {
+          "ref": "modeling_qwen3_5_moe:torch_recurrent_gated_delta_rule",
+          "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+          "start": 494,
+          "end": 558,
+          "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+        },
+        {
+          "ref": "modeling_qwen3_5_moe:Qwen3_5MoeRMSNormGated.forward",
+          "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+          "start": 222,
+          "end": 231,
+          "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+        }
+      ],
+      "expand": true,
+      "overview": true,
+      "overview_level": 2
+    }
+  ],
+  "sources": [
+    {
+      "label": "Model config",
+      "url": "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B/blob/b15b863/config.json",
+      "sha256": "ff23aa675b6f34f6a21935eb167c65566a14dbef9f2c26010181672943cc6d1b"
+    },
+    {
+      "label": "modeling_qwen3_5_moe",
+      "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+      "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+    }
+  ],
+  "footnote": "23 growing KV caches + 69 fixed-size recurrent states · 92 independent layers",
+  "analysis": {
+    "entry": {
+      "ref": "modeling_qwen3_5_moe:Qwen3_5MoeForCausalLM.forward",
+      "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+      "start": 1940,
+      "end": 2014,
+      "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+    },
+    "facts": {
+      "layers": {
+        "id": "layers",
+        "config": "num_hidden_layers",
+        "value": 92
+      },
+      "hidden": {
+        "id": "hidden",
+        "config": "hidden_size",
+        "value": 8192
+      },
+      "vocab": {
+        "id": "vocab",
+        "config": "vocab_size",
+        "value": 248320
+      },
+      "context": {
+        "id": "context",
+        "config": "max_position_embeddings",
+        "value": 262144
+      },
+      "tied": {
+        "id": "tied",
+        "config": "tie_word_embeddings",
+        "value": false
+      },
+      "heads": {
+        "id": "heads",
+        "config": "num_attention_heads",
+        "value": 64
+      },
+      "kv": {
+        "id": "kv",
+        "config": "num_key_value_heads",
+        "value": 4
+      },
+      "head_dim": {
+        "id": "head_dim",
+        "config": "head_dim",
+        "value": 256
+      },
+      "rope_fraction": {
+        "id": "rope_fraction",
+        "config": "partial_rotary_factor",
+        "value": 0.25
+      },
+      "rope_dim": {
+        "id": "rope_dim",
+        "expr": "head_dim * rope_fraction",
+        "value": 64
+      },
+      "full": {
+        "id": "full",
+        "config": "layer_types",
+        "count": "full_attention",
+        "value": 23
+      },
+      "recurrent": {
+        "id": "recurrent",
+        "config": "layer_types",
+        "count": "linear_attention",
+        "value": 69
+      },
+      "key_heads": {
+        "id": "key_heads",
+        "config": "linear_num_key_heads",
+        "value": 16
+      },
+      "value_heads": {
+        "id": "value_heads",
+        "config": "linear_num_value_heads",
+        "value": 128
+      },
+      "kdim": {
+        "id": "kdim",
+        "config": "linear_key_head_dim",
+        "value": 128
+      },
+      "vdim": {
+        "id": "vdim",
+        "config": "linear_value_head_dim",
+        "value": 128
+      },
+      "kernel": {
+        "id": "kernel",
+        "config": "linear_conv_kernel_dim",
+        "value": 4
+      },
+      "experts": {
+        "id": "experts",
+        "config": "num_experts",
+        "value": 512
+      },
+      "topk": {
+        "id": "topk",
+        "config": "num_experts_per_tok",
+        "value": 10
+      },
+      "expert_width": {
+        "id": "expert_width",
+        "config": "moe_intermediate_size",
+        "value": 2048
+      },
+      "shared_width": {
+        "id": "shared_width",
+        "config": "shared_expert_intermediate_size",
+        "value": 2048
+      },
+      "params": {
+        "id": "params",
+        "config": "_diagram.parameters",
+        "value": "2.4T total / 95B active"
+      }
+    },
+    "module_selection": {
+      "moe": {
+        "novelty": 0,
+        "difference": 1,
+        "cost": 1,
+        "reason": "Conventional sparse MoE, summarize routed and shared expert counts in main.",
+        "score": 2,
+        "known_compute_share": 0.5413,
+        "state_share": 0.0,
+        "structure_change": null,
+        "priority": 2.2706,
+        "selected": false,
+        "overview_level": null
+      },
+      "gqa": {
+        "novelty": 2,
+        "difference": 2,
+        "cost": 1,
+        "reason": "Output gate and partial RoPE are distinctive; growing KV cache.",
+        "score": 5,
+        "known_compute_share": 0.1343,
+        "state_share": 0.3954,
+        "structure_change": null,
+        "priority": 5.1977,
+        "selected": true,
+        "overview_level": 2
+      },
+      "gdn": {
+        "novelty": 2,
+        "difference": 2,
+        "cost": 2,
+        "reason": "Recurrent fixed-size state and grouped value heads explain the hybrid design.",
+        "score": 6,
+        "known_compute_share": 0.3244,
+        "state_share": 0.6046,
+        "structure_change": null,
+        "priority": 6.3023,
+        "selected": true,
+        "overview_level": 2
+      }
+    },
+    "call_candidates": {
+      "entry": "modeling_qwen3_5_moe:Qwen3_5MoeForCausalLM.forward",
+      "reachable": [
+        {
+          "ref": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.forward",
+          "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+          "start": 870,
+          "end": 915,
+          "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+        },
+        {
+          "ref": "modeling_qwen3_5_moe:Qwen3_5MoeDecoderLayer.forward",
+          "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+          "start": 1051,
+          "end": 1094,
+          "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+        },
+        {
+          "ref": "modeling_qwen3_5_moe:Qwen3_5MoeExperts.forward",
+          "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+          "start": 947,
+          "end": 971,
+          "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+        },
+        {
+          "ref": "modeling_qwen3_5_moe:Qwen3_5MoeForCausalLM.forward",
+          "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+          "start": 1940,
+          "end": 2014,
+          "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+        },
+        {
+          "ref": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.forward",
+          "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+          "start": 618,
+          "end": 754,
+          "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+        },
+        {
+          "ref": "modeling_qwen3_5_moe:Qwen3_5MoeMLP.forward",
+          "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+          "start": 929,
+          "end": 931,
+          "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+        },
+        {
+          "ref": "modeling_qwen3_5_moe:Qwen3_5MoeRMSNorm._norm",
+          "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+          "start": 1023,
+          "end": 1024,
+          "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+        },
+        {
+          "ref": "modeling_qwen3_5_moe:Qwen3_5MoeRMSNorm.forward",
+          "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+          "start": 1026,
+          "end": 1031,
+          "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+        },
+        {
+          "ref": "modeling_qwen3_5_moe:Qwen3_5MoeRMSNormGated.forward",
+          "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+          "start": 222,
+          "end": 231,
+          "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+        },
+        {
+          "ref": "modeling_qwen3_5_moe:Qwen3_5MoeSparseMoeBlock.forward",
+          "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+          "start": 1002,
+          "end": 1013,
+          "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+        },
+        {
+          "ref": "modeling_qwen3_5_moe:Qwen3_5MoeTextModel.forward",
+          "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+          "start": 1412,
+          "end": 1479,
+          "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+        },
+        {
+          "ref": "modeling_qwen3_5_moe:Qwen3_5MoeTextRotaryEmbedding.forward",
+          "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+          "start": 189,
+          "end": 199,
+          "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+        },
+        {
+          "ref": "modeling_qwen3_5_moe:Qwen3_5MoeTextRotaryEmbedding.recomposition_frequencies",
+          "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+          "start": 201,
+          "end": 210,
+          "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+        },
+        {
+          "ref": "modeling_qwen3_5_moe:Qwen3_5MoeTopKRouter.forward",
+          "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+          "start": 983,
+          "end": 991,
+          "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+        },
+        {
+          "ref": "modeling_qwen3_5_moe:apply_mask_to_padding_states",
+          "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+          "start": 234,
+          "end": 243,
+          "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+        },
+        {
+          "ref": "modeling_qwen3_5_moe:apply_rotary_pos_emb",
+          "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+          "start": 765,
+          "end": 800,
+          "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+        },
+        {
+          "ref": "modeling_qwen3_5_moe:causal_conv1d_fn",
+          "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+          "start": 267,
+          "end": 286,
+          "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+        },
+        {
+          "ref": "modeling_qwen3_5_moe:causal_conv1d_forward",
+          "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+          "start": 290,
+          "end": 340,
+          "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+        },
+        {
+          "ref": "modeling_qwen3_5_moe:causal_conv1d_update",
+          "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+          "start": 247,
+          "end": 263,
+          "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+        },
+        {
+          "ref": "modeling_qwen3_5_moe:l2norm",
+          "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+          "start": 345,
+          "end": 348,
+          "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+        },
+        {
+          "ref": "modeling_qwen3_5_moe:load_balancing_loss_func",
+          "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+          "start": 1844,
+          "end": 1913,
+          "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+        },
+        {
+          "ref": "modeling_qwen3_5_moe:rotate_half",
+          "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+          "start": 757,
+          "end": 761,
+          "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+        },
+        {
+          "ref": "modeling_qwen3_5_moe:torch_chunk_gated_delta_rule",
+          "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+          "start": 352,
+          "end": 490,
+          "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+        },
+        {
+          "ref": "modeling_qwen3_5_moe:torch_recurrent_gated_delta_rule",
+          "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+          "start": 494,
+          "end": 558,
+          "sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+        }
+      ],
+      "links": [
+        {
+          "from": "modeling_qwen3_5_moe:Qwen3_5MoeForCausalLM.forward",
+          "to": "modeling_qwen3_5_moe:Qwen3_5MoeTextModel.forward"
+        },
+        {
+          "from": "modeling_qwen3_5_moe:Qwen3_5MoeForCausalLM.forward",
+          "to": "modeling_qwen3_5_moe:load_balancing_loss_func"
+        },
+        {
+          "from": "modeling_qwen3_5_moe:Qwen3_5MoeTextModel.forward",
+          "to": "modeling_qwen3_5_moe:Qwen3_5MoeDecoderLayer.forward"
+        },
+        {
+          "from": "modeling_qwen3_5_moe:Qwen3_5MoeTextModel.forward",
+          "to": "modeling_qwen3_5_moe:Qwen3_5MoeRMSNorm.forward"
+        },
+        {
+          "from": "modeling_qwen3_5_moe:Qwen3_5MoeTextModel.forward",
+          "to": "modeling_qwen3_5_moe:Qwen3_5MoeTextRotaryEmbedding.forward"
+        },
+        {
+          "from": "modeling_qwen3_5_moe:Qwen3_5MoeDecoderLayer.forward",
+          "to": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.forward"
+        },
+        {
+          "from": "modeling_qwen3_5_moe:Qwen3_5MoeDecoderLayer.forward",
+          "to": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.forward"
+        },
+        {
+          "from": "modeling_qwen3_5_moe:Qwen3_5MoeDecoderLayer.forward",
+          "to": "modeling_qwen3_5_moe:Qwen3_5MoeRMSNorm.forward"
+        },
+        {
+          "from": "modeling_qwen3_5_moe:Qwen3_5MoeDecoderLayer.forward",
+          "to": "modeling_qwen3_5_moe:Qwen3_5MoeSparseMoeBlock.forward"
+        },
+        {
+          "from": "modeling_qwen3_5_moe:Qwen3_5MoeRMSNorm.forward",
+          "to": "modeling_qwen3_5_moe:Qwen3_5MoeRMSNorm._norm"
+        },
+        {
+          "from": "modeling_qwen3_5_moe:Qwen3_5MoeTextRotaryEmbedding.forward",
+          "to": "modeling_qwen3_5_moe:Qwen3_5MoeTextRotaryEmbedding.recomposition_frequencies"
+        },
+        {
+          "from": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.forward",
+          "to": "modeling_qwen3_5_moe:Qwen3_5MoeRMSNorm.forward"
+        },
+        {
+          "from": "modeling_qwen3_5_moe:Qwen3_5MoeAttention.forward",
+          "to": "modeling_qwen3_5_moe:apply_rotary_pos_emb"
+        },
+        {
+          "from": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.forward",
+          "to": "modeling_qwen3_5_moe:Qwen3_5MoeRMSNormGated.forward"
+        },
+        {
+          "from": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.forward",
+          "to": "modeling_qwen3_5_moe:apply_mask_to_padding_states"
+        },
+        {
+          "from": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.forward",
+          "to": "modeling_qwen3_5_moe:causal_conv1d_forward"
+        },
+        {
+          "from": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.forward",
+          "to": "modeling_qwen3_5_moe:torch_chunk_gated_delta_rule"
+        },
+        {
+          "from": "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.forward",
+          "to": "modeling_qwen3_5_moe:torch_recurrent_gated_delta_rule"
+        },
+        {
+          "from": "modeling_qwen3_5_moe:Qwen3_5MoeSparseMoeBlock.forward",
+          "to": "modeling_qwen3_5_moe:Qwen3_5MoeExperts.forward"
+        },
+        {
+          "from": "modeling_qwen3_5_moe:Qwen3_5MoeSparseMoeBlock.forward",
+          "to": "modeling_qwen3_5_moe:Qwen3_5MoeMLP.forward"
+        },
+        {
+          "from": "modeling_qwen3_5_moe:Qwen3_5MoeSparseMoeBlock.forward",
+          "to": "modeling_qwen3_5_moe:Qwen3_5MoeTopKRouter.forward"
+        },
+        {
+          "from": "modeling_qwen3_5_moe:apply_rotary_pos_emb",
+          "to": "modeling_qwen3_5_moe:rotate_half"
+        },
+        {
+          "from": "modeling_qwen3_5_moe:causal_conv1d_forward",
+          "to": "modeling_qwen3_5_moe:causal_conv1d_fn"
+        },
+        {
+          "from": "modeling_qwen3_5_moe:causal_conv1d_forward",
+          "to": "modeling_qwen3_5_moe:causal_conv1d_update"
+        },
+        {
+          "from": "modeling_qwen3_5_moe:torch_chunk_gated_delta_rule",
+          "to": "modeling_qwen3_5_moe:l2norm"
+        },
+        {
+          "from": "modeling_qwen3_5_moe:torch_recurrent_gated_delta_rule",
+          "to": "modeling_qwen3_5_moe:l2norm"
+        }
+      ],
+      "status": "static_candidates",
+      "limits": "Dynamic dispatch, external imports and branch feasibility require source review or runtime validation."
+    },
+    "unknowns": [
+      "Reference implementation is a saved main-branch snapshot, not the checkpoint's training implementation.",
+      "Text backbone only; MTP and multimodal flow excluded."
+    ],
+    "information_budget": {
+      "max_modules": 2,
+      "max_nodes": 30,
+      "max_module_label_chars": 950,
+      "selected_modules": 2,
+      "used_nodes": 20,
+      "used_module_label_chars": 867,
+      "required_modules": [],
+      "cost_scenario": {
+        "phase": "decode",
+        "prompt_tokens": 4096,
+        "batch": 1,
+        "activation_bytes": 2
+      }
+    }
+  }
+}

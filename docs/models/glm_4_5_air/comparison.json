@@ -1,0 +1,332 @@
+{
+  "scenario": {
+    "batch": 1,
+    "prompt_tokens": 4096,
+    "activation_bytes": 2
+  },
+  "state_series": [
+    {
+      "context": 128,
+      "capacity_bytes": {
+        "growing": 24117248
+      },
+      "known_bytes": 24117248,
+      "complete": true
+    },
+    {
+      "context": 512,
+      "capacity_bytes": {
+        "growing": 96468992
+      },
+      "known_bytes": 96468992,
+      "complete": true
+    },
+    {
+      "context": 2048,
+      "capacity_bytes": {
+        "growing": 385875968
+      },
+      "known_bytes": 385875968,
+      "complete": true
+    },
+    {
+      "context": 4097,
+      "capacity_bytes": {
+        "growing": 771940352
+      },
+      "known_bytes": 771940352,
+      "complete": true
+    },
+    {
+      "context": 8192,
+      "capacity_bytes": {
+        "growing": 1543503872
+      },
+      "known_bytes": 1543503872,
+      "complete": true
+    },
+    {
+      "context": 32768,
+      "capacity_bytes": {
+        "growing": 6174015488
+      },
+      "known_bytes": 6174015488,
+      "complete": true
+    },
+    {
+      "context": 131072,
+      "capacity_bytes": {
+        "growing": 24696061952
+      },
+      "known_bytes": 24696061952,
+      "complete": true
+    }
+  ],
+  "coverage": {
+    "persistent_state": {
+      "status": "declared",
+      "declared_modules": [
+        "gqa",
+        "moe",
+        "dense"
+      ],
+      "unknown_modules": []
+    },
+    "forward_cost": {
+      "status": "partial",
+      "modeled_modules": [
+        "gqa",
+        "moe",
+        "dense"
+      ],
+      "unknown_modules": [],
+      "complete_forward": false
+    },
+    "tensors": {
+      "main": {
+        "total_edges": 12,
+        "annotated_edges": 12,
+        "missing_edges": []
+      },
+      "modules": {
+        "gqa": {
+          "total_edges": 10,
+          "annotated_edges": 10,
+          "missing_edges": []
+        },
+        "moe": {
+          "total_edges": 16,
+          "annotated_edges": 16,
+          "missing_edges": []
+        },
+        "dense": {
+          "total_edges": 7,
+          "annotated_edges": 7,
+          "missing_edges": []
+        }
+      }
+    }
+  },
+  "scope": "Logical declared state; forward FLOPs are modeled portions only.",
+  "compute": [
+    {
+      "phase": "train",
+      "tokens": 4096,
+      "known_forward_flops": 123847865008128,
+      "flops_per_current_token": 30236295168.0,
+      "modeled_modules": [
+        "gqa",
+        "moe",
+        "dense"
+      ]
+    },
+    {
+      "phase": "prefill",
+      "tokens": 4096,
+      "known_forward_flops": 123847865008128,
+      "flops_per_current_token": 30236295168.0,
+      "modeled_modules": [
+        "gqa",
+        "moe",
+        "dense"
+      ]
+    },
+    {
+      "phase": "decode",
+      "tokens": 1,
+      "known_forward_flops": 34867937280,
+      "flops_per_current_token": 34867937280.0,
+      "modeled_modules": [
+        "gqa",
+        "moe",
+        "dense"
+      ]
+    }
+  ],
+  "module_rows": [
+    {
+      "id": "gqa",
+      "title": "Grouped-query attention",
+      "modeled_flops_per_token": {
+        "train": 14664417280.0,
+        "prefill": 14664417280.0,
+        "decode": 19296059392.0
+      },
+      "state_bytes": 771940352,
+      "state_status": "declared",
+      "interpretation": "Attention pair count and declared K/V representation determine logical work and state."
+    },
+    {
+      "id": "moe",
+      "title": "Sparse Mixture of Experts",
+      "modeled_flops_per_token": {
+        "train": 14061404160.0,
+        "prefill": 14061404160.0,
+        "decode": 14061404160.0
+      },
+      "state_bytes": 0,
+      "state_status": "stateless",
+      "interpretation": "8 of 128 routed experts plus shared branch; dispatch traffic depends on placement."
+    },
+    {
+      "id": "dense",
+      "title": "Dense SwiGLU FFN",
+      "modeled_flops_per_token": {
+        "train": 268959744.0,
+        "prefill": 268959744.0,
+        "decode": 268959744.0
+      },
+      "state_bytes": 0,
+      "state_status": "stateless",
+      "interpretation": "No declared persistent sequence state."
+    },
+    {
+      "id": "lm_head",
+      "title": "LM head",
+      "modeled_flops_per_token": {
+        "train": 1241513984.0,
+        "prefill": 1241513984.0,
+        "decode": 1241513984.0
+      },
+      "state_bytes": 0,
+      "state_status": "stateless",
+      "interpretation": "Vocabulary projection; serving may compute selected logits only."
+    }
+  ],
+  "structure": {
+    "reference": "GLM-4.5",
+    "method": "Canonical node/edge and state topology comparison",
+    "modules": {
+      "gqa": "changed",
+      "moe": "resized",
+      "dense": "resized"
+    },
+    "removed": [],
+    "current_execution": {
+      "unit": "decoder layer",
+      "independent_parameter_layers": 46,
+      "executed_layers": 46,
+      "motif": null,
+      "parameter_sharing": false,
+      "embedding_head_shared": false
+    },
+    "reference_execution": {
+      "unit": "decoder layer",
+      "independent_parameter_layers": 92,
+      "executed_layers": 92,
+      "motif": null,
+      "parameter_sharing": false,
+      "embedding_head_shared": false
+    }
+  },
+  "reference_sources": [
+    {
+      "label": "zai-org/GLM-4.5 config (cbb2c7cf)",
+      "url": "https://huggingface.co/zai-org/GLM-4.5/blob/cbb2c7cfb52fa128a9660cb1a7a78e017899e115/config.json"
+    },
+    {
+      "label": "Transformers glm4_moe (c7dbc44b)",
+      "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/glm4_moe/modeling_glm4_moe.py",
+      "sha256": "84e05b3778f689a36f0e3af61fb4f29a9c6ca709b2788ef386b3afe992cfe413"
+    }
+  ],
+  "module_titles": {
+    "gqa": "Grouped-query attention",
+    "moe": "Sparse Mixture of Experts",
+    "dense": "Dense SwiGLU FFN"
+  },
+  "models": [
+    {
+      "name": "GLM-4.5",
+      "declared_state_bytes": 1543880704,
+      "state_complete": true,
+      "modeled_forward_flops": 84234600448,
+      "modeled_modules": [
+        "gqa",
+        "moe",
+        "dense"
+      ]
+    },
+    {
+      "name": "GLM-4.5-Air",
+      "declared_state_bytes": 771940352,
+      "state_complete": true,
+      "modeled_forward_flops": 34867937280,
+      "modeled_modules": [
+        "gqa",
+        "moe",
+        "dense"
+      ]
+    }
+  ],
+  "dimension_changes": [
+    {
+      "id": "gqa",
+      "title": "Grouped-query attention",
+      "changes": [
+        {
+          "label": "D",
+          "before": 5120,
+          "after": 4096
+        },
+        {
+          "label": "instances",
+          "before": 92,
+          "after": 46
+        }
+      ]
+    },
+    {
+      "id": "moe",
+      "title": "Sparse Mixture of Experts",
+      "changes": [
+        {
+          "label": "D",
+          "before": 5120,
+          "after": 4096
+        },
+        {
+          "label": "experts",
+          "before": 160,
+          "after": 128
+        },
+        {
+          "label": "expert width",
+          "before": 1536,
+          "after": 1408
+        },
+        {
+          "label": "shared width",
+          "before": 1536,
+          "after": 1408
+        },
+        {
+          "label": "instances",
+          "before": 89,
+          "after": 45
+        }
+      ]
+    },
+    {
+      "id": "dense",
+      "title": "Dense SwiGLU FFN",
+      "changes": [
+        {
+          "label": "D",
+          "before": 5120,
+          "after": 4096
+        },
+        {
+          "label": "expert width",
+          "before": 12288,
+          "after": 10944
+        },
+        {
+          "label": "instances",
+          "before": 3,
+          "after": 1
+        }
+      ]
+    }
+  ]
+}

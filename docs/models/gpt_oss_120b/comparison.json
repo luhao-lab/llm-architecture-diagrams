@@ -1,0 +1,302 @@
+{
+  "scenario": {
+    "batch": 1,
+    "prompt_tokens": 4096,
+    "activation_bytes": 2
+  },
+  "state_series": [
+    {
+      "context": 128,
+      "capacity_bytes": {
+        "growing": 4718592,
+        "window": 4718592
+      },
+      "known_bytes": 9437184,
+      "complete": true
+    },
+    {
+      "context": 512,
+      "capacity_bytes": {
+        "growing": 18874368,
+        "window": 4718592
+      },
+      "known_bytes": 23592960,
+      "complete": true
+    },
+    {
+      "context": 2048,
+      "capacity_bytes": {
+        "growing": 75497472,
+        "window": 4718592
+      },
+      "known_bytes": 80216064,
+      "complete": true
+    },
+    {
+      "context": 4097,
+      "capacity_bytes": {
+        "growing": 151031808,
+        "window": 4718592
+      },
+      "known_bytes": 155750400,
+      "complete": true
+    },
+    {
+      "context": 8192,
+      "capacity_bytes": {
+        "growing": 301989888,
+        "window": 4718592
+      },
+      "known_bytes": 306708480,
+      "complete": true
+    },
+    {
+      "context": 32768,
+      "capacity_bytes": {
+        "growing": 1207959552,
+        "window": 4718592
+      },
+      "known_bytes": 1212678144,
+      "complete": true
+    },
+    {
+      "context": 131072,
+      "capacity_bytes": {
+        "growing": 4831838208,
+        "window": 4718592
+      },
+      "known_bytes": 4836556800,
+      "complete": true
+    }
+  ],
+  "coverage": {
+    "persistent_state": {
+      "status": "declared",
+      "declared_modules": [
+        "gqa",
+        "moe"
+      ],
+      "unknown_modules": []
+    },
+    "forward_cost": {
+      "status": "partial",
+      "modeled_modules": [
+        "gqa",
+        "moe"
+      ],
+      "unknown_modules": [],
+      "complete_forward": false
+    },
+    "tensors": {
+      "main": {
+        "total_edges": 12,
+        "annotated_edges": 12,
+        "missing_edges": []
+      },
+      "modules": {
+        "gqa": {
+          "total_edges": 14,
+          "annotated_edges": 14,
+          "missing_edges": []
+        },
+        "moe": {
+          "total_edges": 11,
+          "annotated_edges": 11,
+          "missing_edges": []
+        }
+      }
+    }
+  },
+  "scope": "Logical declared state; forward FLOPs are modeled portions only.",
+  "compute": [
+    {
+      "phase": "train",
+      "tokens": 4096,
+      "known_forward_flops": 44660699430912,
+      "flops_per_current_token": 10903491072.0,
+      "modeled_modules": [
+        "gqa",
+        "moe"
+      ]
+    },
+    {
+      "phase": "prefill",
+      "tokens": 4096,
+      "known_forward_flops": 44660699430912,
+      "flops_per_current_token": 10903491072.0,
+      "modeled_modules": [
+        "gqa",
+        "moe"
+      ]
+    },
+    {
+      "phase": "decode",
+      "tokens": 1,
+      "known_forward_flops": 11508203520,
+      "flops_per_current_token": 11508203520.0,
+      "modeled_modules": [
+        "gqa",
+        "moe"
+      ]
+    }
+  ],
+  "module_rows": [
+    {
+      "id": "gqa",
+      "title": "Window / full GQA with attention sinks",
+      "modeled_flops_per_token": {
+        "train": 2552320512.0,
+        "prefill": 2552320512.0,
+        "decode": 3157032960.0
+      },
+      "state_bytes": 155750400,
+      "state_status": "declared",
+      "interpretation": "Attention pair count and declared K/V representation determine logical work and state."
+    },
+    {
+      "id": "moe",
+      "title": "Sparse Mixture of Experts",
+      "modeled_flops_per_token": {
+        "train": 7192903680.0,
+        "prefill": 7192903680.0,
+        "decode": 7192903680.0
+      },
+      "state_bytes": 0,
+      "state_status": "stateless",
+      "interpretation": "4 of 128 routed experts plus shared branch; dispatch traffic depends on placement."
+    },
+    {
+      "id": "lm_head",
+      "title": "LM head",
+      "modeled_flops_per_token": {
+        "train": 1158266880.0,
+        "prefill": 1158266880.0,
+        "decode": 1158266880.0
+      },
+      "state_bytes": 0,
+      "state_status": "stateless",
+      "interpretation": "Vocabulary projection; serving may compute selected logits only."
+    }
+  ],
+  "structure": {
+    "reference": "gpt-oss-20b",
+    "method": "Canonical node/edge and state topology comparison",
+    "modules": {
+      "gqa": "resized",
+      "moe": "resized"
+    },
+    "removed": [],
+    "current_execution": {
+      "unit": "decoder layer",
+      "independent_parameter_layers": 36,
+      "executed_layers": 36,
+      "motif": {
+        "runs": [
+          {
+            "label": "Sliding",
+            "count": 1,
+            "kind": "attention"
+          },
+          {
+            "label": "Full",
+            "count": 1,
+            "kind": "attention"
+          }
+        ],
+        "repeats": 18,
+        "summary": "18 sliding + 18 full attention"
+      },
+      "parameter_sharing": false,
+      "embedding_head_shared": false
+    },
+    "reference_execution": {
+      "unit": "decoder layer",
+      "independent_parameter_layers": 24,
+      "executed_layers": 24,
+      "motif": {
+        "runs": [
+          {
+            "label": "Sliding",
+            "count": 1,
+            "kind": "attention"
+          },
+          {
+            "label": "Full",
+            "count": 1,
+            "kind": "attention"
+          }
+        ],
+        "repeats": 12,
+        "summary": "12 sliding + 12 full attention"
+      },
+      "parameter_sharing": false,
+      "embedding_head_shared": false
+    }
+  },
+  "reference_sources": [
+    {
+      "label": "openai/gpt-oss-20b config (6cee5e81)",
+      "url": "https://huggingface.co/openai/gpt-oss-20b/blob/6cee5e81ee83917806bbde320786a8fb61efebee/config.json"
+    },
+    {
+      "label": "Transformers gpt_oss (c7dbc44b)",
+      "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py",
+      "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb"
+    }
+  ],
+  "module_titles": {
+    "gqa": "Window / full GQA with attention sinks",
+    "moe": "Sparse Mixture of Experts"
+  },
+  "models": [
+    {
+      "name": "gpt-oss-20b",
+      "declared_state_bytes": 103833600,
+      "state_complete": true,
+      "modeled_forward_flops": 8044953600,
+      "modeled_modules": [
+        "gqa",
+        "moe"
+      ]
+    },
+    {
+      "name": "gpt-oss-120b",
+      "declared_state_bytes": 155750400,
+      "state_complete": true,
+      "modeled_forward_flops": 11508203520,
+      "modeled_modules": [
+        "gqa",
+        "moe"
+      ]
+    }
+  ],
+  "dimension_changes": [
+    {
+      "id": "gqa",
+      "title": "Window / full GQA with attention sinks",
+      "changes": [
+        {
+          "label": "instances",
+          "before": 24,
+          "after": 36
+        }
+      ]
+    },
+    {
+      "id": "moe",
+      "title": "Sparse Mixture of Experts",
+      "changes": [
+        {
+          "label": "experts",
+          "before": 32,
+          "after": 128
+        },
+        {
+          "label": "instances",
+          "before": 24,
+          "after": 36
+        }
+      ]
+    }
+  ]
+}

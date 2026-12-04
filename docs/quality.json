@@ -1,0 +1,417 @@
+{
+  "models": [
+    {
+      "id": "qwen4_35b_a3b",
+      "views": 12,
+      "reviews": {
+        "architecture.svg": "passed",
+        "mechanisms/ple.svg": "passed",
+        "mechanisms/qsa.svg": "passed",
+        "mechanisms/hc.svg": "passed",
+        "mechanisms/gdn.svg": "passed",
+        "mechanisms/moe.svg": "passed",
+        "scopes/vision_input.svg": "passed",
+        "execution.svg": "passed",
+        "stages/train.svg": "passed",
+        "stages/prefill.svg": "passed",
+        "stages/decode.svg": "passed",
+        "comparison.svg": "passed"
+      }
+    },
+    {
+      "id": "qwen3_14b",
+      "views": 8,
+      "reviews": {
+        "architecture.svg": "passed",
+        "mechanisms/dense.svg": "passed",
+        "mechanisms/gqa.svg": "passed",
+        "execution.svg": "passed",
+        "stages/train.svg": "passed",
+        "stages/prefill.svg": "passed",
+        "stages/decode.svg": "passed",
+        "comparison.svg": "passed"
+      }
+    },
+    {
+      "id": "qwen3_235b_a22b",
+      "views": 8,
+      "reviews": {
+        "architecture.svg": "passed",
+        "mechanisms/gqa.svg": "passed",
+        "mechanisms/moe.svg": "passed",
+        "execution.svg": "passed",
+        "stages/train.svg": "passed",
+        "stages/prefill.svg": "passed",
+        "stages/decode.svg": "passed",
+        "comparison.svg": "passed"
+      }
+    },
+    {
+      "id": "qwen3_30b_a3b",
+      "views": 8,
+      "reviews": {
+        "architecture.svg": "passed",
+        "mechanisms/gqa.svg": "passed",
+        "mechanisms/moe.svg": "passed",
+        "execution.svg": "passed",
+        "stages/train.svg": "passed",
+        "stages/prefill.svg": "passed",
+        "stages/decode.svg": "passed",
+        "comparison.svg": "passed"
+      }
+    },
+    {
+      "id": "qwen3_4b",
+      "views": 8,
+      "reviews": {
+        "architecture.svg": "passed",
+        "mechanisms/dense.svg": "passed",
+        "mechanisms/gqa.svg": "passed",
+        "execution.svg": "passed",
+        "stages/train.svg": "passed",
+        "stages/prefill.svg": "passed",
+        "stages/decode.svg": "passed",
+        "comparison.svg": "passed"
+      }
+    },
+    {
+      "id": "qwen3_8_flash_next",
+      "views": 12,
+      "reviews": {
+        "architecture.svg": "passed",
+        "mechanisms/ple.svg": "passed",
+        "mechanisms/qsa.svg": "passed",
+        "mechanisms/hc.svg": "passed",
+        "mechanisms/gdn.svg": "passed",
+        "mechanisms/moe.svg": "passed",
+        "scopes/vision_input.svg": "passed",
+        "execution.svg": "passed",
+        "stages/train.svg": "passed",
+        "stages/prefill.svg": "passed",
+        "stages/decode.svg": "passed",
+        "comparison.svg": "passed"
+      }
+    },
+    {
+      "id": "qwen3_8_max",
+      "views": 9,
+      "reviews": {
+        "architecture.svg": "passed",
+        "mechanisms/moe.svg": "passed",
+        "mechanisms/gqa.svg": "passed",
+        "mechanisms/gdn.svg": "passed",
+        "execution.svg": "passed",
+        "stages/train.svg": "passed",
+        "stages/prefill.svg": "passed",
+        "stages/decode.svg": "passed",
+        "comparison.svg": "passed"
+      }
+    },
+    {
+      "id": "qwen3_8b",
+      "views": 8,
+      "reviews": {
+        "architecture.svg": "passed",
+        "mechanisms/dense.svg": "passed",
+        "mechanisms/gqa.svg": "passed",
+        "execution.svg": "passed",
+        "stages/train.svg": "passed",
+        "stages/prefill.svg": "passed",
+        "stages/decode.svg": "passed",
+        "comparison.svg": "passed"
+      }
+    },
+    {
+      "id": "deepseek_v3_2",
+      "views": 10,
+      "reviews": {
+        "architecture.svg": "passed",
+        "mechanisms/mla.svg": "passed",
+        "mechanisms/indexer.svg": "passed",
+        "mechanisms/moe.svg": "passed",
+        "mechanisms/dense.svg": "passed",
+        "execution.svg": "passed",
+        "stages/train.svg": "passed",
+        "stages/prefill.svg": "passed",
+        "stages/decode.svg": "passed",
+        "comparison.svg": "passed"
+      }
+    },
+    {
+      "id": "deepseek_v3",
+      "views": 9,
+      "reviews": {
+        "architecture.svg": "passed",
+        "mechanisms/dense.svg": "passed",
+        "mechanisms/moe.svg": "passed",
+        "mechanisms/mla.svg": "passed",
+        "execution.svg": "passed",
+        "stages/train.svg": "passed",
+        "stages/prefill.svg": "passed",
+        "stages/decode.svg": "passed",
+        "comparison.svg": "passed"
+      }
+    },
+    {
+      "id": "deepseek_v3_1",
+      "views": 9,
+      "reviews": {
+        "architecture.svg": "passed",
+        "mechanisms/dense.svg": "passed",
+        "mechanisms/moe.svg": "passed",
+        "mechanisms/mla.svg": "passed",
+        "execution.svg": "passed",
+        "stages/train.svg": "passed",
+        "stages/prefill.svg": "passed",
+        "stages/decode.svg": "passed",
+        "comparison.svg": "passed"
+      }
+    },
+    {
+      "id": "gpt_oss_120b",
+      "views": 8,
+      "reviews": {
+        "architecture.svg": "passed",
+        "mechanisms/gqa.svg": "passed",
+        "mechanisms/moe.svg": "passed",
+        "execution.svg": "passed",
+        "stages/train.svg": "passed",
+        "stages/prefill.svg": "passed",
+        "stages/decode.svg": "passed",
+        "comparison.svg": "passed"
+      }
+    },
+    {
+      "id": "gpt_oss_20b",
+      "views": 8,
+      "reviews": {
+        "architecture.svg": "passed",
+        "mechanisms/gqa.svg": "passed",
+        "mechanisms/moe.svg": "passed",
+        "execution.svg": "passed",
+        "stages/train.svg": "passed",
+        "stages/prefill.svg": "passed",
+        "stages/decode.svg": "passed",
+        "comparison.svg": "passed"
+      }
+    },
+    {
+      "id": "glm_5",
+      "views": 10,
+      "reviews": {
+        "architecture.svg": "passed",
+        "mechanisms/mla.svg": "passed",
+        "mechanisms/indexer.svg": "passed",
+        "mechanisms/moe.svg": "passed",
+        "mechanisms/dense.svg": "passed",
+        "execution.svg": "passed",
+        "stages/train.svg": "passed",
+        "stages/prefill.svg": "passed",
+        "stages/decode.svg": "passed",
+        "comparison.svg": "passed"
+      }
+    },
+    {
+      "id": "glm_4_5",
+      "views": 9,
+      "reviews": {
+        "architecture.svg": "passed",
+        "mechanisms/gqa.svg": "passed",
+        "mechanisms/moe.svg": "passed",
+        "mechanisms/dense.svg": "passed",
+        "execution.svg": "passed",
+        "stages/train.svg": "passed",
+        "stages/prefill.svg": "passed",
+        "stages/decode.svg": "passed",
+        "comparison.svg": "passed"
+      }
+    },
+    {
+      "id": "glm_4_5_air",
+      "views": 9,
+      "reviews": {
+        "architecture.svg": "passed",
+        "mechanisms/gqa.svg": "passed",
+        "mechanisms/moe.svg": "passed",
+        "mechanisms/dense.svg": "passed",
+        "execution.svg": "passed",
+        "stages/train.svg": "passed",
+        "stages/prefill.svg": "passed",
+        "stages/decode.svg": "passed",
+        "comparison.svg": "passed"
+      }
+    },
+    {
+      "id": "glm_4_7",
+      "views": 9,
+      "reviews": {
+        "architecture.svg": "passed",
+        "mechanisms/gqa.svg": "passed",
+        "mechanisms/moe.svg": "passed",
+        "mechanisms/dense.svg": "passed",
+        "execution.svg": "passed",
+        "stages/train.svg": "passed",
+        "stages/prefill.svg": "passed",
+        "stages/decode.svg": "passed",
+        "comparison.svg": "passed"
+      }
+    },
+    {
+      "id": "minimax_m2_5",
+      "views": 8,
+      "reviews": {
+        "architecture.svg": "passed",
+        "mechanisms/gqa.svg": "passed",
+        "mechanisms/moe.svg": "passed",
+        "execution.svg": "passed",
+        "stages/train.svg": "passed",
+        "stages/prefill.svg": "passed",
+        "stages/decode.svg": "passed",
+        "comparison.svg": "passed"
+      }
+    },
+    {
+      "id": "minimax_m2",
+      "views": 8,
+      "reviews": {
+        "architecture.svg": "passed",
+        "mechanisms/gqa.svg": "passed",
+        "mechanisms/moe.svg": "passed",
+        "execution.svg": "passed",
+        "stages/train.svg": "passed",
+        "stages/prefill.svg": "passed",
+        "stages/decode.svg": "passed",
+        "comparison.svg": "passed"
+      }
+    },
+    {
+      "id": "nemotron_3_nano",
+      "views": 9,
+      "reviews": {
+        "architecture.svg": "passed",
+        "mechanisms/mamba.svg": "passed",
+        "mechanisms/gqa.svg": "passed",
+        "mechanisms/moe.svg": "passed",
+        "execution.svg": "passed",
+        "stages/train.svg": "passed",
+        "stages/prefill.svg": "passed",
+        "stages/decode.svg": "passed",
+        "comparison.svg": "passed"
+      }
+    },
+    {
+      "id": "llama_3_1_8b",
+      "views": 8,
+      "reviews": {
+        "architecture.svg": "passed",
+        "mechanisms/dense.svg": "passed",
+        "mechanisms/gqa.svg": "passed",
+        "execution.svg": "passed",
+        "stages/train.svg": "passed",
+        "stages/prefill.svg": "passed",
+        "stages/decode.svg": "passed",
+        "comparison.svg": "passed"
+      }
+    },
+    {
+      "id": "llama_3_2_3b",
+      "views": 8,
+      "reviews": {
+        "architecture.svg": "passed",
+        "mechanisms/dense.svg": "passed",
+        "mechanisms/gqa.svg": "passed",
+        "execution.svg": "passed",
+        "stages/train.svg": "passed",
+        "stages/prefill.svg": "passed",
+        "stages/decode.svg": "passed",
+        "comparison.svg": "passed"
+      }
+    },
+    {
+      "id": "gemma3_4b",
+      "views": 8,
+      "reviews": {
+        "architecture.svg": "passed",
+        "mechanisms/gqa.svg": "passed",
+        "mechanisms/geglu.svg": "passed",
+        "execution.svg": "passed",
+        "stages/train.svg": "passed",
+        "stages/prefill.svg": "passed",
+        "stages/decode.svg": "passed",
+        "comparison.svg": "passed"
+      }
+    },
+    {
+      "id": "gemma2_9b_it",
+      "views": 8,
+      "reviews": {
+        "architecture.svg": "passed",
+        "mechanisms/gqa.svg": "passed",
+        "mechanisms/geglu.svg": "passed",
+        "execution.svg": "passed",
+        "stages/train.svg": "passed",
+        "stages/prefill.svg": "passed",
+        "stages/decode.svg": "passed",
+        "comparison.svg": "passed"
+      }
+    },
+    {
+      "id": "mistral_7b_v03",
+      "views": 8,
+      "reviews": {
+        "architecture.svg": "passed",
+        "mechanisms/gqa.svg": "passed",
+        "mechanisms/dense.svg": "passed",
+        "execution.svg": "passed",
+        "stages/train.svg": "passed",
+        "stages/prefill.svg": "passed",
+        "stages/decode.svg": "passed",
+        "comparison.svg": "passed"
+      }
+    },
+    {
+      "id": "mixtral_8x22b",
+      "views": 8,
+      "reviews": {
+        "architecture.svg": "passed",
+        "mechanisms/gqa.svg": "passed",
+        "mechanisms/moe.svg": "passed",
+        "execution.svg": "passed",
+        "stages/train.svg": "passed",
+        "stages/prefill.svg": "passed",
+        "stages/decode.svg": "passed",
+        "comparison.svg": "passed"
+      }
+    },
+    {
+      "id": "mixtral_8x7b",
+      "views": 8,
+      "reviews": {
+        "architecture.svg": "passed",
+        "mechanisms/gqa.svg": "passed",
+        "mechanisms/moe.svg": "passed",
+        "execution.svg": "passed",
+        "stages/train.svg": "passed",
+        "stages/prefill.svg": "passed",
+        "stages/decode.svg": "passed",
+        "comparison.svg": "passed"
+      }
+    },
+    {
+      "id": "phi_4",
+      "views": 8,
+      "reviews": {
+        "architecture.svg": "passed",
+        "mechanisms/gqa.svg": "passed",
+        "mechanisms/dense.svg": "passed",
+        "execution.svg": "passed",
+        "stages/train.svg": "passed",
+        "stages/prefill.svg": "passed",
+        "stages/decode.svg": "passed",
+        "comparison.svg": "passed"
+      }
+    }
+  ],
+  "total_views": 243,
+  "scope": "Rendered geometry; runtime and blind-test evidence recorded separately"
+}

@@ -1,0 +1,528 @@
+{
+  "schema_version": 1,
+  "title": "Indexed Attention · synthetic",
+  "subtitle": "Supplied causal indices · GQA gather reference",
+  "parameter_summary": "2 independent decoder layers",
+  "main": {
+    "kind": "decoder",
+    "hidden": 32,
+    "layers": 2,
+    "vocab": 64,
+    "context": 32,
+    "attention": {
+      "label": "Indexed attention",
+      "kind": "attention",
+      "refs": [
+        "indexed"
+      ],
+      "sub": "External selection indices"
+    },
+    "ffn": {
+      "label": "SwiGLU FFN",
+      "kind": "dense",
+      "refs": [
+        "dense"
+      ],
+      "sub": "Width 64"
+    }
+  },
+  "modules": [
+    {
+      "id": "indexed",
+      "title": "Indexed attention",
+      "kind": "attention",
+      "count": "2 layers",
+      "graph": {
+        "nodes": [
+          {
+            "id": "x",
+            "label": "x [B, T, 32]",
+            "rank": 0,
+            "lane": 0.3,
+            "width": 0.46,
+            "role": "normal",
+            "shape": "text"
+          },
+          {
+            "id": "indices",
+            "label": "Selected indices",
+            "rank": 0,
+            "lane": 0.8,
+            "width": 0.32,
+            "role": "key",
+            "shape": "box",
+            "sub": "[B, T, 3]"
+          },
+          {
+            "id": "q",
+            "label": "Q projection",
+            "rank": 1,
+            "lane": 0.16,
+            "width": 0.27,
+            "role": "normal",
+            "shape": "box",
+            "sub": "32 → 32"
+          },
+          {
+            "id": "kv",
+            "label": "K/V projection",
+            "rank": 1,
+            "lane": 0.51,
+            "width": 0.35,
+            "role": "normal",
+            "shape": "box",
+            "sub": "32 → 2 × 16"
+          },
+          {
+            "id": "cache",
+            "label": "K/V cache if enabled",
+            "rank": 2,
+            "lane": 0.51,
+            "width": 0.35,
+            "role": "normal",
+            "shape": "box",
+            "sub": "2 heads × 8"
+          },
+          {
+            "id": "gather",
+            "label": "Gather selected K/V",
+            "rank": 3,
+            "lane": 0.6,
+            "width": 0.52,
+            "role": "key",
+            "shape": "box",
+            "sub": "At most 3 positions"
+          },
+          {
+            "id": "attention",
+            "label": "Indexed attention",
+            "rank": 4,
+            "lane": 0.5,
+            "width": 0.67,
+            "role": "key",
+            "shape": "box",
+            "sub": "4 Q heads · selected keys"
+          },
+          {
+            "id": "out",
+            "label": "Output projection",
+            "rank": 5,
+            "lane": 0.5,
+            "width": 0.58,
+            "role": "normal",
+            "shape": "box",
+            "sub": "32 → 32"
+          }
+        ],
+        "edges": [
+          {
+            "from": "x",
+            "to": "q",
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  32
+                ]
+              }
+            ]
+          },
+          {
+            "from": "x",
+            "to": "kv",
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  32
+                ]
+              }
+            ]
+          },
+          {
+            "from": "kv",
+            "to": "cache",
+            "tensors": [
+              {
+                "name": "K",
+                "shape": [
+                  "B",
+                  2,
+                  "T",
+                  8
+                ]
+              },
+              {
+                "name": "V",
+                "shape": [
+                  "B",
+                  2,
+                  "T",
+                  8
+                ]
+              }
+            ]
+          },
+          {
+            "from": "cache",
+            "to": "gather",
+            "tensors": [
+              {
+                "name": "K",
+                "shape": [
+                  "B",
+                  2,
+                  "S",
+                  8
+                ]
+              },
+              {
+                "name": "V",
+                "shape": [
+                  "B",
+                  2,
+                  "S",
+                  8
+                ]
+              }
+            ]
+          },
+          {
+            "from": "indices",
+            "to": "gather",
+            "route": "right",
+            "from_port": "right",
+            "to_port": "right",
+            "tensors": [
+              {
+                "name": "indices",
+                "shape": [
+                  "B",
+                  "T",
+                  3
+                ]
+              }
+            ]
+          },
+          {
+            "from": "q",
+            "to": "attention",
+            "route": "left",
+            "from_port": "left",
+            "to_port": "left",
+            "tensors": [
+              {
+                "name": "Q",
+                "shape": [
+                  "B",
+                  4,
+                  "T",
+                  8
+                ]
+              }
+            ]
+          },
+          {
+            "from": "gather",
+            "to": "attention",
+            "tensors": [
+              {
+                "name": "selected K",
+                "shape": [
+                  "B",
+                  2,
+                  "T",
+                  3,
+                  8
+                ]
+              },
+              {
+                "name": "selected V",
+                "shape": [
+                  "B",
+                  2,
+                  "T",
+                  3,
+                  8
+                ]
+              }
+            ]
+          },
+          {
+            "from": "attention",
+            "to": "out",
+            "tensors": [
+              {
+                "name": "attention output",
+                "shape": [
+                  "B",
+                  "T",
+                  32
+                ]
+              }
+            ]
+          }
+        ],
+        "inputs": [
+          "x",
+          "indices"
+        ],
+        "outputs": [
+          "out"
+        ]
+      },
+      "states": [
+        {
+          "id": "kv",
+          "node": "cache",
+          "kind": "kv",
+          "count": 2,
+          "shape": [
+            "B",
+            2,
+            "S",
+            8
+          ],
+          "dtype": "activation",
+          "capacity": "growing",
+          "window": null
+        }
+      ],
+      "cost": {
+        "kind": "indexed_attention",
+        "layers": 2,
+        "hidden": 32,
+        "heads": 4,
+        "kv_heads": 2,
+        "head_dim": 8,
+        "topk": 3,
+        "gated": false
+      },
+      "figure_detail": {
+        "facts": [
+          {
+            "label": "Attention key count",
+            "value": "≤ 3 / query"
+          }
+        ],
+        "lines": [
+          "Upstream selection/indexer cost is separate."
+        ]
+      }
+    },
+    {
+      "id": "dense",
+      "title": "Dense SwiGLU FFN",
+      "kind": "dense",
+      "count": "2 layers",
+      "expand": false,
+      "graph": {
+        "nodes": [
+          {
+            "id": "x",
+            "label": "x  [B, T, 32]",
+            "rank": 0,
+            "lane": 0.5,
+            "width": 0.65,
+            "role": "normal",
+            "shape": "text"
+          },
+          {
+            "id": "gate",
+            "label": "Gate projection",
+            "rank": 1,
+            "lane": 0.25,
+            "width": 0.4,
+            "role": "key",
+            "shape": "box",
+            "sub": "32 → 64"
+          },
+          {
+            "id": "up",
+            "label": "Up projection",
+            "rank": 1,
+            "lane": 0.75,
+            "width": 0.4,
+            "role": "key",
+            "shape": "box",
+            "sub": "32 → 64"
+          },
+          {
+            "id": "silu",
+            "label": "SiLU(gate)",
+            "rank": 2,
+            "lane": 0.25,
+            "width": 0.4,
+            "role": "normal",
+            "shape": "box"
+          },
+          {
+            "id": "multiply",
+            "label": "×",
+            "rank": 3,
+            "lane": 0.5,
+            "width": 0.65,
+            "role": "normal",
+            "shape": "op"
+          },
+          {
+            "id": "down",
+            "label": "Down projection",
+            "rank": 4,
+            "lane": 0.5,
+            "width": 0.7,
+            "role": "key",
+            "shape": "box",
+            "sub": "64 → 32"
+          },
+          {
+            "id": "out",
+            "label": "Output  [32]",
+            "rank": 5,
+            "lane": 0.5,
+            "width": 0.65,
+            "role": "normal",
+            "shape": "text"
+          }
+        ],
+        "edges": [
+          {
+            "from": "x",
+            "to": "gate",
+            "from_frac": 0.1,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  32
+                ]
+              }
+            ]
+          },
+          {
+            "from": "x",
+            "to": "up",
+            "from_frac": 0.9,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  32
+                ]
+              }
+            ]
+          },
+          {
+            "from": "gate",
+            "to": "silu",
+            "tensors": [
+              {
+                "name": "intermediate",
+                "shape": [
+                  "B",
+                  "T",
+                  64
+                ]
+              }
+            ]
+          },
+          {
+            "from": "silu",
+            "to": "multiply",
+            "to_port": "left",
+            "tensors": [
+              {
+                "name": "intermediate",
+                "shape": [
+                  "B",
+                  "T",
+                  64
+                ]
+              }
+            ]
+          },
+          {
+            "from": "up",
+            "to": "multiply",
+            "to_port": "right",
+            "route": "auto",
+            "tensors": [
+              {
+                "name": "intermediate",
+                "shape": [
+                  "B",
+                  "T",
+                  64
+                ]
+              }
+            ]
+          },
+          {
+            "from": "multiply",
+            "to": "down",
+            "tensors": [
+              {
+                "name": "intermediate",
+                "shape": [
+                  "B",
+                  "T",
+                  64
+                ]
+              }
+            ]
+          },
+          {
+            "from": "down",
+            "to": "out",
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  32
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "cost": {
+        "kind": "ffn",
+        "layers": 2,
+        "hidden": 32,
+        "width": 64,
+        "projections": 3
+      },
+      "detail": {
+        "title": "FFN parameter count",
+        "expand": false,
+        "metrics": [
+          {
+            "label": "Linear weights / FFN",
+            "value": "0.01M"
+          }
+        ],
+        "notes": [
+          "3 × 32 × 64 linear weights (bias excluded).",
+          "Gate and up project independently to 64; down returns to 32."
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "Synthetic CPU gather/mask reference",
+      "url": ""
+    }
+  ],
+  "footnote": "Supplied unique causal indices; no assumptions about upstream indexer."
+}

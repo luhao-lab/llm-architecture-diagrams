@@ -1,0 +1,4711 @@
+{
+  "ir_version": 1,
+  "title": "gpt-oss-20b",
+  "sources": [
+    {
+      "label": "openai/gpt-oss-20b config (6cee5e81)",
+      "url": "https://huggingface.co/openai/gpt-oss-20b/blob/6cee5e81ee83917806bbde320786a8fb61efebee/config.json"
+    },
+    {
+      "label": "Transformers gpt_oss (c7dbc44b)",
+      "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py",
+      "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb"
+    }
+  ],
+  "main": {
+    "nodes": [
+      {
+        "id": "tokens",
+        "label": "Token IDs [B, T]",
+        "rank": 0,
+        "lane": 0.5,
+        "width": 0.68,
+        "evidence": [
+          {
+            "ref": "GptOssDecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py"
+          }
+        ]
+      },
+      {
+        "id": "embed",
+        "label": "Token embedding",
+        "rank": 1,
+        "lane": 0.5,
+        "width": 0.68,
+        "evidence": [
+          {
+            "ref": "GptOssDecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py"
+          }
+        ]
+      },
+      {
+        "id": "norm1",
+        "label": "RMSNorm",
+        "rank": 2,
+        "lane": 0.5,
+        "width": 0.68,
+        "evidence": [
+          {
+            "ref": "GptOssDecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py"
+          }
+        ]
+      },
+      {
+        "id": "attention",
+        "label": "Attention",
+        "rank": 3,
+        "lane": 0.5,
+        "width": 0.68,
+        "evidence": [
+          {
+            "ref": "GptOssDecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py"
+          }
+        ],
+        "sub": "Window / full GQA with attention sinks",
+        "kind": "attention",
+        "refs": [
+          "gqa"
+        ],
+        "role": "strong"
+      },
+      {
+        "id": "sum1",
+        "label": "+",
+        "rank": 4,
+        "lane": 0.5,
+        "width": 0.68,
+        "evidence": [
+          {
+            "ref": "GptOssDecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py"
+          }
+        ],
+        "shape": "op"
+      },
+      {
+        "id": "norm2",
+        "label": "RMSNorm",
+        "rank": 5,
+        "lane": 0.5,
+        "width": 0.68,
+        "evidence": [
+          {
+            "ref": "GptOssDecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py"
+          }
+        ]
+      },
+      {
+        "id": "ffn",
+        "label": "Sparse MoE",
+        "rank": 6,
+        "lane": 0.5,
+        "width": 0.68,
+        "evidence": [
+          {
+            "ref": "GptOssDecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py"
+          }
+        ],
+        "sub": "4 / 32 routed experts",
+        "kind": "expert",
+        "refs": [
+          "moe"
+        ],
+        "role": "key"
+      },
+      {
+        "id": "sum2",
+        "label": "+",
+        "rank": 7,
+        "lane": 0.5,
+        "width": 0.68,
+        "evidence": [
+          {
+            "ref": "GptOssDecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py"
+          }
+        ],
+        "shape": "op"
+      },
+      {
+        "id": "final",
+        "label": "Final RMSNorm",
+        "rank": 8,
+        "lane": 0.5,
+        "width": 0.68,
+        "evidence": [
+          {
+            "ref": "GptOssDecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py"
+          }
+        ]
+      },
+      {
+        "id": "head",
+        "label": "LM head",
+        "rank": 9,
+        "lane": 0.5,
+        "width": 0.68,
+        "evidence": [
+          {
+            "ref": "GptOssDecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py"
+          }
+        ]
+      },
+      {
+        "id": "logits",
+        "label": "Logits  [B, T, 201,088]",
+        "rank": 10,
+        "lane": 0.5,
+        "width": 0.68,
+        "evidence": [
+          {
+            "ref": "GptOssDecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py"
+          }
+        ],
+        "shape": "text"
+      }
+    ],
+    "edges": [
+      {
+        "from": "tokens",
+        "to": "embed",
+        "tensors": [
+          {
+            "name": "token_ids",
+            "shape": [
+              "B",
+              "T"
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "ref": "GptOssDecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py"
+          }
+        ],
+        "id": "tokens->embed",
+        "kind": "data"
+      },
+      {
+        "from": "embed",
+        "to": "norm1",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              2880
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "ref": "GptOssDecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py"
+          }
+        ],
+        "id": "embed->norm1",
+        "kind": "data"
+      },
+      {
+        "from": "norm1",
+        "to": "attention",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              2880
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "ref": "GptOssDecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py"
+          }
+        ],
+        "id": "norm1->attention",
+        "kind": "data"
+      },
+      {
+        "from": "attention",
+        "to": "sum1",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              2880
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "ref": "GptOssDecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py"
+          }
+        ],
+        "id": "attention->sum1",
+        "kind": "data"
+      },
+      {
+        "from": "sum1",
+        "to": "norm2",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              2880
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "ref": "GptOssDecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py"
+          }
+        ],
+        "id": "sum1->norm2",
+        "kind": "data"
+      },
+      {
+        "from": "norm2",
+        "to": "ffn",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              2880
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "ref": "GptOssDecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py"
+          }
+        ],
+        "id": "norm2->ffn",
+        "kind": "data"
+      },
+      {
+        "from": "ffn",
+        "to": "sum2",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              2880
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "ref": "GptOssDecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py"
+          }
+        ],
+        "id": "ffn->sum2",
+        "kind": "data"
+      },
+      {
+        "from": "sum2",
+        "to": "final",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              2880
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "ref": "GptOssDecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py"
+          }
+        ],
+        "id": "sum2->final",
+        "kind": "data"
+      },
+      {
+        "from": "final",
+        "to": "head",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              2880
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "ref": "GptOssDecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py"
+          }
+        ],
+        "id": "final->head",
+        "kind": "data"
+      },
+      {
+        "from": "head",
+        "to": "logits",
+        "tensors": [
+          {
+            "name": "logits",
+            "shape": [
+              "B",
+              "T",
+              201088
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "ref": "GptOssDecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py"
+          }
+        ],
+        "id": "head->logits",
+        "kind": "data"
+      },
+      {
+        "from": "embed",
+        "to": "sum1",
+        "residual": true,
+        "tensors": [
+          {
+            "name": "residual",
+            "shape": [
+              "B",
+              "T",
+              2880
+            ]
+          }
+        ],
+        "route": "right",
+        "from_port": "top",
+        "to_port": "right",
+        "evidence": [
+          {
+            "ref": "GptOssDecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py"
+          }
+        ],
+        "id": "embed->sum1",
+        "kind": "residual"
+      },
+      {
+        "from": "sum1",
+        "to": "sum2",
+        "residual": true,
+        "tensors": [
+          {
+            "name": "residual",
+            "shape": [
+              "B",
+              "T",
+              2880
+            ]
+          }
+        ],
+        "route": "right",
+        "from_port": "top",
+        "to_port": "right",
+        "evidence": [
+          {
+            "ref": "GptOssDecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py"
+          }
+        ],
+        "id": "sum1->sum2",
+        "kind": "residual"
+      }
+    ],
+    "inputs": [
+      "tokens"
+    ],
+    "outputs": [
+      "logits"
+    ],
+    "groups": [
+      {
+        "nodes": [
+          "norm1",
+          "attention",
+          "sum1",
+          "norm2",
+          "ffn",
+          "sum2"
+        ],
+        "label": "24 independent layers",
+        "repeat": 24,
+        "parameter_sharing": false,
+        "label_right": "12 × (1 Sliding + 1 Full)"
+      }
+    ]
+  },
+  "execution": {
+    "unit": "decoder layer",
+    "independent_parameter_layers": 24,
+    "executed_layers": 24,
+    "motif": {
+      "runs": [
+        {
+          "label": "Sliding",
+          "count": 1,
+          "kind": "attention"
+        },
+        {
+          "label": "Full",
+          "count": 1,
+          "kind": "attention"
+        }
+      ],
+      "repeats": 12,
+      "summary": "12 sliding + 12 full attention"
+    },
+    "parameter_sharing": false,
+    "embedding_head_shared": false
+  },
+  "training": null,
+  "modules": [
+    {
+      "id": "gqa",
+      "title": "Window / full GQA with attention sinks",
+      "kind": "attention",
+      "graph": {
+        "nodes": [
+          {
+            "id": "x",
+            "label": "x  [B, T, 2,880]",
+            "rank": 0,
+            "lane": 0.5,
+            "width": 0.65,
+            "role": "normal",
+            "shape": "text",
+            "evidence": [
+              {
+                "ref": "GptOssAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L286-L326",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 286,
+                "end": 326
+              }
+            ]
+          },
+          {
+            "id": "qproj",
+            "label": "Q projection",
+            "rank": 1,
+            "lane": 0.18,
+            "width": 0.27,
+            "role": "normal",
+            "shape": "box",
+            "sub": "2,880 → 4,096",
+            "runtime": [
+              {
+                "path": "q_proj",
+                "output": [
+                  "B",
+                  "T",
+                  4096
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "GptOssAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L286-L326",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 286,
+                "end": 326
+              }
+            ]
+          },
+          {
+            "id": "kproj",
+            "label": "K projection",
+            "rank": 1,
+            "lane": 0.5,
+            "width": 0.27,
+            "role": "normal",
+            "shape": "box",
+            "sub": "2,880 → 512",
+            "runtime": [
+              {
+                "path": "k_proj",
+                "output": [
+                  "B",
+                  "T",
+                  512
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "GptOssAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L286-L326",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 286,
+                "end": 326
+              }
+            ]
+          },
+          {
+            "id": "vproj",
+            "label": "V projection",
+            "rank": 1,
+            "lane": 0.82,
+            "width": 0.27,
+            "role": "normal",
+            "shape": "box",
+            "sub": "2,880 → 512",
+            "runtime": [
+              {
+                "path": "v_proj",
+                "output": [
+                  "B",
+                  "T",
+                  512
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "GptOssAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L286-L326",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 286,
+                "end": 326
+              }
+            ]
+          },
+          {
+            "id": "rope",
+            "label": "RoPE on Q / K",
+            "rank": 2,
+            "lane": 0.33999999999999997,
+            "width": 0.6,
+            "role": "normal",
+            "shape": "box",
+            "sub": "64 / 64 dimensions",
+            "evidence": [
+              {
+                "ref": "GptOssAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L286-L326",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 286,
+                "end": 326
+              }
+            ]
+          },
+          {
+            "id": "cache",
+            "label": "K/V · cache if enabled",
+            "rank": 3,
+            "lane": 0.7,
+            "width": 0.42,
+            "role": "key",
+            "shape": "box",
+            "sub": "8 KV heads × 64",
+            "evidence": [
+              {
+                "ref": "GptOssAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L286-L326",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 286,
+                "end": 326
+              }
+            ]
+          },
+          {
+            "id": "attn",
+            "label": "Scaled QK + mask",
+            "rank": 4,
+            "lane": 0.65,
+            "width": 0.57,
+            "role": "key",
+            "shape": "box",
+            "sub": "Causal / sliding visibility",
+            "evidence": [
+              {
+                "ref": "GptOssAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L286-L326",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 286,
+                "end": 326
+              }
+            ]
+          },
+          {
+            "id": "out",
+            "label": "Output projection",
+            "rank": 7,
+            "lane": 0.5,
+            "width": 0.58,
+            "role": "normal",
+            "shape": "box",
+            "sub": "4,096 → 2,880",
+            "runtime": [
+              {
+                "path": "o_proj",
+                "output": [
+                  "B",
+                  "T",
+                  2880
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "GptOssAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L286-L326",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 286,
+                "end": 326
+              }
+            ]
+          },
+          {
+            "id": "sink",
+            "label": "Learned sink logit",
+            "rank": 4,
+            "lane": 0.12,
+            "width": 0.22,
+            "role": "normal",
+            "shape": "box",
+            "sub": "One scalar per Q head",
+            "evidence": [
+              {
+                "ref": "GptOssAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L286-L326",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 286,
+                "end": 326
+              }
+            ]
+          },
+          {
+            "id": "softmax",
+            "label": "Softmax + discard sink",
+            "rank": 5,
+            "lane": 0.48,
+            "width": 0.6,
+            "role": "key",
+            "shape": "box",
+            "sub": "Normalize over visible keys and sink",
+            "evidence": [
+              {
+                "ref": "GptOssAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L286-L326",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 286,
+                "end": 326
+              }
+            ]
+          },
+          {
+            "id": "weighted",
+            "label": "Weighted sum of V",
+            "rank": 6,
+            "lane": 0.5,
+            "width": 0.52,
+            "role": "normal",
+            "shape": "box",
+            "sub": "Sink has no value vector",
+            "evidence": [
+              {
+                "ref": "GptOssAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L286-L326",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 286,
+                "end": 326
+              }
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "from": "x",
+            "to": "qproj",
+            "from_frac": 0.12,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  2880
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "GptOssAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L286-L326",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 286,
+                "end": 326
+              }
+            ],
+            "id": "x->qproj",
+            "kind": "data"
+          },
+          {
+            "from": "x",
+            "to": "kproj",
+            "from_frac": 0.63,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  2880
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "GptOssAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L286-L326",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 286,
+                "end": 326
+              }
+            ],
+            "id": "x->kproj",
+            "kind": "data"
+          },
+          {
+            "from": "x",
+            "to": "vproj",
+            "from_frac": 0.95,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  2880
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "GptOssAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L286-L326",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 286,
+                "end": 326
+              }
+            ],
+            "id": "x->vproj",
+            "kind": "data"
+          },
+          {
+            "from": "qproj",
+            "to": "rope",
+            "to_frac": 0.25,
+            "tensors": [
+              {
+                "name": "Q",
+                "shape": [
+                  "B",
+                  64,
+                  "T",
+                  64
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "GptOssAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L286-L326",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 286,
+                "end": 326
+              }
+            ],
+            "id": "qproj->rope",
+            "kind": "data"
+          },
+          {
+            "from": "kproj",
+            "to": "rope",
+            "to_frac": 0.75,
+            "tensors": [
+              {
+                "name": "K",
+                "shape": [
+                  "B",
+                  8,
+                  "T",
+                  64
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "GptOssAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L286-L326",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 286,
+                "end": 326
+              }
+            ],
+            "id": "kproj->rope",
+            "kind": "data"
+          },
+          {
+            "from": "rope",
+            "to": "cache",
+            "from_frac": 0.75,
+            "to_frac": 0.28,
+            "tensors": [
+              {
+                "name": "K",
+                "shape": [
+                  "B",
+                  8,
+                  "T",
+                  64
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "GptOssAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L286-L326",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 286,
+                "end": 326
+              }
+            ],
+            "id": "rope->cache",
+            "kind": "data"
+          },
+          {
+            "from": "vproj",
+            "to": "cache",
+            "to_frac": 0.8,
+            "label": "V",
+            "tensors": [
+              {
+                "name": "V",
+                "shape": [
+                  "B",
+                  8,
+                  "T",
+                  64
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "GptOssAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L286-L326",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 286,
+                "end": 326
+              }
+            ],
+            "id": "vproj->cache",
+            "kind": "data"
+          },
+          {
+            "from": "rope",
+            "to": "attn",
+            "from_frac": 0.25,
+            "to_frac": 0.15,
+            "label": "Q",
+            "tensors": [
+              {
+                "name": "Q",
+                "shape": [
+                  "B",
+                  64,
+                  "T",
+                  64
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "GptOssAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L286-L326",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 286,
+                "end": 326
+              }
+            ],
+            "id": "rope->attn",
+            "kind": "data"
+          },
+          {
+            "from": "cache",
+            "to": "attn",
+            "to_frac": 0.76,
+            "tensors": [
+              {
+                "name": "K",
+                "shape": [
+                  "B",
+                  8,
+                  "S",
+                  64
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "GptOssAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L286-L326",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 286,
+                "end": 326
+              }
+            ],
+            "id": "cache->attn",
+            "kind": "data"
+          },
+          {
+            "from": "attn",
+            "to": "softmax",
+            "to_frac": 0.75,
+            "tensors": [
+              {
+                "name": "scores",
+                "shape": [
+                  "B",
+                  64,
+                  "T",
+                  "S"
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "GptOssAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L286-L326",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 286,
+                "end": 326
+              }
+            ],
+            "id": "attn->softmax",
+            "kind": "data"
+          },
+          {
+            "from": "sink",
+            "to": "softmax",
+            "to_frac": 0.15,
+            "tensors": [
+              {
+                "name": "sink",
+                "shape": [
+                  64
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "GptOssAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L286-L326",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 286,
+                "end": 326
+              }
+            ],
+            "id": "sink->softmax",
+            "kind": "data"
+          },
+          {
+            "from": "softmax",
+            "to": "weighted",
+            "tensors": [
+              {
+                "name": "attention weights",
+                "shape": [
+                  "B",
+                  64,
+                  "T",
+                  "S"
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "GptOssAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L286-L326",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 286,
+                "end": 326
+              }
+            ],
+            "id": "softmax->weighted",
+            "kind": "data"
+          },
+          {
+            "from": "cache",
+            "to": "weighted",
+            "route": "right",
+            "to_port": "right",
+            "label": "V",
+            "tensors": [
+              {
+                "name": "V",
+                "shape": [
+                  "B",
+                  8,
+                  "S",
+                  64
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "GptOssAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L286-L326",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 286,
+                "end": 326
+              }
+            ],
+            "id": "cache->weighted",
+            "kind": "data"
+          },
+          {
+            "from": "weighted",
+            "to": "out",
+            "tensors": [
+              {
+                "name": "attention output",
+                "shape": [
+                  "B",
+                  "T",
+                  4096
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "GptOssAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L286-L326",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 286,
+                "end": 326
+              }
+            ],
+            "id": "weighted->out",
+            "kind": "data"
+          }
+        ],
+        "inputs": [
+          "x",
+          "sink"
+        ],
+        "outputs": [
+          "out"
+        ],
+        "state_ports": [
+          {
+            "id": "global_kv",
+            "node": "cache",
+            "kind": "kv",
+            "count": 2,
+            "shape": [
+              "B",
+              8,
+              "S",
+              64
+            ],
+            "dtype": "activation",
+            "capacity": "growing",
+            "window": null,
+            "label": "Full attention K/V",
+            "layer_count": 12,
+            "logical": true,
+            "canonical_node": "cache"
+          },
+          {
+            "id": "window_kv",
+            "node": "cache",
+            "kind": "kv",
+            "count": 2,
+            "shape": [
+              "B",
+              8,
+              "S",
+              64
+            ],
+            "dtype": "activation",
+            "capacity": "window",
+            "window": 128,
+            "label": "Sliding attention K/V",
+            "layer_count": 12,
+            "logical": true,
+            "canonical_node": "cache"
+          }
+        ]
+      },
+      "abstraction": {
+        "groups": [
+          {
+            "id": "qk",
+            "members": [
+              "rope"
+            ],
+            "label": "RoPE on Q/K",
+            "lane": 0.35,
+            "width": 0.45
+          },
+          {
+            "id": "attention",
+            "members": [
+              "attn",
+              "softmax",
+              "weighted"
+            ],
+            "label": "GQA + learned attention sink",
+            "sub": "Sliding 128 or full causal",
+            "lane": 0.52,
+            "width": 0.68,
+            "role": "key"
+          }
+        ]
+      },
+      "views": {
+        "L1": {
+          "nodes": [
+            {
+              "id": "__module__",
+              "label": "Window / full GQA with attention sinks",
+              "rank": 1,
+              "lane": 0.5,
+              "width": 0.75,
+              "role": "key",
+              "shape": "box",
+              "sub": "24 layers",
+              "evidence": [
+                {
+                  "ref": "GptOssAttention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L286-L326",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 286,
+                  "end": 326
+                }
+              ],
+              "canonical_nodes": [
+                "qproj",
+                "kproj",
+                "vproj",
+                "rope",
+                "cache",
+                "attn",
+                "softmax",
+                "weighted"
+              ],
+              "internal_edges": [
+                "qproj->rope",
+                "kproj->rope",
+                "rope->cache",
+                "vproj->cache",
+                "rope->attn",
+                "cache->attn",
+                "attn->softmax",
+                "softmax->weighted",
+                "cache->weighted"
+              ],
+              "boundary_inputs": [
+                "x->qproj",
+                "x->kproj",
+                "x->vproj",
+                "sink->softmax"
+              ],
+              "boundary_outputs": [
+                "weighted->out"
+              ],
+              "input_tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2880
+                  ]
+                },
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2880
+                  ]
+                },
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2880
+                  ]
+                },
+                {
+                  "name": "sink",
+                  "shape": [
+                    64
+                  ]
+                }
+              ],
+              "output_tensors": [
+                {
+                  "name": "attention output",
+                  "shape": [
+                    "B",
+                    "T",
+                    4096
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "x",
+              "label": "x  [B, T, 2,880]",
+              "rank": 0,
+              "lane": 0.5,
+              "width": 0.65,
+              "role": "normal",
+              "shape": "text",
+              "evidence": [
+                {
+                  "ref": "GptOssAttention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L286-L326",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 286,
+                  "end": 326
+                }
+              ],
+              "canonical_nodes": [
+                "x"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [],
+              "boundary_outputs": [
+                "x->qproj",
+                "x->kproj",
+                "x->vproj"
+              ],
+              "input_tensors": [],
+              "output_tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2880
+                  ]
+                },
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2880
+                  ]
+                },
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2880
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "out",
+              "label": "Output projection",
+              "rank": 2,
+              "lane": 0.5,
+              "width": 0.58,
+              "role": "normal",
+              "shape": "box",
+              "sub": "4,096 → 2,880",
+              "runtime": [
+                {
+                  "path": "o_proj",
+                  "output": [
+                    "B",
+                    "T",
+                    2880
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "GptOssAttention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L286-L326",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 286,
+                  "end": 326
+                }
+              ],
+              "canonical_nodes": [
+                "out"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "weighted->out"
+              ],
+              "boundary_outputs": [],
+              "input_tensors": [
+                {
+                  "name": "attention output",
+                  "shape": [
+                    "B",
+                    "T",
+                    4096
+                  ]
+                }
+              ],
+              "output_tensors": []
+            },
+            {
+              "id": "sink",
+              "label": "Learned sink logit",
+              "rank": 0,
+              "lane": 0.12,
+              "width": 0.22,
+              "role": "normal",
+              "shape": "box",
+              "sub": "One scalar per Q head",
+              "evidence": [
+                {
+                  "ref": "GptOssAttention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L286-L326",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 286,
+                  "end": 326
+                }
+              ],
+              "canonical_nodes": [
+                "sink"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [],
+              "boundary_outputs": [
+                "sink->softmax"
+              ],
+              "input_tensors": [],
+              "output_tensors": [
+                {
+                  "name": "sink",
+                  "shape": [
+                    64
+                  ]
+                }
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "from": "x",
+              "to": "__module__",
+              "from_frac": 0.12,
+              "tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2880
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "GptOssAttention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L286-L326",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 286,
+                  "end": 326
+                }
+              ],
+              "id": "x->qproj",
+              "kind": "data",
+              "canonical_edges": [
+                "x->qproj"
+              ]
+            },
+            {
+              "from": "x",
+              "to": "__module__",
+              "from_frac": 0.63,
+              "tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2880
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "GptOssAttention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L286-L326",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 286,
+                  "end": 326
+                }
+              ],
+              "id": "x->kproj",
+              "kind": "data",
+              "canonical_edges": [
+                "x->kproj"
+              ]
+            },
+            {
+              "from": "x",
+              "to": "__module__",
+              "from_frac": 0.95,
+              "tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2880
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "GptOssAttention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L286-L326",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 286,
+                  "end": 326
+                }
+              ],
+              "id": "x->vproj",
+              "kind": "data",
+              "canonical_edges": [
+                "x->vproj"
+              ]
+            },
+            {
+              "from": "sink",
+              "to": "__module__",
+              "to_frac": 0.15,
+              "tensors": [
+                {
+                  "name": "sink",
+                  "shape": [
+                    64
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "GptOssAttention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L286-L326",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 286,
+                  "end": 326
+                }
+              ],
+              "id": "sink->softmax",
+              "kind": "data",
+              "canonical_edges": [
+                "sink->softmax"
+              ]
+            },
+            {
+              "from": "__module__",
+              "to": "out",
+              "tensors": [
+                {
+                  "name": "attention output",
+                  "shape": [
+                    "B",
+                    "T",
+                    4096
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "GptOssAttention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L286-L326",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 286,
+                  "end": 326
+                }
+              ],
+              "id": "weighted->out",
+              "kind": "data",
+              "canonical_edges": [
+                "weighted->out"
+              ]
+            }
+          ],
+          "inputs": [
+            "x",
+            "sink"
+          ],
+          "outputs": [
+            "out"
+          ],
+          "canonical_partition": {
+            "x": "x",
+            "qproj": "__module__",
+            "kproj": "__module__",
+            "vproj": "__module__",
+            "rope": "__module__",
+            "cache": "__module__",
+            "attn": "__module__",
+            "out": "out",
+            "sink": "sink",
+            "softmax": "__module__",
+            "weighted": "__module__"
+          },
+          "state_ports": [
+            {
+              "id": "global_kv",
+              "node": "__module__",
+              "kind": "kv",
+              "count": 2,
+              "shape": [
+                "B",
+                8,
+                "S",
+                64
+              ],
+              "dtype": "activation",
+              "capacity": "growing",
+              "window": null,
+              "label": "Full attention K/V",
+              "layer_count": 12,
+              "logical": true,
+              "canonical_node": "cache"
+            },
+            {
+              "id": "window_kv",
+              "node": "__module__",
+              "kind": "kv",
+              "count": 2,
+              "shape": [
+                "B",
+                8,
+                "S",
+                64
+              ],
+              "dtype": "activation",
+              "capacity": "window",
+              "window": 128,
+              "label": "Sliding attention K/V",
+              "layer_count": 12,
+              "logical": true,
+              "canonical_node": "cache"
+            }
+          ]
+        },
+        "L2": {
+          "nodes": [
+            {
+              "id": "qk",
+              "label": "RoPE on Q/K",
+              "rank": 2,
+              "lane": 0.35,
+              "width": 0.45,
+              "role": "normal",
+              "shape": "box",
+              "sub": "64 / 64 dimensions",
+              "evidence": [
+                {
+                  "ref": "GptOssAttention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L286-L326",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 286,
+                  "end": 326
+                }
+              ],
+              "canonical_nodes": [
+                "rope"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "qproj->rope",
+                "kproj->rope"
+              ],
+              "boundary_outputs": [
+                "rope->cache",
+                "rope->attn"
+              ],
+              "input_tensors": [
+                {
+                  "name": "Q",
+                  "shape": [
+                    "B",
+                    64,
+                    "T",
+                    64
+                  ]
+                },
+                {
+                  "name": "K",
+                  "shape": [
+                    "B",
+                    8,
+                    "T",
+                    64
+                  ]
+                }
+              ],
+              "output_tensors": [
+                {
+                  "name": "K",
+                  "shape": [
+                    "B",
+                    8,
+                    "T",
+                    64
+                  ]
+                },
+                {
+                  "name": "Q",
+                  "shape": [
+                    "B",
+                    64,
+                    "T",
+                    64
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "attention",
+              "label": "GQA + learned attention sink",
+              "rank": 4,
+              "lane": 0.52,
+              "width": 0.68,
+              "role": "key",
+              "shape": "box",
+              "sub": "Sliding 128 or full causal",
+              "evidence": [
+                {
+                  "ref": "GptOssAttention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L286-L326",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 286,
+                  "end": 326
+                }
+              ],
+              "canonical_nodes": [
+                "attn",
+                "softmax",
+                "weighted"
+              ],
+              "internal_edges": [
+                "attn->softmax",
+                "softmax->weighted"
+              ],
+              "boundary_inputs": [
+                "rope->attn",
+                "cache->attn",
+                "sink->softmax",
+                "cache->weighted"
+              ],
+              "boundary_outputs": [
+                "weighted->out"
+              ],
+              "input_tensors": [
+                {
+                  "name": "Q",
+                  "shape": [
+                    "B",
+                    64,
+                    "T",
+                    64
+                  ]
+                },
+                {
+                  "name": "K",
+                  "shape": [
+                    "B",
+                    8,
+                    "S",
+                    64
+                  ]
+                },
+                {
+                  "name": "sink",
+                  "shape": [
+                    64
+                  ]
+                },
+                {
+                  "name": "V",
+                  "shape": [
+                    "B",
+                    8,
+                    "S",
+                    64
+                  ]
+                }
+              ],
+              "output_tensors": [
+                {
+                  "name": "attention output",
+                  "shape": [
+                    "B",
+                    "T",
+                    4096
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "x",
+              "label": "x  [B, T, 2,880]",
+              "rank": 0,
+              "lane": 0.5,
+              "width": 0.65,
+              "role": "normal",
+              "shape": "text",
+              "evidence": [
+                {
+                  "ref": "GptOssAttention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L286-L326",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 286,
+                  "end": 326
+                }
+              ],
+              "canonical_nodes": [
+                "x"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [],
+              "boundary_outputs": [
+                "x->qproj",
+                "x->kproj",
+                "x->vproj"
+              ],
+              "input_tensors": [],
+              "output_tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2880
+                  ]
+                },
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2880
+                  ]
+                },
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2880
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "qproj",
+              "label": "Q projection",
+              "rank": 1,
+              "lane": 0.18,
+              "width": 0.27,
+              "role": "normal",
+              "shape": "box",
+              "sub": "2,880 → 4,096",
+              "runtime": [
+                {
+                  "path": "q_proj",
+                  "output": [
+                    "B",
+                    "T",
+                    4096
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "GptOssAttention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L286-L326",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 286,
+                  "end": 326
+                }
+              ],
+              "canonical_nodes": [
+                "qproj"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "x->qproj"
+              ],
+              "boundary_outputs": [
+                "qproj->rope"
+              ],
+              "input_tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2880
+                  ]
+                }
+              ],
+              "output_tensors": [
+                {
+                  "name": "Q",
+                  "shape": [
+                    "B",
+                    64,
+                    "T",
+                    64
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "kproj",
+              "label": "K projection",
+              "rank": 1,
+              "lane": 0.5,
+              "width": 0.27,
+              "role": "normal",
+              "shape": "box",
+              "sub": "2,880 → 512",
+              "runtime": [
+                {
+                  "path": "k_proj",
+                  "output": [
+                    "B",
+                    "T",
+                    512
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "GptOssAttention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L286-L326",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 286,
+                  "end": 326
+                }
+              ],
+              "canonical_nodes": [
+                "kproj"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "x->kproj"
+              ],
+              "boundary_outputs": [
+                "kproj->rope"
+              ],
+              "input_tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2880
+                  ]
+                }
+              ],
+              "output_tensors": [
+                {
+                  "name": "K",
+                  "shape": [
+                    "B",
+                    8,
+                    "T",
+                    64
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "vproj",
+              "label": "V projection",
+              "rank": 1,
+              "lane": 0.82,
+              "width": 0.27,
+              "role": "normal",
+              "shape": "box",
+              "sub": "2,880 → 512",
+              "runtime": [
+                {
+                  "path": "v_proj",
+                  "output": [
+                    "B",
+                    "T",
+                    512
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "GptOssAttention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L286-L326",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 286,
+                  "end": 326
+                }
+              ],
+              "canonical_nodes": [
+                "vproj"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "x->vproj"
+              ],
+              "boundary_outputs": [
+                "vproj->cache"
+              ],
+              "input_tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2880
+                  ]
+                }
+              ],
+              "output_tensors": [
+                {
+                  "name": "V",
+                  "shape": [
+                    "B",
+                    8,
+                    "T",
+                    64
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "cache",
+              "label": "K/V · cache if enabled",
+              "rank": 3,
+              "lane": 0.7,
+              "width": 0.42,
+              "role": "key",
+              "shape": "box",
+              "sub": "8 KV heads × 64",
+              "evidence": [
+                {
+                  "ref": "GptOssAttention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L286-L326",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 286,
+                  "end": 326
+                }
+              ],
+              "canonical_nodes": [
+                "cache"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "rope->cache",
+                "vproj->cache"
+              ],
+              "boundary_outputs": [
+                "cache->attn",
+                "cache->weighted"
+              ],
+              "input_tensors": [
+                {
+                  "name": "K",
+                  "shape": [
+                    "B",
+                    8,
+                    "T",
+                    64
+                  ]
+                },
+                {
+                  "name": "V",
+                  "shape": [
+                    "B",
+                    8,
+                    "T",
+                    64
+                  ]
+                }
+              ],
+              "output_tensors": [
+                {
+                  "name": "K",
+                  "shape": [
+                    "B",
+                    8,
+                    "S",
+                    64
+                  ]
+                },
+                {
+                  "name": "V",
+                  "shape": [
+                    "B",
+                    8,
+                    "S",
+                    64
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "out",
+              "label": "Output projection",
+              "rank": 5,
+              "lane": 0.5,
+              "width": 0.58,
+              "role": "normal",
+              "shape": "box",
+              "sub": "4,096 → 2,880",
+              "runtime": [
+                {
+                  "path": "o_proj",
+                  "output": [
+                    "B",
+                    "T",
+                    2880
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "GptOssAttention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L286-L326",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 286,
+                  "end": 326
+                }
+              ],
+              "canonical_nodes": [
+                "out"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "weighted->out"
+              ],
+              "boundary_outputs": [],
+              "input_tensors": [
+                {
+                  "name": "attention output",
+                  "shape": [
+                    "B",
+                    "T",
+                    4096
+                  ]
+                }
+              ],
+              "output_tensors": []
+            },
+            {
+              "id": "sink",
+              "label": "Learned sink logit",
+              "rank": 3,
+              "lane": 0.12,
+              "width": 0.22,
+              "role": "normal",
+              "shape": "box",
+              "sub": "One scalar per Q head",
+              "evidence": [
+                {
+                  "ref": "GptOssAttention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L286-L326",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 286,
+                  "end": 326
+                }
+              ],
+              "canonical_nodes": [
+                "sink"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [],
+              "boundary_outputs": [
+                "sink->softmax"
+              ],
+              "input_tensors": [],
+              "output_tensors": [
+                {
+                  "name": "sink",
+                  "shape": [
+                    64
+                  ]
+                }
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "from": "x",
+              "to": "qproj",
+              "from_frac": 0.12,
+              "tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2880
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "GptOssAttention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L286-L326",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 286,
+                  "end": 326
+                }
+              ],
+              "id": "x->qproj",
+              "kind": "data",
+              "canonical_edges": [
+                "x->qproj"
+              ]
+            },
+            {
+              "from": "x",
+              "to": "kproj",
+              "from_frac": 0.63,
+              "tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2880
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "GptOssAttention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L286-L326",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 286,
+                  "end": 326
+                }
+              ],
+              "id": "x->kproj",
+              "kind": "data",
+              "canonical_edges": [
+                "x->kproj"
+              ]
+            },
+            {
+              "from": "x",
+              "to": "vproj",
+              "from_frac": 0.95,
+              "tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2880
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "GptOssAttention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L286-L326",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 286,
+                  "end": 326
+                }
+              ],
+              "id": "x->vproj",
+              "kind": "data",
+              "canonical_edges": [
+                "x->vproj"
+              ]
+            },
+            {
+              "from": "qproj",
+              "to": "qk",
+              "to_frac": 0.25,
+              "tensors": [
+                {
+                  "name": "Q",
+                  "shape": [
+                    "B",
+                    64,
+                    "T",
+                    64
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "GptOssAttention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L286-L326",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 286,
+                  "end": 326
+                }
+              ],
+              "id": "qproj->rope",
+              "kind": "data",
+              "canonical_edges": [
+                "qproj->rope"
+              ]
+            },
+            {
+              "from": "kproj",
+              "to": "qk",
+              "to_frac": 0.75,
+              "tensors": [
+                {
+                  "name": "K",
+                  "shape": [
+                    "B",
+                    8,
+                    "T",
+                    64
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "GptOssAttention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L286-L326",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 286,
+                  "end": 326
+                }
+              ],
+              "id": "kproj->rope",
+              "kind": "data",
+              "canonical_edges": [
+                "kproj->rope"
+              ]
+            },
+            {
+              "from": "qk",
+              "to": "cache",
+              "from_frac": 0.75,
+              "to_frac": 0.28,
+              "tensors": [
+                {
+                  "name": "K",
+                  "shape": [
+                    "B",
+                    8,
+                    "T",
+                    64
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "GptOssAttention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L286-L326",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 286,
+                  "end": 326
+                }
+              ],
+              "id": "rope->cache",
+              "kind": "data",
+              "canonical_edges": [
+                "rope->cache"
+              ]
+            },
+            {
+              "from": "vproj",
+              "to": "cache",
+              "to_frac": 0.8,
+              "label": "V",
+              "tensors": [
+                {
+                  "name": "V",
+                  "shape": [
+                    "B",
+                    8,
+                    "T",
+                    64
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "GptOssAttention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L286-L326",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 286,
+                  "end": 326
+                }
+              ],
+              "id": "vproj->cache",
+              "kind": "data",
+              "canonical_edges": [
+                "vproj->cache"
+              ]
+            },
+            {
+              "from": "qk",
+              "to": "attention",
+              "from_frac": 0.25,
+              "to_frac": 0.15,
+              "label": "Q",
+              "tensors": [
+                {
+                  "name": "Q",
+                  "shape": [
+                    "B",
+                    64,
+                    "T",
+                    64
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "GptOssAttention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L286-L326",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 286,
+                  "end": 326
+                }
+              ],
+              "id": "rope->attn",
+              "kind": "data",
+              "canonical_edges": [
+                "rope->attn"
+              ]
+            },
+            {
+              "from": "cache",
+              "to": "attention",
+              "to_frac": 0.76,
+              "tensors": [
+                {
+                  "name": "K",
+                  "shape": [
+                    "B",
+                    8,
+                    "S",
+                    64
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "GptOssAttention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L286-L326",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 286,
+                  "end": 326
+                }
+              ],
+              "id": "cache->attn",
+              "kind": "data",
+              "canonical_edges": [
+                "cache->attn"
+              ]
+            },
+            {
+              "from": "sink",
+              "to": "attention",
+              "to_frac": 0.15,
+              "tensors": [
+                {
+                  "name": "sink",
+                  "shape": [
+                    64
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "GptOssAttention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L286-L326",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 286,
+                  "end": 326
+                }
+              ],
+              "id": "sink->softmax",
+              "kind": "data",
+              "canonical_edges": [
+                "sink->softmax"
+              ]
+            },
+            {
+              "from": "cache",
+              "to": "attention",
+              "route": "right",
+              "to_port": "right",
+              "label": "V",
+              "tensors": [
+                {
+                  "name": "V",
+                  "shape": [
+                    "B",
+                    8,
+                    "S",
+                    64
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "GptOssAttention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L286-L326",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 286,
+                  "end": 326
+                }
+              ],
+              "id": "cache->weighted",
+              "kind": "data",
+              "canonical_edges": [
+                "cache->weighted"
+              ]
+            },
+            {
+              "from": "attention",
+              "to": "out",
+              "tensors": [
+                {
+                  "name": "attention output",
+                  "shape": [
+                    "B",
+                    "T",
+                    4096
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "GptOssAttention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L286-L326",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 286,
+                  "end": 326
+                }
+              ],
+              "id": "weighted->out",
+              "kind": "data",
+              "canonical_edges": [
+                "weighted->out"
+              ]
+            }
+          ],
+          "inputs": [
+            "x",
+            "sink"
+          ],
+          "outputs": [
+            "out"
+          ],
+          "canonical_partition": {
+            "x": "x",
+            "qproj": "qproj",
+            "kproj": "kproj",
+            "vproj": "vproj",
+            "rope": "qk",
+            "cache": "cache",
+            "attn": "attention",
+            "out": "out",
+            "sink": "sink",
+            "softmax": "attention",
+            "weighted": "attention"
+          },
+          "state_ports": [
+            {
+              "id": "global_kv",
+              "node": "cache",
+              "kind": "kv",
+              "count": 2,
+              "shape": [
+                "B",
+                8,
+                "S",
+                64
+              ],
+              "dtype": "activation",
+              "capacity": "growing",
+              "window": null,
+              "label": "Full attention K/V",
+              "layer_count": 12,
+              "logical": true,
+              "canonical_node": "cache"
+            },
+            {
+              "id": "window_kv",
+              "node": "cache",
+              "kind": "kv",
+              "count": 2,
+              "shape": [
+                "B",
+                8,
+                "S",
+                64
+              ],
+              "dtype": "activation",
+              "capacity": "window",
+              "window": 128,
+              "label": "Sliding attention K/V",
+              "layer_count": 12,
+              "logical": true,
+              "canonical_node": "cache"
+            }
+          ]
+        }
+      },
+      "states": [
+        {
+          "id": "global_kv",
+          "node": "cache",
+          "kind": "kv",
+          "count": 2,
+          "shape": [
+            "B",
+            8,
+            "S",
+            64
+          ],
+          "dtype": "activation",
+          "capacity": "growing",
+          "window": null,
+          "label": "Full attention K/V",
+          "layer_count": 12,
+          "logical": true
+        },
+        {
+          "id": "window_kv",
+          "node": "cache",
+          "kind": "kv",
+          "count": 2,
+          "shape": [
+            "B",
+            8,
+            "S",
+            64
+          ],
+          "dtype": "activation",
+          "capacity": "window",
+          "window": 128,
+          "label": "Sliding attention K/V",
+          "layer_count": 12,
+          "logical": true
+        }
+      ],
+      "cost": {
+        "kind": "gqa",
+        "layers": 24,
+        "hidden": 2880,
+        "heads": 64,
+        "kv_heads": 8,
+        "head_dim": 64,
+        "gated": false,
+        "layer_groups": [
+          {
+            "layers": 12
+          },
+          {
+            "layers": 12,
+            "window": 128
+          }
+        ]
+      },
+      "execution": null,
+      "runtime_path": "self_attn",
+      "operator_detail": {
+        "title": "Head geometry & KV cache",
+        "graph": {
+          "nodes": [
+            {
+              "id": "kv",
+              "label": "One shared K/V head",
+              "rank": 0,
+              "lane": 0.5,
+              "width": 0.72,
+              "role": "normal",
+              "shape": "box",
+              "sub": "8 KV heads total · 64 dims each"
+            },
+            {
+              "id": "qgroup",
+              "label": "8 query heads",
+              "rank": 1,
+              "lane": 0.5,
+              "width": 0.7,
+              "role": "key",
+              "shape": "box",
+              "sub": "64 Q heads total"
+            }
+          ],
+          "edges": [
+            {
+              "from": "kv",
+              "to": "qgroup"
+            }
+          ]
+        },
+        "metrics": [
+          {
+            "label": "BF16 KV / layer / token",
+            "value": "2 KiB"
+          },
+          {
+            "label": "KV / token · 24 layers",
+            "value": "48 KiB"
+          }
+        ],
+        "notes": [
+          "RoPE applies to 64 of 64 dimensions of Q/K only.",
+          "Q: 4,096 · K/V: 512 each.",
+          "O projection: 4,096 → 2,880."
+        ]
+      },
+      "learning_detail": {
+        "title": "Attention sink",
+        "equations": [
+          {
+            "label": "Weights",
+            "formula": "p_i = exp(l_i) / (Σ_j exp(l_j) + exp(s_h))"
+          },
+          {
+            "label": "Readout",
+            "formula": "y = Σ_i p_i v_i"
+          }
+        ],
+        "lines": [
+          "The sink is a learned logit per query head, excluded from the value sum.",
+          "Visible KV capacity uses a 128-token attention window; physical cache allocation may differ."
+        ]
+      },
+      "detail_anchor": "cache",
+      "learning_illustration": null
+    },
+    {
+      "id": "moe",
+      "title": "Sparse Mixture of Experts",
+      "kind": "expert",
+      "graph": {
+        "nodes": [
+          {
+            "id": "x",
+            "label": "x  [B, T, 2,880]",
+            "rank": 0,
+            "lane": 0.5,
+            "width": 0.65,
+            "role": "normal",
+            "shape": "text",
+            "evidence": [
+              {
+                "ref": "GptOssMLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L138-L144",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 138,
+                "end": 144
+              },
+              {
+                "ref": "GptOssTopKRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L125-L129",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 125,
+                "end": 129
+              },
+              {
+                "ref": "GptOssExperts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L89-L113",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 89,
+                "end": 113
+              },
+              {
+                "ref": "GptOssExperts._apply_gate",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L81-L87",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 81,
+                "end": 87
+              }
+            ]
+          },
+          {
+            "id": "logits",
+            "label": "Router logits",
+            "rank": 1,
+            "lane": 0.2,
+            "width": 0.27,
+            "role": "normal",
+            "shape": "box",
+            "sub": "2,880 → 32",
+            "evidence": [
+              {
+                "ref": "GptOssMLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L138-L144",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 138,
+                "end": 144
+              },
+              {
+                "ref": "GptOssTopKRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L125-L129",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 125,
+                "end": 129
+              },
+              {
+                "ref": "GptOssExperts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L89-L113",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 89,
+                "end": 113
+              },
+              {
+                "ref": "GptOssExperts._apply_gate",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L81-L87",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 81,
+                "end": 87
+              }
+            ]
+          },
+          {
+            "id": "expert_in",
+            "label": "Select routed expert inputs",
+            "rank": 3,
+            "lane": 0.54,
+            "width": 0.29,
+            "role": "normal",
+            "shape": "box",
+            "sub": "Top 4 / 32",
+            "evidence": [
+              {
+                "ref": "GptOssMLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L138-L144",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 138,
+                "end": 144
+              },
+              {
+                "ref": "GptOssTopKRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L125-L129",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 125,
+                "end": 129
+              },
+              {
+                "ref": "GptOssExperts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L89-L113",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 89,
+                "end": 113
+              },
+              {
+                "ref": "GptOssExperts._apply_gate",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L81-L87",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 81,
+                "end": 87
+              }
+            ]
+          },
+          {
+            "id": "up",
+            "label": "Gate / up projection",
+            "rank": 4,
+            "lane": 0.54,
+            "width": 0.29,
+            "role": "normal",
+            "shape": "box",
+            "sub": "2,880 → 2 × 2,880",
+            "evidence": [
+              {
+                "ref": "GptOssMLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L138-L144",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 138,
+                "end": 144
+              },
+              {
+                "ref": "GptOssTopKRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L125-L129",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 125,
+                "end": 129
+              },
+              {
+                "ref": "GptOssExperts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L89-L113",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 89,
+                "end": 113
+              },
+              {
+                "ref": "GptOssExperts._apply_gate",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L81-L87",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 81,
+                "end": 87
+              }
+            ]
+          },
+          {
+            "id": "act",
+            "label": "Clipped SwiGLU",
+            "rank": 5,
+            "lane": 0.54,
+            "width": 0.29,
+            "role": "normal",
+            "shape": "box",
+            "sub": "Interleaved gate/up",
+            "evidence": [
+              {
+                "ref": "GptOssMLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L138-L144",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 138,
+                "end": 144
+              },
+              {
+                "ref": "GptOssTopKRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L125-L129",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 125,
+                "end": 129
+              },
+              {
+                "ref": "GptOssExperts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L89-L113",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 89,
+                "end": 113
+              },
+              {
+                "ref": "GptOssExperts._apply_gate",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L81-L87",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 81,
+                "end": 87
+              }
+            ]
+          },
+          {
+            "id": "down",
+            "label": "Down projection",
+            "rank": 6,
+            "lane": 0.54,
+            "width": 0.29,
+            "role": "normal",
+            "shape": "box",
+            "sub": "2,880 → 2,880",
+            "evidence": [
+              {
+                "ref": "GptOssMLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L138-L144",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 138,
+                "end": 144
+              },
+              {
+                "ref": "GptOssTopKRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L125-L129",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 125,
+                "end": 129
+              },
+              {
+                "ref": "GptOssExperts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L89-L113",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 89,
+                "end": 113
+              },
+              {
+                "ref": "GptOssExperts._apply_gate",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L81-L87",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 81,
+                "end": 87
+              }
+            ]
+          },
+          {
+            "id": "merge",
+            "label": "Weighted expert sum",
+            "rank": 7,
+            "lane": 0.54,
+            "width": 0.32,
+            "role": "key",
+            "shape": "box",
+            "sub": "Σ pⱼ Eⱼ(x)",
+            "evidence": [
+              {
+                "ref": "GptOssMLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L138-L144",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 138,
+                "end": 144
+              },
+              {
+                "ref": "GptOssTopKRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L125-L129",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 125,
+                "end": 129
+              },
+              {
+                "ref": "GptOssExperts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L89-L113",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 89,
+                "end": 113
+              },
+              {
+                "ref": "GptOssExperts._apply_gate",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L81-L87",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 81,
+                "end": 87
+              }
+            ]
+          },
+          {
+            "id": "select",
+            "label": "Top-4 logits",
+            "rank": 2,
+            "lane": 0.2,
+            "width": 0.27,
+            "role": "normal",
+            "shape": "box",
+            "evidence": [
+              {
+                "ref": "GptOssMLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L138-L144",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 138,
+                "end": 144
+              },
+              {
+                "ref": "GptOssTopKRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L125-L129",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 125,
+                "end": 129
+              },
+              {
+                "ref": "GptOssExperts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L89-L113",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 89,
+                "end": 113
+              },
+              {
+                "ref": "GptOssExperts._apply_gate",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L81-L87",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 81,
+                "end": 87
+              }
+            ]
+          },
+          {
+            "id": "weights",
+            "label": "Softmax selected logits",
+            "rank": 3,
+            "lane": 0.2,
+            "width": 0.27,
+            "role": "normal",
+            "shape": "box",
+            "sub": "Σ p = 1",
+            "evidence": [
+              {
+                "ref": "GptOssMLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L138-L144",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 138,
+                "end": 144
+              },
+              {
+                "ref": "GptOssTopKRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L125-L129",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 125,
+                "end": 129
+              },
+              {
+                "ref": "GptOssExperts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L89-L113",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 89,
+                "end": 113
+              },
+              {
+                "ref": "GptOssExperts._apply_gate",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L81-L87",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 81,
+                "end": 87
+              }
+            ]
+          },
+          {
+            "id": "out",
+            "label": "MoE output",
+            "rank": 9,
+            "lane": 0.63,
+            "width": 0.55,
+            "role": "normal",
+            "shape": "text",
+            "sub": "[B,T,2,880]",
+            "evidence": [
+              {
+                "ref": "GptOssMLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L138-L144",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 138,
+                "end": 144
+              },
+              {
+                "ref": "GptOssTopKRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L125-L129",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 125,
+                "end": 129
+              },
+              {
+                "ref": "GptOssExperts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L89-L113",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 89,
+                "end": 113
+              },
+              {
+                "ref": "GptOssExperts._apply_gate",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L81-L87",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 81,
+                "end": 87
+              }
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "from": "x",
+            "to": "logits",
+            "from_frac": 0.15,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  2880
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "GptOssMLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L138-L144",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 138,
+                "end": 144
+              },
+              {
+                "ref": "GptOssTopKRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L125-L129",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 125,
+                "end": 129
+              },
+              {
+                "ref": "GptOssExperts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L89-L113",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 89,
+                "end": 113
+              },
+              {
+                "ref": "GptOssExperts._apply_gate",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L81-L87",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 81,
+                "end": 87
+              }
+            ],
+            "id": "x->logits",
+            "kind": "data"
+          },
+          {
+            "from": "x",
+            "to": "expert_in",
+            "from_frac": 0.65,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  2880
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "GptOssMLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L138-L144",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 138,
+                "end": 144
+              },
+              {
+                "ref": "GptOssTopKRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L125-L129",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 125,
+                "end": 129
+              },
+              {
+                "ref": "GptOssExperts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L89-L113",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 89,
+                "end": 113
+              },
+              {
+                "ref": "GptOssExperts._apply_gate",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L81-L87",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 81,
+                "end": 87
+              }
+            ],
+            "id": "x->expert_in",
+            "kind": "data"
+          },
+          {
+            "from": "expert_in",
+            "to": "up",
+            "tensors": [
+              {
+                "name": "routed",
+                "shape": [
+                  "B",
+                  "T",
+                  4,
+                  2880
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "GptOssMLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L138-L144",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 138,
+                "end": 144
+              },
+              {
+                "ref": "GptOssTopKRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L125-L129",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 125,
+                "end": 129
+              },
+              {
+                "ref": "GptOssExperts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L89-L113",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 89,
+                "end": 113
+              },
+              {
+                "ref": "GptOssExperts._apply_gate",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L81-L87",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 81,
+                "end": 87
+              }
+            ],
+            "id": "expert_in->up",
+            "kind": "data"
+          },
+          {
+            "from": "up",
+            "to": "act",
+            "tensors": [
+              {
+                "name": "gate/up",
+                "shape": [
+                  "B",
+                  "T",
+                  4,
+                  5760
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "GptOssMLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L138-L144",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 138,
+                "end": 144
+              },
+              {
+                "ref": "GptOssTopKRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L125-L129",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 125,
+                "end": 129
+              },
+              {
+                "ref": "GptOssExperts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L89-L113",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 89,
+                "end": 113
+              },
+              {
+                "ref": "GptOssExperts._apply_gate",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L81-L87",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 81,
+                "end": 87
+              }
+            ],
+            "id": "up->act",
+            "kind": "data"
+          },
+          {
+            "from": "act",
+            "to": "down",
+            "tensors": [
+              {
+                "name": "activated",
+                "shape": [
+                  "B",
+                  "T",
+                  4,
+                  2880
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "GptOssMLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L138-L144",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 138,
+                "end": 144
+              },
+              {
+                "ref": "GptOssTopKRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L125-L129",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 125,
+                "end": 129
+              },
+              {
+                "ref": "GptOssExperts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L89-L113",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 89,
+                "end": 113
+              },
+              {
+                "ref": "GptOssExperts._apply_gate",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L81-L87",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 81,
+                "end": 87
+              }
+            ],
+            "id": "act->down",
+            "kind": "data"
+          },
+          {
+            "from": "down",
+            "to": "merge",
+            "tensors": [
+              {
+                "name": "experts",
+                "shape": [
+                  "B",
+                  "T",
+                  4,
+                  2880
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "GptOssMLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L138-L144",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 138,
+                "end": 144
+              },
+              {
+                "ref": "GptOssTopKRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L125-L129",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 125,
+                "end": 129
+              },
+              {
+                "ref": "GptOssExperts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L89-L113",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 89,
+                "end": 113
+              },
+              {
+                "ref": "GptOssExperts._apply_gate",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L81-L87",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 81,
+                "end": 87
+              }
+            ],
+            "id": "down->merge",
+            "kind": "data"
+          },
+          {
+            "from": "logits",
+            "to": "select",
+            "tensors": [
+              {
+                "name": "logits",
+                "shape": [
+                  "B",
+                  "T",
+                  32
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "GptOssMLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L138-L144",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 138,
+                "end": 144
+              },
+              {
+                "ref": "GptOssTopKRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L125-L129",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 125,
+                "end": 129
+              },
+              {
+                "ref": "GptOssExperts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L89-L113",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 89,
+                "end": 113
+              },
+              {
+                "ref": "GptOssExperts._apply_gate",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L81-L87",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 81,
+                "end": 87
+              }
+            ],
+            "id": "logits->select",
+            "kind": "data"
+          },
+          {
+            "from": "select",
+            "to": "weights",
+            "tensors": [
+              {
+                "name": "selected",
+                "shape": [
+                  "B",
+                  "T",
+                  4
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "GptOssMLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L138-L144",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 138,
+                "end": 144
+              },
+              {
+                "ref": "GptOssTopKRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L125-L129",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 125,
+                "end": 129
+              },
+              {
+                "ref": "GptOssExperts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L89-L113",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 89,
+                "end": 113
+              },
+              {
+                "ref": "GptOssExperts._apply_gate",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L81-L87",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 81,
+                "end": 87
+              }
+            ],
+            "id": "select->weights",
+            "kind": "data"
+          },
+          {
+            "from": "select",
+            "to": "expert_in",
+            "kind": "control",
+            "label": "IDs",
+            "tensors": [
+              {
+                "name": "expert IDs",
+                "shape": [
+                  "B",
+                  "T",
+                  4
+                ],
+                "dtype": "int64"
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "GptOssMLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L138-L144",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 138,
+                "end": 144
+              },
+              {
+                "ref": "GptOssTopKRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L125-L129",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 125,
+                "end": 129
+              },
+              {
+                "ref": "GptOssExperts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L89-L113",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 89,
+                "end": 113
+              },
+              {
+                "ref": "GptOssExperts._apply_gate",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L81-L87",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 81,
+                "end": 87
+              }
+            ],
+            "id": "select->expert_in"
+          },
+          {
+            "from": "weights",
+            "to": "merge",
+            "label": "pⱼ",
+            "from_port": "top",
+            "to_port": "left",
+            "route": "auto",
+            "tensors": [
+              {
+                "name": "routing weights",
+                "shape": [
+                  "B",
+                  "T",
+                  4
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "GptOssMLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L138-L144",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 138,
+                "end": 144
+              },
+              {
+                "ref": "GptOssTopKRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L125-L129",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 125,
+                "end": 129
+              },
+              {
+                "ref": "GptOssExperts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L89-L113",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 89,
+                "end": 113
+              },
+              {
+                "ref": "GptOssExperts._apply_gate",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L81-L87",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 81,
+                "end": 87
+              }
+            ],
+            "id": "weights->merge",
+            "kind": "data"
+          },
+          {
+            "from": "merge",
+            "to": "out",
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  2880
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "GptOssMLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L138-L144",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 138,
+                "end": 144
+              },
+              {
+                "ref": "GptOssTopKRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L125-L129",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 125,
+                "end": 129
+              },
+              {
+                "ref": "GptOssExperts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L89-L113",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 89,
+                "end": 113
+              },
+              {
+                "ref": "GptOssExperts._apply_gate",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L81-L87",
+                "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                "start": 81,
+                "end": 87
+              }
+            ],
+            "id": "merge->out",
+            "kind": "data"
+          }
+        ],
+        "inputs": [
+          "x"
+        ],
+        "outputs": [
+          "out"
+        ],
+        "state_ports": []
+      },
+      "abstraction": {
+        "groups": [
+          {
+            "id": "router",
+            "members": [
+              "logits",
+              "select",
+              "weights"
+            ],
+            "label": "Router · Top 4/32",
+            "sub": "Top-K logits → softmax",
+            "lane": 0.16,
+            "width": 0.29
+          },
+          {
+            "id": "routed",
+            "members": [
+              "expert_in",
+              "up",
+              "act",
+              "down",
+              "merge"
+            ],
+            "label": "4 routed Clipped SwiGLU experts",
+            "sub": "width 2,880 · weighted sum",
+            "lane": 0.67,
+            "width": 0.38,
+            "role": "key"
+          }
+        ]
+      },
+      "views": {
+        "L1": {
+          "nodes": [
+            {
+              "id": "__module__",
+              "label": "Sparse Mixture of Experts",
+              "rank": 1,
+              "lane": 0.5,
+              "width": 0.75,
+              "role": "key",
+              "shape": "box",
+              "sub": "24 layers",
+              "evidence": [
+                {
+                  "ref": "GptOssMLP.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L138-L144",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 138,
+                  "end": 144
+                },
+                {
+                  "ref": "GptOssTopKRouter.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L125-L129",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 125,
+                  "end": 129
+                },
+                {
+                  "ref": "GptOssExperts.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L89-L113",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 89,
+                  "end": 113
+                },
+                {
+                  "ref": "GptOssExperts._apply_gate",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L81-L87",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 81,
+                  "end": 87
+                }
+              ],
+              "canonical_nodes": [
+                "logits",
+                "expert_in",
+                "up",
+                "act",
+                "down",
+                "merge",
+                "select",
+                "weights"
+              ],
+              "internal_edges": [
+                "expert_in->up",
+                "up->act",
+                "act->down",
+                "down->merge",
+                "logits->select",
+                "select->weights",
+                "select->expert_in",
+                "weights->merge"
+              ],
+              "boundary_inputs": [
+                "x->logits",
+                "x->expert_in"
+              ],
+              "boundary_outputs": [
+                "merge->out"
+              ],
+              "input_tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2880
+                  ]
+                },
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2880
+                  ]
+                }
+              ],
+              "output_tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2880
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "x",
+              "label": "x  [B, T, 2,880]",
+              "rank": 0,
+              "lane": 0.5,
+              "width": 0.65,
+              "role": "normal",
+              "shape": "text",
+              "evidence": [
+                {
+                  "ref": "GptOssMLP.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L138-L144",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 138,
+                  "end": 144
+                },
+                {
+                  "ref": "GptOssTopKRouter.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L125-L129",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 125,
+                  "end": 129
+                },
+                {
+                  "ref": "GptOssExperts.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L89-L113",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 89,
+                  "end": 113
+                },
+                {
+                  "ref": "GptOssExperts._apply_gate",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L81-L87",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 81,
+                  "end": 87
+                }
+              ],
+              "canonical_nodes": [
+                "x"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [],
+              "boundary_outputs": [
+                "x->logits",
+                "x->expert_in"
+              ],
+              "input_tensors": [],
+              "output_tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2880
+                  ]
+                },
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2880
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "out",
+              "label": "MoE output",
+              "rank": 2,
+              "lane": 0.63,
+              "width": 0.55,
+              "role": "normal",
+              "shape": "text",
+              "sub": "[B,T,2,880]",
+              "evidence": [
+                {
+                  "ref": "GptOssMLP.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L138-L144",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 138,
+                  "end": 144
+                },
+                {
+                  "ref": "GptOssTopKRouter.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L125-L129",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 125,
+                  "end": 129
+                },
+                {
+                  "ref": "GptOssExperts.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L89-L113",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 89,
+                  "end": 113
+                },
+                {
+                  "ref": "GptOssExperts._apply_gate",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L81-L87",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 81,
+                  "end": 87
+                }
+              ],
+              "canonical_nodes": [
+                "out"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "merge->out"
+              ],
+              "boundary_outputs": [],
+              "input_tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2880
+                  ]
+                }
+              ],
+              "output_tensors": []
+            }
+          ],
+          "edges": [
+            {
+              "from": "x",
+              "to": "__module__",
+              "from_frac": 0.15,
+              "tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2880
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "GptOssMLP.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L138-L144",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 138,
+                  "end": 144
+                },
+                {
+                  "ref": "GptOssTopKRouter.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L125-L129",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 125,
+                  "end": 129
+                },
+                {
+                  "ref": "GptOssExperts.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L89-L113",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 89,
+                  "end": 113
+                },
+                {
+                  "ref": "GptOssExperts._apply_gate",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L81-L87",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 81,
+                  "end": 87
+                }
+              ],
+              "id": "x->logits",
+              "kind": "data",
+              "canonical_edges": [
+                "x->logits"
+              ]
+            },
+            {
+              "from": "x",
+              "to": "__module__",
+              "from_frac": 0.65,
+              "tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2880
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "GptOssMLP.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L138-L144",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 138,
+                  "end": 144
+                },
+                {
+                  "ref": "GptOssTopKRouter.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L125-L129",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 125,
+                  "end": 129
+                },
+                {
+                  "ref": "GptOssExperts.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L89-L113",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 89,
+                  "end": 113
+                },
+                {
+                  "ref": "GptOssExperts._apply_gate",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L81-L87",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 81,
+                  "end": 87
+                }
+              ],
+              "id": "x->expert_in",
+              "kind": "data",
+              "canonical_edges": [
+                "x->expert_in"
+              ]
+            },
+            {
+              "from": "__module__",
+              "to": "out",
+              "tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2880
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "GptOssMLP.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L138-L144",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 138,
+                  "end": 144
+                },
+                {
+                  "ref": "GptOssTopKRouter.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L125-L129",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 125,
+                  "end": 129
+                },
+                {
+                  "ref": "GptOssExperts.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L89-L113",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 89,
+                  "end": 113
+                },
+                {
+                  "ref": "GptOssExperts._apply_gate",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L81-L87",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 81,
+                  "end": 87
+                }
+              ],
+              "id": "merge->out",
+              "kind": "data",
+              "canonical_edges": [
+                "merge->out"
+              ]
+            }
+          ],
+          "inputs": [
+            "x"
+          ],
+          "outputs": [
+            "out"
+          ],
+          "canonical_partition": {
+            "x": "x",
+            "logits": "__module__",
+            "expert_in": "__module__",
+            "up": "__module__",
+            "act": "__module__",
+            "down": "__module__",
+            "merge": "__module__",
+            "select": "__module__",
+            "weights": "__module__",
+            "out": "out"
+          },
+          "state_ports": []
+        },
+        "L2": {
+          "nodes": [
+            {
+              "id": "router",
+              "label": "Router · Top 4/32",
+              "rank": 1,
+              "lane": 0.16,
+              "width": 0.29,
+              "role": "normal",
+              "shape": "box",
+              "sub": "Top-K logits → softmax",
+              "evidence": [
+                {
+                  "ref": "GptOssMLP.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L138-L144",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 138,
+                  "end": 144
+                },
+                {
+                  "ref": "GptOssTopKRouter.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L125-L129",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 125,
+                  "end": 129
+                },
+                {
+                  "ref": "GptOssExperts.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L89-L113",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 89,
+                  "end": 113
+                },
+                {
+                  "ref": "GptOssExperts._apply_gate",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L81-L87",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 81,
+                  "end": 87
+                }
+              ],
+              "canonical_nodes": [
+                "logits",
+                "select",
+                "weights"
+              ],
+              "internal_edges": [
+                "logits->select",
+                "select->weights"
+              ],
+              "boundary_inputs": [
+                "x->logits"
+              ],
+              "boundary_outputs": [
+                "select->expert_in",
+                "weights->merge"
+              ],
+              "input_tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2880
+                  ]
+                }
+              ],
+              "output_tensors": [
+                {
+                  "name": "expert IDs",
+                  "shape": [
+                    "B",
+                    "T",
+                    4
+                  ],
+                  "dtype": "int64"
+                },
+                {
+                  "name": "routing weights",
+                  "shape": [
+                    "B",
+                    "T",
+                    4
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "routed",
+              "label": "4 routed Clipped SwiGLU experts",
+              "rank": 2,
+              "lane": 0.67,
+              "width": 0.38,
+              "role": "key",
+              "shape": "box",
+              "sub": "width 2,880 · weighted sum",
+              "evidence": [
+                {
+                  "ref": "GptOssMLP.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L138-L144",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 138,
+                  "end": 144
+                },
+                {
+                  "ref": "GptOssTopKRouter.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L125-L129",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 125,
+                  "end": 129
+                },
+                {
+                  "ref": "GptOssExperts.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L89-L113",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 89,
+                  "end": 113
+                },
+                {
+                  "ref": "GptOssExperts._apply_gate",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L81-L87",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 81,
+                  "end": 87
+                }
+              ],
+              "canonical_nodes": [
+                "expert_in",
+                "up",
+                "act",
+                "down",
+                "merge"
+              ],
+              "internal_edges": [
+                "expert_in->up",
+                "up->act",
+                "act->down",
+                "down->merge"
+              ],
+              "boundary_inputs": [
+                "x->expert_in",
+                "select->expert_in",
+                "weights->merge"
+              ],
+              "boundary_outputs": [
+                "merge->out"
+              ],
+              "input_tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2880
+                  ]
+                },
+                {
+                  "name": "expert IDs",
+                  "shape": [
+                    "B",
+                    "T",
+                    4
+                  ],
+                  "dtype": "int64"
+                },
+                {
+                  "name": "routing weights",
+                  "shape": [
+                    "B",
+                    "T",
+                    4
+                  ]
+                }
+              ],
+              "output_tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2880
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "x",
+              "label": "x  [B, T, 2,880]",
+              "rank": 0,
+              "lane": 0.5,
+              "width": 0.65,
+              "role": "normal",
+              "shape": "text",
+              "evidence": [
+                {
+                  "ref": "GptOssMLP.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L138-L144",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 138,
+                  "end": 144
+                },
+                {
+                  "ref": "GptOssTopKRouter.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L125-L129",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 125,
+                  "end": 129
+                },
+                {
+                  "ref": "GptOssExperts.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L89-L113",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 89,
+                  "end": 113
+                },
+                {
+                  "ref": "GptOssExperts._apply_gate",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L81-L87",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 81,
+                  "end": 87
+                }
+              ],
+              "canonical_nodes": [
+                "x"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [],
+              "boundary_outputs": [
+                "x->logits",
+                "x->expert_in"
+              ],
+              "input_tensors": [],
+              "output_tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2880
+                  ]
+                },
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2880
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "out",
+              "label": "MoE output",
+              "rank": 3,
+              "lane": 0.63,
+              "width": 0.55,
+              "role": "normal",
+              "shape": "text",
+              "sub": "[B,T,2,880]",
+              "evidence": [
+                {
+                  "ref": "GptOssMLP.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L138-L144",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 138,
+                  "end": 144
+                },
+                {
+                  "ref": "GptOssTopKRouter.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L125-L129",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 125,
+                  "end": 129
+                },
+                {
+                  "ref": "GptOssExperts.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L89-L113",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 89,
+                  "end": 113
+                },
+                {
+                  "ref": "GptOssExperts._apply_gate",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L81-L87",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 81,
+                  "end": 87
+                }
+              ],
+              "canonical_nodes": [
+                "out"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "merge->out"
+              ],
+              "boundary_outputs": [],
+              "input_tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2880
+                  ]
+                }
+              ],
+              "output_tensors": []
+            }
+          ],
+          "edges": [
+            {
+              "from": "x",
+              "to": "router",
+              "from_frac": 0.15,
+              "tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2880
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "GptOssMLP.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L138-L144",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 138,
+                  "end": 144
+                },
+                {
+                  "ref": "GptOssTopKRouter.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L125-L129",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 125,
+                  "end": 129
+                },
+                {
+                  "ref": "GptOssExperts.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L89-L113",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 89,
+                  "end": 113
+                },
+                {
+                  "ref": "GptOssExperts._apply_gate",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L81-L87",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 81,
+                  "end": 87
+                }
+              ],
+              "id": "x->logits",
+              "kind": "data",
+              "canonical_edges": [
+                "x->logits"
+              ]
+            },
+            {
+              "from": "x",
+              "to": "routed",
+              "from_frac": 0.65,
+              "tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2880
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "GptOssMLP.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L138-L144",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 138,
+                  "end": 144
+                },
+                {
+                  "ref": "GptOssTopKRouter.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L125-L129",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 125,
+                  "end": 129
+                },
+                {
+                  "ref": "GptOssExperts.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L89-L113",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 89,
+                  "end": 113
+                },
+                {
+                  "ref": "GptOssExperts._apply_gate",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L81-L87",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 81,
+                  "end": 87
+                }
+              ],
+              "id": "x->expert_in",
+              "kind": "data",
+              "canonical_edges": [
+                "x->expert_in"
+              ]
+            },
+            {
+              "from": "router",
+              "to": "routed",
+              "kind": "control",
+              "label": "IDs",
+              "tensors": [
+                {
+                  "name": "expert IDs",
+                  "shape": [
+                    "B",
+                    "T",
+                    4
+                  ],
+                  "dtype": "int64"
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "GptOssMLP.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L138-L144",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 138,
+                  "end": 144
+                },
+                {
+                  "ref": "GptOssTopKRouter.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L125-L129",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 125,
+                  "end": 129
+                },
+                {
+                  "ref": "GptOssExperts.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L89-L113",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 89,
+                  "end": 113
+                },
+                {
+                  "ref": "GptOssExperts._apply_gate",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L81-L87",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 81,
+                  "end": 87
+                }
+              ],
+              "id": "select->expert_in",
+              "canonical_edges": [
+                "select->expert_in"
+              ]
+            },
+            {
+              "from": "router",
+              "to": "routed",
+              "label": "pⱼ",
+              "from_port": "top",
+              "to_port": "left",
+              "route": "auto",
+              "tensors": [
+                {
+                  "name": "routing weights",
+                  "shape": [
+                    "B",
+                    "T",
+                    4
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "GptOssMLP.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L138-L144",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 138,
+                  "end": 144
+                },
+                {
+                  "ref": "GptOssTopKRouter.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L125-L129",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 125,
+                  "end": 129
+                },
+                {
+                  "ref": "GptOssExperts.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L89-L113",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 89,
+                  "end": 113
+                },
+                {
+                  "ref": "GptOssExperts._apply_gate",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L81-L87",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 81,
+                  "end": 87
+                }
+              ],
+              "id": "weights->merge",
+              "kind": "data",
+              "canonical_edges": [
+                "weights->merge"
+              ]
+            },
+            {
+              "from": "routed",
+              "to": "out",
+              "tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    2880
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "GptOssMLP.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L138-L144",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 138,
+                  "end": 144
+                },
+                {
+                  "ref": "GptOssTopKRouter.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L125-L129",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 125,
+                  "end": 129
+                },
+                {
+                  "ref": "GptOssExperts.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L89-L113",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 89,
+                  "end": 113
+                },
+                {
+                  "ref": "GptOssExperts._apply_gate",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L81-L87",
+                  "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+                  "start": 81,
+                  "end": 87
+                }
+              ],
+              "id": "merge->out",
+              "kind": "data",
+              "canonical_edges": [
+                "merge->out"
+              ]
+            }
+          ],
+          "inputs": [
+            "x"
+          ],
+          "outputs": [
+            "out"
+          ],
+          "canonical_partition": {
+            "x": "x",
+            "logits": "router",
+            "expert_in": "routed",
+            "up": "routed",
+            "act": "routed",
+            "down": "routed",
+            "merge": "routed",
+            "select": "router",
+            "weights": "router",
+            "out": "out"
+          },
+          "state_ports": []
+        }
+      },
+      "states": [],
+      "cost": {
+        "kind": "moe",
+        "layers": 24,
+        "hidden": 2880,
+        "experts": 32,
+        "topk": 4,
+        "width": 2880,
+        "shared_width": 0,
+        "shared_gate": false,
+        "projections": 3
+      },
+      "execution": null,
+      "runtime_path": null,
+      "operator_detail": null,
+      "learning_detail": {
+        "title": "Routing and expert mathematics",
+        "lines": [
+          "Router bias is included; softmax is applied over only the selected logits.",
+          "Gate is clamped only above at 7; up is clamped to ±7.",
+          "E(x) = W_down[(up+1) × gate × sigmoid(1.702 × gate)] + bias."
+        ]
+      },
+      "detail_anchor": null,
+      "learning_illustration": null
+    }
+  ]
+}

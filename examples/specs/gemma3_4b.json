@@ -1,0 +1,1822 @@
+{
+  "schema_version": 1,
+  "title": "Gemma 3 (4B)",
+  "subtitle": "Text backbone · Local/global GQA + GeGLU",
+  "parameter_summary": "4B class",
+  "summary": "34 layers · hidden size 2,560",
+  "main": {
+    "kind": "graph",
+    "hidden": 2560,
+    "layers": 34,
+    "vocab": 262208,
+    "context": 131072,
+    "graph": {
+      "nodes": [
+        {
+          "id": "tokens",
+          "label": "Token IDs [B,T]",
+          "rank": 0,
+          "lane": 0.5,
+          "width": 0.68,
+          "role": "normal",
+          "shape": "text"
+        },
+        {
+          "id": "embed",
+          "label": "Token embedding",
+          "rank": 1,
+          "lane": 0.5,
+          "width": 0.68,
+          "role": "normal",
+          "shape": "box"
+        },
+        {
+          "id": "scale",
+          "label": "Scale embedding × √2,560",
+          "rank": 2,
+          "lane": 0.5,
+          "width": 0.68,
+          "role": "normal",
+          "shape": "box"
+        },
+        {
+          "id": "anorm",
+          "label": "RMSNorm (pre)",
+          "rank": 3,
+          "lane": 0.5,
+          "width": 0.68,
+          "role": "normal",
+          "shape": "box"
+        },
+        {
+          "id": "attention",
+          "label": "GQA · local or global",
+          "rank": 4,
+          "lane": 0.5,
+          "width": 0.68,
+          "role": "strong",
+          "shape": "box",
+          "refs": [
+            "gqa"
+          ],
+          "kind": "attention",
+          "sub": "29 local · 5 global"
+        },
+        {
+          "id": "apost",
+          "label": "RMSNorm (post)",
+          "rank": 5,
+          "lane": 0.5,
+          "width": 0.68,
+          "role": "normal",
+          "shape": "box"
+        },
+        {
+          "id": "sum1",
+          "label": "+",
+          "rank": 6,
+          "lane": 0.5,
+          "width": 0.68,
+          "role": "normal",
+          "shape": "op"
+        },
+        {
+          "id": "fnorm",
+          "label": "RMSNorm (pre)",
+          "rank": 7,
+          "lane": 0.5,
+          "width": 0.68,
+          "role": "normal",
+          "shape": "box"
+        },
+        {
+          "id": "ffn",
+          "label": "GeGLU FFN",
+          "rank": 8,
+          "lane": 0.5,
+          "width": 0.68,
+          "role": "key",
+          "shape": "box",
+          "refs": [
+            "geglu"
+          ],
+          "kind": "dense",
+          "sub": "Intermediate 10,240"
+        },
+        {
+          "id": "fpost",
+          "label": "RMSNorm (post)",
+          "rank": 9,
+          "lane": 0.5,
+          "width": 0.68,
+          "role": "normal",
+          "shape": "box"
+        },
+        {
+          "id": "sum2",
+          "label": "+",
+          "rank": 10,
+          "lane": 0.5,
+          "width": 0.68,
+          "role": "normal",
+          "shape": "op"
+        },
+        {
+          "id": "final",
+          "label": "Final RMSNorm",
+          "rank": 11,
+          "lane": 0.5,
+          "width": 0.68,
+          "role": "normal",
+          "shape": "box"
+        },
+        {
+          "id": "head",
+          "label": "LM head",
+          "rank": 12,
+          "lane": 0.5,
+          "width": 0.68,
+          "role": "normal",
+          "shape": "box",
+          "sub": "Tied to token embedding"
+        },
+        {
+          "id": "logits",
+          "label": "Logits [B,T,262,208]",
+          "rank": 13,
+          "lane": 0.5,
+          "width": 0.68,
+          "role": "normal",
+          "shape": "text"
+        }
+      ],
+      "edges": [
+        {
+          "from": "tokens",
+          "to": "embed",
+          "tensors": [
+            {
+              "name": "token IDs",
+              "shape": [
+                "B",
+                "T"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "embed",
+          "to": "scale",
+          "tensors": [
+            {
+              "name": "hidden",
+              "shape": [
+                "B",
+                "T",
+                2560
+              ]
+            }
+          ]
+        },
+        {
+          "from": "scale",
+          "to": "anorm",
+          "tensors": [
+            {
+              "name": "hidden",
+              "shape": [
+                "B",
+                "T",
+                2560
+              ]
+            }
+          ]
+        },
+        {
+          "from": "anorm",
+          "to": "attention",
+          "tensors": [
+            {
+              "name": "hidden",
+              "shape": [
+                "B",
+                "T",
+                2560
+              ]
+            }
+          ]
+        },
+        {
+          "from": "attention",
+          "to": "apost",
+          "tensors": [
+            {
+              "name": "hidden",
+              "shape": [
+                "B",
+                "T",
+                2560
+              ]
+            }
+          ]
+        },
+        {
+          "from": "apost",
+          "to": "sum1",
+          "tensors": [
+            {
+              "name": "hidden",
+              "shape": [
+                "B",
+                "T",
+                2560
+              ]
+            }
+          ]
+        },
+        {
+          "from": "sum1",
+          "to": "fnorm",
+          "tensors": [
+            {
+              "name": "hidden",
+              "shape": [
+                "B",
+                "T",
+                2560
+              ]
+            }
+          ]
+        },
+        {
+          "from": "fnorm",
+          "to": "ffn",
+          "tensors": [
+            {
+              "name": "hidden",
+              "shape": [
+                "B",
+                "T",
+                2560
+              ]
+            }
+          ]
+        },
+        {
+          "from": "ffn",
+          "to": "fpost",
+          "tensors": [
+            {
+              "name": "hidden",
+              "shape": [
+                "B",
+                "T",
+                2560
+              ]
+            }
+          ]
+        },
+        {
+          "from": "fpost",
+          "to": "sum2",
+          "tensors": [
+            {
+              "name": "hidden",
+              "shape": [
+                "B",
+                "T",
+                2560
+              ]
+            }
+          ]
+        },
+        {
+          "from": "sum2",
+          "to": "final",
+          "tensors": [
+            {
+              "name": "hidden",
+              "shape": [
+                "B",
+                "T",
+                2560
+              ]
+            }
+          ]
+        },
+        {
+          "from": "final",
+          "to": "head",
+          "tensors": [
+            {
+              "name": "hidden",
+              "shape": [
+                "B",
+                "T",
+                2560
+              ]
+            }
+          ]
+        },
+        {
+          "from": "head",
+          "to": "logits",
+          "tensors": [
+            {
+              "name": "logits",
+              "shape": [
+                "B",
+                "T",
+                262208
+              ]
+            }
+          ]
+        },
+        {
+          "from": "scale",
+          "to": "sum1",
+          "residual": true,
+          "route": "right",
+          "to_port": "right",
+          "tensors": [
+            {
+              "name": "residual",
+              "shape": [
+                "B",
+                "T",
+                2560
+              ]
+            }
+          ]
+        },
+        {
+          "from": "sum1",
+          "to": "sum2",
+          "residual": true,
+          "route": "right",
+          "to_port": "right",
+          "tensors": [
+            {
+              "name": "residual",
+              "shape": [
+                "B",
+                "T",
+                2560
+              ]
+            }
+          ]
+        }
+      ],
+      "groups": [
+        {
+          "label": "34 independent layers",
+          "label_right": "5 × (5 local + global) + 4 local",
+          "nodes": [
+            "anorm",
+            "attention",
+            "apost",
+            "sum1",
+            "fnorm",
+            "ffn",
+            "fpost",
+            "sum2"
+          ]
+        }
+      ]
+    },
+    "evidence": [
+      {
+        "ref": "Gemma3DecoderLayer.forward",
+        "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "id": "gqa",
+      "title": "Local and global grouped-query attention",
+      "kind": "attention",
+      "count": "34 layers",
+      "graph": {
+        "nodes": [
+          {
+            "id": "x",
+            "label": "x  [B, T, 2,560]",
+            "rank": 0,
+            "lane": 0.5,
+            "width": 0.65,
+            "role": "normal",
+            "shape": "text",
+            "evidence": [
+              {
+                "ref": "Gemma3Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L314-L356",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 314,
+                "end": 356
+              },
+              {
+                "ref": "Gemma3Attention.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L283-L311",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 283,
+                "end": 311
+              },
+              {
+                "ref": "Gemma3RMSNorm.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L128-L133",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 128,
+                "end": 133
+              }
+            ]
+          },
+          {
+            "id": "qproj",
+            "label": "Q projection",
+            "rank": 1,
+            "lane": 0.18,
+            "width": 0.27,
+            "role": "normal",
+            "shape": "box",
+            "sub": "2,560 → 2,048",
+            "runtime": [
+              {
+                "path": "q_proj",
+                "output": [
+                  "B",
+                  "T",
+                  2048
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Gemma3Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L314-L356",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 314,
+                "end": 356
+              },
+              {
+                "ref": "Gemma3Attention.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L283-L311",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 283,
+                "end": 311
+              },
+              {
+                "ref": "Gemma3RMSNorm.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L128-L133",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 128,
+                "end": 133
+              }
+            ]
+          },
+          {
+            "id": "kproj",
+            "label": "K projection",
+            "rank": 1,
+            "lane": 0.5,
+            "width": 0.27,
+            "role": "normal",
+            "shape": "box",
+            "sub": "2,560 → 1,024",
+            "runtime": [
+              {
+                "path": "k_proj",
+                "output": [
+                  "B",
+                  "T",
+                  1024
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Gemma3Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L314-L356",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 314,
+                "end": 356
+              },
+              {
+                "ref": "Gemma3Attention.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L283-L311",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 283,
+                "end": 311
+              },
+              {
+                "ref": "Gemma3RMSNorm.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L128-L133",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 128,
+                "end": 133
+              }
+            ]
+          },
+          {
+            "id": "vproj",
+            "label": "V projection",
+            "rank": 1,
+            "lane": 0.82,
+            "width": 0.27,
+            "role": "normal",
+            "shape": "box",
+            "sub": "2,560 → 1,024",
+            "runtime": [
+              {
+                "path": "v_proj",
+                "output": [
+                  "B",
+                  "T",
+                  1024
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Gemma3Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L314-L356",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 314,
+                "end": 356
+              },
+              {
+                "ref": "Gemma3Attention.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L283-L311",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 283,
+                "end": 311
+              },
+              {
+                "ref": "Gemma3RMSNorm.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L128-L133",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 128,
+                "end": 133
+              }
+            ]
+          },
+          {
+            "id": "qnorm",
+            "label": "Q RMSNorm",
+            "rank": 2,
+            "lane": 0.18,
+            "width": 0.27,
+            "role": "normal",
+            "shape": "box",
+            "sub": "8 × 256",
+            "evidence": [
+              {
+                "ref": "Gemma3Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L314-L356",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 314,
+                "end": 356
+              },
+              {
+                "ref": "Gemma3Attention.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L283-L311",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 283,
+                "end": 311
+              },
+              {
+                "ref": "Gemma3RMSNorm.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L128-L133",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 128,
+                "end": 133
+              }
+            ]
+          },
+          {
+            "id": "knorm",
+            "label": "K RMSNorm",
+            "rank": 2,
+            "lane": 0.5,
+            "width": 0.27,
+            "role": "normal",
+            "shape": "box",
+            "sub": "4 × 256",
+            "evidence": [
+              {
+                "ref": "Gemma3Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L314-L356",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 314,
+                "end": 356
+              },
+              {
+                "ref": "Gemma3Attention.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L283-L311",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 283,
+                "end": 311
+              },
+              {
+                "ref": "Gemma3RMSNorm.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L128-L133",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 128,
+                "end": 133
+              }
+            ]
+          },
+          {
+            "id": "rope",
+            "label": "RoPE on Q / K",
+            "rank": 3,
+            "lane": 0.33999999999999997,
+            "width": 0.6,
+            "role": "normal",
+            "shape": "box",
+            "sub": "256 / 256 dimensions",
+            "evidence": [
+              {
+                "ref": "Gemma3Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L314-L356",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 314,
+                "end": 356
+              },
+              {
+                "ref": "Gemma3Attention.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L283-L311",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 283,
+                "end": 311
+              },
+              {
+                "ref": "Gemma3RMSNorm.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L128-L133",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 128,
+                "end": 133
+              }
+            ]
+          },
+          {
+            "id": "cache",
+            "label": "K/V · cache if enabled",
+            "rank": 4,
+            "lane": 0.7,
+            "width": 0.42,
+            "role": "key",
+            "shape": "box",
+            "sub": "4 KV heads × 256",
+            "evidence": [
+              {
+                "ref": "Gemma3Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L314-L356",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 314,
+                "end": 356
+              },
+              {
+                "ref": "Gemma3Attention.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L283-L311",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 283,
+                "end": 311
+              },
+              {
+                "ref": "Gemma3RMSNorm.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L128-L133",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 128,
+                "end": 133
+              }
+            ]
+          },
+          {
+            "id": "attn",
+            "label": "Causal attention",
+            "rank": 5,
+            "lane": 0.5,
+            "width": 0.8,
+            "role": "key",
+            "shape": "box",
+            "sub": "8 Q heads · 2:1 sharing",
+            "evidence": [
+              {
+                "ref": "Gemma3Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L314-L356",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 314,
+                "end": 356
+              },
+              {
+                "ref": "Gemma3Attention.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L283-L311",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 283,
+                "end": 311
+              },
+              {
+                "ref": "Gemma3RMSNorm.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L128-L133",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 128,
+                "end": 133
+              }
+            ]
+          },
+          {
+            "id": "out",
+            "label": "Output projection",
+            "rank": 6,
+            "lane": 0.5,
+            "width": 0.58,
+            "role": "normal",
+            "shape": "box",
+            "sub": "2,048 → 2,560",
+            "runtime": [
+              {
+                "path": "o_proj",
+                "output": [
+                  "B",
+                  "T",
+                  2560
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Gemma3Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L314-L356",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 314,
+                "end": 356
+              },
+              {
+                "ref": "Gemma3Attention.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L283-L311",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 283,
+                "end": 311
+              },
+              {
+                "ref": "Gemma3RMSNorm.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L128-L133",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 128,
+                "end": 133
+              }
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "from": "x",
+            "to": "qproj",
+            "from_frac": 0.12,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  2560
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Gemma3Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L314-L356",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 314,
+                "end": 356
+              },
+              {
+                "ref": "Gemma3Attention.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L283-L311",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 283,
+                "end": 311
+              },
+              {
+                "ref": "Gemma3RMSNorm.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L128-L133",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 128,
+                "end": 133
+              }
+            ]
+          },
+          {
+            "from": "x",
+            "to": "kproj",
+            "from_frac": 0.63,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  2560
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Gemma3Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L314-L356",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 314,
+                "end": 356
+              },
+              {
+                "ref": "Gemma3Attention.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L283-L311",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 283,
+                "end": 311
+              },
+              {
+                "ref": "Gemma3RMSNorm.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L128-L133",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 128,
+                "end": 133
+              }
+            ]
+          },
+          {
+            "from": "x",
+            "to": "vproj",
+            "from_frac": 0.95,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  2560
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Gemma3Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L314-L356",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 314,
+                "end": 356
+              },
+              {
+                "ref": "Gemma3Attention.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L283-L311",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 283,
+                "end": 311
+              },
+              {
+                "ref": "Gemma3RMSNorm.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L128-L133",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 128,
+                "end": 133
+              }
+            ]
+          },
+          {
+            "from": "qproj",
+            "to": "qnorm",
+            "from_frac": 0.5,
+            "tensors": [
+              {
+                "name": "Q",
+                "shape": [
+                  "B",
+                  "T",
+                  8,
+                  256
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Gemma3Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L314-L356",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 314,
+                "end": 356
+              },
+              {
+                "ref": "Gemma3Attention.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L283-L311",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 283,
+                "end": 311
+              },
+              {
+                "ref": "Gemma3RMSNorm.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L128-L133",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 128,
+                "end": 133
+              }
+            ]
+          },
+          {
+            "from": "kproj",
+            "to": "knorm",
+            "tensors": [
+              {
+                "name": "K",
+                "shape": [
+                  "B",
+                  "T",
+                  4,
+                  256
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Gemma3Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L314-L356",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 314,
+                "end": 356
+              },
+              {
+                "ref": "Gemma3Attention.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L283-L311",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 283,
+                "end": 311
+              },
+              {
+                "ref": "Gemma3RMSNorm.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L128-L133",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 128,
+                "end": 133
+              }
+            ]
+          },
+          {
+            "from": "qnorm",
+            "to": "rope",
+            "to_frac": 0.25,
+            "tensors": [
+              {
+                "name": "Q",
+                "shape": [
+                  "B",
+                  8,
+                  "T",
+                  256
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Gemma3Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L314-L356",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 314,
+                "end": 356
+              },
+              {
+                "ref": "Gemma3Attention.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L283-L311",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 283,
+                "end": 311
+              },
+              {
+                "ref": "Gemma3RMSNorm.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L128-L133",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 128,
+                "end": 133
+              }
+            ]
+          },
+          {
+            "from": "knorm",
+            "to": "rope",
+            "to_frac": 0.75,
+            "tensors": [
+              {
+                "name": "K",
+                "shape": [
+                  "B",
+                  4,
+                  "T",
+                  256
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Gemma3Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L314-L356",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 314,
+                "end": 356
+              },
+              {
+                "ref": "Gemma3Attention.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L283-L311",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 283,
+                "end": 311
+              },
+              {
+                "ref": "Gemma3RMSNorm.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L128-L133",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 128,
+                "end": 133
+              }
+            ]
+          },
+          {
+            "from": "rope",
+            "to": "cache",
+            "from_frac": 0.75,
+            "to_frac": 0.28,
+            "tensors": [
+              {
+                "name": "K",
+                "shape": [
+                  "B",
+                  4,
+                  "T",
+                  256
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Gemma3Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L314-L356",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 314,
+                "end": 356
+              },
+              {
+                "ref": "Gemma3Attention.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L283-L311",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 283,
+                "end": 311
+              },
+              {
+                "ref": "Gemma3RMSNorm.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L128-L133",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 128,
+                "end": 133
+              }
+            ]
+          },
+          {
+            "from": "vproj",
+            "to": "cache",
+            "to_frac": 0.8,
+            "label": "V",
+            "tensors": [
+              {
+                "name": "V",
+                "shape": [
+                  "B",
+                  4,
+                  "T",
+                  256
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Gemma3Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L314-L356",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 314,
+                "end": 356
+              },
+              {
+                "ref": "Gemma3Attention.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L283-L311",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 283,
+                "end": 311
+              },
+              {
+                "ref": "Gemma3RMSNorm.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L128-L133",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 128,
+                "end": 133
+              }
+            ]
+          },
+          {
+            "from": "rope",
+            "to": "attn",
+            "from_frac": 0.25,
+            "to_frac": 0.15,
+            "label": "Q",
+            "tensors": [
+              {
+                "name": "Q",
+                "shape": [
+                  "B",
+                  8,
+                  "T",
+                  256
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Gemma3Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L314-L356",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 314,
+                "end": 356
+              },
+              {
+                "ref": "Gemma3Attention.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L283-L311",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 283,
+                "end": 311
+              },
+              {
+                "ref": "Gemma3RMSNorm.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L128-L133",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 128,
+                "end": 133
+              }
+            ]
+          },
+          {
+            "from": "cache",
+            "to": "attn",
+            "to_frac": 0.76,
+            "tensors": [
+              {
+                "name": "K",
+                "shape": [
+                  "B",
+                  4,
+                  "S",
+                  256
+                ]
+              },
+              {
+                "name": "V",
+                "shape": [
+                  "B",
+                  4,
+                  "S",
+                  256
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Gemma3Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L314-L356",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 314,
+                "end": 356
+              },
+              {
+                "ref": "Gemma3Attention.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L283-L311",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 283,
+                "end": 311
+              },
+              {
+                "ref": "Gemma3RMSNorm.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L128-L133",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 128,
+                "end": 133
+              }
+            ]
+          },
+          {
+            "from": "attn",
+            "to": "out",
+            "tensors": [
+              {
+                "name": "attention output",
+                "shape": [
+                  "B",
+                  "T",
+                  2048
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Gemma3Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L314-L356",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 314,
+                "end": 356
+              },
+              {
+                "ref": "Gemma3Attention.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L283-L311",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 283,
+                "end": 311
+              },
+              {
+                "ref": "Gemma3RMSNorm.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L128-L133",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 128,
+                "end": 133
+              }
+            ]
+          }
+        ]
+      },
+      "abstraction": {
+        "groups": [
+          {
+            "id": "qk",
+            "members": [
+              "qnorm",
+              "knorm",
+              "rope"
+            ],
+            "label": "Q/K RMSNorm + RoPE",
+            "sub": "256 / 256 RoPE dims",
+            "lane": 0.33999999999999997,
+            "width": 0.6
+          },
+          {
+            "id": "attn",
+            "members": [
+              "cache",
+              "attn"
+            ],
+            "label": "Causal GQA",
+            "sub": "8 Q · 4 KV · 256 dims · KV cache",
+            "lane": 0.5,
+            "width": 0.76,
+            "role": "key"
+          }
+        ],
+        "edge_layout": {
+          "rope->attn": {
+            "from_frac": 0.25,
+            "to_frac": 0.18,
+            "label": "Q"
+          },
+          "rope->cache": {
+            "from_frac": 0.75,
+            "to_frac": 0.5,
+            "label": "K"
+          },
+          "vproj->cache": {
+            "to_frac": 0.84,
+            "label": "V"
+          },
+          "qproj->qnorm": {
+            "from_frac": 0.5,
+            "to_frac": 0.25
+          },
+          "kproj->knorm": {
+            "to_frac": 0.75
+          }
+        }
+      },
+      "runtime_path": "self_attn",
+      "states": [
+        {
+          "id": "local_kv",
+          "node": "cache",
+          "kind": "kv",
+          "count": 2,
+          "shape": [
+            "B",
+            4,
+            "S",
+            256
+          ],
+          "dtype": "activation",
+          "capacity": "window",
+          "window": 1024,
+          "label": "Sliding-window K/V",
+          "layer_count": 29,
+          "logical": true
+        },
+        {
+          "id": "global_kv",
+          "node": "cache",
+          "kind": "kv",
+          "count": 2,
+          "shape": [
+            "B",
+            4,
+            "S",
+            256
+          ],
+          "dtype": "activation",
+          "capacity": "growing",
+          "window": null,
+          "label": "Global K/V",
+          "layer_count": 5
+        }
+      ],
+      "cost": {
+        "kind": "gqa",
+        "layers": 34,
+        "hidden": 2560,
+        "heads": 8,
+        "kv_heads": 4,
+        "head_dim": 256,
+        "gated": false,
+        "layer_groups": [
+          {
+            "layers": 29,
+            "window": 1024
+          },
+          {
+            "layers": 5
+          }
+        ]
+      },
+      "detail_anchor": "cache",
+      "figure_detail": {
+        "title": "Layer-specific attention",
+        "lines": [
+          "29 local (1024) + 5 global layers",
+          "Different RoPE bases; no attention logit soft-cap"
+        ]
+      },
+      "overview_detail": {
+        "title": "KV sharing & cache",
+        "metrics": [
+          {
+            "label": "Query heads per KV head",
+            "value": "2"
+          },
+          {
+            "label": "BF16 KV / layer / token",
+            "value": "4 KiB"
+          },
+          {
+            "label": "All 34 layers / token",
+            "value": "136 KiB"
+          }
+        ],
+        "lines": [
+          "K and V each [B, 4, T, 256]"
+        ]
+      },
+      "detail": {
+        "title": "Head geometry & KV cache",
+        "graph": {
+          "nodes": [
+            {
+              "id": "kv",
+              "label": "One shared K/V head",
+              "rank": 0,
+              "lane": 0.5,
+              "width": 0.72,
+              "role": "normal",
+              "shape": "box",
+              "sub": "4 KV heads total · 256 dims each"
+            },
+            {
+              "id": "qgroup",
+              "label": "2 query heads",
+              "rank": 1,
+              "lane": 0.5,
+              "width": 0.7,
+              "role": "key",
+              "shape": "box",
+              "sub": "8 Q heads total"
+            }
+          ],
+          "edges": [
+            {
+              "from": "kv",
+              "to": "qgroup"
+            }
+          ]
+        },
+        "metrics": [
+          {
+            "label": "BF16 KV / layer / token",
+            "value": "4 KiB"
+          },
+          {
+            "label": "KV / token · 34 layers",
+            "value": "136 KiB"
+          }
+        ],
+        "notes": [
+          "RoPE applies to 256 of 256 dimensions of Q/K only.",
+          "Q: 2,048 · K/V: 1,024 each.",
+          "O projection: 2,048 → 2,560."
+        ]
+      },
+      "learning_detail": {
+        "title": "Gemma 3 attention",
+        "lines": [
+          "Q and K use per-head zero-centered RMSNorm: (1+w) × x / √(mean(x²)+ε).",
+          "Scale dot product by 1 / √256; local and global layers use their corresponding RoPE frequencies.",
+          "The text path is causal. Multimodal image-token mask and vision encoder are outside this diagram."
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "Gemma3Attention.forward",
+          "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L314-L356",
+          "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+          "start": 314,
+          "end": 356
+        },
+        {
+          "ref": "Gemma3Attention.__init__",
+          "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L283-L311",
+          "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+          "start": 283,
+          "end": 311
+        },
+        {
+          "ref": "Gemma3RMSNorm.forward",
+          "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L128-L133",
+          "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+          "start": 128,
+          "end": 133
+        }
+      ]
+    },
+    {
+      "id": "geglu",
+      "title": "GeGLU FFN",
+      "kind": "dense",
+      "count": "34 layers",
+      "expand": false,
+      "graph": {
+        "nodes": [
+          {
+            "id": "x",
+            "label": "x  [B, T, 2,560]",
+            "rank": 0,
+            "lane": 0.5,
+            "width": 0.65,
+            "role": "normal",
+            "shape": "text",
+            "evidence": [
+              {
+                "ref": "Gemma3MLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L114-L116",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 114,
+                "end": 116
+              }
+            ]
+          },
+          {
+            "id": "gate",
+            "label": "Gate projection",
+            "rank": 1,
+            "lane": 0.25,
+            "width": 0.4,
+            "role": "key",
+            "shape": "box",
+            "sub": "2,560 → 10,240",
+            "evidence": [
+              {
+                "ref": "Gemma3MLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L114-L116",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 114,
+                "end": 116
+              }
+            ]
+          },
+          {
+            "id": "up",
+            "label": "Up projection",
+            "rank": 1,
+            "lane": 0.75,
+            "width": 0.4,
+            "role": "key",
+            "shape": "box",
+            "sub": "2,560 → 10,240",
+            "evidence": [
+              {
+                "ref": "Gemma3MLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L114-L116",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 114,
+                "end": 116
+              }
+            ]
+          },
+          {
+            "id": "silu",
+            "label": "GELU(gate) · tanh",
+            "rank": 2,
+            "lane": 0.25,
+            "width": 0.4,
+            "role": "normal",
+            "shape": "box",
+            "evidence": [
+              {
+                "ref": "Gemma3MLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L114-L116",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 114,
+                "end": 116
+              }
+            ]
+          },
+          {
+            "id": "multiply",
+            "label": "×",
+            "rank": 3,
+            "lane": 0.5,
+            "width": 0.65,
+            "role": "normal",
+            "shape": "op",
+            "evidence": [
+              {
+                "ref": "Gemma3MLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L114-L116",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 114,
+                "end": 116
+              }
+            ]
+          },
+          {
+            "id": "down",
+            "label": "Down projection",
+            "rank": 4,
+            "lane": 0.5,
+            "width": 0.7,
+            "role": "key",
+            "shape": "box",
+            "sub": "10,240 → 2,560",
+            "evidence": [
+              {
+                "ref": "Gemma3MLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L114-L116",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 114,
+                "end": 116
+              }
+            ]
+          },
+          {
+            "id": "out",
+            "label": "Output  [2,560]",
+            "rank": 5,
+            "lane": 0.5,
+            "width": 0.65,
+            "role": "normal",
+            "shape": "text",
+            "evidence": [
+              {
+                "ref": "Gemma3MLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L114-L116",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 114,
+                "end": 116
+              }
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "from": "x",
+            "to": "gate",
+            "from_frac": 0.1,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  2560
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Gemma3MLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L114-L116",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 114,
+                "end": 116
+              }
+            ]
+          },
+          {
+            "from": "x",
+            "to": "up",
+            "from_frac": 0.9,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  2560
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Gemma3MLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L114-L116",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 114,
+                "end": 116
+              }
+            ]
+          },
+          {
+            "from": "gate",
+            "to": "silu",
+            "tensors": [
+              {
+                "name": "intermediate",
+                "shape": [
+                  "B",
+                  "T",
+                  10240
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Gemma3MLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L114-L116",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 114,
+                "end": 116
+              }
+            ]
+          },
+          {
+            "from": "silu",
+            "to": "multiply",
+            "to_port": "left",
+            "tensors": [
+              {
+                "name": "intermediate",
+                "shape": [
+                  "B",
+                  "T",
+                  10240
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Gemma3MLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L114-L116",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 114,
+                "end": 116
+              }
+            ]
+          },
+          {
+            "from": "up",
+            "to": "multiply",
+            "to_port": "right",
+            "route": "auto",
+            "tensors": [
+              {
+                "name": "intermediate",
+                "shape": [
+                  "B",
+                  "T",
+                  10240
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Gemma3MLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L114-L116",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 114,
+                "end": 116
+              }
+            ]
+          },
+          {
+            "from": "multiply",
+            "to": "down",
+            "tensors": [
+              {
+                "name": "intermediate",
+                "shape": [
+                  "B",
+                  "T",
+                  10240
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Gemma3MLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L114-L116",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 114,
+                "end": 116
+              }
+            ]
+          },
+          {
+            "from": "down",
+            "to": "out",
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  2560
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Gemma3MLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L114-L116",
+                "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+                "start": 114,
+                "end": 116
+              }
+            ]
+          }
+        ]
+      },
+      "cost": {
+        "kind": "ffn",
+        "layers": 34,
+        "hidden": 2560,
+        "width": 10240,
+        "projections": 3
+      },
+      "detail": {
+        "title": "FFN parameter count",
+        "expand": false,
+        "metrics": [
+          {
+            "label": "Linear weights / FFN",
+            "value": "78.64M"
+          }
+        ],
+        "notes": [
+          "3 × 2,560 × 10,240 linear weights (bias excluded).",
+          "Gate and up project independently to 10,240; down returns to 2,560."
+        ]
+      },
+      "learning_detail": {
+        "title": "GeGLU",
+        "lines": [
+          "Gate and up are independent linear projections. Apply tanh-approximate GELU to gate only, multiply by up, then down-project."
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "Gemma3MLP.forward",
+          "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L114-L116",
+          "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+          "start": 114,
+          "end": 116
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "unsloth/gemma-3-4b-it config (bf46152c)",
+      "url": "https://huggingface.co/unsloth/gemma-3-4b-it/blob/bf46152c47f5dd20b896357cb51abc4c03b8ee8c/config.json"
+    },
+    {
+      "label": "Transformers gemma3_text (c7dbc44b)",
+      "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py",
+      "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220"
+    }
+  ],
+  "footnote": "Causal language backbone only; vision encoder and image-token processing excluded."
+}

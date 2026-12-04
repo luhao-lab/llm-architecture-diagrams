@@ -1,0 +1,5166 @@
+{
+  "ir_version": 1,
+  "title": "Gemma 2 (9B)",
+  "sources": [
+    {
+      "label": "Model config",
+      "url": "https://huggingface.co/unsloth/gemma-2-9b-it/blob/main/config.json",
+      "sha256": "254c9ec00ccbe74996e1926f2629e6a4e4a1b5ebd97ed5f0cb7a6ab726689d3b"
+    },
+    {
+      "label": "modeling_gemma2",
+      "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+      "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+    }
+  ],
+  "main": {
+    "nodes": [
+      {
+        "id": "tokens",
+        "label": "Token IDs [B, T]",
+        "evidence": [
+          {
+            "ref": "modeling_gemma2:Gemma2Model.forward",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 564,
+            "end": 694,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          }
+        ],
+        "shape": "text",
+        "rank": 0,
+        "lane": 0.5,
+        "width": 0.68
+      },
+      {
+        "id": "embed",
+        "label": "Token embedding",
+        "evidence": [
+          {
+            "ref": "modeling_gemma2:Gemma2Model.forward",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 564,
+            "end": 694,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          }
+        ],
+        "sub": "Width 3,584",
+        "rank": 1,
+        "lane": 0.5,
+        "width": 0.68
+      },
+      {
+        "id": "scale",
+        "label": "Scale embedding × √3,584",
+        "evidence": [
+          {
+            "ref": "modeling_gemma2:Gemma2Model.forward@640-641",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 640,
+            "end": 641,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          }
+        ],
+        "rank": 2,
+        "lane": 0.5,
+        "width": 0.68
+      },
+      {
+        "id": "anorm",
+        "label": "RMSNorm (pre)",
+        "evidence": [
+          {
+            "ref": "modeling_gemma2:Gemma2DecoderLayer.forward@314-316",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 314,
+            "end": 316,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          }
+        ],
+        "rank": 3,
+        "lane": 0.5,
+        "width": 0.68
+      },
+      {
+        "id": "attention",
+        "label": "GQA",
+        "evidence": [
+          {
+            "ref": "modeling_gemma2:Gemma2DecoderLayer.forward@319-329",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 319,
+            "end": 329,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          }
+        ],
+        "sub": "Local 4,096 / global",
+        "role": "strong",
+        "kind": "attention",
+        "refs": [
+          "gqa"
+        ],
+        "rank": 4,
+        "lane": 0.5,
+        "width": 0.68
+      },
+      {
+        "id": "apost",
+        "label": "RMSNorm (post)",
+        "evidence": [
+          {
+            "ref": "modeling_gemma2:Gemma2DecoderLayer.forward@330-331",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 330,
+            "end": 331,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          }
+        ],
+        "rank": 5,
+        "lane": 0.5,
+        "width": 0.68
+      },
+      {
+        "id": "sum1",
+        "label": "+",
+        "evidence": [
+          {
+            "ref": "modeling_gemma2:Gemma2DecoderLayer.forward@330-331",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 330,
+            "end": 331,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          }
+        ],
+        "shape": "op",
+        "rank": 6,
+        "lane": 0.5,
+        "width": 0.68
+      },
+      {
+        "id": "fnorm",
+        "label": "RMSNorm (pre)",
+        "evidence": [
+          {
+            "ref": "modeling_gemma2:Gemma2DecoderLayer.forward@333-334",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 333,
+            "end": 334,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          }
+        ],
+        "rank": 7,
+        "lane": 0.5,
+        "width": 0.68
+      },
+      {
+        "id": "ffn",
+        "label": "GeGLU FFN",
+        "evidence": [
+          {
+            "ref": "modeling_gemma2:Gemma2DecoderLayer.forward@335-337",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 335,
+            "end": 337,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          }
+        ],
+        "sub": "Intermediate 14,336",
+        "role": "key",
+        "kind": "dense",
+        "refs": [
+          "geglu"
+        ],
+        "rank": 8,
+        "lane": 0.5,
+        "width": 0.68
+      },
+      {
+        "id": "fpost",
+        "label": "RMSNorm (post)",
+        "evidence": [
+          {
+            "ref": "modeling_gemma2:Gemma2DecoderLayer.forward@336-337",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 336,
+            "end": 337,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          }
+        ],
+        "rank": 9,
+        "lane": 0.5,
+        "width": 0.68
+      },
+      {
+        "id": "sum2",
+        "label": "+",
+        "evidence": [
+          {
+            "ref": "modeling_gemma2:Gemma2DecoderLayer.forward@337",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 337,
+            "end": 337,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          }
+        ],
+        "shape": "op",
+        "rank": 10,
+        "lane": 0.5,
+        "width": 0.68
+      },
+      {
+        "id": "final",
+        "label": "Final RMSNorm",
+        "evidence": [
+          {
+            "ref": "modeling_gemma2:Gemma2Model.forward@683",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 683,
+            "end": 683,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          }
+        ],
+        "rank": 11,
+        "lane": 0.5,
+        "width": 0.68
+      },
+      {
+        "id": "head",
+        "label": "LM head",
+        "evidence": [
+          {
+            "ref": "modeling_gemma2:Gemma2ForCausalLM.forward@895",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 895,
+            "end": 895,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          }
+        ],
+        "sub": "Vocabulary 256,000",
+        "rank": 12,
+        "lane": 0.5,
+        "width": 0.68
+      },
+      {
+        "id": "softcap",
+        "label": "Logit soft-cap",
+        "evidence": [
+          {
+            "ref": "modeling_gemma2:Gemma2ForCausalLM.forward@896-899",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 896,
+            "end": 899,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          }
+        ],
+        "sub": "30 tanh(z / 30)",
+        "role": "key",
+        "kind": "other",
+        "rank": 13,
+        "lane": 0.5,
+        "width": 0.68
+      },
+      {
+        "id": "logits",
+        "label": "Logits [B, T, 256,000]",
+        "evidence": [
+          {
+            "ref": "modeling_gemma2:Gemma2ForCausalLM.forward",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 821,
+            "end": 915,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          }
+        ],
+        "shape": "text",
+        "rank": 14,
+        "lane": 0.5,
+        "width": 0.68
+      }
+    ],
+    "edges": [
+      {
+        "from": "tokens",
+        "to": "embed",
+        "tensors": [
+          {
+            "name": "token_ids",
+            "shape": [
+              "B",
+              "T"
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "ref": "modeling_gemma2:Gemma2ForCausalLM.forward",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 821,
+            "end": 915,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          },
+          {
+            "ref": "modeling_gemma2:Gemma2Model.forward",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 564,
+            "end": 694,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          },
+          {
+            "ref": "modeling_gemma2:Gemma2DecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 279,
+            "end": 344,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          }
+        ],
+        "id": "tokens->embed",
+        "kind": "data"
+      },
+      {
+        "from": "embed",
+        "to": "scale",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              3584
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "ref": "modeling_gemma2:Gemma2ForCausalLM.forward",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 821,
+            "end": 915,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          },
+          {
+            "ref": "modeling_gemma2:Gemma2Model.forward",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 564,
+            "end": 694,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          },
+          {
+            "ref": "modeling_gemma2:Gemma2DecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 279,
+            "end": 344,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          }
+        ],
+        "id": "embed->scale",
+        "kind": "data"
+      },
+      {
+        "from": "scale",
+        "to": "anorm",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              3584
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "ref": "modeling_gemma2:Gemma2ForCausalLM.forward",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 821,
+            "end": 915,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          },
+          {
+            "ref": "modeling_gemma2:Gemma2Model.forward",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 564,
+            "end": 694,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          },
+          {
+            "ref": "modeling_gemma2:Gemma2DecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 279,
+            "end": 344,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          }
+        ],
+        "id": "scale->anorm",
+        "kind": "data"
+      },
+      {
+        "from": "anorm",
+        "to": "attention",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              3584
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "ref": "modeling_gemma2:Gemma2ForCausalLM.forward",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 821,
+            "end": 915,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          },
+          {
+            "ref": "modeling_gemma2:Gemma2Model.forward",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 564,
+            "end": 694,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          },
+          {
+            "ref": "modeling_gemma2:Gemma2DecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 279,
+            "end": 344,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          }
+        ],
+        "id": "anorm->attention",
+        "kind": "data"
+      },
+      {
+        "from": "attention",
+        "to": "apost",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              3584
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "ref": "modeling_gemma2:Gemma2ForCausalLM.forward",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 821,
+            "end": 915,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          },
+          {
+            "ref": "modeling_gemma2:Gemma2Model.forward",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 564,
+            "end": 694,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          },
+          {
+            "ref": "modeling_gemma2:Gemma2DecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 279,
+            "end": 344,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          }
+        ],
+        "id": "attention->apost",
+        "kind": "data"
+      },
+      {
+        "from": "apost",
+        "to": "sum1",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              3584
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "ref": "modeling_gemma2:Gemma2ForCausalLM.forward",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 821,
+            "end": 915,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          },
+          {
+            "ref": "modeling_gemma2:Gemma2Model.forward",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 564,
+            "end": 694,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          },
+          {
+            "ref": "modeling_gemma2:Gemma2DecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 279,
+            "end": 344,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          }
+        ],
+        "id": "apost->sum1",
+        "kind": "data"
+      },
+      {
+        "from": "sum1",
+        "to": "fnorm",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              3584
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "ref": "modeling_gemma2:Gemma2ForCausalLM.forward",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 821,
+            "end": 915,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          },
+          {
+            "ref": "modeling_gemma2:Gemma2Model.forward",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 564,
+            "end": 694,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          },
+          {
+            "ref": "modeling_gemma2:Gemma2DecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 279,
+            "end": 344,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          }
+        ],
+        "id": "sum1->fnorm",
+        "kind": "data"
+      },
+      {
+        "from": "fnorm",
+        "to": "ffn",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              3584
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "ref": "modeling_gemma2:Gemma2ForCausalLM.forward",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 821,
+            "end": 915,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          },
+          {
+            "ref": "modeling_gemma2:Gemma2Model.forward",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 564,
+            "end": 694,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          },
+          {
+            "ref": "modeling_gemma2:Gemma2DecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 279,
+            "end": 344,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          }
+        ],
+        "id": "fnorm->ffn",
+        "kind": "data"
+      },
+      {
+        "from": "ffn",
+        "to": "fpost",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              3584
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "ref": "modeling_gemma2:Gemma2ForCausalLM.forward",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 821,
+            "end": 915,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          },
+          {
+            "ref": "modeling_gemma2:Gemma2Model.forward",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 564,
+            "end": 694,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          },
+          {
+            "ref": "modeling_gemma2:Gemma2DecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 279,
+            "end": 344,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          }
+        ],
+        "id": "ffn->fpost",
+        "kind": "data"
+      },
+      {
+        "from": "fpost",
+        "to": "sum2",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              3584
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "ref": "modeling_gemma2:Gemma2ForCausalLM.forward",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 821,
+            "end": 915,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          },
+          {
+            "ref": "modeling_gemma2:Gemma2Model.forward",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 564,
+            "end": 694,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          },
+          {
+            "ref": "modeling_gemma2:Gemma2DecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 279,
+            "end": 344,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          }
+        ],
+        "id": "fpost->sum2",
+        "kind": "data"
+      },
+      {
+        "from": "sum2",
+        "to": "final",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              3584
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "ref": "modeling_gemma2:Gemma2ForCausalLM.forward",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 821,
+            "end": 915,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          },
+          {
+            "ref": "modeling_gemma2:Gemma2Model.forward",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 564,
+            "end": 694,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          },
+          {
+            "ref": "modeling_gemma2:Gemma2DecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 279,
+            "end": 344,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          }
+        ],
+        "id": "sum2->final",
+        "kind": "data"
+      },
+      {
+        "from": "final",
+        "to": "head",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              3584
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "ref": "modeling_gemma2:Gemma2ForCausalLM.forward",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 821,
+            "end": 915,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          },
+          {
+            "ref": "modeling_gemma2:Gemma2Model.forward",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 564,
+            "end": 694,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          },
+          {
+            "ref": "modeling_gemma2:Gemma2DecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 279,
+            "end": 344,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          }
+        ],
+        "id": "final->head",
+        "kind": "data"
+      },
+      {
+        "from": "head",
+        "to": "softcap",
+        "tensors": [
+          {
+            "name": "logits",
+            "shape": [
+              "B",
+              "T",
+              256000
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "ref": "modeling_gemma2:Gemma2ForCausalLM.forward",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 821,
+            "end": 915,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          },
+          {
+            "ref": "modeling_gemma2:Gemma2Model.forward",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 564,
+            "end": 694,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          },
+          {
+            "ref": "modeling_gemma2:Gemma2DecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 279,
+            "end": 344,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          }
+        ],
+        "id": "head->softcap",
+        "kind": "data"
+      },
+      {
+        "from": "softcap",
+        "to": "logits",
+        "tensors": [
+          {
+            "name": "logits",
+            "shape": [
+              "B",
+              "T",
+              256000
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "ref": "modeling_gemma2:Gemma2ForCausalLM.forward",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 821,
+            "end": 915,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          },
+          {
+            "ref": "modeling_gemma2:Gemma2Model.forward",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 564,
+            "end": 694,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          },
+          {
+            "ref": "modeling_gemma2:Gemma2DecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 279,
+            "end": 344,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          }
+        ],
+        "id": "softcap->logits",
+        "kind": "data"
+      },
+      {
+        "from": "scale",
+        "to": "sum1",
+        "residual": true,
+        "evidence": [
+          {
+            "ref": "modeling_gemma2:Gemma2DecoderLayer.forward@314-331",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 314,
+            "end": 331,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          }
+        ],
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              3584
+            ]
+          }
+        ],
+        "route": "right",
+        "from_port": "top",
+        "to_port": "right",
+        "id": "scale->sum1",
+        "kind": "residual"
+      },
+      {
+        "from": "sum1",
+        "to": "sum2",
+        "residual": true,
+        "evidence": [
+          {
+            "ref": "modeling_gemma2:Gemma2DecoderLayer.forward@333-337",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 333,
+            "end": 337,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          }
+        ],
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              3584
+            ]
+          }
+        ],
+        "route": "right",
+        "from_port": "top",
+        "to_port": "right",
+        "id": "sum1->sum2",
+        "kind": "residual"
+      }
+    ],
+    "evidence": [
+      "modeling_gemma2:Gemma2ForCausalLM.forward",
+      "modeling_gemma2:Gemma2Model.forward",
+      "modeling_gemma2:Gemma2DecoderLayer.forward"
+    ],
+    "inputs": [
+      "tokens"
+    ],
+    "outputs": [
+      "logits"
+    ],
+    "groups": [
+      {
+        "label": "42 layers",
+        "nodes": [
+          "anorm",
+          "attention",
+          "apost",
+          "sum1",
+          "fnorm",
+          "ffn",
+          "fpost",
+          "sum2"
+        ],
+        "label_right": "21 × Local → Global"
+      }
+    ]
+  },
+  "execution": {
+    "unit": "decoder layer",
+    "independent_parameter_layers": 42,
+    "executed_layers": 42,
+    "parameter_sharing": false,
+    "embedding_head_shared": null,
+    "motif": {
+      "runs": [
+        {
+          "label": "Local GQA",
+          "count": 1
+        },
+        {
+          "label": "Global GQA",
+          "count": 1
+        }
+      ],
+      "repeats": 21
+    }
+  },
+  "training": {
+    "loss": "Causal LM loss",
+    "evidence": [
+      {
+        "ref": "modeling_gemma2:Gemma2ForCausalLM.forward",
+        "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+        "start": 821,
+        "end": 915,
+        "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+      }
+    ],
+    "auxiliary": null
+  },
+  "modules": [
+    {
+      "id": "gqa",
+      "title": "Grouped-query attention",
+      "kind": "attention",
+      "graph": {
+        "nodes": [
+          {
+            "id": "x",
+            "label": "x [B, T, 3,584]",
+            "evidence": [
+              {
+                "ref": "modeling_gemma2:Gemma2Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 202,
+                "end": 261,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              }
+            ],
+            "shape": "text",
+            "rank": 0,
+            "lane": 0.5,
+            "width": 0.68
+          },
+          {
+            "id": "q",
+            "label": "Q projection",
+            "evidence": [
+              {
+                "ref": "modeling_gemma2:Gemma2Attention.__init__@187-189",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 187,
+                "end": 189,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              }
+            ],
+            "sub": "3,584 → 4,096",
+            "runtime": [
+              {
+                "path": "q_proj",
+                "output": [
+                  "B",
+                  "T",
+                  4096
+                ]
+              }
+            ],
+            "rank": 1,
+            "lane": 0.16666666666666666,
+            "width": 0.2866666666666667
+          },
+          {
+            "id": "k",
+            "label": "K projection",
+            "evidence": [
+              {
+                "ref": "modeling_gemma2:Gemma2Attention.__init__@190-192",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 190,
+                "end": 192,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              }
+            ],
+            "sub": "3,584 → 2,048",
+            "runtime": [
+              {
+                "path": "k_proj",
+                "output": [
+                  "B",
+                  "T",
+                  2048
+                ]
+              }
+            ],
+            "rank": 1,
+            "lane": 0.5,
+            "width": 0.2866666666666667
+          },
+          {
+            "id": "v",
+            "label": "V projection",
+            "evidence": [
+              {
+                "ref": "modeling_gemma2:Gemma2Attention.__init__@193-195",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 193,
+                "end": 195,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              }
+            ],
+            "sub": "3,584 → 2,048",
+            "runtime": [
+              {
+                "path": "v_proj",
+                "output": [
+                  "B",
+                  "T",
+                  2048
+                ]
+              }
+            ],
+            "rank": 1,
+            "lane": 0.8333333333333334,
+            "width": 0.2866666666666667
+          },
+          {
+            "id": "rope",
+            "label": "RoPE on Q / K",
+            "evidence": [
+              {
+                "ref": "modeling_gemma2:Gemma2Attention.forward@218-219",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 218,
+                "end": 219,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              }
+            ],
+            "sub": "256 dimensions",
+            "rank": 2,
+            "lane": 0.5,
+            "width": 0.68
+          },
+          {
+            "id": "cache",
+            "label": "K/V cache · if enabled",
+            "evidence": [
+              {
+                "ref": "modeling_gemma2:Gemma2Attention.forward@221-229",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 221,
+                "end": 229,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              }
+            ],
+            "role": "key",
+            "sub": "8 KV heads",
+            "lane": 0.71,
+            "width": 0.48,
+            "rank": 3
+          },
+          {
+            "id": "score",
+            "label": "QKᵀ / √256",
+            "evidence": [
+              {
+                "ref": "modeling_gemma2:eager_attention_forward@153-156",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 153,
+                "end": 156,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              }
+            ],
+            "sub": "16 Q heads · 8 KV heads",
+            "role": "key",
+            "rank": 4,
+            "lane": 0.5,
+            "width": 0.68
+          },
+          {
+            "id": "cap",
+            "label": "Attention soft-cap",
+            "evidence": [
+              {
+                "ref": "modeling_gemma2:eager_attention_forward@158-161",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 158,
+                "end": 161,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              }
+            ],
+            "sub": "50 tanh(s / 50)",
+            "role": "key",
+            "rank": 5,
+            "lane": 0.5,
+            "width": 0.68
+          },
+          {
+            "id": "mask",
+            "label": "Causal or sliding mask",
+            "evidence": [
+              {
+                "ref": "modeling_gemma2:eager_attention_forward@162-164",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 162,
+                "end": 164,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              }
+            ],
+            "sub": "Window 4,096",
+            "rank": 6,
+            "lane": 0.5,
+            "width": 0.68
+          },
+          {
+            "id": "softmax",
+            "label": "Softmax",
+            "evidence": [
+              {
+                "ref": "modeling_gemma2:eager_attention_forward@166-167",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 166,
+                "end": 167,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              }
+            ],
+            "rank": 7,
+            "lane": 0.5,
+            "width": 0.68
+          },
+          {
+            "id": "value",
+            "label": "Weighted sum of V",
+            "evidence": [
+              {
+                "ref": "modeling_gemma2:eager_attention_forward@169-170",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 169,
+                "end": 170,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              }
+            ],
+            "rank": 8,
+            "lane": 0.5,
+            "width": 0.68
+          },
+          {
+            "id": "out",
+            "label": "Output projection",
+            "evidence": [
+              {
+                "ref": "modeling_gemma2:Gemma2Attention.forward@259-261",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 259,
+                "end": 261,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              }
+            ],
+            "sub": "4,096 → 3,584",
+            "runtime": [
+              {
+                "path": "o_proj",
+                "output": [
+                  "B",
+                  "T",
+                  3584
+                ]
+              }
+            ],
+            "rank": 9,
+            "lane": 0.5,
+            "width": 0.68
+          }
+        ],
+        "edges": [
+          {
+            "from": "x",
+            "to": "q",
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  3584
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_gemma2:Gemma2Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 202,
+                "end": 261,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              },
+              {
+                "ref": "modeling_gemma2:eager_attention_forward",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 139,
+                "end": 171,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              },
+              {
+                "ref": "modeling_gemma2:Gemma2DecoderLayer.forward@292-312",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 292,
+                "end": 312,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              }
+            ],
+            "from_frac": 0.25,
+            "id": "x->q",
+            "kind": "data"
+          },
+          {
+            "from": "x",
+            "to": "k",
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  3584
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_gemma2:Gemma2Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 202,
+                "end": 261,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              },
+              {
+                "ref": "modeling_gemma2:eager_attention_forward",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 139,
+                "end": 171,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              },
+              {
+                "ref": "modeling_gemma2:Gemma2DecoderLayer.forward@292-312",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 292,
+                "end": 312,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              }
+            ],
+            "from_frac": 0.5,
+            "id": "x->k",
+            "kind": "data"
+          },
+          {
+            "from": "x",
+            "to": "v",
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  3584
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_gemma2:Gemma2Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 202,
+                "end": 261,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              },
+              {
+                "ref": "modeling_gemma2:eager_attention_forward",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 139,
+                "end": 171,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              },
+              {
+                "ref": "modeling_gemma2:Gemma2DecoderLayer.forward@292-312",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 292,
+                "end": 312,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              }
+            ],
+            "from_frac": 0.75,
+            "id": "x->v",
+            "kind": "data"
+          },
+          {
+            "from": "q",
+            "to": "rope",
+            "tensors": [
+              {
+                "name": "Q",
+                "shape": [
+                  "B",
+                  16,
+                  "T",
+                  256
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_gemma2:Gemma2Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 202,
+                "end": 261,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              },
+              {
+                "ref": "modeling_gemma2:eager_attention_forward",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 139,
+                "end": 171,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              },
+              {
+                "ref": "modeling_gemma2:Gemma2DecoderLayer.forward@292-312",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 292,
+                "end": 312,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              }
+            ],
+            "to_frac": 0.3333333333333333,
+            "id": "q->rope",
+            "kind": "data"
+          },
+          {
+            "from": "k",
+            "to": "rope",
+            "tensors": [
+              {
+                "name": "K",
+                "shape": [
+                  "B",
+                  8,
+                  "T",
+                  256
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_gemma2:Gemma2Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 202,
+                "end": 261,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              },
+              {
+                "ref": "modeling_gemma2:eager_attention_forward",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 139,
+                "end": 171,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              },
+              {
+                "ref": "modeling_gemma2:Gemma2DecoderLayer.forward@292-312",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 292,
+                "end": 312,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              }
+            ],
+            "to_frac": 0.6666666666666666,
+            "id": "k->rope",
+            "kind": "data"
+          },
+          {
+            "from": "rope",
+            "to": "cache",
+            "label": "K",
+            "to_frac": 0.28,
+            "tensors": [
+              {
+                "name": "K",
+                "shape": [
+                  "B",
+                  8,
+                  "T",
+                  256
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_gemma2:Gemma2Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 202,
+                "end": 261,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              },
+              {
+                "ref": "modeling_gemma2:eager_attention_forward",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 139,
+                "end": 171,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              },
+              {
+                "ref": "modeling_gemma2:Gemma2DecoderLayer.forward@292-312",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 292,
+                "end": 312,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              }
+            ],
+            "id": "rope->cache",
+            "kind": "data"
+          },
+          {
+            "from": "v",
+            "to": "cache",
+            "route": "right",
+            "from_port": "right",
+            "to_port": "right",
+            "tensors": [
+              {
+                "name": "V",
+                "shape": [
+                  "B",
+                  8,
+                  "T",
+                  256
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_gemma2:Gemma2Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 202,
+                "end": 261,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              },
+              {
+                "ref": "modeling_gemma2:eager_attention_forward",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 139,
+                "end": 171,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              },
+              {
+                "ref": "modeling_gemma2:Gemma2DecoderLayer.forward@292-312",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 292,
+                "end": 312,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              }
+            ],
+            "id": "v->cache",
+            "kind": "data"
+          },
+          {
+            "from": "rope",
+            "to": "score",
+            "route": "left",
+            "from_port": "left",
+            "to_port": "left",
+            "label": "Q",
+            "tensors": [
+              {
+                "name": "Q",
+                "shape": [
+                  "B",
+                  16,
+                  "T",
+                  256
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_gemma2:Gemma2Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 202,
+                "end": 261,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              },
+              {
+                "ref": "modeling_gemma2:eager_attention_forward",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 139,
+                "end": 171,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              },
+              {
+                "ref": "modeling_gemma2:Gemma2DecoderLayer.forward@292-312",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 292,
+                "end": 312,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              }
+            ],
+            "id": "rope->score",
+            "kind": "data"
+          },
+          {
+            "from": "cache",
+            "to": "score",
+            "label": "K",
+            "tensors": [
+              {
+                "name": "K",
+                "shape": [
+                  "B",
+                  8,
+                  "S",
+                  256
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_gemma2:Gemma2Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 202,
+                "end": 261,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              },
+              {
+                "ref": "modeling_gemma2:eager_attention_forward",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 139,
+                "end": 171,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              },
+              {
+                "ref": "modeling_gemma2:Gemma2DecoderLayer.forward@292-312",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 292,
+                "end": 312,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              }
+            ],
+            "id": "cache->score",
+            "kind": "data"
+          },
+          {
+            "from": "score",
+            "to": "cap",
+            "tensors": [
+              {
+                "name": "attention scores",
+                "shape": [
+                  "B",
+                  16,
+                  "T",
+                  "S"
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_gemma2:Gemma2Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 202,
+                "end": 261,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              },
+              {
+                "ref": "modeling_gemma2:eager_attention_forward",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 139,
+                "end": 171,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              },
+              {
+                "ref": "modeling_gemma2:Gemma2DecoderLayer.forward@292-312",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 292,
+                "end": 312,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              }
+            ],
+            "id": "score->cap",
+            "kind": "data"
+          },
+          {
+            "from": "cap",
+            "to": "mask",
+            "tensors": [
+              {
+                "name": "attention scores",
+                "shape": [
+                  "B",
+                  16,
+                  "T",
+                  "S"
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_gemma2:Gemma2Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 202,
+                "end": 261,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              },
+              {
+                "ref": "modeling_gemma2:eager_attention_forward",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 139,
+                "end": 171,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              },
+              {
+                "ref": "modeling_gemma2:Gemma2DecoderLayer.forward@292-312",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 292,
+                "end": 312,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              }
+            ],
+            "id": "cap->mask",
+            "kind": "data"
+          },
+          {
+            "from": "mask",
+            "to": "softmax",
+            "tensors": [
+              {
+                "name": "attention scores",
+                "shape": [
+                  "B",
+                  16,
+                  "T",
+                  "S"
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_gemma2:Gemma2Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 202,
+                "end": 261,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              },
+              {
+                "ref": "modeling_gemma2:eager_attention_forward",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 139,
+                "end": 171,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              },
+              {
+                "ref": "modeling_gemma2:Gemma2DecoderLayer.forward@292-312",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 292,
+                "end": 312,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              }
+            ],
+            "id": "mask->softmax",
+            "kind": "data"
+          },
+          {
+            "from": "softmax",
+            "to": "value",
+            "tensors": [
+              {
+                "name": "attention weights",
+                "shape": [
+                  "B",
+                  16,
+                  "T",
+                  "S"
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_gemma2:Gemma2Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 202,
+                "end": 261,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              },
+              {
+                "ref": "modeling_gemma2:eager_attention_forward",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 139,
+                "end": 171,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              },
+              {
+                "ref": "modeling_gemma2:Gemma2DecoderLayer.forward@292-312",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 292,
+                "end": 312,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              }
+            ],
+            "id": "softmax->value",
+            "kind": "data"
+          },
+          {
+            "from": "cache",
+            "to": "value",
+            "route": "right",
+            "from_port": "right",
+            "to_port": "right",
+            "label": "V",
+            "tensors": [
+              {
+                "name": "V",
+                "shape": [
+                  "B",
+                  8,
+                  "S",
+                  256
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_gemma2:Gemma2Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 202,
+                "end": 261,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              },
+              {
+                "ref": "modeling_gemma2:eager_attention_forward",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 139,
+                "end": 171,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              },
+              {
+                "ref": "modeling_gemma2:Gemma2DecoderLayer.forward@292-312",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 292,
+                "end": 312,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              }
+            ],
+            "id": "cache->value",
+            "kind": "data"
+          },
+          {
+            "from": "value",
+            "to": "out",
+            "tensors": [
+              {
+                "name": "attention output",
+                "shape": [
+                  "B",
+                  "T",
+                  4096
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_gemma2:Gemma2Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 202,
+                "end": 261,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              },
+              {
+                "ref": "modeling_gemma2:eager_attention_forward",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 139,
+                "end": 171,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              },
+              {
+                "ref": "modeling_gemma2:Gemma2DecoderLayer.forward@292-312",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 292,
+                "end": 312,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              }
+            ],
+            "id": "value->out",
+            "kind": "data"
+          }
+        ],
+        "evidence": [
+          "modeling_gemma2:Gemma2Attention.forward",
+          "modeling_gemma2:eager_attention_forward",
+          "modeling_gemma2:Gemma2DecoderLayer.forward@292-312"
+        ],
+        "inputs": [
+          "x"
+        ],
+        "outputs": [
+          "out"
+        ],
+        "state_ports": [
+          {
+            "id": "local_kv",
+            "node": "cache",
+            "kind": "kv",
+            "shape": [
+              "B",
+              8,
+              "S",
+              256
+            ],
+            "count": 2,
+            "layer_count": 21,
+            "capacity": "window",
+            "window": 4096,
+            "dtype": "activation",
+            "logical": true,
+            "evidence": [
+              {
+                "ref": "modeling_gemma2:Gemma2Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 202,
+                "end": 261,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              },
+              {
+                "ref": "modeling_gemma2:Gemma2Attention.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 177,
+                "end": 200,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              },
+              {
+                "ref": "modeling_gemma2:eager_attention_forward",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 139,
+                "end": 171,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              },
+              {
+                "ref": "modeling_gemma2:Gemma2DecoderLayer.forward",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 279,
+                "end": 344,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              }
+            ],
+            "canonical_node": "cache"
+          },
+          {
+            "id": "global_kv",
+            "node": "cache",
+            "kind": "kv",
+            "shape": [
+              "B",
+              8,
+              "S",
+              256
+            ],
+            "count": 2,
+            "layer_count": 21,
+            "capacity": "growing",
+            "dtype": "activation",
+            "evidence": [
+              {
+                "ref": "modeling_gemma2:Gemma2Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 202,
+                "end": 261,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              },
+              {
+                "ref": "modeling_gemma2:Gemma2Attention.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 177,
+                "end": 200,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              },
+              {
+                "ref": "modeling_gemma2:eager_attention_forward",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 139,
+                "end": 171,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              },
+              {
+                "ref": "modeling_gemma2:Gemma2DecoderLayer.forward",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 279,
+                "end": 344,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              }
+            ],
+            "canonical_node": "cache"
+          }
+        ]
+      },
+      "abstraction": {
+        "groups": [
+          {
+            "id": "cap",
+            "members": [
+              "cap",
+              "mask"
+            ],
+            "label": "Soft-cap + causal mask",
+            "sub": "50 tanh(s / 50)",
+            "role": "key",
+            "lane": 0.5,
+            "width": 0.68
+          },
+          {
+            "id": "value",
+            "members": [
+              "softmax",
+              "value"
+            ],
+            "label": "Softmax(scores) · V",
+            "role": "key",
+            "lane": 0.5,
+            "width": 0.68
+          }
+        ]
+      },
+      "views": {
+        "L1": {
+          "nodes": [
+            {
+              "id": "__module__",
+              "label": "Grouped-query attention",
+              "evidence": [
+                {
+                  "ref": "modeling_gemma2:Gemma2Attention.__init__@187-189",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 187,
+                  "end": 189,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:Gemma2Attention.__init__@190-192",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 190,
+                  "end": 192,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:Gemma2Attention.__init__@193-195",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 193,
+                  "end": 195,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:Gemma2Attention.forward@218-219",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 218,
+                  "end": 219,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:Gemma2Attention.forward@221-229",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 221,
+                  "end": 229,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:eager_attention_forward@153-156",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 153,
+                  "end": 156,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:eager_attention_forward@158-161",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 158,
+                  "end": 161,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:eager_attention_forward@162-164",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 162,
+                  "end": 164,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:eager_attention_forward@166-167",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 166,
+                  "end": 167,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:eager_attention_forward@169-170",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 169,
+                  "end": 170,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                }
+              ],
+              "sub": "42 layers",
+              "rank": 1,
+              "lane": 0.5,
+              "width": 0.75,
+              "role": "key",
+              "canonical_nodes": [
+                "q",
+                "k",
+                "v",
+                "rope",
+                "cache",
+                "score",
+                "cap",
+                "mask",
+                "softmax",
+                "value"
+              ],
+              "internal_edges": [
+                "q->rope",
+                "k->rope",
+                "rope->cache",
+                "v->cache",
+                "rope->score",
+                "cache->score",
+                "score->cap",
+                "cap->mask",
+                "mask->softmax",
+                "softmax->value",
+                "cache->value"
+              ],
+              "boundary_inputs": [
+                "x->q",
+                "x->k",
+                "x->v"
+              ],
+              "boundary_outputs": [
+                "value->out"
+              ],
+              "input_tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    3584
+                  ]
+                },
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    3584
+                  ]
+                },
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    3584
+                  ]
+                }
+              ],
+              "output_tensors": [
+                {
+                  "name": "attention output",
+                  "shape": [
+                    "B",
+                    "T",
+                    4096
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "x",
+              "label": "x [B, T, 3,584]",
+              "evidence": [
+                {
+                  "ref": "modeling_gemma2:Gemma2Attention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 202,
+                  "end": 261,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                }
+              ],
+              "shape": "text",
+              "rank": 0,
+              "lane": 0.5,
+              "width": 0.68,
+              "canonical_nodes": [
+                "x"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [],
+              "boundary_outputs": [
+                "x->q",
+                "x->k",
+                "x->v"
+              ],
+              "input_tensors": [],
+              "output_tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    3584
+                  ]
+                },
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    3584
+                  ]
+                },
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    3584
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "out",
+              "label": "Output projection",
+              "evidence": [
+                {
+                  "ref": "modeling_gemma2:Gemma2Attention.forward@259-261",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 259,
+                  "end": 261,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                }
+              ],
+              "sub": "4,096 → 3,584",
+              "runtime": [
+                {
+                  "path": "o_proj",
+                  "output": [
+                    "B",
+                    "T",
+                    3584
+                  ]
+                }
+              ],
+              "rank": 2,
+              "lane": 0.5,
+              "width": 0.68,
+              "canonical_nodes": [
+                "out"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "value->out"
+              ],
+              "boundary_outputs": [],
+              "input_tensors": [
+                {
+                  "name": "attention output",
+                  "shape": [
+                    "B",
+                    "T",
+                    4096
+                  ]
+                }
+              ],
+              "output_tensors": []
+            }
+          ],
+          "edges": [
+            {
+              "from": "x",
+              "to": "__module__",
+              "tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    3584
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "modeling_gemma2:Gemma2Attention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 202,
+                  "end": 261,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:eager_attention_forward",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 139,
+                  "end": 171,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:Gemma2DecoderLayer.forward@292-312",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 292,
+                  "end": 312,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                }
+              ],
+              "from_frac": 0.25,
+              "id": "x->q",
+              "kind": "data",
+              "canonical_edges": [
+                "x->q"
+              ]
+            },
+            {
+              "from": "x",
+              "to": "__module__",
+              "tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    3584
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "modeling_gemma2:Gemma2Attention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 202,
+                  "end": 261,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:eager_attention_forward",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 139,
+                  "end": 171,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:Gemma2DecoderLayer.forward@292-312",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 292,
+                  "end": 312,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                }
+              ],
+              "from_frac": 0.5,
+              "id": "x->k",
+              "kind": "data",
+              "canonical_edges": [
+                "x->k"
+              ]
+            },
+            {
+              "from": "x",
+              "to": "__module__",
+              "tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    3584
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "modeling_gemma2:Gemma2Attention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 202,
+                  "end": 261,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:eager_attention_forward",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 139,
+                  "end": 171,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:Gemma2DecoderLayer.forward@292-312",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 292,
+                  "end": 312,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                }
+              ],
+              "from_frac": 0.75,
+              "id": "x->v",
+              "kind": "data",
+              "canonical_edges": [
+                "x->v"
+              ]
+            },
+            {
+              "from": "__module__",
+              "to": "out",
+              "tensors": [
+                {
+                  "name": "attention output",
+                  "shape": [
+                    "B",
+                    "T",
+                    4096
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "modeling_gemma2:Gemma2Attention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 202,
+                  "end": 261,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:eager_attention_forward",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 139,
+                  "end": 171,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:Gemma2DecoderLayer.forward@292-312",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 292,
+                  "end": 312,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                }
+              ],
+              "id": "value->out",
+              "kind": "data",
+              "canonical_edges": [
+                "value->out"
+              ]
+            }
+          ],
+          "inputs": [
+            "x"
+          ],
+          "outputs": [
+            "out"
+          ],
+          "canonical_partition": {
+            "x": "x",
+            "q": "__module__",
+            "k": "__module__",
+            "v": "__module__",
+            "rope": "__module__",
+            "cache": "__module__",
+            "score": "__module__",
+            "cap": "__module__",
+            "mask": "__module__",
+            "softmax": "__module__",
+            "value": "__module__",
+            "out": "out"
+          },
+          "state_ports": [
+            {
+              "id": "local_kv",
+              "node": "__module__",
+              "kind": "kv",
+              "shape": [
+                "B",
+                8,
+                "S",
+                256
+              ],
+              "count": 2,
+              "layer_count": 21,
+              "capacity": "window",
+              "window": 4096,
+              "dtype": "activation",
+              "logical": true,
+              "evidence": [
+                {
+                  "ref": "modeling_gemma2:Gemma2Attention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 202,
+                  "end": 261,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:Gemma2Attention.__init__",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 177,
+                  "end": 200,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:eager_attention_forward",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 139,
+                  "end": 171,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:Gemma2DecoderLayer.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 279,
+                  "end": 344,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                }
+              ],
+              "canonical_node": "cache"
+            },
+            {
+              "id": "global_kv",
+              "node": "__module__",
+              "kind": "kv",
+              "shape": [
+                "B",
+                8,
+                "S",
+                256
+              ],
+              "count": 2,
+              "layer_count": 21,
+              "capacity": "growing",
+              "dtype": "activation",
+              "evidence": [
+                {
+                  "ref": "modeling_gemma2:Gemma2Attention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 202,
+                  "end": 261,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:Gemma2Attention.__init__",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 177,
+                  "end": 200,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:eager_attention_forward",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 139,
+                  "end": 171,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:Gemma2DecoderLayer.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 279,
+                  "end": 344,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                }
+              ],
+              "canonical_node": "cache"
+            }
+          ]
+        },
+        "L2": {
+          "nodes": [
+            {
+              "id": "cap",
+              "label": "Soft-cap + causal mask",
+              "evidence": [
+                {
+                  "ref": "modeling_gemma2:eager_attention_forward@158-161",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 158,
+                  "end": 161,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:eager_attention_forward@162-164",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 162,
+                  "end": 164,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                }
+              ],
+              "sub": "50 tanh(s / 50)",
+              "role": "key",
+              "rank": 5,
+              "lane": 0.5,
+              "width": 0.68,
+              "canonical_nodes": [
+                "cap",
+                "mask"
+              ],
+              "internal_edges": [
+                "cap->mask"
+              ],
+              "boundary_inputs": [
+                "score->cap"
+              ],
+              "boundary_outputs": [
+                "mask->softmax"
+              ],
+              "input_tensors": [
+                {
+                  "name": "attention scores",
+                  "shape": [
+                    "B",
+                    16,
+                    "T",
+                    "S"
+                  ]
+                }
+              ],
+              "output_tensors": [
+                {
+                  "name": "attention scores",
+                  "shape": [
+                    "B",
+                    16,
+                    "T",
+                    "S"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "value",
+              "label": "Softmax(scores) · V",
+              "evidence": [
+                {
+                  "ref": "modeling_gemma2:eager_attention_forward@166-167",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 166,
+                  "end": 167,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:eager_attention_forward@169-170",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 169,
+                  "end": 170,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                }
+              ],
+              "rank": 6,
+              "lane": 0.5,
+              "width": 0.68,
+              "role": "key",
+              "canonical_nodes": [
+                "softmax",
+                "value"
+              ],
+              "internal_edges": [
+                "softmax->value"
+              ],
+              "boundary_inputs": [
+                "mask->softmax",
+                "cache->value"
+              ],
+              "boundary_outputs": [
+                "value->out"
+              ],
+              "input_tensors": [
+                {
+                  "name": "attention scores",
+                  "shape": [
+                    "B",
+                    16,
+                    "T",
+                    "S"
+                  ]
+                },
+                {
+                  "name": "V",
+                  "shape": [
+                    "B",
+                    8,
+                    "S",
+                    256
+                  ]
+                }
+              ],
+              "output_tensors": [
+                {
+                  "name": "attention output",
+                  "shape": [
+                    "B",
+                    "T",
+                    4096
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "x",
+              "label": "x [B, T, 3,584]",
+              "evidence": [
+                {
+                  "ref": "modeling_gemma2:Gemma2Attention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 202,
+                  "end": 261,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                }
+              ],
+              "shape": "text",
+              "rank": 0,
+              "lane": 0.5,
+              "width": 0.68,
+              "canonical_nodes": [
+                "x"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [],
+              "boundary_outputs": [
+                "x->q",
+                "x->k",
+                "x->v"
+              ],
+              "input_tensors": [],
+              "output_tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    3584
+                  ]
+                },
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    3584
+                  ]
+                },
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    3584
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "q",
+              "label": "Q projection",
+              "evidence": [
+                {
+                  "ref": "modeling_gemma2:Gemma2Attention.__init__@187-189",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 187,
+                  "end": 189,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                }
+              ],
+              "sub": "3,584 → 4,096",
+              "runtime": [
+                {
+                  "path": "q_proj",
+                  "output": [
+                    "B",
+                    "T",
+                    4096
+                  ]
+                }
+              ],
+              "rank": 1,
+              "lane": 0.16666666666666666,
+              "width": 0.2866666666666667,
+              "canonical_nodes": [
+                "q"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "x->q"
+              ],
+              "boundary_outputs": [
+                "q->rope"
+              ],
+              "input_tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    3584
+                  ]
+                }
+              ],
+              "output_tensors": [
+                {
+                  "name": "Q",
+                  "shape": [
+                    "B",
+                    16,
+                    "T",
+                    256
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "k",
+              "label": "K projection",
+              "evidence": [
+                {
+                  "ref": "modeling_gemma2:Gemma2Attention.__init__@190-192",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 190,
+                  "end": 192,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                }
+              ],
+              "sub": "3,584 → 2,048",
+              "runtime": [
+                {
+                  "path": "k_proj",
+                  "output": [
+                    "B",
+                    "T",
+                    2048
+                  ]
+                }
+              ],
+              "rank": 1,
+              "lane": 0.5,
+              "width": 0.2866666666666667,
+              "canonical_nodes": [
+                "k"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "x->k"
+              ],
+              "boundary_outputs": [
+                "k->rope"
+              ],
+              "input_tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    3584
+                  ]
+                }
+              ],
+              "output_tensors": [
+                {
+                  "name": "K",
+                  "shape": [
+                    "B",
+                    8,
+                    "T",
+                    256
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "v",
+              "label": "V projection",
+              "evidence": [
+                {
+                  "ref": "modeling_gemma2:Gemma2Attention.__init__@193-195",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 193,
+                  "end": 195,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                }
+              ],
+              "sub": "3,584 → 2,048",
+              "runtime": [
+                {
+                  "path": "v_proj",
+                  "output": [
+                    "B",
+                    "T",
+                    2048
+                  ]
+                }
+              ],
+              "rank": 1,
+              "lane": 0.8333333333333334,
+              "width": 0.2866666666666667,
+              "canonical_nodes": [
+                "v"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "x->v"
+              ],
+              "boundary_outputs": [
+                "v->cache"
+              ],
+              "input_tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    3584
+                  ]
+                }
+              ],
+              "output_tensors": [
+                {
+                  "name": "V",
+                  "shape": [
+                    "B",
+                    8,
+                    "T",
+                    256
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "rope",
+              "label": "RoPE on Q / K",
+              "evidence": [
+                {
+                  "ref": "modeling_gemma2:Gemma2Attention.forward@218-219",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 218,
+                  "end": 219,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                }
+              ],
+              "sub": "256 dimensions",
+              "rank": 2,
+              "lane": 0.5,
+              "width": 0.68,
+              "canonical_nodes": [
+                "rope"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "q->rope",
+                "k->rope"
+              ],
+              "boundary_outputs": [
+                "rope->cache",
+                "rope->score"
+              ],
+              "input_tensors": [
+                {
+                  "name": "Q",
+                  "shape": [
+                    "B",
+                    16,
+                    "T",
+                    256
+                  ]
+                },
+                {
+                  "name": "K",
+                  "shape": [
+                    "B",
+                    8,
+                    "T",
+                    256
+                  ]
+                }
+              ],
+              "output_tensors": [
+                {
+                  "name": "K",
+                  "shape": [
+                    "B",
+                    8,
+                    "T",
+                    256
+                  ]
+                },
+                {
+                  "name": "Q",
+                  "shape": [
+                    "B",
+                    16,
+                    "T",
+                    256
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "cache",
+              "label": "K/V cache · if enabled",
+              "evidence": [
+                {
+                  "ref": "modeling_gemma2:Gemma2Attention.forward@221-229",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 221,
+                  "end": 229,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                }
+              ],
+              "role": "key",
+              "sub": "8 KV heads",
+              "lane": 0.71,
+              "width": 0.48,
+              "rank": 3,
+              "canonical_nodes": [
+                "cache"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "rope->cache",
+                "v->cache"
+              ],
+              "boundary_outputs": [
+                "cache->score",
+                "cache->value"
+              ],
+              "input_tensors": [
+                {
+                  "name": "K",
+                  "shape": [
+                    "B",
+                    8,
+                    "T",
+                    256
+                  ]
+                },
+                {
+                  "name": "V",
+                  "shape": [
+                    "B",
+                    8,
+                    "T",
+                    256
+                  ]
+                }
+              ],
+              "output_tensors": [
+                {
+                  "name": "K",
+                  "shape": [
+                    "B",
+                    8,
+                    "S",
+                    256
+                  ]
+                },
+                {
+                  "name": "V",
+                  "shape": [
+                    "B",
+                    8,
+                    "S",
+                    256
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "score",
+              "label": "QKᵀ / √256",
+              "evidence": [
+                {
+                  "ref": "modeling_gemma2:eager_attention_forward@153-156",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 153,
+                  "end": 156,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                }
+              ],
+              "sub": "16 Q heads · 8 KV heads",
+              "role": "key",
+              "rank": 4,
+              "lane": 0.5,
+              "width": 0.68,
+              "canonical_nodes": [
+                "score"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "rope->score",
+                "cache->score"
+              ],
+              "boundary_outputs": [
+                "score->cap"
+              ],
+              "input_tensors": [
+                {
+                  "name": "Q",
+                  "shape": [
+                    "B",
+                    16,
+                    "T",
+                    256
+                  ]
+                },
+                {
+                  "name": "K",
+                  "shape": [
+                    "B",
+                    8,
+                    "S",
+                    256
+                  ]
+                }
+              ],
+              "output_tensors": [
+                {
+                  "name": "attention scores",
+                  "shape": [
+                    "B",
+                    16,
+                    "T",
+                    "S"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "out",
+              "label": "Output projection",
+              "evidence": [
+                {
+                  "ref": "modeling_gemma2:Gemma2Attention.forward@259-261",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 259,
+                  "end": 261,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                }
+              ],
+              "sub": "4,096 → 3,584",
+              "runtime": [
+                {
+                  "path": "o_proj",
+                  "output": [
+                    "B",
+                    "T",
+                    3584
+                  ]
+                }
+              ],
+              "rank": 7,
+              "lane": 0.5,
+              "width": 0.68,
+              "canonical_nodes": [
+                "out"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "value->out"
+              ],
+              "boundary_outputs": [],
+              "input_tensors": [
+                {
+                  "name": "attention output",
+                  "shape": [
+                    "B",
+                    "T",
+                    4096
+                  ]
+                }
+              ],
+              "output_tensors": []
+            }
+          ],
+          "edges": [
+            {
+              "from": "x",
+              "to": "q",
+              "tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    3584
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "modeling_gemma2:Gemma2Attention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 202,
+                  "end": 261,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:eager_attention_forward",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 139,
+                  "end": 171,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:Gemma2DecoderLayer.forward@292-312",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 292,
+                  "end": 312,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                }
+              ],
+              "from_frac": 0.25,
+              "id": "x->q",
+              "kind": "data",
+              "canonical_edges": [
+                "x->q"
+              ]
+            },
+            {
+              "from": "x",
+              "to": "k",
+              "tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    3584
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "modeling_gemma2:Gemma2Attention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 202,
+                  "end": 261,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:eager_attention_forward",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 139,
+                  "end": 171,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:Gemma2DecoderLayer.forward@292-312",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 292,
+                  "end": 312,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                }
+              ],
+              "from_frac": 0.5,
+              "id": "x->k",
+              "kind": "data",
+              "canonical_edges": [
+                "x->k"
+              ]
+            },
+            {
+              "from": "x",
+              "to": "v",
+              "tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    3584
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "modeling_gemma2:Gemma2Attention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 202,
+                  "end": 261,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:eager_attention_forward",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 139,
+                  "end": 171,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:Gemma2DecoderLayer.forward@292-312",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 292,
+                  "end": 312,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                }
+              ],
+              "from_frac": 0.75,
+              "id": "x->v",
+              "kind": "data",
+              "canonical_edges": [
+                "x->v"
+              ]
+            },
+            {
+              "from": "q",
+              "to": "rope",
+              "tensors": [
+                {
+                  "name": "Q",
+                  "shape": [
+                    "B",
+                    16,
+                    "T",
+                    256
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "modeling_gemma2:Gemma2Attention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 202,
+                  "end": 261,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:eager_attention_forward",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 139,
+                  "end": 171,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:Gemma2DecoderLayer.forward@292-312",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 292,
+                  "end": 312,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                }
+              ],
+              "to_frac": 0.3333333333333333,
+              "id": "q->rope",
+              "kind": "data",
+              "canonical_edges": [
+                "q->rope"
+              ]
+            },
+            {
+              "from": "k",
+              "to": "rope",
+              "tensors": [
+                {
+                  "name": "K",
+                  "shape": [
+                    "B",
+                    8,
+                    "T",
+                    256
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "modeling_gemma2:Gemma2Attention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 202,
+                  "end": 261,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:eager_attention_forward",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 139,
+                  "end": 171,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:Gemma2DecoderLayer.forward@292-312",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 292,
+                  "end": 312,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                }
+              ],
+              "to_frac": 0.6666666666666666,
+              "id": "k->rope",
+              "kind": "data",
+              "canonical_edges": [
+                "k->rope"
+              ]
+            },
+            {
+              "from": "rope",
+              "to": "cache",
+              "label": "K",
+              "to_frac": 0.28,
+              "tensors": [
+                {
+                  "name": "K",
+                  "shape": [
+                    "B",
+                    8,
+                    "T",
+                    256
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "modeling_gemma2:Gemma2Attention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 202,
+                  "end": 261,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:eager_attention_forward",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 139,
+                  "end": 171,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:Gemma2DecoderLayer.forward@292-312",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 292,
+                  "end": 312,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                }
+              ],
+              "id": "rope->cache",
+              "kind": "data",
+              "canonical_edges": [
+                "rope->cache"
+              ]
+            },
+            {
+              "from": "v",
+              "to": "cache",
+              "route": "right",
+              "from_port": "right",
+              "to_port": "right",
+              "tensors": [
+                {
+                  "name": "V",
+                  "shape": [
+                    "B",
+                    8,
+                    "T",
+                    256
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "modeling_gemma2:Gemma2Attention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 202,
+                  "end": 261,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:eager_attention_forward",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 139,
+                  "end": 171,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:Gemma2DecoderLayer.forward@292-312",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 292,
+                  "end": 312,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                }
+              ],
+              "id": "v->cache",
+              "kind": "data",
+              "canonical_edges": [
+                "v->cache"
+              ]
+            },
+            {
+              "from": "rope",
+              "to": "score",
+              "route": "left",
+              "from_port": "left",
+              "to_port": "left",
+              "label": "Q",
+              "tensors": [
+                {
+                  "name": "Q",
+                  "shape": [
+                    "B",
+                    16,
+                    "T",
+                    256
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "modeling_gemma2:Gemma2Attention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 202,
+                  "end": 261,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:eager_attention_forward",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 139,
+                  "end": 171,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:Gemma2DecoderLayer.forward@292-312",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 292,
+                  "end": 312,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                }
+              ],
+              "id": "rope->score",
+              "kind": "data",
+              "canonical_edges": [
+                "rope->score"
+              ]
+            },
+            {
+              "from": "cache",
+              "to": "score",
+              "label": "K",
+              "tensors": [
+                {
+                  "name": "K",
+                  "shape": [
+                    "B",
+                    8,
+                    "S",
+                    256
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "modeling_gemma2:Gemma2Attention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 202,
+                  "end": 261,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:eager_attention_forward",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 139,
+                  "end": 171,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:Gemma2DecoderLayer.forward@292-312",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 292,
+                  "end": 312,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                }
+              ],
+              "id": "cache->score",
+              "kind": "data",
+              "canonical_edges": [
+                "cache->score"
+              ]
+            },
+            {
+              "from": "score",
+              "to": "cap",
+              "tensors": [
+                {
+                  "name": "attention scores",
+                  "shape": [
+                    "B",
+                    16,
+                    "T",
+                    "S"
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "modeling_gemma2:Gemma2Attention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 202,
+                  "end": 261,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:eager_attention_forward",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 139,
+                  "end": 171,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:Gemma2DecoderLayer.forward@292-312",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 292,
+                  "end": 312,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                }
+              ],
+              "id": "score->cap",
+              "kind": "data",
+              "canonical_edges": [
+                "score->cap"
+              ]
+            },
+            {
+              "from": "cap",
+              "to": "value",
+              "tensors": [
+                {
+                  "name": "attention scores",
+                  "shape": [
+                    "B",
+                    16,
+                    "T",
+                    "S"
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "modeling_gemma2:Gemma2Attention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 202,
+                  "end": 261,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:eager_attention_forward",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 139,
+                  "end": 171,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:Gemma2DecoderLayer.forward@292-312",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 292,
+                  "end": 312,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                }
+              ],
+              "id": "mask->softmax",
+              "kind": "data",
+              "canonical_edges": [
+                "mask->softmax"
+              ]
+            },
+            {
+              "from": "cache",
+              "to": "value",
+              "route": "right",
+              "from_port": "right",
+              "to_port": "right",
+              "label": "V",
+              "tensors": [
+                {
+                  "name": "V",
+                  "shape": [
+                    "B",
+                    8,
+                    "S",
+                    256
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "modeling_gemma2:Gemma2Attention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 202,
+                  "end": 261,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:eager_attention_forward",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 139,
+                  "end": 171,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:Gemma2DecoderLayer.forward@292-312",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 292,
+                  "end": 312,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                }
+              ],
+              "id": "cache->value",
+              "kind": "data",
+              "canonical_edges": [
+                "cache->value"
+              ]
+            },
+            {
+              "from": "value",
+              "to": "out",
+              "tensors": [
+                {
+                  "name": "attention output",
+                  "shape": [
+                    "B",
+                    "T",
+                    4096
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "modeling_gemma2:Gemma2Attention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 202,
+                  "end": 261,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:eager_attention_forward",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 139,
+                  "end": 171,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:Gemma2DecoderLayer.forward@292-312",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 292,
+                  "end": 312,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                }
+              ],
+              "id": "value->out",
+              "kind": "data",
+              "canonical_edges": [
+                "value->out"
+              ]
+            }
+          ],
+          "inputs": [
+            "x"
+          ],
+          "outputs": [
+            "out"
+          ],
+          "canonical_partition": {
+            "x": "x",
+            "q": "q",
+            "k": "k",
+            "v": "v",
+            "rope": "rope",
+            "cache": "cache",
+            "score": "score",
+            "cap": "cap",
+            "mask": "cap",
+            "softmax": "value",
+            "value": "value",
+            "out": "out"
+          },
+          "state_ports": [
+            {
+              "id": "local_kv",
+              "node": "cache",
+              "kind": "kv",
+              "shape": [
+                "B",
+                8,
+                "S",
+                256
+              ],
+              "count": 2,
+              "layer_count": 21,
+              "capacity": "window",
+              "window": 4096,
+              "dtype": "activation",
+              "logical": true,
+              "evidence": [
+                {
+                  "ref": "modeling_gemma2:Gemma2Attention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 202,
+                  "end": 261,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:Gemma2Attention.__init__",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 177,
+                  "end": 200,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:eager_attention_forward",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 139,
+                  "end": 171,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:Gemma2DecoderLayer.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 279,
+                  "end": 344,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                }
+              ],
+              "canonical_node": "cache"
+            },
+            {
+              "id": "global_kv",
+              "node": "cache",
+              "kind": "kv",
+              "shape": [
+                "B",
+                8,
+                "S",
+                256
+              ],
+              "count": 2,
+              "layer_count": 21,
+              "capacity": "growing",
+              "dtype": "activation",
+              "evidence": [
+                {
+                  "ref": "modeling_gemma2:Gemma2Attention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 202,
+                  "end": 261,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:Gemma2Attention.__init__",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 177,
+                  "end": 200,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:eager_attention_forward",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 139,
+                  "end": 171,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:Gemma2DecoderLayer.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 279,
+                  "end": 344,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                }
+              ],
+              "canonical_node": "cache"
+            }
+          ]
+        }
+      },
+      "states": [
+        {
+          "id": "local_kv",
+          "node": "cache",
+          "kind": "kv",
+          "shape": [
+            "B",
+            8,
+            "S",
+            256
+          ],
+          "count": 2,
+          "layer_count": 21,
+          "capacity": "window",
+          "window": 4096,
+          "dtype": "activation",
+          "logical": true,
+          "evidence": [
+            {
+              "ref": "modeling_gemma2:Gemma2Attention.forward",
+              "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+              "start": 202,
+              "end": 261,
+              "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+            },
+            {
+              "ref": "modeling_gemma2:Gemma2Attention.__init__",
+              "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+              "start": 177,
+              "end": 200,
+              "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+            },
+            {
+              "ref": "modeling_gemma2:eager_attention_forward",
+              "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+              "start": 139,
+              "end": 171,
+              "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+            },
+            {
+              "ref": "modeling_gemma2:Gemma2DecoderLayer.forward",
+              "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+              "start": 279,
+              "end": 344,
+              "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+            }
+          ]
+        },
+        {
+          "id": "global_kv",
+          "node": "cache",
+          "kind": "kv",
+          "shape": [
+            "B",
+            8,
+            "S",
+            256
+          ],
+          "count": 2,
+          "layer_count": 21,
+          "capacity": "growing",
+          "dtype": "activation",
+          "evidence": [
+            {
+              "ref": "modeling_gemma2:Gemma2Attention.forward",
+              "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+              "start": 202,
+              "end": 261,
+              "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+            },
+            {
+              "ref": "modeling_gemma2:Gemma2Attention.__init__",
+              "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+              "start": 177,
+              "end": 200,
+              "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+            },
+            {
+              "ref": "modeling_gemma2:eager_attention_forward",
+              "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+              "start": 139,
+              "end": 171,
+              "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+            },
+            {
+              "ref": "modeling_gemma2:Gemma2DecoderLayer.forward",
+              "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+              "start": 279,
+              "end": 344,
+              "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+            }
+          ]
+        }
+      ],
+      "cost": {
+        "kind": "gqa",
+        "layers": 42,
+        "hidden": 3584,
+        "heads": 16,
+        "kv_heads": 8,
+        "head_dim": 256,
+        "gated": false,
+        "layer_groups": [
+          {
+            "layers": 21,
+            "window": 4096
+          },
+          {
+            "layers": 21
+          }
+        ],
+        "evidence": [
+          {
+            "ref": "modeling_gemma2:Gemma2Attention.forward",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 202,
+            "end": 261,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          },
+          {
+            "ref": "modeling_gemma2:Gemma2Attention.__init__",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 177,
+            "end": 200,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          },
+          {
+            "ref": "modeling_gemma2:eager_attention_forward",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 139,
+            "end": 171,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          },
+          {
+            "ref": "modeling_gemma2:Gemma2DecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 279,
+            "end": 344,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          }
+        ]
+      },
+      "execution": null,
+      "runtime_path": "self_attn",
+      "operator_detail": null,
+      "learning_detail": null,
+      "detail_anchor": "cache",
+      "learning_illustration": null
+    },
+    {
+      "id": "geglu",
+      "title": "GeGLU FFN",
+      "kind": "dense",
+      "graph": {
+        "nodes": [
+          {
+            "id": "x",
+            "label": "x [B, T, 3,584]",
+            "evidence": [
+              {
+                "ref": "modeling_gemma2:Gemma2MLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 88,
+                "end": 90,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              }
+            ],
+            "shape": "text",
+            "rank": 0,
+            "lane": 0.5,
+            "width": 0.68
+          },
+          {
+            "id": "gate",
+            "label": "Gate projection",
+            "evidence": [
+              {
+                "ref": "modeling_gemma2:Gemma2MLP.__init__@83",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 83,
+                "end": 83,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              }
+            ],
+            "sub": "3,584 → 14,336",
+            "runtime": [
+              {
+                "path": "gate_proj",
+                "output": [
+                  "B",
+                  "T",
+                  14336
+                ]
+              }
+            ],
+            "rank": 1,
+            "lane": 0.25,
+            "width": 0.43
+          },
+          {
+            "id": "up",
+            "label": "Up projection",
+            "evidence": [
+              {
+                "ref": "modeling_gemma2:Gemma2MLP.__init__@84",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 84,
+                "end": 84,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              }
+            ],
+            "sub": "3,584 → 14,336",
+            "runtime": [
+              {
+                "path": "up_proj",
+                "output": [
+                  "B",
+                  "T",
+                  14336
+                ]
+              }
+            ],
+            "rank": 1,
+            "lane": 0.75,
+            "width": 0.43
+          },
+          {
+            "id": "gelu",
+            "label": "GELU (tanh)",
+            "evidence": [
+              {
+                "ref": "modeling_gemma2:Gemma2MLP.forward@89",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 89,
+                "end": 89,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              }
+            ],
+            "lane": 0.25,
+            "width": 0.36,
+            "rank": 2
+          },
+          {
+            "id": "mul",
+            "label": "×",
+            "evidence": [
+              {
+                "ref": "modeling_gemma2:Gemma2MLP.forward@89",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 89,
+                "end": 89,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              }
+            ],
+            "shape": "op",
+            "rank": 3,
+            "lane": 0.5,
+            "width": 0.68
+          },
+          {
+            "id": "down",
+            "label": "Down projection",
+            "evidence": [
+              {
+                "ref": "modeling_gemma2:Gemma2MLP.__init__@85",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 85,
+                "end": 85,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              }
+            ],
+            "sub": "14,336 → 3,584",
+            "runtime": [
+              {
+                "path": "down_proj",
+                "output": [
+                  "B",
+                  "T",
+                  3584
+                ]
+              }
+            ],
+            "rank": 4,
+            "lane": 0.5,
+            "width": 0.68
+          }
+        ],
+        "edges": [
+          {
+            "from": "x",
+            "to": "gate",
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  3584
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_gemma2:Gemma2MLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 88,
+                "end": 90,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              },
+              {
+                "ref": "modeling_gemma2:Gemma2MLP.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 78,
+                "end": 86,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              }
+            ],
+            "from_frac": 0.3333333333333333,
+            "id": "x->gate",
+            "kind": "data"
+          },
+          {
+            "from": "x",
+            "to": "up",
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  3584
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_gemma2:Gemma2MLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 88,
+                "end": 90,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              },
+              {
+                "ref": "modeling_gemma2:Gemma2MLP.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 78,
+                "end": 86,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              }
+            ],
+            "from_frac": 0.6666666666666666,
+            "id": "x->up",
+            "kind": "data"
+          },
+          {
+            "from": "gate",
+            "to": "gelu",
+            "tensors": [
+              {
+                "name": "intermediate",
+                "shape": [
+                  "B",
+                  "T",
+                  14336
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_gemma2:Gemma2MLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 88,
+                "end": 90,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              },
+              {
+                "ref": "modeling_gemma2:Gemma2MLP.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 78,
+                "end": 86,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              }
+            ],
+            "id": "gate->gelu",
+            "kind": "data"
+          },
+          {
+            "from": "gelu",
+            "to": "mul",
+            "tensors": [
+              {
+                "name": "intermediate",
+                "shape": [
+                  "B",
+                  "T",
+                  14336
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_gemma2:Gemma2MLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 88,
+                "end": 90,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              },
+              {
+                "ref": "modeling_gemma2:Gemma2MLP.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 78,
+                "end": 86,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              }
+            ],
+            "id": "gelu->mul",
+            "kind": "data"
+          },
+          {
+            "from": "up",
+            "to": "mul",
+            "route": "right",
+            "from_port": "right",
+            "to_port": "right",
+            "tensors": [
+              {
+                "name": "intermediate",
+                "shape": [
+                  "B",
+                  "T",
+                  14336
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_gemma2:Gemma2MLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 88,
+                "end": 90,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              },
+              {
+                "ref": "modeling_gemma2:Gemma2MLP.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 78,
+                "end": 86,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              }
+            ],
+            "id": "up->mul",
+            "kind": "data"
+          },
+          {
+            "from": "mul",
+            "to": "down",
+            "tensors": [
+              {
+                "name": "intermediate",
+                "shape": [
+                  "B",
+                  "T",
+                  14336
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "modeling_gemma2:Gemma2MLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 88,
+                "end": 90,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              },
+              {
+                "ref": "modeling_gemma2:Gemma2MLP.__init__",
+                "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                "start": 78,
+                "end": 86,
+                "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+              }
+            ],
+            "id": "mul->down",
+            "kind": "data"
+          }
+        ],
+        "evidence": [
+          "modeling_gemma2:Gemma2MLP.forward",
+          "modeling_gemma2:Gemma2MLP.__init__"
+        ],
+        "inputs": [
+          "x"
+        ],
+        "outputs": [
+          "down"
+        ],
+        "state_ports": []
+      },
+      "abstraction": {},
+      "views": {
+        "L1": {
+          "nodes": [
+            {
+              "id": "__module__",
+              "label": "GeGLU FFN",
+              "evidence": [
+                {
+                  "ref": "modeling_gemma2:Gemma2MLP.__init__@83",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 83,
+                  "end": 83,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:Gemma2MLP.__init__@84",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 84,
+                  "end": 84,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:Gemma2MLP.forward@89",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 89,
+                  "end": 89,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                }
+              ],
+              "sub": "42 layers",
+              "rank": 1,
+              "lane": 0.5,
+              "width": 0.75,
+              "role": "key",
+              "canonical_nodes": [
+                "gate",
+                "up",
+                "gelu",
+                "mul"
+              ],
+              "internal_edges": [
+                "gate->gelu",
+                "gelu->mul",
+                "up->mul"
+              ],
+              "boundary_inputs": [
+                "x->gate",
+                "x->up"
+              ],
+              "boundary_outputs": [
+                "mul->down"
+              ],
+              "input_tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    3584
+                  ]
+                },
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    3584
+                  ]
+                }
+              ],
+              "output_tensors": [
+                {
+                  "name": "intermediate",
+                  "shape": [
+                    "B",
+                    "T",
+                    14336
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "x",
+              "label": "x [B, T, 3,584]",
+              "evidence": [
+                {
+                  "ref": "modeling_gemma2:Gemma2MLP.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 88,
+                  "end": 90,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                }
+              ],
+              "shape": "text",
+              "rank": 0,
+              "lane": 0.5,
+              "width": 0.68,
+              "canonical_nodes": [
+                "x"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [],
+              "boundary_outputs": [
+                "x->gate",
+                "x->up"
+              ],
+              "input_tensors": [],
+              "output_tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    3584
+                  ]
+                },
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    3584
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "down",
+              "label": "Down projection",
+              "evidence": [
+                {
+                  "ref": "modeling_gemma2:Gemma2MLP.__init__@85",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 85,
+                  "end": 85,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                }
+              ],
+              "sub": "14,336 → 3,584",
+              "runtime": [
+                {
+                  "path": "down_proj",
+                  "output": [
+                    "B",
+                    "T",
+                    3584
+                  ]
+                }
+              ],
+              "rank": 2,
+              "lane": 0.5,
+              "width": 0.68,
+              "canonical_nodes": [
+                "down"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "mul->down"
+              ],
+              "boundary_outputs": [],
+              "input_tensors": [
+                {
+                  "name": "intermediate",
+                  "shape": [
+                    "B",
+                    "T",
+                    14336
+                  ]
+                }
+              ],
+              "output_tensors": []
+            }
+          ],
+          "edges": [
+            {
+              "from": "x",
+              "to": "__module__",
+              "tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    3584
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "modeling_gemma2:Gemma2MLP.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 88,
+                  "end": 90,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:Gemma2MLP.__init__",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 78,
+                  "end": 86,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                }
+              ],
+              "from_frac": 0.3333333333333333,
+              "id": "x->gate",
+              "kind": "data",
+              "canonical_edges": [
+                "x->gate"
+              ]
+            },
+            {
+              "from": "x",
+              "to": "__module__",
+              "tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    3584
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "modeling_gemma2:Gemma2MLP.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 88,
+                  "end": 90,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:Gemma2MLP.__init__",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 78,
+                  "end": 86,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                }
+              ],
+              "from_frac": 0.6666666666666666,
+              "id": "x->up",
+              "kind": "data",
+              "canonical_edges": [
+                "x->up"
+              ]
+            },
+            {
+              "from": "__module__",
+              "to": "down",
+              "tensors": [
+                {
+                  "name": "intermediate",
+                  "shape": [
+                    "B",
+                    "T",
+                    14336
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "modeling_gemma2:Gemma2MLP.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 88,
+                  "end": 90,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:Gemma2MLP.__init__",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 78,
+                  "end": 86,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                }
+              ],
+              "id": "mul->down",
+              "kind": "data",
+              "canonical_edges": [
+                "mul->down"
+              ]
+            }
+          ],
+          "inputs": [
+            "x"
+          ],
+          "outputs": [
+            "down"
+          ],
+          "canonical_partition": {
+            "x": "x",
+            "gate": "__module__",
+            "up": "__module__",
+            "gelu": "__module__",
+            "mul": "__module__",
+            "down": "down"
+          },
+          "state_ports": []
+        },
+        "L2": {
+          "nodes": [
+            {
+              "id": "x",
+              "label": "x [B, T, 3,584]",
+              "evidence": [
+                {
+                  "ref": "modeling_gemma2:Gemma2MLP.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 88,
+                  "end": 90,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                }
+              ],
+              "shape": "text",
+              "rank": 0,
+              "lane": 0.5,
+              "width": 0.68,
+              "canonical_nodes": [
+                "x"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [],
+              "boundary_outputs": [
+                "x->gate",
+                "x->up"
+              ],
+              "input_tensors": [],
+              "output_tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    3584
+                  ]
+                },
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    3584
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "gate",
+              "label": "Gate projection",
+              "evidence": [
+                {
+                  "ref": "modeling_gemma2:Gemma2MLP.__init__@83",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 83,
+                  "end": 83,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                }
+              ],
+              "sub": "3,584 → 14,336",
+              "runtime": [
+                {
+                  "path": "gate_proj",
+                  "output": [
+                    "B",
+                    "T",
+                    14336
+                  ]
+                }
+              ],
+              "rank": 1,
+              "lane": 0.25,
+              "width": 0.43,
+              "canonical_nodes": [
+                "gate"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "x->gate"
+              ],
+              "boundary_outputs": [
+                "gate->gelu"
+              ],
+              "input_tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    3584
+                  ]
+                }
+              ],
+              "output_tensors": [
+                {
+                  "name": "intermediate",
+                  "shape": [
+                    "B",
+                    "T",
+                    14336
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "up",
+              "label": "Up projection",
+              "evidence": [
+                {
+                  "ref": "modeling_gemma2:Gemma2MLP.__init__@84",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 84,
+                  "end": 84,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                }
+              ],
+              "sub": "3,584 → 14,336",
+              "runtime": [
+                {
+                  "path": "up_proj",
+                  "output": [
+                    "B",
+                    "T",
+                    14336
+                  ]
+                }
+              ],
+              "rank": 1,
+              "lane": 0.75,
+              "width": 0.43,
+              "canonical_nodes": [
+                "up"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "x->up"
+              ],
+              "boundary_outputs": [
+                "up->mul"
+              ],
+              "input_tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    3584
+                  ]
+                }
+              ],
+              "output_tensors": [
+                {
+                  "name": "intermediate",
+                  "shape": [
+                    "B",
+                    "T",
+                    14336
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "gelu",
+              "label": "GELU (tanh)",
+              "evidence": [
+                {
+                  "ref": "modeling_gemma2:Gemma2MLP.forward@89",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 89,
+                  "end": 89,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                }
+              ],
+              "lane": 0.25,
+              "width": 0.36,
+              "rank": 2,
+              "canonical_nodes": [
+                "gelu"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "gate->gelu"
+              ],
+              "boundary_outputs": [
+                "gelu->mul"
+              ],
+              "input_tensors": [
+                {
+                  "name": "intermediate",
+                  "shape": [
+                    "B",
+                    "T",
+                    14336
+                  ]
+                }
+              ],
+              "output_tensors": [
+                {
+                  "name": "intermediate",
+                  "shape": [
+                    "B",
+                    "T",
+                    14336
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "mul",
+              "label": "×",
+              "evidence": [
+                {
+                  "ref": "modeling_gemma2:Gemma2MLP.forward@89",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 89,
+                  "end": 89,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                }
+              ],
+              "shape": "op",
+              "rank": 3,
+              "lane": 0.5,
+              "width": 0.68,
+              "canonical_nodes": [
+                "mul"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "gelu->mul",
+                "up->mul"
+              ],
+              "boundary_outputs": [
+                "mul->down"
+              ],
+              "input_tensors": [
+                {
+                  "name": "intermediate",
+                  "shape": [
+                    "B",
+                    "T",
+                    14336
+                  ]
+                },
+                {
+                  "name": "intermediate",
+                  "shape": [
+                    "B",
+                    "T",
+                    14336
+                  ]
+                }
+              ],
+              "output_tensors": [
+                {
+                  "name": "intermediate",
+                  "shape": [
+                    "B",
+                    "T",
+                    14336
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "down",
+              "label": "Down projection",
+              "evidence": [
+                {
+                  "ref": "modeling_gemma2:Gemma2MLP.__init__@85",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 85,
+                  "end": 85,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                }
+              ],
+              "sub": "14,336 → 3,584",
+              "runtime": [
+                {
+                  "path": "down_proj",
+                  "output": [
+                    "B",
+                    "T",
+                    3584
+                  ]
+                }
+              ],
+              "rank": 4,
+              "lane": 0.5,
+              "width": 0.68,
+              "canonical_nodes": [
+                "down"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "mul->down"
+              ],
+              "boundary_outputs": [],
+              "input_tensors": [
+                {
+                  "name": "intermediate",
+                  "shape": [
+                    "B",
+                    "T",
+                    14336
+                  ]
+                }
+              ],
+              "output_tensors": []
+            }
+          ],
+          "edges": [
+            {
+              "from": "x",
+              "to": "gate",
+              "tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    3584
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "modeling_gemma2:Gemma2MLP.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 88,
+                  "end": 90,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:Gemma2MLP.__init__",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 78,
+                  "end": 86,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                }
+              ],
+              "from_frac": 0.3333333333333333,
+              "id": "x->gate",
+              "kind": "data",
+              "canonical_edges": [
+                "x->gate"
+              ]
+            },
+            {
+              "from": "x",
+              "to": "up",
+              "tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    3584
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "modeling_gemma2:Gemma2MLP.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 88,
+                  "end": 90,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:Gemma2MLP.__init__",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 78,
+                  "end": 86,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                }
+              ],
+              "from_frac": 0.6666666666666666,
+              "id": "x->up",
+              "kind": "data",
+              "canonical_edges": [
+                "x->up"
+              ]
+            },
+            {
+              "from": "gate",
+              "to": "gelu",
+              "tensors": [
+                {
+                  "name": "intermediate",
+                  "shape": [
+                    "B",
+                    "T",
+                    14336
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "modeling_gemma2:Gemma2MLP.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 88,
+                  "end": 90,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:Gemma2MLP.__init__",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 78,
+                  "end": 86,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                }
+              ],
+              "id": "gate->gelu",
+              "kind": "data",
+              "canonical_edges": [
+                "gate->gelu"
+              ]
+            },
+            {
+              "from": "gelu",
+              "to": "mul",
+              "tensors": [
+                {
+                  "name": "intermediate",
+                  "shape": [
+                    "B",
+                    "T",
+                    14336
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "modeling_gemma2:Gemma2MLP.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 88,
+                  "end": 90,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:Gemma2MLP.__init__",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 78,
+                  "end": 86,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                }
+              ],
+              "id": "gelu->mul",
+              "kind": "data",
+              "canonical_edges": [
+                "gelu->mul"
+              ]
+            },
+            {
+              "from": "up",
+              "to": "mul",
+              "route": "right",
+              "from_port": "right",
+              "to_port": "right",
+              "tensors": [
+                {
+                  "name": "intermediate",
+                  "shape": [
+                    "B",
+                    "T",
+                    14336
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "modeling_gemma2:Gemma2MLP.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 88,
+                  "end": 90,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:Gemma2MLP.__init__",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 78,
+                  "end": 86,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                }
+              ],
+              "id": "up->mul",
+              "kind": "data",
+              "canonical_edges": [
+                "up->mul"
+              ]
+            },
+            {
+              "from": "mul",
+              "to": "down",
+              "tensors": [
+                {
+                  "name": "intermediate",
+                  "shape": [
+                    "B",
+                    "T",
+                    14336
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "modeling_gemma2:Gemma2MLP.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 88,
+                  "end": 90,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                },
+                {
+                  "ref": "modeling_gemma2:Gemma2MLP.__init__",
+                  "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+                  "start": 78,
+                  "end": 86,
+                  "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+                }
+              ],
+              "id": "mul->down",
+              "kind": "data",
+              "canonical_edges": [
+                "mul->down"
+              ]
+            }
+          ],
+          "inputs": [
+            "x"
+          ],
+          "outputs": [
+            "down"
+          ],
+          "canonical_partition": {
+            "x": "x",
+            "gate": "gate",
+            "up": "up",
+            "gelu": "gelu",
+            "mul": "mul",
+            "down": "down"
+          },
+          "state_ports": []
+        }
+      },
+      "states": [],
+      "cost": {
+        "kind": "ffn",
+        "layers": 42,
+        "hidden": 3584,
+        "width": 14336,
+        "projections": 3,
+        "evidence": [
+          {
+            "ref": "modeling_gemma2:Gemma2MLP.forward",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 88,
+            "end": 90,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          },
+          {
+            "ref": "modeling_gemma2:Gemma2MLP.__init__",
+            "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+            "start": 78,
+            "end": 86,
+            "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+          }
+        ]
+      },
+      "execution": null,
+      "runtime_path": "mlp",
+      "operator_detail": null,
+      "learning_detail": null,
+      "detail_anchor": null,
+      "learning_illustration": null
+    }
+  ]
+}

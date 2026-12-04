@@ -1,0 +1,301 @@
+{
+  "analysis_version": 1,
+  "title": "Qwen3.8-Max",
+  "subtitle": "Text backbone",
+  "parameter_summary": {
+    "$fact": "params"
+  },
+  "entry": "modeling_qwen3_5_moe:Qwen3_5MoeForCausalLM.forward",
+  "facts": [
+    {
+      "id": "layers",
+      "config": "num_hidden_layers"
+    },
+    {
+      "id": "hidden",
+      "config": "hidden_size"
+    },
+    {
+      "id": "vocab",
+      "config": "vocab_size"
+    },
+    {
+      "id": "context",
+      "config": "max_position_embeddings"
+    },
+    {
+      "id": "tied",
+      "config": "tie_word_embeddings"
+    },
+    {
+      "id": "heads",
+      "config": "num_attention_heads"
+    },
+    {
+      "id": "kv",
+      "config": "num_key_value_heads"
+    },
+    {
+      "id": "head_dim",
+      "config": "head_dim"
+    },
+    {
+      "id": "rope_fraction",
+      "config": "partial_rotary_factor"
+    },
+    {
+      "id": "rope_dim",
+      "expr": "head_dim * rope_fraction"
+    },
+    {
+      "id": "full",
+      "config": "layer_types",
+      "count": "full_attention"
+    },
+    {
+      "id": "recurrent",
+      "config": "layer_types",
+      "count": "linear_attention"
+    },
+    {
+      "id": "key_heads",
+      "config": "linear_num_key_heads"
+    },
+    {
+      "id": "value_heads",
+      "config": "linear_num_value_heads"
+    },
+    {
+      "id": "kdim",
+      "config": "linear_key_head_dim"
+    },
+    {
+      "id": "vdim",
+      "config": "linear_value_head_dim"
+    },
+    {
+      "id": "kernel",
+      "config": "linear_conv_kernel_dim"
+    },
+    {
+      "id": "experts",
+      "config": "num_experts"
+    },
+    {
+      "id": "topk",
+      "config": "num_experts_per_tok"
+    },
+    {
+      "id": "expert_width",
+      "config": "moe_intermediate_size"
+    },
+    {
+      "id": "shared_width",
+      "config": "shared_expert_intermediate_size"
+    },
+    {
+      "id": "params",
+      "config": "_diagram.parameters"
+    }
+  ],
+  "main": {
+    "kind": "decoder",
+    "layers": {
+      "$fact": "layers"
+    },
+    "hidden": {
+      "$fact": "hidden"
+    },
+    "vocab": {
+      "$fact": "vocab"
+    },
+    "context": {
+      "$fact": "context"
+    },
+    "tied_embeddings": {
+      "$fact": "tied"
+    },
+    "attention": {
+      "label": "Attention",
+      "sub": "Gated DeltaNet or Gated GQA",
+      "kind": "attention",
+      "refs": [
+        "gqa",
+        "gdn"
+      ],
+      "evidence": [
+        "modeling_qwen3_5_moe:Qwen3_5MoeDecoderLayer.forward"
+      ]
+    },
+    "ffn": {
+      "label": "Sparse MoE",
+      "sub": "${topk} / ${experts} routed + 1 gated shared",
+      "kind": "expert",
+      "refs": [
+        "moe"
+      ],
+      "callout": {
+        "label": "Expert FFN",
+        "value": "${expert_width}"
+      },
+      "evidence": [
+        "modeling_qwen3_5_moe:Qwen3_5MoeDecoderLayer.forward",
+        "modeling_qwen3_5_moe:Qwen3_5MoeSparseMoeBlock.forward"
+      ]
+    },
+    "layer_sequence": {
+      "config": "layer_types",
+      "labels": {
+        "full_attention": {
+          "label": "GQA",
+          "kind": "attention"
+        },
+        "linear_attention": {
+          "label": "GDN",
+          "kind": "recurrent"
+        }
+      }
+    },
+    "evidence": [
+      "modeling_qwen3_5_moe:Qwen3_5MoeForCausalLM.forward",
+      "modeling_qwen3_5_moe:Qwen3_5MoeTextModel.forward",
+      "modeling_qwen3_5_moe:Qwen3_5MoeDecoderLayer.forward",
+      "modeling_qwen3_5_moe:Qwen3_5MoeTextModel.__init__"
+    ]
+  },
+  "modules": [
+    {
+      "id": "moe",
+      "title": "Sparse Mixture of Experts",
+      "kind": "expert",
+      "evidence": [
+        "modeling_qwen3_5_moe:Qwen3_5MoeSparseMoeBlock.forward",
+        "modeling_qwen3_5_moe:Qwen3_5MoeTopKRouter.forward",
+        "modeling_qwen3_5_moe:Qwen3_5MoeExperts.forward",
+        "modeling_qwen3_5_moe:Qwen3_5MoeMLP.forward"
+      ],
+      "importance": {
+        "novelty": 0,
+        "difference": 1,
+        "cost": 1,
+        "reason": "Conventional sparse MoE, summarize routed and shared expert counts in main."
+      },
+      "template": "moe",
+      "params": {
+        "d": {
+          "$fact": "hidden"
+        },
+        "experts": {
+          "$fact": "experts"
+        },
+        "topk": {
+          "$fact": "topk"
+        },
+        "intermediate": {
+          "$fact": "expert_width"
+        },
+        "shared_width": {
+          "$fact": "shared_width"
+        },
+        "count": {
+          "$fact": "layers"
+        },
+        "shared_gate": true,
+        "router_sub": "Softmax · Top-K"
+      }
+    },
+    {
+      "id": "gqa",
+      "title": "Gated GQA",
+      "kind": "attention",
+      "evidence": [
+        "modeling_qwen3_5_moe:Qwen3_5MoeAttention.__init__",
+        "modeling_qwen3_5_moe:Qwen3_5MoeAttention.forward",
+        "modeling_qwen3_5_moe:eager_attention_forward",
+        "modeling_qwen3_5_moe:apply_rotary_pos_emb"
+      ],
+      "importance": {
+        "novelty": 2,
+        "difference": 2,
+        "cost": 1,
+        "reason": "Output gate and partial RoPE are distinctive; growing KV cache."
+      },
+      "template": "gqa",
+      "params": {
+        "d": {
+          "$fact": "hidden"
+        },
+        "heads": {
+          "$fact": "heads"
+        },
+        "kv": {
+          "$fact": "kv"
+        },
+        "dim": {
+          "$fact": "head_dim"
+        },
+        "count": {
+          "$fact": "full"
+        },
+        "gated": true,
+        "qk_norm": true,
+        "rope_dim": {
+          "$fact": "rope_dim"
+        }
+      }
+    },
+    {
+      "id": "gdn",
+      "title": "Gated DeltaNet",
+      "kind": "recurrent",
+      "evidence": [
+        "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.__init__",
+        "modeling_qwen3_5_moe:Qwen3_5MoeGatedDeltaNet.forward",
+        "modeling_qwen3_5_moe:torch_recurrent_gated_delta_rule",
+        "modeling_qwen3_5_moe:Qwen3_5MoeRMSNormGated.forward"
+      ],
+      "importance": {
+        "novelty": 2,
+        "difference": 2,
+        "cost": 2,
+        "reason": "Recurrent fixed-size state and grouped value heads explain the hybrid design."
+      },
+      "template": "gdn",
+      "params": {
+        "d": {
+          "$fact": "hidden"
+        },
+        "key_heads": {
+          "$fact": "key_heads"
+        },
+        "value_heads": {
+          "$fact": "value_heads"
+        },
+        "kdim": {
+          "$fact": "kdim"
+        },
+        "vdim": {
+          "$fact": "vdim"
+        },
+        "kernel": {
+          "$fact": "kernel"
+        },
+        "count": {
+          "$fact": "recurrent"
+        }
+      }
+    }
+  ],
+  "footnote": "${full} growing KV caches + ${recurrent} fixed-size recurrent states · ${layers} independent layers",
+  "unknowns": [
+    "Reference implementation is a saved main-branch snapshot, not the checkpoint's training implementation.",
+    "Text backbone only; MTP and multimodal flow excluded."
+  ],
+  "training": {
+    "loss": "Causal LM loss",
+    "evidence": [
+      "modeling_qwen3_5_moe:Qwen3_5MoeForCausalLM.forward"
+    ],
+    "auxiliary": "Router load-balance loss when output_router_logits is enabled; default fixture disables it."
+  }
+}

@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1379" height="877" viewBox="0 0 1379 877">
+<rect x="0" y="0" width="1379" height="877" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="42" y="49" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="700" fill="#235A5F" text-anchor="start">Sparse Mixture of Experts</text>
+<text x="42" y="78" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="500" fill="#51666D" text-anchor="start">gpt-oss-120b  ·  36 layers</text>
+<polyline points="42,95 1337,95" fill="none" stroke="#BBC8C8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="42" y="136" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#A75D46" text-anchor="start">Calculation graph · mathematical operations</text>
+<rect x="42" y="150" width="675" height="663" rx="9" fill="#FAFCFC" stroke="#BBC8C8" stroke-width="1"/>
+<polyline points="325.124,749 402.804,749" fill="none" stroke="#30383C" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="325.124,749 325.124,735.5 187.2,735.5 187.2,722" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="187.2,722 183.15,731 191.25,731" fill="#25383F"/>
+<polyline points="402.804,749 402.804,669.5 405.14,669.5 405.14,590" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="405.14,590 401.09,599 409.19,599" fill="#25383F"/>
+<polyline points="405.14,546 405.14,526" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="405.14,526 401.09,535 409.19,535" fill="#25383F"/>
+<polyline points="405.14,482 405.14,466" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="405.14,466 401.09,475 409.19,475" fill="#25383F"/>
+<polyline points="405.14,422 405.14,406" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="405.14,406 401.09,415 409.19,415" fill="#25383F"/>
+<polyline points="405.14,362 405.14,346" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="405.14,346 401.09,355 409.19,355" fill="#25383F"/>
+<polyline points="187.2,678 187.2,653" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="187.2,653 183.15,662 191.25,662" fill="#25383F"/>
+<polyline points="187.2,619 187.2,590" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="187.2,590 183.15,599 191.25,599" fill="#25383F"/>
+<polyline points="187.2,619 187.2,604.5 405.14,604.5 405.14,590" fill="none" stroke="#317C72" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="405.14,590 401.09,599 409.19,599" fill="#317C72"/>
+<text x="296.17" y="601.5" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="600" fill="#51666D" text-anchor="middle">IDs</text>
+<polyline points="187.2,546 187.2,324 302.58,324" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="302.58,324 293.58,319.95 293.58,328.05" fill="#25383F"/>
+<text x="194.2" y="439" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="600" fill="#51666D" text-anchor="start">pⱼ</text>
+<polyline points="462.83,302 462.83,220" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="462.83,220 458.78,229 466.88,229" fill="#25383F"/>
+<text x="379.5" y="764" font-family="Arial,Helvetica,sans-serif" font-size="13.5" font-weight="600" fill="#617075" text-anchor="middle">x  [B, T, 2,880]</text>
+<rect x="100.665" y="678" width="173.07" height="44" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="187.2" y="699" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">Router logits</text>
+<text x="187.2" y="714" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">2,880 → 128</text>
+<rect x="312.195" y="546" width="185.89" height="44" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="405.14" y="567" font-family="Arial,Helvetica,sans-serif" font-size="11.5007" font-weight="500" fill="#30383C" text-anchor="middle">Select routed expert inputs</text>
+<text x="405.14" y="582" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">Top 4 / 128</text>
+<rect x="312.195" y="482" width="185.89" height="44" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="405.14" y="503" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">Gate / up projection</text>
+<text x="405.14" y="518" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">2,880 → 2 × 2,880</text>
+<rect x="312.195" y="422" width="185.89" height="44" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="405.14" y="443" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">Clipped SwiGLU</text>
+<text x="405.14" y="458" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">Interleaved gate/up</text>
+<rect x="312.195" y="362" width="185.89" height="44" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="405.14" y="383" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">Down projection</text>
+<text x="405.14" y="398" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">2,880 → 2,880</text>
+<rect x="302.58" y="302" width="205.12" height="44" rx="6" fill="#EBBFAE" stroke="#A75D46" stroke-width="1.25"/>
+<text x="405.14" y="323" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="600" fill="#30383C" text-anchor="middle">Weighted expert sum</text>
+<text x="405.14" y="338" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">Σ pⱼ Eⱼ(x)</text>
+<rect x="100.665" y="619" width="173.07" height="34" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="187.2" y="641.27" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">Top-4 logits</text>
+<rect x="100.665" y="546" width="173.07" height="44" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="187.2" y="567" font-family="Arial,Helvetica,sans-serif" font-size="12.5054" font-weight="500" fill="#30383C" text-anchor="middle">Softmax selected logits</text>
+<text x="187.2" y="582" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">Σ p = 1</text>
+<text x="462.83" y="203" font-family="Arial,Helvetica,sans-serif" font-size="13.5" font-weight="600" fill="#617075" text-anchor="middle">MoE output</text>
+<text x="462.83" y="216.2" font-family="Arial,Helvetica,sans-serif" font-size="11.2" font-weight="400" fill="#617075" text-anchor="middle">[B,T,2,880]</text>
+<rect x="757" y="150" width="580" height="663" rx="9" fill="#FFFFFF" stroke="#BBC8C8" stroke-width="1"/>
+<text x="777" y="182" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="700" fill="#235A5F" text-anchor="start">Token-choice routing</text>
+<text x="777" y="206" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="400" fill="#51666D" text-anchor="start">4 / 128 routed experts · expert width 2,880</text>
+<text x="875.5" y="243" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="500" fill="#51666D" text-anchor="middle">E1</text>
+<text x="926.5" y="243" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="500" fill="#51666D" text-anchor="middle">E2</text>
+<text x="977.5" y="243" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="500" fill="#51666D" text-anchor="middle">E3</text>
+<text x="1028.5" y="243" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="500" fill="#51666D" text-anchor="middle">E4</text>
+<text x="1079.5" y="243" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="500" fill="#51666D" text-anchor="middle">E5</text>
+<text x="1130.5" y="243" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="500" fill="#51666D" text-anchor="middle">E6</text>
+<text x="842" y="281.62" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="500" fill="#51666D" text-anchor="end">Token A</text>
+<rect x="850" y="250" width="49.5" height="49.5" rx="2" fill="#EBBFAE" stroke="#A75D46" stroke-width="1"/>
+<rect x="901" y="250" width="49.5" height="49.5" rx="2" fill="#EBBFAE" stroke="#A75D46" stroke-width="1"/>
+<rect x="952" y="250" width="49.5" height="49.5" rx="2" fill="#E9EEEE" stroke="#BBC8C8" stroke-width="1"/>
+<rect x="1003" y="250" width="49.5" height="49.5" rx="2" fill="#E9EEEE" stroke="#BBC8C8" stroke-width="1"/>
+<rect x="1054" y="250" width="49.5" height="49.5" rx="2" fill="#E9EEEE" stroke="#BBC8C8" stroke-width="1"/>
+<rect x="1105" y="250" width="49.5" height="49.5" rx="2" fill="#E9EEEE" stroke="#BBC8C8" stroke-width="1"/>
+<text x="842" y="332.62" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="500" fill="#51666D" text-anchor="end">Token B</text>
+<rect x="850" y="301" width="49.5" height="49.5" rx="2" fill="#E9EEEE" stroke="#BBC8C8" stroke-width="1"/>
+<rect x="901" y="301" width="49.5" height="49.5" rx="2" fill="#E9EEEE" stroke="#BBC8C8" stroke-width="1"/>
+<rect x="952" y="301" width="49.5" height="49.5" rx="2" fill="#EBBFAE" stroke="#A75D46" stroke-width="1"/>
+<rect x="1003" y="301" width="49.5" height="49.5" rx="2" fill="#EBBFAE" stroke="#A75D46" stroke-width="1"/>
+<rect x="1054" y="301" width="49.5" height="49.5" rx="2" fill="#E9EEEE" stroke="#BBC8C8" stroke-width="1"/>
+<rect x="1105" y="301" width="49.5" height="49.5" rx="2" fill="#E9EEEE" stroke="#BBC8C8" stroke-width="1"/>
+<text x="842" y="383.62" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="500" fill="#51666D" text-anchor="end">Token C</text>
+<rect x="850" y="352" width="49.5" height="49.5" rx="2" fill="#E9EEEE" stroke="#BBC8C8" stroke-width="1"/>
+<rect x="901" y="352" width="49.5" height="49.5" rx="2" fill="#E9EEEE" stroke="#BBC8C8" stroke-width="1"/>
+<rect x="952" y="352" width="49.5" height="49.5" rx="2" fill="#E9EEEE" stroke="#BBC8C8" stroke-width="1"/>
+<rect x="1003" y="352" width="49.5" height="49.5" rx="2" fill="#E9EEEE" stroke="#BBC8C8" stroke-width="1"/>
+<rect x="1054" y="352" width="49.5" height="49.5" rx="2" fill="#EBBFAE" stroke="#A75D46" stroke-width="1"/>
+<rect x="1105" y="352" width="49.5" height="49.5" rx="2" fill="#EBBFAE" stroke="#A75D46" stroke-width="1"/>
+<text x="777" y="429" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="500" fill="#51666D" text-anchor="start">Illustration: each token chooses 2 of 6 experts.</text>
+<rect x="813" y="461" width="468" height="45" rx="6" fill="#EBBFAE" stroke="#A75D46" stroke-width="1.2"/>
+<text x="1047" y="488.5" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="600" fill="#25383F" text-anchor="middle">Route → expert FFN → weighted merge</text>
+<polyline points="1047,506 1047,542" fill="none" stroke="#25383F" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1047,542 1051.05,533 1042.95,533" fill="#25383F"/>
+<rect x="839" y="543" width="416" height="42" rx="6" fill="#FFFFFF" stroke="#BBC8C8" stroke-width="1.2"/>
+<text x="1047" y="569" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="600" fill="#25383F" text-anchor="middle">Return token to residual dimension</text>
+<polyline points="774,726 1320,726" fill="none" stroke="#BBC8C8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="777" y="744" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="start">Router bias is included; softmax is applied over only the selected logits.</text>
+<text x="777" y="762" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="start">Gate is clamped only above at 7; up is clamped to ±7.</text>
+<text x="777" y="780" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="start">E(x) = W_down[(up+1) × gate × sigmoid(1.702 × gate)] + bias.</text>
+<polyline points="42,828 1337,828" fill="none" stroke="#BBC8C8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="42" y="848" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="400" fill="#51666D" text-anchor="start">Sources: openai/gpt-oss-120b config (b5c939de) · Transformers gpt_oss (c7dbc44b) [sha:c5e5648]</text>
+<text x="42" y="865" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="400" fill="#51666D" text-anchor="start">Right-panel examples use schematic inputs or reduced shapes. Model dimensions are from the source specification.</text>
+</svg>

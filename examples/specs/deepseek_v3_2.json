@@ -1,0 +1,2828 @@
+{
+  "schema_version": 1,
+  "title": "DeepSeek-V3.2",
+  "subtitle": "Text backbone · MLA + DSA + sparse MoE",
+  "parameter_summary": "",
+  "summary": "61 layers · hidden size 7,168 · configured context 163,840",
+  "main": {
+    "kind": "decoder",
+    "hidden": 7168,
+    "layers": 61,
+    "vocab": 129280,
+    "tied_embeddings": false,
+    "context": 163840,
+    "attention": {
+      "label": "Attention",
+      "sub": "MLA with DeepSeek Sparse Attention",
+      "kind": "attention",
+      "refs": [
+        "mla",
+        "indexer"
+      ]
+    },
+    "ffn": {
+      "label": "Dense FFN or MoE",
+      "sub": "8 / 256 routed experts + shared",
+      "kind": "expert",
+      "refs": [
+        "dense",
+        "moe"
+      ]
+    },
+    "schedule": [
+      "Layer pattern",
+      "First 3 dense → 58 MoE"
+    ],
+    "evidence": [
+      {
+        "ref": "DeepseekV32DecoderLayer.forward",
+        "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "id": "mla",
+      "title": "MLA with DeepSeek Sparse Attention",
+      "kind": "attention",
+      "count": "61 layers",
+      "graph": {
+        "nodes": [
+          {
+            "id": "x",
+            "label": "x  [B, T, 7,168]",
+            "rank": 0,
+            "lane": 0.5,
+            "width": 0.65,
+            "role": "normal",
+            "shape": "text",
+            "evidence": [
+              {
+                "ref": "DeepseekV32Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L485-L551",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 485,
+                "end": 551
+              }
+            ]
+          },
+          {
+            "id": "q",
+            "label": "Q low-rank projection",
+            "rank": 1,
+            "lane": 0.25,
+            "width": 0.42,
+            "role": "normal",
+            "shape": "box",
+            "sub": "7,168 → 1,536",
+            "runtime": [
+              {
+                "path": "q_a_proj",
+                "output": [
+                  "B",
+                  "T",
+                  1536
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "DeepseekV32Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L485-L551",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 485,
+                "end": 551
+              }
+            ]
+          },
+          {
+            "id": "kv",
+            "label": "Compressed KV + RoPE key",
+            "rank": 1,
+            "lane": 0.75,
+            "width": 0.42,
+            "role": "key",
+            "shape": "box",
+            "sub": "7,168 → 512 + 64",
+            "runtime": [
+              {
+                "path": "kv_a_proj_with_mqa",
+                "output": [
+                  "B",
+                  "T",
+                  576
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "DeepseekV32Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L485-L551",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 485,
+                "end": 551
+              }
+            ]
+          },
+          {
+            "id": "qexpand",
+            "label": "Q RMSNorm + expand",
+            "rank": 2,
+            "lane": 0.25,
+            "width": 0.42,
+            "role": "normal",
+            "shape": "box",
+            "sub": "128 × (128 + 64)",
+            "runtime": [
+              {
+                "path": "q_b_proj",
+                "output": [
+                  "B",
+                  "T",
+                  24576
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "DeepseekV32Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L485-L551",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 485,
+                "end": 551
+              }
+            ]
+          },
+          {
+            "id": "cache",
+            "label": "KV norm + RoPE · cache",
+            "rank": 2,
+            "lane": 0.75,
+            "width": 0.42,
+            "role": "key",
+            "shape": "box",
+            "sub": "512 latent + 64 shared key",
+            "evidence": [
+              {
+                "ref": "DeepseekV32Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L485-L551",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 485,
+                "end": 551
+              }
+            ]
+          },
+          {
+            "id": "qrot",
+            "label": "Q RoPE + NoPE",
+            "rank": 3,
+            "lane": 0.48,
+            "width": 0.29,
+            "role": "normal",
+            "shape": "box",
+            "evidence": [
+              {
+                "ref": "DeepseekV32Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L485-L551",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 485,
+                "end": 551
+              }
+            ]
+          },
+          {
+            "id": "expand",
+            "label": "Expand K/V",
+            "rank": 3,
+            "lane": 0.82,
+            "width": 0.29,
+            "role": "normal",
+            "shape": "box",
+            "sub": "K: 128+64 · V: 128",
+            "runtime": [
+              {
+                "path": "kv_b_proj",
+                "output": [
+                  "B",
+                  "T",
+                  32768
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "DeepseekV32Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L485-L551",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 485,
+                "end": 551
+              }
+            ]
+          },
+          {
+            "id": "attn",
+            "label": "Sparse causal attention",
+            "rank": 4,
+            "lane": 0.5,
+            "width": 0.74,
+            "role": "key",
+            "shape": "box",
+            "sub": "128 heads · Top-2048 tokens",
+            "evidence": [
+              {
+                "ref": "DeepseekV32Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L485-L551",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 485,
+                "end": 551
+              }
+            ]
+          },
+          {
+            "id": "out",
+            "label": "Output projection",
+            "rank": 5,
+            "lane": 0.5,
+            "width": 0.58,
+            "role": "normal",
+            "shape": "box",
+            "sub": "16,384 → 7,168",
+            "runtime": [
+              {
+                "path": "o_proj",
+                "output": [
+                  "B",
+                  "T",
+                  7168
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "DeepseekV32Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L485-L551",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 485,
+                "end": 551
+              }
+            ]
+          },
+          {
+            "id": "indices",
+            "label": "DSA token indices",
+            "rank": 3,
+            "lane": 0.15,
+            "width": 0.25,
+            "role": "key",
+            "shape": "box",
+            "sub": "Top-2048 per query",
+            "evidence": [
+              {
+                "ref": "DeepseekV32Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L485-L551",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 485,
+                "end": 551
+              }
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "from": "x",
+            "to": "q",
+            "from_frac": 0.15,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  7168
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "DeepseekV32Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L485-L551",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 485,
+                "end": 551
+              }
+            ]
+          },
+          {
+            "from": "x",
+            "to": "kv",
+            "from_frac": 0.85,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  7168
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "DeepseekV32Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L485-L551",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 485,
+                "end": 551
+              }
+            ]
+          },
+          {
+            "from": "q",
+            "to": "qexpand",
+            "tensors": [
+              {
+                "name": "Q latent",
+                "shape": [
+                  "B",
+                  "T",
+                  1536
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "DeepseekV32Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L485-L551",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 485,
+                "end": 551
+              }
+            ]
+          },
+          {
+            "from": "kv",
+            "to": "cache",
+            "tensors": [
+              {
+                "name": "KV latent",
+                "shape": [
+                  "B",
+                  "T",
+                  512
+                ]
+              },
+              {
+                "name": "RoPE key",
+                "shape": [
+                  "B",
+                  "T",
+                  64
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "DeepseekV32Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L485-L551",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 485,
+                "end": 551
+              }
+            ]
+          },
+          {
+            "from": "qexpand",
+            "to": "qrot",
+            "tensors": [
+              {
+                "name": "Q",
+                "shape": [
+                  "B",
+                  "T",
+                  128,
+                  192
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "DeepseekV32Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L485-L551",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 485,
+                "end": 551
+              }
+            ]
+          },
+          {
+            "from": "cache",
+            "to": "expand",
+            "tensors": [
+              {
+                "name": "KV latent",
+                "shape": [
+                  "B",
+                  "S",
+                  512
+                ]
+              },
+              {
+                "name": "RoPE key",
+                "shape": [
+                  "B",
+                  "S",
+                  64
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "DeepseekV32Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L485-L551",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 485,
+                "end": 551
+              }
+            ]
+          },
+          {
+            "from": "qrot",
+            "to": "attn",
+            "to_frac": 0.2,
+            "tensors": [
+              {
+                "name": "Q",
+                "shape": [
+                  "B",
+                  128,
+                  "T",
+                  192
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "DeepseekV32Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L485-L551",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 485,
+                "end": 551
+              }
+            ]
+          },
+          {
+            "from": "expand",
+            "to": "attn",
+            "to_frac": 0.8,
+            "tensors": [
+              {
+                "name": "K",
+                "shape": [
+                  "B",
+                  128,
+                  "S",
+                  192
+                ]
+              },
+              {
+                "name": "V",
+                "shape": [
+                  "B",
+                  128,
+                  "S",
+                  128
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "DeepseekV32Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L485-L551",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 485,
+                "end": 551
+              }
+            ]
+          },
+          {
+            "from": "attn",
+            "to": "out",
+            "tensors": [
+              {
+                "name": "attention output",
+                "shape": [
+                  "B",
+                  "T",
+                  16384
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "DeepseekV32Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L485-L551",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 485,
+                "end": 551
+              }
+            ]
+          },
+          {
+            "from": "indices",
+            "to": "attn",
+            "kind": "control",
+            "label": "IDs",
+            "to_frac": 0.13,
+            "tensors": [
+              {
+                "name": "token indices",
+                "shape": [
+                  "B",
+                  "T",
+                  2048
+                ],
+                "dtype": "int32"
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "DeepseekV32Attention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L485-L551",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 485,
+                "end": 551
+              }
+            ]
+          }
+        ]
+      },
+      "states": [
+        {
+          "id": "latent",
+          "node": "cache",
+          "kind": "kv",
+          "shape": [
+            "B",
+            "S",
+            576
+          ],
+          "dtype": "activation",
+          "capacity": "growing",
+          "count": 1,
+          "logical": true
+        }
+      ],
+      "cost": {
+        "kind": "mla",
+        "layers": 61,
+        "hidden": 7168,
+        "heads": 128,
+        "qrank": 1536,
+        "kvrank": 512,
+        "nope": 128,
+        "rope": 64,
+        "value_dim": 128,
+        "topk": 2048
+      },
+      "detail_anchor": "cache",
+      "figure_detail": {
+        "title": "Token selection and cache",
+        "lines": [
+          "Top-2048 original tokens · full latent cache retained",
+          "61/61 layers compute own indexer"
+        ]
+      },
+      "overview_detail": {
+        "title": "Compressed KV cache",
+        "metrics": [
+          {
+            "label": "Values / layer / token",
+            "value": "512 + 64 = 576"
+          },
+          {
+            "label": "BF16 / layer / token",
+            "value": "1.125 KiB"
+          },
+          {
+            "label": "All 61 layers / token",
+            "value": "68.625 KiB"
+          }
+        ],
+        "lines": [
+          "KV latent + shared positional key"
+        ]
+      },
+      "detail": {
+        "title": "Compressed KV representation",
+        "graph": {
+          "nodes": [
+            {
+              "id": "latent",
+              "label": "KV latent · 512",
+              "rank": 0,
+              "lane": 0.25,
+              "width": 0.44,
+              "role": "key",
+              "shape": "box"
+            },
+            {
+              "id": "rope",
+              "label": "RoPE key · 64",
+              "rank": 0,
+              "lane": 0.75,
+              "width": 0.44,
+              "role": "normal",
+              "shape": "box"
+            },
+            {
+              "id": "cached",
+              "label": "Cache entry · 576 values",
+              "rank": 1,
+              "lane": 0.5,
+              "width": 0.9,
+              "role": "key",
+              "shape": "box"
+            }
+          ],
+          "edges": [
+            {
+              "from": "latent",
+              "to": "cached",
+              "to_frac": 0.25
+            },
+            {
+              "from": "rope",
+              "to": "cached",
+              "to_frac": 0.75
+            }
+          ]
+        },
+        "metrics": [
+          {
+            "label": "BF16 KV / layer / token",
+            "value": "1.125 KiB"
+          },
+          {
+            "label": "KV / token · 61 layers",
+            "value": "68.625 KiB"
+          }
+        ],
+        "notes": [
+          "Q rank 1536 · KV rank 512.",
+          "Per head: Q/K NoPE 128 + RoPE 64, V 128.",
+          "Reference forward: cache latents, then expand K/V."
+        ]
+      },
+      "learning_detail": {
+        "title": "Sparse latent attention",
+        "lines": [
+          "Indexer uses the same normalized low-rank Q input and original hidden states.",
+          "Index IDs select causal positions in the full compressed latent cache; sparse kernels may consume IDs directly.",
+          "Reference expands latent KV and applies an index mask. The logical selected-pair estimate excludes physical expansion overhead."
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "DeepseekV32Attention.forward",
+          "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L485-L551",
+          "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+          "start": 485,
+          "end": 551
+        }
+      ]
+    },
+    {
+      "id": "indexer",
+      "title": "DSA token indexer",
+      "kind": "index",
+      "count": "61 layers",
+      "graph": {
+        "nodes": [
+          {
+            "id": "x",
+            "label": "Hidden [B,T,7,168]",
+            "rank": 0,
+            "lane": 0.72,
+            "width": 0.52,
+            "role": "normal",
+            "shape": "text",
+            "evidence": [
+              {
+                "ref": "DeepseekV32Indexer.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L277-L338",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 277,
+                "end": 338
+              }
+            ]
+          },
+          {
+            "id": "qr",
+            "label": "Normalized Q latent · 1536",
+            "rank": 0,
+            "lane": 0.2,
+            "width": 0.36,
+            "role": "normal",
+            "shape": "text",
+            "evidence": [
+              {
+                "ref": "DeepseekV32Indexer.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L277-L338",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 277,
+                "end": 338
+              }
+            ]
+          },
+          {
+            "id": "iq",
+            "label": "Index Q projection",
+            "rank": 1,
+            "lane": 0.2,
+            "width": 0.3,
+            "role": "normal",
+            "shape": "box",
+            "sub": "1536 → 64 × 128",
+            "evidence": [
+              {
+                "ref": "DeepseekV32Indexer.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L277-L338",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 277,
+                "end": 338
+              }
+            ]
+          },
+          {
+            "id": "ik",
+            "label": "Index K projection",
+            "rank": 1,
+            "lane": 0.56,
+            "width": 0.29,
+            "role": "normal",
+            "shape": "box",
+            "sub": "7,168 → 128",
+            "evidence": [
+              {
+                "ref": "DeepseekV32Indexer.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L277-L338",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 277,
+                "end": 338
+              }
+            ]
+          },
+          {
+            "id": "w",
+            "label": "Head weights",
+            "rank": 1,
+            "lane": 0.88,
+            "width": 0.22,
+            "role": "normal",
+            "shape": "box",
+            "sub": "7,168 → 64",
+            "evidence": [
+              {
+                "ref": "DeepseekV32Indexer.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L277-L338",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 277,
+                "end": 338
+              }
+            ]
+          },
+          {
+            "id": "iqr",
+            "label": "Partial RoPE",
+            "rank": 2,
+            "lane": 0.2,
+            "width": 0.3,
+            "role": "normal",
+            "shape": "box",
+            "sub": "64 / 128 dims",
+            "evidence": [
+              {
+                "ref": "DeepseekV32Indexer.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L277-L338",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 277,
+                "end": 338
+              }
+            ]
+          },
+          {
+            "id": "ikr",
+            "label": "LayerNorm + partial RoPE",
+            "rank": 2,
+            "lane": 0.56,
+            "width": 0.32,
+            "role": "normal",
+            "shape": "box",
+            "sub": "64 / 128 dims",
+            "evidence": [
+              {
+                "ref": "DeepseekV32Indexer.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L277-L338",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 277,
+                "end": 338
+              }
+            ]
+          },
+          {
+            "id": "scale",
+            "label": "Scale weights",
+            "rank": 2,
+            "lane": 0.88,
+            "width": 0.22,
+            "role": "normal",
+            "shape": "box",
+            "sub": "1 / √heads",
+            "evidence": [
+              {
+                "ref": "DeepseekV32Indexer.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L277-L338",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 277,
+                "end": 338
+              }
+            ]
+          },
+          {
+            "id": "keys",
+            "label": "Index key cache",
+            "rank": 3,
+            "lane": 0.56,
+            "width": 0.32,
+            "role": "key",
+            "shape": "box",
+            "sub": "[B,S,128]",
+            "evidence": [
+              {
+                "ref": "DeepseekV32Indexer.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L277-L338",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 277,
+                "end": 338
+              }
+            ]
+          },
+          {
+            "id": "score",
+            "label": "ReLU scaled dot products",
+            "rank": 4,
+            "lane": 0.36,
+            "width": 0.54,
+            "role": "normal",
+            "shape": "box",
+            "sub": "Q × all causal index keys",
+            "evidence": [
+              {
+                "ref": "DeepseekV32Indexer.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L277-L338",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 277,
+                "end": 338
+              }
+            ]
+          },
+          {
+            "id": "weighted",
+            "label": "Weighted head sum",
+            "rank": 5,
+            "lane": 0.54,
+            "width": 0.58,
+            "role": "key",
+            "shape": "box",
+            "sub": "Σ wₕ · ReLU(qₕ·k / √d)",
+            "evidence": [
+              {
+                "ref": "DeepseekV32Indexer.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L277-L338",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 277,
+                "end": 338
+              }
+            ]
+          },
+          {
+            "id": "topk",
+            "label": "Causal Top-2048",
+            "rank": 6,
+            "lane": 0.54,
+            "width": 0.57,
+            "role": "key",
+            "shape": "box",
+            "sub": "Mask invalid / future tokens",
+            "evidence": [
+              {
+                "ref": "DeepseekV32Indexer.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L277-L338",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 277,
+                "end": 338
+              }
+            ]
+          },
+          {
+            "id": "out",
+            "label": "Original token indices",
+            "rank": 7,
+            "lane": 0.54,
+            "width": 0.52,
+            "role": "normal",
+            "shape": "text",
+            "sub": "[B,T,2048]",
+            "evidence": [
+              {
+                "ref": "DeepseekV32Indexer.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L277-L338",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 277,
+                "end": 338
+              }
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "from": "qr",
+            "to": "iq",
+            "tensors": [
+              {
+                "name": "Q latent",
+                "shape": [
+                  "B",
+                  "T",
+                  1536
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "DeepseekV32Indexer.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L277-L338",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 277,
+                "end": 338
+              }
+            ]
+          },
+          {
+            "from": "x",
+            "to": "ik",
+            "from_frac": 0.25,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  7168
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "DeepseekV32Indexer.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L277-L338",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 277,
+                "end": 338
+              }
+            ]
+          },
+          {
+            "from": "x",
+            "to": "w",
+            "from_frac": 0.8,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  7168
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "DeepseekV32Indexer.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L277-L338",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 277,
+                "end": 338
+              }
+            ]
+          },
+          {
+            "from": "iq",
+            "to": "iqr",
+            "tensors": [
+              {
+                "name": "index Q",
+                "shape": [
+                  "B",
+                  "T",
+                  64,
+                  128
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "DeepseekV32Indexer.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L277-L338",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 277,
+                "end": 338
+              }
+            ]
+          },
+          {
+            "from": "ik",
+            "to": "ikr",
+            "tensors": [
+              {
+                "name": "index K",
+                "shape": [
+                  "B",
+                  "T",
+                  128
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "DeepseekV32Indexer.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L277-L338",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 277,
+                "end": 338
+              }
+            ]
+          },
+          {
+            "from": "w",
+            "to": "scale",
+            "tensors": [
+              {
+                "name": "head weights",
+                "shape": [
+                  "B",
+                  "T",
+                  64
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "DeepseekV32Indexer.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L277-L338",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 277,
+                "end": 338
+              }
+            ]
+          },
+          {
+            "from": "ikr",
+            "to": "keys",
+            "tensors": [
+              {
+                "name": "index K",
+                "shape": [
+                  "B",
+                  "T",
+                  128
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "DeepseekV32Indexer.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L277-L338",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 277,
+                "end": 338
+              }
+            ]
+          },
+          {
+            "from": "iqr",
+            "to": "score",
+            "to_frac": 0.15,
+            "tensors": [
+              {
+                "name": "index Q",
+                "shape": [
+                  "B",
+                  "T",
+                  64,
+                  128
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "DeepseekV32Indexer.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L277-L338",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 277,
+                "end": 338
+              }
+            ]
+          },
+          {
+            "from": "keys",
+            "to": "score",
+            "to_frac": 0.8,
+            "tensors": [
+              {
+                "name": "index K",
+                "shape": [
+                  "B",
+                  "S",
+                  128
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "DeepseekV32Indexer.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L277-L338",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 277,
+                "end": 338
+              }
+            ]
+          },
+          {
+            "from": "score",
+            "to": "weighted",
+            "to_frac": 0.2,
+            "tensors": [
+              {
+                "name": "head scores",
+                "shape": [
+                  "B",
+                  "T",
+                  64,
+                  "S"
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "DeepseekV32Indexer.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L277-L338",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 277,
+                "end": 338
+              }
+            ]
+          },
+          {
+            "from": "scale",
+            "to": "weighted",
+            "route": "right",
+            "to_port": "right",
+            "tensors": [
+              {
+                "name": "head weights",
+                "shape": [
+                  "B",
+                  "T",
+                  64
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "DeepseekV32Indexer.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L277-L338",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 277,
+                "end": 338
+              }
+            ]
+          },
+          {
+            "from": "weighted",
+            "to": "topk",
+            "tensors": [
+              {
+                "name": "scores",
+                "shape": [
+                  "B",
+                  "T",
+                  "S"
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "DeepseekV32Indexer.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L277-L338",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 277,
+                "end": 338
+              }
+            ]
+          },
+          {
+            "from": "topk",
+            "to": "out",
+            "tensors": [
+              {
+                "name": "selected IDs",
+                "shape": [
+                  "B",
+                  "T",
+                  2048
+                ],
+                "dtype": "int32"
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "DeepseekV32Indexer.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L277-L338",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 277,
+                "end": 338
+              }
+            ]
+          }
+        ]
+      },
+      "abstraction": {
+        "groups": [
+          {
+            "id": "q",
+            "members": [
+              "iq",
+              "iqr"
+            ],
+            "label": "Index Q + partial RoPE",
+            "lane": 0.17,
+            "width": 0.28
+          },
+          {
+            "id": "k",
+            "members": [
+              "ik",
+              "ikr"
+            ],
+            "label": "Index K + norm + RoPE",
+            "lane": 0.5,
+            "width": 0.3
+          },
+          {
+            "id": "weights",
+            "members": [
+              "w",
+              "scale"
+            ],
+            "label": "Head weights",
+            "lane": 0.84,
+            "width": 0.27
+          }
+        ]
+      },
+      "states": [
+        {
+          "id": "index_keys",
+          "node": "keys",
+          "kind": "kv",
+          "label": "Indexer key bank",
+          "shape": [
+            "B",
+            "S",
+            128
+          ],
+          "dtype": "activation",
+          "capacity": "growing",
+          "count": 1
+        }
+      ],
+      "cost": {
+        "kind": "dsa_indexer",
+        "layers": 61,
+        "hidden": 7168,
+        "qrank": 1536,
+        "index_heads": 64,
+        "index_head_dim": 128
+      },
+      "learning_detail": {
+        "title": "Independent token scorer",
+        "lines": [
+          "DeepSeek reference: half-split indexer RoPE.",
+          "Index keys are not the main MLA cache. Invalid/future selections have no attention access.",
+          "The pinned reference marks the discrete indexer forward no-grad."
+        ],
+        "equations": [
+          {
+            "label": "Score",
+            "formula": "I(q,k) = Σ_h [w_h / √H] ReLU(q_h·k / √D)"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "DeepseekV32Indexer.forward",
+          "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L277-L338",
+          "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+          "start": 277,
+          "end": 338
+        }
+      ]
+    },
+    {
+      "id": "moe",
+      "title": "Sparse Mixture of Experts",
+      "kind": "expert",
+      "count": "58 layers",
+      "graph": {
+        "nodes": [
+          {
+            "id": "x",
+            "label": "x  [B, T, 7,168]",
+            "rank": 0,
+            "lane": 0.5,
+            "width": 0.65,
+            "role": "normal",
+            "shape": "text",
+            "evidence": [
+              {
+                "ref": "DeepseekV32MoE.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L665-L672",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 665,
+                "end": 672
+              },
+              {
+                "ref": "DeepseekV32TopkRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L583-L608",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 583,
+                "end": 608
+              },
+              {
+                "ref": "DeepseekV32Experts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L624-L648",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 624,
+                "end": 648
+              }
+            ]
+          },
+          {
+            "id": "logits",
+            "label": "Router logits",
+            "rank": 1,
+            "lane": 0.2,
+            "width": 0.27,
+            "role": "normal",
+            "shape": "box",
+            "sub": "7,168 → 256",
+            "evidence": [
+              {
+                "ref": "DeepseekV32MoE.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L665-L672",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 665,
+                "end": 672
+              },
+              {
+                "ref": "DeepseekV32TopkRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L583-L608",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 583,
+                "end": 608
+              },
+              {
+                "ref": "DeepseekV32Experts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L624-L648",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 624,
+                "end": 648
+              }
+            ]
+          },
+          {
+            "id": "expert_in",
+            "label": "Select routed expert inputs",
+            "rank": 4,
+            "lane": 0.54,
+            "width": 0.29,
+            "role": "normal",
+            "shape": "box",
+            "sub": "Top 8 / 256",
+            "evidence": [
+              {
+                "ref": "DeepseekV32MoE.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L665-L672",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 665,
+                "end": 672
+              },
+              {
+                "ref": "DeepseekV32TopkRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L583-L608",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 583,
+                "end": 608
+              },
+              {
+                "ref": "DeepseekV32Experts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L624-L648",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 624,
+                "end": 648
+              }
+            ]
+          },
+          {
+            "id": "up",
+            "label": "Gate / up projection",
+            "rank": 5,
+            "lane": 0.54,
+            "width": 0.29,
+            "role": "normal",
+            "shape": "box",
+            "sub": "7,168 → 2 × 2,048",
+            "evidence": [
+              {
+                "ref": "DeepseekV32MoE.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L665-L672",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 665,
+                "end": 672
+              },
+              {
+                "ref": "DeepseekV32TopkRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L583-L608",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 583,
+                "end": 608
+              },
+              {
+                "ref": "DeepseekV32Experts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L624-L648",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 624,
+                "end": 648
+              }
+            ]
+          },
+          {
+            "id": "act",
+            "label": "SwiGLU",
+            "rank": 6,
+            "lane": 0.54,
+            "width": 0.29,
+            "role": "normal",
+            "shape": "box",
+            "sub": "SiLU(gate) × up",
+            "evidence": [
+              {
+                "ref": "DeepseekV32MoE.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L665-L672",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 665,
+                "end": 672
+              },
+              {
+                "ref": "DeepseekV32TopkRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L583-L608",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 583,
+                "end": 608
+              },
+              {
+                "ref": "DeepseekV32Experts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L624-L648",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 624,
+                "end": 648
+              }
+            ]
+          },
+          {
+            "id": "down",
+            "label": "Down projection",
+            "rank": 7,
+            "lane": 0.54,
+            "width": 0.29,
+            "role": "normal",
+            "shape": "box",
+            "sub": "2,048 → 7,168",
+            "evidence": [
+              {
+                "ref": "DeepseekV32MoE.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L665-L672",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 665,
+                "end": 672
+              },
+              {
+                "ref": "DeepseekV32TopkRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L583-L608",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 583,
+                "end": 608
+              },
+              {
+                "ref": "DeepseekV32Experts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L624-L648",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 624,
+                "end": 648
+              }
+            ]
+          },
+          {
+            "id": "merge",
+            "label": "Weighted expert sum",
+            "rank": 8,
+            "lane": 0.54,
+            "width": 0.32,
+            "role": "key",
+            "shape": "box",
+            "sub": "Σ pⱼ Eⱼ(x)",
+            "evidence": [
+              {
+                "ref": "DeepseekV32MoE.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L665-L672",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 665,
+                "end": 672
+              },
+              {
+                "ref": "DeepseekV32TopkRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L583-L608",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 583,
+                "end": 608
+              },
+              {
+                "ref": "DeepseekV32Experts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L624-L648",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 624,
+                "end": 648
+              }
+            ]
+          },
+          {
+            "id": "scores",
+            "label": "Sigmoid scores",
+            "rank": 2,
+            "lane": 0.2,
+            "width": 0.27,
+            "role": "normal",
+            "shape": "box",
+            "sub": "s = σ(logits)",
+            "evidence": [
+              {
+                "ref": "DeepseekV32MoE.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L665-L672",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 665,
+                "end": 672
+              },
+              {
+                "ref": "DeepseekV32TopkRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L583-L608",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 583,
+                "end": 608
+              },
+              {
+                "ref": "DeepseekV32Experts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L624-L648",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 624,
+                "end": 648
+              }
+            ]
+          },
+          {
+            "id": "select",
+            "label": "Top-8 by s + bias",
+            "rank": 3,
+            "lane": 0.2,
+            "width": 0.27,
+            "role": "normal",
+            "shape": "box",
+            "sub": "4/8 groups",
+            "evidence": [
+              {
+                "ref": "DeepseekV32MoE.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L665-L672",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 665,
+                "end": 672
+              },
+              {
+                "ref": "DeepseekV32TopkRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L583-L608",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 583,
+                "end": 608
+              },
+              {
+                "ref": "DeepseekV32Experts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L624-L648",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 624,
+                "end": 648
+              }
+            ]
+          },
+          {
+            "id": "weights",
+            "label": "Gather original scores",
+            "rank": 4,
+            "lane": 0.2,
+            "width": 0.27,
+            "role": "normal",
+            "shape": "box",
+            "sub": "Normalize × 2.5",
+            "evidence": [
+              {
+                "ref": "DeepseekV32MoE.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L665-L672",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 665,
+                "end": 672
+              },
+              {
+                "ref": "DeepseekV32TopkRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L583-L608",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 583,
+                "end": 608
+              },
+              {
+                "ref": "DeepseekV32Experts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L624-L648",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 624,
+                "end": 648
+              }
+            ]
+          },
+          {
+            "id": "shared",
+            "label": "Shared expert",
+            "rank": 2,
+            "lane": 0.88,
+            "width": 0.23,
+            "role": "key",
+            "shape": "box",
+            "sub": "width 2,048",
+            "evidence": [
+              {
+                "ref": "DeepseekV32MoE.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L665-L672",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 665,
+                "end": 672
+              },
+              {
+                "ref": "DeepseekV32TopkRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L583-L608",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 583,
+                "end": 608
+              },
+              {
+                "ref": "DeepseekV32Experts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L624-L648",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 624,
+                "end": 648
+              }
+            ]
+          },
+          {
+            "id": "sum",
+            "label": "+",
+            "rank": 9,
+            "lane": 0.63,
+            "width": 0.65,
+            "role": "normal",
+            "shape": "op",
+            "evidence": [
+              {
+                "ref": "DeepseekV32MoE.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L665-L672",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 665,
+                "end": 672
+              },
+              {
+                "ref": "DeepseekV32TopkRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L583-L608",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 583,
+                "end": 608
+              },
+              {
+                "ref": "DeepseekV32Experts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L624-L648",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 624,
+                "end": 648
+              }
+            ]
+          },
+          {
+            "id": "out",
+            "label": "MoE output",
+            "rank": 10,
+            "lane": 0.63,
+            "width": 0.55,
+            "role": "normal",
+            "shape": "text",
+            "sub": "[B,T,7,168]",
+            "evidence": [
+              {
+                "ref": "DeepseekV32MoE.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L665-L672",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 665,
+                "end": 672
+              },
+              {
+                "ref": "DeepseekV32TopkRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L583-L608",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 583,
+                "end": 608
+              },
+              {
+                "ref": "DeepseekV32Experts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L624-L648",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 624,
+                "end": 648
+              }
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "from": "x",
+            "to": "logits",
+            "from_frac": 0.15,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  7168
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "DeepseekV32MoE.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L665-L672",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 665,
+                "end": 672
+              },
+              {
+                "ref": "DeepseekV32TopkRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L583-L608",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 583,
+                "end": 608
+              },
+              {
+                "ref": "DeepseekV32Experts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L624-L648",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 624,
+                "end": 648
+              }
+            ]
+          },
+          {
+            "from": "x",
+            "to": "expert_in",
+            "from_frac": 0.65,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  7168
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "DeepseekV32MoE.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L665-L672",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 665,
+                "end": 672
+              },
+              {
+                "ref": "DeepseekV32TopkRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L583-L608",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 583,
+                "end": 608
+              },
+              {
+                "ref": "DeepseekV32Experts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L624-L648",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 624,
+                "end": 648
+              }
+            ]
+          },
+          {
+            "from": "expert_in",
+            "to": "up",
+            "tensors": [
+              {
+                "name": "routed",
+                "shape": [
+                  "B",
+                  "T",
+                  8,
+                  7168
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "DeepseekV32MoE.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L665-L672",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 665,
+                "end": 672
+              },
+              {
+                "ref": "DeepseekV32TopkRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L583-L608",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 583,
+                "end": 608
+              },
+              {
+                "ref": "DeepseekV32Experts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L624-L648",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 624,
+                "end": 648
+              }
+            ]
+          },
+          {
+            "from": "up",
+            "to": "act",
+            "tensors": [
+              {
+                "name": "gate/up",
+                "shape": [
+                  "B",
+                  "T",
+                  8,
+                  4096
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "DeepseekV32MoE.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L665-L672",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 665,
+                "end": 672
+              },
+              {
+                "ref": "DeepseekV32TopkRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L583-L608",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 583,
+                "end": 608
+              },
+              {
+                "ref": "DeepseekV32Experts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L624-L648",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 624,
+                "end": 648
+              }
+            ]
+          },
+          {
+            "from": "act",
+            "to": "down",
+            "tensors": [
+              {
+                "name": "activated",
+                "shape": [
+                  "B",
+                  "T",
+                  8,
+                  2048
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "DeepseekV32MoE.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L665-L672",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 665,
+                "end": 672
+              },
+              {
+                "ref": "DeepseekV32TopkRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L583-L608",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 583,
+                "end": 608
+              },
+              {
+                "ref": "DeepseekV32Experts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L624-L648",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 624,
+                "end": 648
+              }
+            ]
+          },
+          {
+            "from": "down",
+            "to": "merge",
+            "tensors": [
+              {
+                "name": "experts",
+                "shape": [
+                  "B",
+                  "T",
+                  8,
+                  7168
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "DeepseekV32MoE.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L665-L672",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 665,
+                "end": 672
+              },
+              {
+                "ref": "DeepseekV32TopkRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L583-L608",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 583,
+                "end": 608
+              },
+              {
+                "ref": "DeepseekV32Experts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L624-L648",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 624,
+                "end": 648
+              }
+            ]
+          },
+          {
+            "from": "logits",
+            "to": "scores",
+            "tensors": [
+              {
+                "name": "logits",
+                "shape": [
+                  "B",
+                  "T",
+                  256
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "DeepseekV32MoE.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L665-L672",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 665,
+                "end": 672
+              },
+              {
+                "ref": "DeepseekV32TopkRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L583-L608",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 583,
+                "end": 608
+              },
+              {
+                "ref": "DeepseekV32Experts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L624-L648",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 624,
+                "end": 648
+              }
+            ]
+          },
+          {
+            "from": "scores",
+            "to": "select",
+            "tensors": [
+              {
+                "name": "scores",
+                "shape": [
+                  "B",
+                  "T",
+                  256
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "DeepseekV32MoE.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L665-L672",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 665,
+                "end": 672
+              },
+              {
+                "ref": "DeepseekV32TopkRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L583-L608",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 583,
+                "end": 608
+              },
+              {
+                "ref": "DeepseekV32Experts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L624-L648",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 624,
+                "end": 648
+              }
+            ]
+          },
+          {
+            "from": "select",
+            "to": "weights",
+            "tensors": [
+              {
+                "name": "selected",
+                "shape": [
+                  "B",
+                  "T",
+                  8
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "DeepseekV32MoE.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L665-L672",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 665,
+                "end": 672
+              },
+              {
+                "ref": "DeepseekV32TopkRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L583-L608",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 583,
+                "end": 608
+              },
+              {
+                "ref": "DeepseekV32Experts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L624-L648",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 624,
+                "end": 648
+              }
+            ]
+          },
+          {
+            "from": "scores",
+            "to": "weights",
+            "route": "left",
+            "from_port": "left",
+            "to_port": "left",
+            "tensors": [
+              {
+                "name": "scores",
+                "shape": [
+                  "B",
+                  "T",
+                  256
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "DeepseekV32MoE.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L665-L672",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 665,
+                "end": 672
+              },
+              {
+                "ref": "DeepseekV32TopkRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L583-L608",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 583,
+                "end": 608
+              },
+              {
+                "ref": "DeepseekV32Experts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L624-L648",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 624,
+                "end": 648
+              }
+            ]
+          },
+          {
+            "from": "select",
+            "to": "expert_in",
+            "kind": "control",
+            "label": "IDs",
+            "tensors": [
+              {
+                "name": "expert IDs",
+                "shape": [
+                  "B",
+                  "T",
+                  8
+                ],
+                "dtype": "int64"
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "DeepseekV32MoE.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L665-L672",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 665,
+                "end": 672
+              },
+              {
+                "ref": "DeepseekV32TopkRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L583-L608",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 583,
+                "end": 608
+              },
+              {
+                "ref": "DeepseekV32Experts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L624-L648",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 624,
+                "end": 648
+              }
+            ]
+          },
+          {
+            "from": "weights",
+            "to": "merge",
+            "label": "pⱼ",
+            "from_port": "top",
+            "to_port": "left",
+            "route": "auto",
+            "tensors": [
+              {
+                "name": "routing weights",
+                "shape": [
+                  "B",
+                  "T",
+                  8
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "DeepseekV32MoE.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L665-L672",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 665,
+                "end": 672
+              },
+              {
+                "ref": "DeepseekV32TopkRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L583-L608",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 583,
+                "end": 608
+              },
+              {
+                "ref": "DeepseekV32Experts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L624-L648",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 624,
+                "end": 648
+              }
+            ]
+          },
+          {
+            "from": "x",
+            "to": "shared",
+            "from_frac": 0.94,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  7168
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "DeepseekV32MoE.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L665-L672",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 665,
+                "end": 672
+              },
+              {
+                "ref": "DeepseekV32TopkRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L583-L608",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 583,
+                "end": 608
+              },
+              {
+                "ref": "DeepseekV32Experts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L624-L648",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 624,
+                "end": 648
+              }
+            ]
+          },
+          {
+            "from": "merge",
+            "to": "sum",
+            "to_port": "left",
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  7168
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "DeepseekV32MoE.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L665-L672",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 665,
+                "end": 672
+              },
+              {
+                "ref": "DeepseekV32TopkRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L583-L608",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 583,
+                "end": 608
+              },
+              {
+                "ref": "DeepseekV32Experts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L624-L648",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 624,
+                "end": 648
+              }
+            ]
+          },
+          {
+            "from": "shared",
+            "to": "sum",
+            "route": "right",
+            "to_port": "right",
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  7168
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "DeepseekV32MoE.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L665-L672",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 665,
+                "end": 672
+              },
+              {
+                "ref": "DeepseekV32TopkRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L583-L608",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 583,
+                "end": 608
+              },
+              {
+                "ref": "DeepseekV32Experts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L624-L648",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 624,
+                "end": 648
+              }
+            ]
+          },
+          {
+            "from": "sum",
+            "to": "out",
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  7168
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "DeepseekV32MoE.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L665-L672",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 665,
+                "end": 672
+              },
+              {
+                "ref": "DeepseekV32TopkRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L583-L608",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 583,
+                "end": 608
+              },
+              {
+                "ref": "DeepseekV32Experts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L624-L648",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 624,
+                "end": 648
+              }
+            ]
+          }
+        ]
+      },
+      "abstraction": {
+        "groups": [
+          {
+            "id": "router",
+            "members": [
+              "logits",
+              "scores",
+              "select",
+              "weights"
+            ],
+            "label": "Router · Top 8/256",
+            "sub": "Sigmoid · bias-corrected Top-K",
+            "lane": 0.16,
+            "width": 0.29
+          },
+          {
+            "id": "routed",
+            "members": [
+              "expert_in",
+              "up",
+              "act",
+              "down",
+              "merge"
+            ],
+            "label": "8 routed SwiGLU experts",
+            "sub": "width 2,048 · weighted sum",
+            "lane": 0.55,
+            "width": 0.38,
+            "role": "key"
+          }
+        ]
+      },
+      "states": [],
+      "cost": {
+        "kind": "moe",
+        "layers": 58,
+        "hidden": 7168,
+        "experts": 256,
+        "topk": 8,
+        "width": 2048,
+        "shared_width": 2048,
+        "shared_gate": false,
+        "projections": 3
+      },
+      "figure_detail": {
+        "title": "Expert routing",
+        "lines": [
+          "Sigmoid · bias-corrected Top-K",
+          "8 routed / 256 experts + shared"
+        ]
+      },
+      "learning_detail": {
+        "title": "Routing and expert mathematics",
+        "lines": [
+          "Selection uses corrected scores. Weights use original sigmoid scores.",
+          "Group score: sum of the two largest corrected scores; select groups before experts.",
+          "Normalize selected scores by their sum, then multiply by router scaling.",
+          "Shared SwiGLU expert is always active; its output is added directly.",
+          "E(x) = W_down[SiLU(W_gate x) × W_up x]."
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "DeepseekV32MoE.forward",
+          "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L665-L672",
+          "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+          "start": 665,
+          "end": 672
+        },
+        {
+          "ref": "DeepseekV32TopkRouter.forward",
+          "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L583-L608",
+          "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+          "start": 583,
+          "end": 608
+        },
+        {
+          "ref": "DeepseekV32Experts.forward",
+          "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L624-L648",
+          "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+          "start": 624,
+          "end": 648
+        }
+      ]
+    },
+    {
+      "id": "dense",
+      "title": "Dense SwiGLU FFN",
+      "kind": "dense",
+      "count": "3 layers",
+      "expand": false,
+      "graph": {
+        "nodes": [
+          {
+            "id": "x",
+            "label": "x  [B, T, 7,168]",
+            "rank": 0,
+            "lane": 0.5,
+            "width": 0.65,
+            "role": "normal",
+            "shape": "text",
+            "evidence": [
+              {
+                "ref": "DeepseekV32MLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L565-L567",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 565,
+                "end": 567
+              }
+            ]
+          },
+          {
+            "id": "gate",
+            "label": "Gate projection",
+            "rank": 1,
+            "lane": 0.25,
+            "width": 0.4,
+            "role": "key",
+            "shape": "box",
+            "sub": "7,168 → 18,432",
+            "evidence": [
+              {
+                "ref": "DeepseekV32MLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L565-L567",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 565,
+                "end": 567
+              }
+            ]
+          },
+          {
+            "id": "up",
+            "label": "Up projection",
+            "rank": 1,
+            "lane": 0.75,
+            "width": 0.4,
+            "role": "key",
+            "shape": "box",
+            "sub": "7,168 → 18,432",
+            "evidence": [
+              {
+                "ref": "DeepseekV32MLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L565-L567",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 565,
+                "end": 567
+              }
+            ]
+          },
+          {
+            "id": "silu",
+            "label": "SiLU(gate)",
+            "rank": 2,
+            "lane": 0.25,
+            "width": 0.4,
+            "role": "normal",
+            "shape": "box",
+            "evidence": [
+              {
+                "ref": "DeepseekV32MLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L565-L567",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 565,
+                "end": 567
+              }
+            ]
+          },
+          {
+            "id": "multiply",
+            "label": "×",
+            "rank": 3,
+            "lane": 0.5,
+            "width": 0.65,
+            "role": "normal",
+            "shape": "op",
+            "evidence": [
+              {
+                "ref": "DeepseekV32MLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L565-L567",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 565,
+                "end": 567
+              }
+            ]
+          },
+          {
+            "id": "down",
+            "label": "Down projection",
+            "rank": 4,
+            "lane": 0.5,
+            "width": 0.7,
+            "role": "key",
+            "shape": "box",
+            "sub": "18,432 → 7,168",
+            "evidence": [
+              {
+                "ref": "DeepseekV32MLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L565-L567",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 565,
+                "end": 567
+              }
+            ]
+          },
+          {
+            "id": "out",
+            "label": "Output  [7,168]",
+            "rank": 5,
+            "lane": 0.5,
+            "width": 0.65,
+            "role": "normal",
+            "shape": "text",
+            "evidence": [
+              {
+                "ref": "DeepseekV32MLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L565-L567",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 565,
+                "end": 567
+              }
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "from": "x",
+            "to": "gate",
+            "from_frac": 0.1,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  7168
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "DeepseekV32MLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L565-L567",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 565,
+                "end": 567
+              }
+            ]
+          },
+          {
+            "from": "x",
+            "to": "up",
+            "from_frac": 0.9,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  7168
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "DeepseekV32MLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L565-L567",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 565,
+                "end": 567
+              }
+            ]
+          },
+          {
+            "from": "gate",
+            "to": "silu",
+            "tensors": [
+              {
+                "name": "intermediate",
+                "shape": [
+                  "B",
+                  "T",
+                  18432
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "DeepseekV32MLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L565-L567",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 565,
+                "end": 567
+              }
+            ]
+          },
+          {
+            "from": "silu",
+            "to": "multiply",
+            "to_port": "left",
+            "tensors": [
+              {
+                "name": "intermediate",
+                "shape": [
+                  "B",
+                  "T",
+                  18432
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "DeepseekV32MLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L565-L567",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 565,
+                "end": 567
+              }
+            ]
+          },
+          {
+            "from": "up",
+            "to": "multiply",
+            "to_port": "right",
+            "route": "auto",
+            "tensors": [
+              {
+                "name": "intermediate",
+                "shape": [
+                  "B",
+                  "T",
+                  18432
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "DeepseekV32MLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L565-L567",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 565,
+                "end": 567
+              }
+            ]
+          },
+          {
+            "from": "multiply",
+            "to": "down",
+            "tensors": [
+              {
+                "name": "intermediate",
+                "shape": [
+                  "B",
+                  "T",
+                  18432
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "DeepseekV32MLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L565-L567",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 565,
+                "end": 567
+              }
+            ]
+          },
+          {
+            "from": "down",
+            "to": "out",
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  7168
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "DeepseekV32MLP.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L565-L567",
+                "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+                "start": 565,
+                "end": 567
+              }
+            ]
+          }
+        ]
+      },
+      "cost": {
+        "kind": "ffn",
+        "layers": 3,
+        "hidden": 7168,
+        "width": 18432,
+        "projections": 3
+      },
+      "detail": {
+        "title": "FFN parameter count",
+        "expand": false,
+        "metrics": [
+          {
+            "label": "Linear weights / FFN",
+            "value": "396.36M"
+          }
+        ],
+        "notes": [
+          "3 × 7,168 × 18,432 linear weights (bias excluded).",
+          "Gate and up project independently to 18,432; down returns to 7,168."
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "DeepseekV32MLP.forward",
+          "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L565-L567",
+          "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+          "start": 565,
+          "end": 567
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "deepseek-ai/DeepSeek-V3.2 config (a7e62ac0)",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2/blob/a7e62ac04ecb2c0a54d736dc46601c5606cf10a6/config.json"
+    },
+    {
+      "label": "Transformers deepseek_v32 (c7dbc44b)",
+      "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py",
+      "sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0"
+    }
+  ],
+  "footnote": "Text backbone; forward arithmetic and declared logical cache. Auxiliary MTP and physical implementation are outside this scope."
+}

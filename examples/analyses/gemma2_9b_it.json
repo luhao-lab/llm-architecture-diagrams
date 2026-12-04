@@ -1,0 +1,1379 @@
+{
+  "analysis_version": 1,
+  "title": "Gemma 2 (9B)",
+  "subtitle": "Alternating local/global GQA",
+  "entry": "modeling_gemma2:Gemma2ForCausalLM.forward",
+  "facts": [
+    {
+      "id": "layers",
+      "config": "num_hidden_layers"
+    },
+    {
+      "id": "hidden",
+      "config": "hidden_size"
+    },
+    {
+      "id": "vocab",
+      "config": "vocab_size"
+    },
+    {
+      "id": "context",
+      "config": "max_position_embeddings"
+    },
+    {
+      "id": "heads",
+      "config": "num_attention_heads"
+    },
+    {
+      "id": "kv",
+      "config": "num_key_value_heads"
+    },
+    {
+      "id": "head_dim",
+      "config": "head_dim"
+    },
+    {
+      "id": "ffn_width",
+      "config": "intermediate_size"
+    },
+    {
+      "id": "window",
+      "config": "sliding_window"
+    },
+    {
+      "id": "attn_cap",
+      "config": "attn_logit_softcapping"
+    },
+    {
+      "id": "final_cap",
+      "config": "final_logit_softcapping"
+    },
+    {
+      "id": "scalar",
+      "config": "query_pre_attn_scalar"
+    },
+    {
+      "id": "q_width",
+      "expr": "heads * head_dim"
+    },
+    {
+      "id": "kv_width",
+      "expr": "kv * head_dim"
+    },
+    {
+      "id": "local_layers",
+      "expr": "layers // 2"
+    },
+    {
+      "id": "global_layers",
+      "expr": "layers - local_layers"
+    },
+    {
+      "id": "kv_kib",
+      "expr": "2 * kv * head_dim * 2 / 1024"
+    }
+  ],
+  "main": {
+    "kind": "graph",
+    "layers": {
+      "$fact": "layers"
+    },
+    "hidden": {
+      "$fact": "hidden"
+    },
+    "vocab": {
+      "$fact": "vocab"
+    },
+    "context": {
+      "$fact": "context"
+    },
+    "graph": {
+      "nodes": [
+        {
+          "id": "tokens",
+          "label": "Token IDs [B, T]",
+          "evidence": [
+            "modeling_gemma2:Gemma2Model.forward"
+          ],
+          "shape": "text"
+        },
+        {
+          "id": "embed",
+          "label": "Token embedding",
+          "evidence": [
+            "modeling_gemma2:Gemma2Model.forward"
+          ],
+          "sub": "Width ${hidden}"
+        },
+        {
+          "id": "scale",
+          "label": "Scale embedding × √${hidden}",
+          "evidence": [
+            "modeling_gemma2:Gemma2Model.forward@640-641"
+          ]
+        },
+        {
+          "id": "anorm",
+          "label": "RMSNorm (pre)",
+          "evidence": [
+            "modeling_gemma2:Gemma2DecoderLayer.forward@314-316"
+          ]
+        },
+        {
+          "id": "attention",
+          "label": "GQA",
+          "evidence": [
+            "modeling_gemma2:Gemma2DecoderLayer.forward@319-329"
+          ],
+          "sub": "Local ${window} / global",
+          "role": "strong",
+          "kind": "attention",
+          "refs": [
+            "gqa"
+          ]
+        },
+        {
+          "id": "apost",
+          "label": "RMSNorm (post)",
+          "evidence": [
+            "modeling_gemma2:Gemma2DecoderLayer.forward@330-331"
+          ]
+        },
+        {
+          "id": "sum1",
+          "label": "+",
+          "evidence": [
+            "modeling_gemma2:Gemma2DecoderLayer.forward@330-331"
+          ],
+          "shape": "op"
+        },
+        {
+          "id": "fnorm",
+          "label": "RMSNorm (pre)",
+          "evidence": [
+            "modeling_gemma2:Gemma2DecoderLayer.forward@333-334"
+          ]
+        },
+        {
+          "id": "ffn",
+          "label": "GeGLU FFN",
+          "evidence": [
+            "modeling_gemma2:Gemma2DecoderLayer.forward@335-337"
+          ],
+          "sub": "Intermediate ${ffn_width}",
+          "role": "key",
+          "kind": "dense",
+          "refs": [
+            "geglu"
+          ]
+        },
+        {
+          "id": "fpost",
+          "label": "RMSNorm (post)",
+          "evidence": [
+            "modeling_gemma2:Gemma2DecoderLayer.forward@336-337"
+          ]
+        },
+        {
+          "id": "sum2",
+          "label": "+",
+          "evidence": [
+            "modeling_gemma2:Gemma2DecoderLayer.forward@337"
+          ],
+          "shape": "op"
+        },
+        {
+          "id": "final",
+          "label": "Final RMSNorm",
+          "evidence": [
+            "modeling_gemma2:Gemma2Model.forward@683"
+          ]
+        },
+        {
+          "id": "head",
+          "label": "LM head",
+          "evidence": [
+            "modeling_gemma2:Gemma2ForCausalLM.forward@895"
+          ],
+          "sub": "Vocabulary ${vocab}"
+        },
+        {
+          "id": "softcap",
+          "label": "Logit soft-cap",
+          "evidence": [
+            "modeling_gemma2:Gemma2ForCausalLM.forward@896-899"
+          ],
+          "sub": "${final_cap} tanh(z / ${final_cap})",
+          "role": "key",
+          "kind": "other"
+        },
+        {
+          "id": "logits",
+          "label": "Logits [B, T, ${vocab}]",
+          "evidence": [
+            "modeling_gemma2:Gemma2ForCausalLM.forward"
+          ],
+          "shape": "text"
+        }
+      ],
+      "edges": [
+        {
+          "from": "tokens",
+          "to": "embed",
+          "tensors": [
+            {
+              "name": "token_ids",
+              "shape": [
+                "B",
+                "T"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "embed",
+          "to": "scale",
+          "tensors": [
+            {
+              "name": "hidden",
+              "shape": [
+                "B",
+                "T",
+                {
+                  "$fact": "hidden"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "from": "scale",
+          "to": "anorm",
+          "tensors": [
+            {
+              "name": "hidden",
+              "shape": [
+                "B",
+                "T",
+                {
+                  "$fact": "hidden"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "from": "anorm",
+          "to": "attention",
+          "tensors": [
+            {
+              "name": "hidden",
+              "shape": [
+                "B",
+                "T",
+                {
+                  "$fact": "hidden"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "from": "attention",
+          "to": "apost",
+          "tensors": [
+            {
+              "name": "hidden",
+              "shape": [
+                "B",
+                "T",
+                {
+                  "$fact": "hidden"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "from": "apost",
+          "to": "sum1",
+          "tensors": [
+            {
+              "name": "hidden",
+              "shape": [
+                "B",
+                "T",
+                {
+                  "$fact": "hidden"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "from": "sum1",
+          "to": "fnorm",
+          "tensors": [
+            {
+              "name": "hidden",
+              "shape": [
+                "B",
+                "T",
+                {
+                  "$fact": "hidden"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "from": "fnorm",
+          "to": "ffn",
+          "tensors": [
+            {
+              "name": "hidden",
+              "shape": [
+                "B",
+                "T",
+                {
+                  "$fact": "hidden"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "from": "ffn",
+          "to": "fpost",
+          "tensors": [
+            {
+              "name": "hidden",
+              "shape": [
+                "B",
+                "T",
+                {
+                  "$fact": "hidden"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "from": "fpost",
+          "to": "sum2",
+          "tensors": [
+            {
+              "name": "hidden",
+              "shape": [
+                "B",
+                "T",
+                {
+                  "$fact": "hidden"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "from": "sum2",
+          "to": "final",
+          "tensors": [
+            {
+              "name": "hidden",
+              "shape": [
+                "B",
+                "T",
+                {
+                  "$fact": "hidden"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "from": "final",
+          "to": "head",
+          "tensors": [
+            {
+              "name": "hidden",
+              "shape": [
+                "B",
+                "T",
+                {
+                  "$fact": "hidden"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "from": "head",
+          "to": "softcap",
+          "tensors": [
+            {
+              "name": "logits",
+              "shape": [
+                "B",
+                "T",
+                {
+                  "$fact": "vocab"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "from": "softcap",
+          "to": "logits",
+          "tensors": [
+            {
+              "name": "logits",
+              "shape": [
+                "B",
+                "T",
+                {
+                  "$fact": "vocab"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "from": "scale",
+          "to": "sum1",
+          "residual": true,
+          "evidence": [
+            "modeling_gemma2:Gemma2DecoderLayer.forward@314-331"
+          ],
+          "tensors": [
+            {
+              "name": "hidden",
+              "shape": [
+                "B",
+                "T",
+                {
+                  "$fact": "hidden"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "from": "sum1",
+          "to": "sum2",
+          "residual": true,
+          "evidence": [
+            "modeling_gemma2:Gemma2DecoderLayer.forward@333-337"
+          ],
+          "tensors": [
+            {
+              "name": "hidden",
+              "shape": [
+                "B",
+                "T",
+                {
+                  "$fact": "hidden"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        "modeling_gemma2:Gemma2ForCausalLM.forward",
+        "modeling_gemma2:Gemma2Model.forward",
+        "modeling_gemma2:Gemma2DecoderLayer.forward"
+      ],
+      "inputs": [
+        "tokens"
+      ],
+      "outputs": [
+        "logits"
+      ],
+      "groups": [
+        {
+          "label": "${layers} layers",
+          "nodes": [
+            "anorm",
+            "attention",
+            "apost",
+            "sum1",
+            "fnorm",
+            "ffn",
+            "fpost",
+            "sum2"
+          ],
+          "label_right": "${local_layers} × Local → Global"
+        }
+      ]
+    },
+    "evidence": [
+      "modeling_gemma2:Gemma2ForCausalLM.forward",
+      "modeling_gemma2:Gemma2Model.forward",
+      "modeling_gemma2:Gemma2DecoderLayer.forward",
+      "modeling_gemma2:Gemma2DecoderLayer.__init__"
+    ],
+    "execution": {
+      "unit": "decoder layer",
+      "independent_parameter_layers": {
+        "$fact": "layers"
+      },
+      "executed_layers": {
+        "$fact": "layers"
+      },
+      "parameter_sharing": false,
+      "embedding_head_shared": null,
+      "motif": {
+        "runs": [
+          {
+            "label": "Local GQA",
+            "count": 1
+          },
+          {
+            "label": "Global GQA",
+            "count": 1
+          }
+        ],
+        "repeats": {
+          "$fact": "local_layers"
+        }
+      }
+    }
+  },
+  "modules": [
+    {
+      "id": "gqa",
+      "title": "Grouped-query attention",
+      "kind": "attention",
+      "count": "${layers} layers",
+      "evidence": [
+        "modeling_gemma2:Gemma2Attention.forward",
+        "modeling_gemma2:Gemma2Attention.__init__",
+        "modeling_gemma2:eager_attention_forward",
+        "modeling_gemma2:Gemma2DecoderLayer.forward"
+      ],
+      "importance": {
+        "novelty": 2,
+        "difference": 2,
+        "cost": 2,
+        "reason": "Local/global alternating mask and score soft-cap change attention and cache behavior."
+      },
+      "graph": {
+        "nodes": [
+          {
+            "id": "x",
+            "label": "x [B, T, ${hidden}]",
+            "evidence": [
+              "modeling_gemma2:Gemma2Attention.forward"
+            ],
+            "shape": "text"
+          },
+          {
+            "id": "q",
+            "label": "Q projection",
+            "evidence": [
+              "modeling_gemma2:Gemma2Attention.__init__@187-189"
+            ],
+            "sub": "${hidden} → ${q_width}",
+            "runtime": [
+              {
+                "path": "q_proj",
+                "output": [
+                  "B",
+                  "T",
+                  {
+                    "$fact": "q_width"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "k",
+            "label": "K projection",
+            "evidence": [
+              "modeling_gemma2:Gemma2Attention.__init__@190-192"
+            ],
+            "sub": "${hidden} → ${kv_width}",
+            "runtime": [
+              {
+                "path": "k_proj",
+                "output": [
+                  "B",
+                  "T",
+                  {
+                    "$fact": "kv_width"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "v",
+            "label": "V projection",
+            "evidence": [
+              "modeling_gemma2:Gemma2Attention.__init__@193-195"
+            ],
+            "sub": "${hidden} → ${kv_width}",
+            "runtime": [
+              {
+                "path": "v_proj",
+                "output": [
+                  "B",
+                  "T",
+                  {
+                    "$fact": "kv_width"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "rope",
+            "label": "RoPE on Q / K",
+            "evidence": [
+              "modeling_gemma2:Gemma2Attention.forward@218-219"
+            ],
+            "sub": "${head_dim} dimensions"
+          },
+          {
+            "id": "cache",
+            "label": "K/V cache · if enabled",
+            "evidence": [
+              "modeling_gemma2:Gemma2Attention.forward@221-229"
+            ],
+            "role": "key",
+            "sub": "${kv} KV heads",
+            "lane": 0.71,
+            "width": 0.48
+          },
+          {
+            "id": "score",
+            "label": "QKᵀ / √${scalar}",
+            "evidence": [
+              "modeling_gemma2:eager_attention_forward@153-156"
+            ],
+            "sub": "${heads} Q heads · ${kv} KV heads",
+            "role": "key"
+          },
+          {
+            "id": "cap",
+            "label": "Attention soft-cap",
+            "evidence": [
+              "modeling_gemma2:eager_attention_forward@158-161"
+            ],
+            "sub": "${attn_cap} tanh(s / ${attn_cap})",
+            "role": "key"
+          },
+          {
+            "id": "mask",
+            "label": "Causal or sliding mask",
+            "evidence": [
+              "modeling_gemma2:eager_attention_forward@162-164"
+            ],
+            "sub": "Window ${window}"
+          },
+          {
+            "id": "softmax",
+            "label": "Softmax",
+            "evidence": [
+              "modeling_gemma2:eager_attention_forward@166-167"
+            ]
+          },
+          {
+            "id": "value",
+            "label": "Weighted sum of V",
+            "evidence": [
+              "modeling_gemma2:eager_attention_forward@169-170"
+            ]
+          },
+          {
+            "id": "out",
+            "label": "Output projection",
+            "evidence": [
+              "modeling_gemma2:Gemma2Attention.forward@259-261"
+            ],
+            "sub": "${q_width} → ${hidden}",
+            "runtime": [
+              {
+                "path": "o_proj",
+                "output": [
+                  "B",
+                  "T",
+                  {
+                    "$fact": "hidden"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "from": "x",
+            "to": "q",
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  {
+                    "$fact": "hidden"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "from": "x",
+            "to": "k",
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  {
+                    "$fact": "hidden"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "from": "x",
+            "to": "v",
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  {
+                    "$fact": "hidden"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "from": "q",
+            "to": "rope",
+            "tensors": [
+              {
+                "name": "Q",
+                "shape": [
+                  "B",
+                  {
+                    "$fact": "heads"
+                  },
+                  "T",
+                  {
+                    "$fact": "head_dim"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "from": "k",
+            "to": "rope",
+            "tensors": [
+              {
+                "name": "K",
+                "shape": [
+                  "B",
+                  {
+                    "$fact": "kv"
+                  },
+                  "T",
+                  {
+                    "$fact": "head_dim"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "from": "rope",
+            "to": "cache",
+            "label": "K",
+            "to_frac": 0.28,
+            "tensors": [
+              {
+                "name": "K",
+                "shape": [
+                  "B",
+                  {
+                    "$fact": "kv"
+                  },
+                  "T",
+                  {
+                    "$fact": "head_dim"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "from": "v",
+            "to": "cache",
+            "route": "right",
+            "from_port": "right",
+            "to_port": "right",
+            "tensors": [
+              {
+                "name": "V",
+                "shape": [
+                  "B",
+                  {
+                    "$fact": "kv"
+                  },
+                  "T",
+                  {
+                    "$fact": "head_dim"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "from": "rope",
+            "to": "score",
+            "route": "left",
+            "from_port": "left",
+            "to_port": "left",
+            "label": "Q",
+            "tensors": [
+              {
+                "name": "Q",
+                "shape": [
+                  "B",
+                  {
+                    "$fact": "heads"
+                  },
+                  "T",
+                  {
+                    "$fact": "head_dim"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "from": "cache",
+            "to": "score",
+            "label": "K",
+            "tensors": [
+              {
+                "name": "K",
+                "shape": [
+                  "B",
+                  {
+                    "$fact": "kv"
+                  },
+                  "S",
+                  {
+                    "$fact": "head_dim"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "from": "score",
+            "to": "cap",
+            "tensors": [
+              {
+                "name": "attention scores",
+                "shape": [
+                  "B",
+                  {
+                    "$fact": "heads"
+                  },
+                  "T",
+                  "S"
+                ]
+              }
+            ]
+          },
+          {
+            "from": "cap",
+            "to": "mask",
+            "tensors": [
+              {
+                "name": "attention scores",
+                "shape": [
+                  "B",
+                  {
+                    "$fact": "heads"
+                  },
+                  "T",
+                  "S"
+                ]
+              }
+            ]
+          },
+          {
+            "from": "mask",
+            "to": "softmax",
+            "tensors": [
+              {
+                "name": "attention scores",
+                "shape": [
+                  "B",
+                  {
+                    "$fact": "heads"
+                  },
+                  "T",
+                  "S"
+                ]
+              }
+            ]
+          },
+          {
+            "from": "softmax",
+            "to": "value",
+            "tensors": [
+              {
+                "name": "attention weights",
+                "shape": [
+                  "B",
+                  {
+                    "$fact": "heads"
+                  },
+                  "T",
+                  "S"
+                ]
+              }
+            ]
+          },
+          {
+            "from": "cache",
+            "to": "value",
+            "route": "right",
+            "from_port": "right",
+            "to_port": "right",
+            "label": "V",
+            "tensors": [
+              {
+                "name": "V",
+                "shape": [
+                  "B",
+                  {
+                    "$fact": "kv"
+                  },
+                  "S",
+                  {
+                    "$fact": "head_dim"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "from": "value",
+            "to": "out",
+            "tensors": [
+              {
+                "name": "attention output",
+                "shape": [
+                  "B",
+                  "T",
+                  {
+                    "$fact": "q_width"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          "modeling_gemma2:Gemma2Attention.forward",
+          "modeling_gemma2:eager_attention_forward",
+          "modeling_gemma2:Gemma2DecoderLayer.forward@292-312"
+        ],
+        "inputs": [
+          "x"
+        ],
+        "outputs": [
+          "out"
+        ]
+      },
+      "detail_anchor": "cache",
+      "figure_detail": {
+        "facts": [
+          {
+            "label": "Local / global layers",
+            "value": "${local_layers} / ${global_layers}"
+          },
+          {
+            "label": "Logical BF16 KV / token / layer",
+            "value": "${kv_kib} KiB"
+          }
+        ],
+        "evidence": [
+          "modeling_gemma2:Gemma2Attention.__init__",
+          "modeling_gemma2:Gemma2Attention.forward",
+          "modeling_gemma2:eager_attention_forward",
+          "modeling_gemma2:Gemma2DecoderLayer.forward"
+        ]
+      },
+      "abstraction": {
+        "groups": [
+          {
+            "id": "cap",
+            "members": [
+              "cap",
+              "mask"
+            ],
+            "label": "Soft-cap + causal mask",
+            "sub": "${attn_cap} tanh(s / ${attn_cap})",
+            "role": "key",
+            "lane": 0.5,
+            "width": 0.68
+          },
+          {
+            "id": "value",
+            "members": [
+              "softmax",
+              "value"
+            ],
+            "label": "Softmax(scores) · V",
+            "role": "key",
+            "lane": 0.5,
+            "width": 0.68
+          }
+        ]
+      },
+      "cost": {
+        "kind": "gqa",
+        "layers": {
+          "$fact": "layers"
+        },
+        "hidden": {
+          "$fact": "hidden"
+        },
+        "heads": {
+          "$fact": "heads"
+        },
+        "kv_heads": {
+          "$fact": "kv"
+        },
+        "head_dim": {
+          "$fact": "head_dim"
+        },
+        "gated": false,
+        "layer_groups": [
+          {
+            "layers": {
+              "$fact": "local_layers"
+            },
+            "window": {
+              "$fact": "window"
+            }
+          },
+          {
+            "layers": {
+              "$fact": "global_layers"
+            }
+          }
+        ]
+      },
+      "states": [
+        {
+          "id": "local_kv",
+          "node": "cache",
+          "kind": "kv",
+          "shape": [
+            "B",
+            {
+              "$fact": "kv"
+            },
+            "S",
+            {
+              "$fact": "head_dim"
+            }
+          ],
+          "count": 2,
+          "layer_count": {
+            "$fact": "local_layers"
+          },
+          "capacity": "window",
+          "window": {
+            "$fact": "window"
+          },
+          "dtype": "activation",
+          "logical": true
+        },
+        {
+          "id": "global_kv",
+          "node": "cache",
+          "kind": "kv",
+          "shape": [
+            "B",
+            {
+              "$fact": "kv"
+            },
+            "S",
+            {
+              "$fact": "head_dim"
+            }
+          ],
+          "count": 2,
+          "layer_count": {
+            "$fact": "global_layers"
+          },
+          "capacity": "growing",
+          "dtype": "activation"
+        }
+      ],
+      "runtime_path": "self_attn"
+    },
+    {
+      "id": "geglu",
+      "title": "GeGLU FFN",
+      "kind": "dense",
+      "count": "${layers} layers",
+      "evidence": [
+        "modeling_gemma2:Gemma2MLP.forward",
+        "modeling_gemma2:Gemma2MLP.__init__"
+      ],
+      "importance": {
+        "novelty": 0,
+        "difference": 1,
+        "cost": 1,
+        "reason": "Conventional gated FFN; activation differs, but the main flow and width suffice."
+      },
+      "graph": {
+        "nodes": [
+          {
+            "id": "x",
+            "label": "x [B, T, ${hidden}]",
+            "evidence": [
+              "modeling_gemma2:Gemma2MLP.forward"
+            ],
+            "shape": "text"
+          },
+          {
+            "id": "gate",
+            "label": "Gate projection",
+            "evidence": [
+              "modeling_gemma2:Gemma2MLP.__init__@83"
+            ],
+            "sub": "${hidden} → ${ffn_width}",
+            "runtime": [
+              {
+                "path": "gate_proj",
+                "output": [
+                  "B",
+                  "T",
+                  {
+                    "$fact": "ffn_width"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "up",
+            "label": "Up projection",
+            "evidence": [
+              "modeling_gemma2:Gemma2MLP.__init__@84"
+            ],
+            "sub": "${hidden} → ${ffn_width}",
+            "runtime": [
+              {
+                "path": "up_proj",
+                "output": [
+                  "B",
+                  "T",
+                  {
+                    "$fact": "ffn_width"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "gelu",
+            "label": "GELU (tanh)",
+            "evidence": [
+              "modeling_gemma2:Gemma2MLP.forward@89"
+            ],
+            "lane": 0.25,
+            "width": 0.36
+          },
+          {
+            "id": "mul",
+            "label": "×",
+            "evidence": [
+              "modeling_gemma2:Gemma2MLP.forward@89"
+            ],
+            "shape": "op"
+          },
+          {
+            "id": "down",
+            "label": "Down projection",
+            "evidence": [
+              "modeling_gemma2:Gemma2MLP.__init__@85"
+            ],
+            "sub": "${ffn_width} → ${hidden}",
+            "runtime": [
+              {
+                "path": "down_proj",
+                "output": [
+                  "B",
+                  "T",
+                  {
+                    "$fact": "hidden"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "from": "x",
+            "to": "gate",
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  {
+                    "$fact": "hidden"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "from": "x",
+            "to": "up",
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  {
+                    "$fact": "hidden"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "from": "gate",
+            "to": "gelu",
+            "tensors": [
+              {
+                "name": "intermediate",
+                "shape": [
+                  "B",
+                  "T",
+                  {
+                    "$fact": "ffn_width"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "from": "gelu",
+            "to": "mul",
+            "tensors": [
+              {
+                "name": "intermediate",
+                "shape": [
+                  "B",
+                  "T",
+                  {
+                    "$fact": "ffn_width"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "from": "up",
+            "to": "mul",
+            "route": "right",
+            "from_port": "right",
+            "to_port": "right",
+            "tensors": [
+              {
+                "name": "intermediate",
+                "shape": [
+                  "B",
+                  "T",
+                  {
+                    "$fact": "ffn_width"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "from": "mul",
+            "to": "down",
+            "tensors": [
+              {
+                "name": "intermediate",
+                "shape": [
+                  "B",
+                  "T",
+                  {
+                    "$fact": "ffn_width"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          "modeling_gemma2:Gemma2MLP.forward",
+          "modeling_gemma2:Gemma2MLP.__init__"
+        ],
+        "inputs": [
+          "x"
+        ],
+        "outputs": [
+          "down"
+        ]
+      },
+      "cost": {
+        "kind": "ffn",
+        "layers": {
+          "$fact": "layers"
+        },
+        "hidden": {
+          "$fact": "hidden"
+        },
+        "width": {
+          "$fact": "ffn_width"
+        },
+        "projections": 3
+      },
+      "runtime_path": "mlp"
+    }
+  ],
+  "footnote": "Config mirror (unsloth, 21572f8) · Transformers v4.48.3 · text backbone",
+  "unknowns": [
+    "Original Google config could not be opened in this environment; the public unsloth mirror supplies dimensions.",
+    "Exact allocated HybridCache memory and backend kernel behavior are outside the supplied source.",
+    "Embedding/LM head weight tying was not explicitly serialized in the supplied config mirror.",
+    "Main figure uses the all-token logits path; generation can select only needed logits."
+  ],
+  "training": {
+    "loss": "Causal LM loss",
+    "evidence": [
+      "modeling_gemma2:Gemma2ForCausalLM.forward"
+    ],
+    "auxiliary": null
+  }
+}

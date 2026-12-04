@@ -1,0 +1,30 @@
+{
+  "title": "MiniMax-M4 · two-layer indexer lookahead",
+  "source": "MiniMax-M4 Technical Report, Figure 11 (p.21), MFlashKV execution timeline. https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf",
+  "tracks": [
+    {"id": "main", "label": "Main model"},
+    {"id": "index", "label": "Indexer"},
+    {"id": "io", "label": "Async KV I/O"}
+  ],
+  "tasks": [
+    {"id": "a0", "track": "main", "label": "Attention n−2", "start": 0, "end": 2, "kind": "attention"},
+    {"id": "m0", "track": "main", "label": "MoE n−2", "start": 2, "end": 4, "kind": "expert"},
+    {"id": "a1", "track": "main", "label": "Attention n−1", "start": 4, "end": 6, "kind": "attention"},
+    {"id": "m1", "track": "main", "label": "MoE n−1", "start": 6, "end": 8, "kind": "expert"},
+    {"id": "a2", "track": "main", "label": "Attention n", "start": 8, "end": 10, "kind": "attention"},
+    {"id": "m2", "track": "main", "label": "MoE n", "start": 10, "end": 12, "kind": "expert"},
+    {"id": "a3", "track": "main", "label": "Attention n+1", "start": 12, "end": 14, "kind": "attention"},
+    {"id": "i2", "track": "index", "label": "Index n", "start": 2, "end": 4, "kind": "index"},
+    {"id": "i3", "track": "index", "label": "Index n+1", "start": 6, "end": 8, "kind": "index"},
+    {"id": "f2", "track": "io", "label": "Prefetch selected KV n", "start": 4, "end": 8, "kind": "other"},
+    {"id": "f3", "track": "io", "label": "Prefetch selected KV n+1", "start": 8, "end": 12, "kind": "other"}
+  ],
+  "dependencies": [
+    {"from": "a0", "to": "i2"}, {"from": "i2", "to": "f2"}, {"from": "f2", "to": "a2"},
+    {"from": "a1", "to": "i3"}, {"from": "i3", "to": "f3"}, {"from": "f3", "to": "a3"}
+  ],
+  "notes": [
+    "The indexer for layer n consumes the post-attention residual of layer n−2.",
+    "Selected blocks can be prefetched while subsequent model computation proceeds; their readiness gates layer n attention."
+  ]
+}

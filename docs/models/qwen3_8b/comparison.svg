@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1380" height="1270" viewBox="0 0 1380 1270">
+<rect x="0" y="0" width="1380" height="1270" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="42" y="49" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="700" fill="#235A5F" text-anchor="start">Cost and state comparison</text>
+<text x="42" y="78" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="500" fill="#51666D" text-anchor="start">Qwen3-8B  ·  Decode · B=1 · prompt=4,096 · 2 B/element for activation-typed state</text>
+<polyline points="42,95 1338,95" fill="none" stroke="#BBC8C8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="42" y="129" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="700" fill="#235A5F" text-anchor="start">State growth with sequence length</text>
+<text x="1338" y="129" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="500" fill="#51666D" text-anchor="end">Known declared buffers</text>
+<text x="118" y="169" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="500" fill="#51666D" text-anchor="start">Logical bytes (log₂ scale)</text>
+<polyline points="118,467 922,467" fill="none" stroke="#DDE5E5" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="110" y="471" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="400" fill="#51666D" text-anchor="end">16.00 MiB</text>
+<polyline points="118,403.444 922,403.444" fill="none" stroke="#DDE5E5" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="110" y="407.444" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="400" fill="#51666D" text-anchor="end">64.00 MiB</text>
+<polyline points="118,339.889 922,339.889" fill="none" stroke="#DDE5E5" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="110" y="343.889" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="400" fill="#51666D" text-anchor="end">256.00 MiB</text>
+<polyline points="118,276.333 922,276.333" fill="none" stroke="#DDE5E5" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="110" y="280.333" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="400" fill="#51666D" text-anchor="end">1.00 GiB</text>
+<polyline points="118,212.778 922,212.778" fill="none" stroke="#DDE5E5" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="110" y="216.778" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="400" fill="#51666D" text-anchor="end">4.00 GiB</text>
+<polyline points="118,181 118,467 922,467" fill="none" stroke="#51666D" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="118" y="485" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="400" fill="#51666D" text-anchor="middle">128</text>
+<text x="311.224" y="485" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="400" fill="#51666D" text-anchor="middle">512</text>
+<text x="504.449" y="485" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="400" fill="#51666D" text-anchor="middle">2,048</text>
+<text x="601.095" y="485" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="400" fill="#51666D" text-anchor="middle">4,097</text>
+<text x="697.673" y="485" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="400" fill="#51666D" text-anchor="middle">8,192</text>
+<text x="922" y="485" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="400" fill="#51666D" text-anchor="middle">40,960</text>
+<text x="520" y="504" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="600" fill="#51666D" text-anchor="middle">Context after decode (log₂ scale)</text>
+<polyline points="118,461.6 311.224,398.045 504.449,334.489 601.095,302.7 697.673,270.933 890.898,207.378 922,197.148" fill="none" stroke="#496B9D" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="118" cy="461.6" r="3.4" fill="#FFFFFF" stroke="#496B9D" stroke-width="1.8"/>
+<circle cx="311.224" cy="398.045" r="3.4" fill="#FFFFFF" stroke="#496B9D" stroke-width="1.8"/>
+<circle cx="504.449" cy="334.489" r="3.4" fill="#FFFFFF" stroke="#496B9D" stroke-width="1.8"/>
+<circle cx="601.095" cy="302.7" r="3.4" fill="#FFFFFF" stroke="#496B9D" stroke-width="1.8"/>
+<circle cx="697.673" cy="270.933" r="3.4" fill="#FFFFFF" stroke="#496B9D" stroke-width="1.8"/>
+<circle cx="890.898" cy="207.378" r="3.4" fill="#FFFFFF" stroke="#496B9D" stroke-width="1.8"/>
+<circle cx="922" cy="197.148" r="3.4" fill="#FFFFFF" stroke="#496B9D" stroke-width="1.8"/>
+<rect x="977" y="162" width="361" height="356" rx="8" fill="#F7F9F9" stroke="#BBC8C8" stroke-width="1"/>
+<text x="991" y="194" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="700" fill="#235A5F" text-anchor="start">Current context</text>
+<text x="991" y="220" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="500" fill="#25383F" text-anchor="start">S = 4,097</text>
+<circle cx="998" cy="247" r="5" fill="#496B9D" stroke="#496B9D" stroke-width="0"/>
+<text x="1011" y="252" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="600" fill="#51666D" text-anchor="start">Growing</text>
+<text x="1324" y="252" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="600" fill="#25383F" text-anchor="end">576.14 MiB</text>
+<circle cx="998" cy="287" r="5" fill="#317C72" stroke="#317C72" stroke-width="0"/>
+<text x="1011" y="292" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="600" fill="#51666D" text-anchor="start">Window</text>
+<text x="1324" y="292" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="600" fill="#25383F" text-anchor="end">Not declared</text>
+<circle cx="998" cy="327" r="5" fill="#A47627" stroke="#A47627" stroke-width="0"/>
+<text x="1011" y="332" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="600" fill="#51666D" text-anchor="start">Fixed</text>
+<text x="1324" y="332" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="600" fill="#25383F" text-anchor="end">Not declared</text>
+<polyline points="991,362 1324,362" fill="none" stroke="#BBC8C8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="991" y="385" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="700" fill="#235A5F" text-anchor="start">Known total</text>
+<text x="1324" y="385" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="700" fill="#25383F" text-anchor="end">576.14 MiB</text>
+<text x="991" y="414" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="600" fill="#51666D" text-anchor="start">Declared coverage</text>
+<text x="991" y="440" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="400" fill="#51666D" text-anchor="start">Excludes allocator and undeclared buffers.</text>
+<text x="42" y="555" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="700" fill="#235A5F" text-anchor="start">Modeled work per token and architectural cost drivers</text>
+<text x="1338" y="555" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="500" fill="#51666D" text-anchor="end">Logical forward arithmetic · GFLOPs</text>
+<text x="52" y="591" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="600" fill="#235A5F" text-anchor="start">Mechanism</text>
+<text x="287" y="591" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="600" fill="#235A5F" text-anchor="start">Train/prefill</text>
+<text x="407" y="591" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="600" fill="#235A5F" text-anchor="start">Decode</text>
+<text x="522" y="591" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="600" fill="#235A5F" text-anchor="start">Known state</text>
+<text x="687" y="591" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="600" fill="#235A5F" text-anchor="start">Why it costs this much</text>
+<rect x="42" y="610" width="1296" height="56" rx="5" fill="#F7F9F9" stroke="#BBC8C8" stroke-width="0.8"/>
+<text x="52" y="632" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="600" fill="#25383F" text-anchor="start">Dense SwiGLU FFN</text>
+<text x="287" y="642" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="600" fill="#25383F" text-anchor="start">10.872</text>
+<text x="407" y="642" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="600" fill="#25383F" text-anchor="start">10.872</text>
+<text x="522" y="632" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="600" fill="#25383F" text-anchor="start">0 B</text>
+<text x="522" y="651" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="400" fill="#51666D" text-anchor="start">stateless</text>
+<text x="687" y="629" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#25383F" text-anchor="start">No declared persistent sequence state.</text>
+<rect x="42" y="670" width="1296" height="56" rx="5" fill="#F7F9F9" stroke="#BBC8C8" stroke-width="0.8"/>
+<text x="52" y="692" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="600" fill="#25383F" text-anchor="start">Grouped-query attention</text>
+<text x="287" y="702" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="600" fill="#25383F" text-anchor="start">4.228</text>
+<text x="407" y="702" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="600" fill="#25383F" text-anchor="start">5.436</text>
+<text x="522" y="692" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="600" fill="#25383F" text-anchor="start">576.14 MiB</text>
+<text x="522" y="711" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="400" fill="#51666D" text-anchor="start">declared</text>
+<text x="687" y="689" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#25383F" text-anchor="start">Attention pair count and declared K/V representation determine logical work and state.</text>
+<rect x="42" y="730" width="1296" height="56" rx="5" fill="#F7F9F9" stroke="#BBC8C8" stroke-width="0.8"/>
+<text x="52" y="752" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="600" fill="#25383F" text-anchor="start">LM head</text>
+<text x="287" y="762" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="600" fill="#25383F" text-anchor="start">1.245</text>
+<text x="407" y="762" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="600" fill="#25383F" text-anchor="start">1.245</text>
+<text x="522" y="752" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="600" fill="#25383F" text-anchor="start">0 B</text>
+<text x="522" y="771" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="400" fill="#51666D" text-anchor="start">stateless</text>
+<text x="687" y="749" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#25383F" text-anchor="start">Vocabulary projection; serving may compute selected logits only.</text>
+<text x="42" y="810" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="500" fill="#51666D" text-anchor="start">Forward subsets exclude normalization/activation details, selection overhead, backward and communication.</text>
+<polyline points="42,833 1338,833" fill="none" stroke="#BBC8C8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="42" y="863" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="700" fill="#235A5F" text-anchor="start">Model-to-model comparison</text>
+<text x="1338" y="863" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="500" fill="#51666D" text-anchor="end">Matched decode scenario · explicit configuration differences</text>
+<text x="42" y="895" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="700" fill="#235A5F" text-anchor="start">Source-backed dimensions (reference → current)</text>
+<text x="786.6" y="895" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="700" fill="#235A5F" text-anchor="start">Known declared state</text>
+<text x="786.6" y="929" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="600" fill="#25383F" text-anchor="start">Qwen3-4B</text>
+<text x="1338" y="929" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="600" fill="#51666D" text-anchor="end">576.14 MiB</text>
+<rect x="786.6" y="937" width="551.4" height="14" rx="3" fill="#98BAB6" stroke="#235A5F" stroke-width="1"/>
+<text x="786.6" y="987" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="600" fill="#25383F" text-anchor="start">Qwen3-8B</text>
+<text x="1338" y="987" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="600" fill="#51666D" text-anchor="end">576.14 MiB</text>
+<rect x="786.6" y="995" width="551.4" height="14" rx="3" fill="#98BAB6" stroke="#235A5F" stroke-width="1"/>
+<text x="42" y="927" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="600" fill="#25383F" text-anchor="start">Dense SwiGLU FFN</text>
+<text x="42" y="947" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#51666D" text-anchor="start">D 2,560 → 4,096 · expert width 9,728 → 12,288</text>
+<text x="42" y="997" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="600" fill="#25383F" text-anchor="start">Grouped-query attention</text>
+<text x="42" y="1017" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#51666D" text-anchor="start">D 2,560 → 4,096</text>
+<text x="786.6" y="1061" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="700" fill="#235A5F" text-anchor="start">Modeled arithmetic per decode token</text>
+<text x="786.6" y="1089" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="500" fill="#25383F" text-anchor="start">Qwen3-4B</text>
+<text x="1338" y="1089" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="600" fill="#51666D" text-anchor="end">10.46 GFLOPs</text>
+<rect x="786.6" y="1096" width="328.623" height="10" rx="2" fill="#CCD9EF" stroke="#4C6494" stroke-width="1"/>
+<text x="786.6" y="1136" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="500" fill="#25383F" text-anchor="start">Qwen3-8B</text>
+<text x="1338" y="1136" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="600" fill="#51666D" text-anchor="end">17.55 GFLOPs</text>
+<rect x="786.6" y="1143" width="551.4" height="10" rx="2" fill="#CCD9EF" stroke="#4C6494" stroke-width="1"/>
+<text x="786.6" y="1195" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="400" fill="#51666D" text-anchor="start">Same modeled module coverage; remaining work excluded.</text>
+<polyline points="42,1221 1338,1221" fill="none" stroke="#BBC8C8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="42" y="1241" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="400" fill="#51666D" text-anchor="start">Sources: Qwen3-8B config (47719a2) · Transformers Qwen3 forward @c7dbc44 [sha:49acd39] · Qwen/Qwen3-4B config (1cfa9a72) · Transformers qwen3 (c7dbc44b) [sha:49acd39]</text>
+<text x="42" y="1258" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="400" fill="#51666D" text-anchor="start">Estimates use state contracts and logical dimensions; no measured GPU latency, throughput or allocation is implied.</text>
+</svg>

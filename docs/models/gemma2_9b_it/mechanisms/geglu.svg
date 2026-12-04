@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1379" height="813" viewBox="0 0 1379 813">
+<rect x="0" y="0" width="1379" height="813" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="42" y="49" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="700" fill="#235A5F" text-anchor="start">GeGLU FFN</text>
+<text x="42" y="78" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="500" fill="#51666D" text-anchor="start">Gemma 2 (9B)  ·  42 layers</text>
+<polyline points="42,95 1337,95" fill="none" stroke="#BBC8C8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="42" y="136" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#58775B" text-anchor="start">Calculation graph · mathematical operations</text>
+<rect x="42" y="150" width="675" height="599" rx="9" fill="#FAFCFC" stroke="#BBC8C8" stroke-width="1"/>
+<polyline points="355.1,567 403.9,567" fill="none" stroke="#30383C" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="355.1,567 355.1,551.5 219.25,551.5 219.25,536" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="219.25,536 215.2,545 223.3,545" fill="#25383F"/>
+<polyline points="403.9,567 403.9,551.5 539.75,551.5 539.75,536" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="539.75,536 535.7,545 543.8,545" fill="#25383F"/>
+<polyline points="219.25,492 219.25,467" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="219.25,467 215.2,476 223.3,476" fill="#25383F"/>
+<polyline points="219.25,433 219.25,417 379.5,417 379.5,401" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="379.5,401 375.45,410 383.55,410" fill="#25383F"/>
+<polyline points="677.565,514 697,514 697,386 394.5,386" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="394.5,386 403.5,390.05 403.5,381.95" fill="#25383F"/>
+<polyline points="379.5,371 379.5,344" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="379.5,344 375.45,353 383.55,353" fill="#25383F"/>
+<text x="379.5" y="582" font-family="Arial,Helvetica,sans-serif" font-size="13.5" font-weight="600" fill="#617075" text-anchor="middle">x [B, T, 3,584]</text>
+<rect x="81.435" y="492" width="275.63" height="44" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="219.25" y="513" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">Gate projection</text>
+<text x="219.25" y="528" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">3,584 → 14,336</text>
+<rect x="401.935" y="492" width="275.63" height="44" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="539.75" y="513" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">Up projection</text>
+<text x="539.75" y="528" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">3,584 → 14,336</text>
+<rect x="103.87" y="433" width="230.76" height="34" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="219.25" y="455.27" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">GELU (tanh)</text>
+<circle cx="379.5" cy="386" r="15" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="379.5" y="391" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="600" fill="#30383C" text-anchor="middle">×</text>
+<rect x="161.56" y="300" width="435.88" height="44" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="379.5" y="321" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">Down projection</text>
+<text x="379.5" y="336" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">14,336 → 3,584</text>
+<rect x="757" y="150" width="580" height="599" rx="9" fill="#FFFFFF" stroke="#BBC8C8" stroke-width="1"/>
+<text x="777" y="182" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="700" fill="#235A5F" text-anchor="start">Feature projection and gating</text>
+<text x="777" y="206" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="400" fill="#51666D" text-anchor="start">Hidden 3,584 · intermediate 14,336</text>
+<rect x="822" y="250" width="450" height="32" rx="3" fill="#D8E4F2" stroke="#BBC8C8" stroke-width="1"/>
+<text x="1047" y="270.48" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="600" fill="#25383F" text-anchor="middle">x · 3,584</text>
+<polyline points="1047,282 1047,327" fill="none" stroke="#25383F" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1047,327 1051.05,318 1042.95,318" fill="#25383F"/>
+<rect x="777" y="329" width="268.5" height="32" rx="3" fill="#EADCF2" stroke="#BBC8C8" stroke-width="1"/>
+<text x="911.25" y="349.48" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="600" fill="#25383F" text-anchor="middle">Gate · 14,336</text>
+<rect x="1048.5" y="329" width="268.5" height="32" rx="3" fill="#CDE7DB" stroke="#BBC8C8" stroke-width="1"/>
+<text x="1182.75" y="349.48" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="600" fill="#25383F" text-anchor="middle">Up · 14,336</text>
+<polyline points="1047,361 1047,402" fill="none" stroke="#25383F" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1047,402 1051.05,393 1042.95,393" fill="#25383F"/>
+<rect x="837" y="403" width="420" height="45" rx="6" fill="#FFFFFF" stroke="#BBC8C8" stroke-width="1.2"/>
+<text x="1047" y="430.5" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="600" fill="#25383F" text-anchor="middle">Activation(gate) × up</text>
+<polyline points="1047,448 1047,493" fill="none" stroke="#25383F" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1047,493 1051.05,484 1042.95,484" fill="#25383F"/>
+<rect x="822" y="495" width="450" height="32" rx="3" fill="#D8E4F2" stroke="#BBC8C8" stroke-width="1"/>
+<text x="1047" y="515.48" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="600" fill="#25383F" text-anchor="middle">Output · 3,584</text>
+<text x="777" y="562" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#51666D" text-anchor="start">Widths are annotated; blocks are schematic.</text>
+<polyline points="42,764 1337,764" fill="none" stroke="#BBC8C8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="42" y="784" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="400" fill="#51666D" text-anchor="start">Sources: Model config [sha:254c9ec] · modeling_gemma2 @v4.48.3 [sha:79611ed]</text>
+<text x="42" y="801" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="400" fill="#51666D" text-anchor="start">Right-panel examples use schematic inputs or reduced shapes. Model dimensions are from the source specification.</text>
+</svg>

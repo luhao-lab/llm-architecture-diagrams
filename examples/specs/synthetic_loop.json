@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "title": "Synthetic Loop Decoder",
+  "subtitle": "Custom topology example · illustrative, not a released model",
+  "parameter_summary": "2 shared layers × 3 rounds",
+  "summary": "Explicit architecture spec",
+  "sources": [
+    {
+      "label": "Synthetic example included with this engine",
+      "url": ""
+    }
+  ],
+  "main": {
+    "kind": "graph",
+    "graph": {
+      "nodes": [
+        {
+          "id": "tokens",
+          "label": "Token IDs",
+          "rank": 0,
+          "shape": "text"
+        },
+        {
+          "id": "embedding",
+          "label": "Embedding",
+          "rank": 1
+        },
+        {
+          "id": "prelude",
+          "label": "Prelude layers",
+          "rank": 2
+        },
+        {
+          "id": "core",
+          "label": "Shared decoder block",
+          "sub": "2 parameter layers · execute 3 rounds",
+          "rank": 3,
+          "width": 0.7,
+          "role": "key",
+          "refs": [
+            "loop"
+          ]
+        },
+        {
+          "id": "coda",
+          "label": "Coda layers",
+          "rank": 4
+        },
+        {
+          "id": "head",
+          "label": "LM head",
+          "rank": 5
+        },
+        {
+          "id": "logits",
+          "label": "Logits",
+          "rank": 6,
+          "shape": "text"
+        }
+      ],
+      "edges": [
+        {
+          "from": "tokens",
+          "to": "embedding"
+        },
+        {
+          "from": "embedding",
+          "to": "prelude"
+        },
+        {
+          "from": "prelude",
+          "to": "core"
+        },
+        {
+          "from": "core",
+          "to": "coda"
+        },
+        {
+          "from": "coda",
+          "to": "head"
+        },
+        {
+          "from": "head",
+          "to": "logits"
+        }
+      ],
+      "groups": [
+        {
+          "nodes": [
+            "core"
+          ],
+          "label": "Parameter sharing"
+        }
+      ]
+    },
+    "execution": {
+      "unit": "layer",
+      "independent_parameter_layers": null,
+      "executed_layers": null,
+      "shared_core": {
+        "unit": "layer",
+        "independent_parameter_layers": 2,
+        "executed_layers": 6,
+        "rounds": 3,
+        "parameter_sharing": true
+      },
+      "note": "Prelude and coda depth unspecified in synthetic example."
+    }
+  },
+  "modules": [
+    {
+      "id": "loop",
+      "title": "Shared execution block",
+      "kind": "other",
+      "count": "Repeat ×3",
+      "graph": {
+        "nodes": [
+          {
+            "id": "state",
+            "label": "Round input",
+            "rank": 0,
+            "width": 0.5
+          },
+          {
+            "id": "a",
+            "label": "Shared layer 1",
+            "rank": 1,
+            "role": "key"
+          },
+          {
+            "id": "b",
+            "label": "Shared layer 2",
+            "rank": 2,
+            "role": "key"
+          },
+          {
+            "id": "out",
+            "label": "Round output",
+            "rank": 3,
+            "width": 0.5
+          }
+        ],
+        "edges": [
+          {
+            "from": "state",
+            "to": "a"
+          },
+          {
+            "from": "a",
+            "to": "b"
+          },
+          {
+            "from": "b",
+            "to": "out"
+          },
+          {
+            "from": "out",
+            "to": "state",
+            "from_port": "right",
+            "to_port": "right",
+            "route": "right",
+            "label": "Next round",
+            "feedback": true
+          }
+        ]
+      },
+      "execution": {
+        "unit": "layer",
+        "independent_parameter_layers": 2,
+        "executed_layers": 6,
+        "rounds": 3,
+        "parameter_sharing": true
+      }
+    }
+  ],
+  "footnote": "Synthetic demonstration of a custom main graph and a two-column layout."
+}

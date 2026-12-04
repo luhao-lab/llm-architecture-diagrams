@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1464" height="956" viewBox="0 0 1464 956">
+<rect x="0" y="0" width="1464" height="956" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="42" y="49" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="700" fill="#235A5F" text-anchor="start">Mamba-2</text>
+<text x="42" y="78" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="500" fill="#51666D" text-anchor="start">Nemotron 3 Nano (30B-A3B)  ·  23 blocks</text>
+<polyline points="42,95 1422,95" fill="none" stroke="#BBC8C8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="42" y="136" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#956921" text-anchor="start">Calculation graph · mathematical operations</text>
+<rect x="42" y="150" width="760" height="742" rx="9" fill="#FAFCFC" stroke="#BBC8C8" stroke-width="1"/>
+<polyline points="422,702.5 422,671.5" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="422,671.5 417.95,680.5 426.05,680.5" fill="#25383F"/>
+<polyline points="221.624,627.5 221.624,607.5" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="221.624,607.5 217.574,616.5 225.674,616.5" fill="#25383F"/>
+<polyline points="502.15,627.5 502.15,607.5" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="502.15,607.5 498.1,616.5 506.2,616.5" fill="#25383F"/>
+<polyline points="675.81,627.5 675.81,602.5" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="675.81,602.5 671.76,611.5 679.86,611.5" fill="#25383F"/>
+<polyline points="200.57,563.5 200.57,543.5" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="200.57,543.5 196.52,552.5 204.62,552.5" fill="#25383F"/>
+<polyline points="490.244,563.5 490.244,543.5" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="490.244,543.5 486.194,552.5 494.294,552.5" fill="#25383F"/>
+<polyline points="327.62,499.5 327.62,472.5" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="327.62,472.5 323.57,481.5 331.67,481.5" fill="#25383F"/>
+<polyline points="676.1,568.5 676.1,457.5 342.62,457.5" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="342.62,457.5 351.62,461.55 351.62,453.45" fill="#25383F"/>
+<polyline points="327.62,442.5 327.62,415.5" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="327.62,415.5 323.57,424.5 331.67,424.5" fill="#25383F"/>
+<polyline points="327.62,371.5 327.62,351.5" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="327.62,351.5 323.57,360.5 331.67,360.5" fill="#25383F"/>
+<text x="422" y="717.5" font-family="Arial,Helvetica,sans-serif" font-size="13.5" font-weight="600" fill="#617075" text-anchor="middle">x  [B, T, 2,688]</text>
+<rect x="88.04" y="627.5" width="667.92" height="44" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="422" y="648.5" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">Input projection + split</text>
+<text x="422" y="663.5" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">2,688 → 10,304 · z / xBC / Δ</text>
+<rect x="80.78" y="563.5" width="319.44" height="44" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="240.5" y="584.5" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">Causal Depthwise Conv1d + SiLU</text>
+<text x="240.5" y="599.5" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">kernel 4 · x, B, C</text>
+<rect x="414.74" y="563.5" width="174.24" height="44" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="501.86" y="584.5" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">Time step Δ</text>
+<text x="501.86" y="599.5" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">bias + softplus</text>
+<rect x="603.5" y="568.5" width="145.2" height="34" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="676.1" y="590.77" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">SiLU(z)</text>
+<rect x="73.52" y="499.5" width="508.2" height="44" rx="6" fill="#F0D49D" stroke="#956921" stroke-width="1.25"/>
+<text x="327.62" y="520.5" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="600" fill="#30383C" text-anchor="middle">Selective SSM scan</text>
+<text x="327.62" y="535.5" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">64 heads × 64 · 8 B/C groups</text>
+<circle cx="327.62" cy="457.5" r="15" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="327.62" y="462.5" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="600" fill="#30383C" text-anchor="middle">×</text>
+<rect x="153.38" y="371.5" width="348.48" height="44" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="327.62" y="392.5" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">Grouped RMSNorm</text>
+<text x="327.62" y="407.5" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">8 groups</text>
+<rect x="117.08" y="307.5" width="421.08" height="44" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="327.62" y="328.5" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="500" fill="#30383C" text-anchor="middle">Output projection</text>
+<text x="327.62" y="343.5" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="middle">4,096 → 2,688</text>
+<rect x="842" y="150" width="580" height="742" rx="9" fill="#FFFFFF" stroke="#BBC8C8" stroke-width="1"/>
+<text x="862" y="182" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="700" fill="#235A5F" text-anchor="start">Selective state update</text>
+<text x="862" y="206" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="400" fill="#51666D" text-anchor="start">64 heads · 64 channels · state size 128</text>
+<text x="862" y="231" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="600" fill="#51666D" text-anchor="start">Decay history (one head, schematic)</text>
+<rect x="862" y="240" width="268.5" height="32" rx="3" fill="#F0D49D" stroke="#BBC8C8" stroke-width="1"/>
+<text x="996.25" y="260.48" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="600" fill="#25383F" text-anchor="middle">Sₜ₋₁</text>
+<rect x="1133.5" y="240" width="268.5" height="32" rx="3" fill="#EADCF2" stroke="#BBC8C8" stroke-width="1"/>
+<text x="1267.75" y="260.48" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="600" fill="#25383F" text-anchor="middle">exp(Δₜ A)</text>
+<polyline points="1132,274 1132,317" fill="none" stroke="#25383F" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1132,317 1136.05,308 1127.95,308" fill="#25383F"/>
+<rect x="904" y="319" width="456" height="55" rx="6" fill="#F0D49D" stroke="#956921" stroke-width="1.2"/>
+<text x="1132" y="344.5" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="600" fill="#25383F" text-anchor="middle">Selective scan</text>
+<text x="1132" y="362.5" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#51666D" text-anchor="middle">Sₜ = exp(ΔₜA) Sₜ₋₁ + Δₜ xₜ Bₜᵀ</text>
+<polyline points="1132,374 1132,423" fill="none" stroke="#25383F" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1132,423 1136.05,414 1127.95,414" fill="#25383F"/>
+<rect x="862" y="424" width="178" height="32" rx="3" fill="#F0D49D" stroke="#BBC8C8" stroke-width="1"/>
+<text x="951" y="444.48" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="600" fill="#25383F" text-anchor="middle">Sₜ</text>
+<rect x="1043" y="424" width="178" height="32" rx="3" fill="#CDE7DB" stroke="#BBC8C8" stroke-width="1"/>
+<text x="1132" y="444.48" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="600" fill="#25383F" text-anchor="middle">Cₜ read</text>
+<rect x="1224" y="424" width="178" height="32" rx="3" fill="#D8E4F2" stroke="#BBC8C8" stroke-width="1"/>
+<text x="1313" y="444.48" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="600" fill="#25383F" text-anchor="middle">Dₛ xₜ skip</text>
+<text x="862" y="498" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="700" fill="#235A5F" text-anchor="start">Per-layer recurrent state</text>
+<text x="862" y="529" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="600" fill="#25383F" text-anchor="start">64 × 64 × 128</text>
+<text x="862" y="557" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="500" fill="#51666D" text-anchor="start">History is carried in fixed-size state across tokens.</text>
+<polyline points="859,726 1405,726" fill="none" stroke="#BBC8C8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="862" y="745" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" fill="#956921" text-anchor="start">Selective state update · one head</text>
+<text x="862" y="768" font-family="Arial,Helvetica,sans-serif" font-size="11.5" font-weight="500" fill="#617075" text-anchor="start">Update</text>
+<text x="972" y="768" font-family="Times New Roman,serif" font-size="17" font-weight="500" fill="#30383C" text-anchor="start">Sₜ = exp(Δₜ A) Sₜ₋₁ + Δₜ xₜ Bₜᵀ</text>
+<text x="862" y="791" font-family="Arial,Helvetica,sans-serif" font-size="11.5" font-weight="500" fill="#617075" text-anchor="start">Read + skip</text>
+<text x="972" y="791" font-family="Times New Roman,serif" font-size="17" font-weight="500" fill="#30383C" text-anchor="start">yₜ = Sₜ Cₜ + Dₛ xₜ</text>
+<text x="862" y="817" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="500" fill="#617075" text-anchor="start">Fixed state / batch</text>
+<text x="1402" y="817" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="700" fill="#956921" text-anchor="end">64 × 64 × 128</text>
+<text x="862" y="840" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="500" fill="#617075" text-anchor="start">B/C group sharing</text>
+<text x="1402" y="840" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="700" fill="#956921" text-anchor="end">8 heads per group</text>
+<text x="862" y="860" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="start">A = −exp(A_log) · Dₛ learned skip · Δ from bias + softplus</text>
+<polyline points="42,907 1422,907" fill="none" stroke="#BBC8C8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="42" y="927" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="400" fill="#51666D" text-anchor="start">Sources: NVIDIA Nemotron 3 Nano Base BF16 config (9cd006e) · Nemotron-H source (74b3ff8) [sha:e469efa]</text>
+<text x="42" y="944" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="400" fill="#51666D" text-anchor="start">Right-panel examples use schematic inputs or reduced shapes. Model dimensions are from the source specification.</text>
+</svg>

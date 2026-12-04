@@ -1,0 +1,4096 @@
+{
+  "ir_version": 1,
+  "title": "Qwen3-235B-A22B",
+  "sources": [
+    {
+      "label": "Qwen/Qwen3-235B-A22B config (8efa6172)",
+      "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B/blob/8efa61729e24bd65b1d152b5ab5409052aa80e65/config.json"
+    },
+    {
+      "label": "Transformers qwen3_moe (c7dbc44b)",
+      "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py",
+      "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88"
+    }
+  ],
+  "main": {
+    "nodes": [
+      {
+        "id": "tokens",
+        "label": "Token IDs [B, T]",
+        "rank": 0,
+        "lane": 0.5,
+        "width": 0.68,
+        "evidence": [
+          {
+            "ref": "Qwen3MoeDecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py"
+          }
+        ]
+      },
+      {
+        "id": "embed",
+        "label": "Token embedding",
+        "rank": 1,
+        "lane": 0.5,
+        "width": 0.68,
+        "evidence": [
+          {
+            "ref": "Qwen3MoeDecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py"
+          }
+        ]
+      },
+      {
+        "id": "norm1",
+        "label": "RMSNorm",
+        "rank": 2,
+        "lane": 0.5,
+        "width": 0.68,
+        "evidence": [
+          {
+            "ref": "Qwen3MoeDecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py"
+          }
+        ]
+      },
+      {
+        "id": "attention",
+        "label": "Attention",
+        "rank": 3,
+        "lane": 0.5,
+        "width": 0.68,
+        "evidence": [
+          {
+            "ref": "Qwen3MoeDecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py"
+          }
+        ],
+        "sub": "Grouped-query attention",
+        "kind": "attention",
+        "refs": [
+          "gqa"
+        ],
+        "role": "strong"
+      },
+      {
+        "id": "sum1",
+        "label": "+",
+        "rank": 4,
+        "lane": 0.5,
+        "width": 0.68,
+        "evidence": [
+          {
+            "ref": "Qwen3MoeDecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py"
+          }
+        ],
+        "shape": "op"
+      },
+      {
+        "id": "norm2",
+        "label": "RMSNorm",
+        "rank": 5,
+        "lane": 0.5,
+        "width": 0.68,
+        "evidence": [
+          {
+            "ref": "Qwen3MoeDecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py"
+          }
+        ]
+      },
+      {
+        "id": "ffn",
+        "label": "Sparse MoE",
+        "rank": 6,
+        "lane": 0.5,
+        "width": 0.68,
+        "evidence": [
+          {
+            "ref": "Qwen3MoeDecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py"
+          }
+        ],
+        "sub": "8 / 128 routed experts",
+        "kind": "expert",
+        "refs": [
+          "moe"
+        ],
+        "role": "key"
+      },
+      {
+        "id": "sum2",
+        "label": "+",
+        "rank": 7,
+        "lane": 0.5,
+        "width": 0.68,
+        "evidence": [
+          {
+            "ref": "Qwen3MoeDecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py"
+          }
+        ],
+        "shape": "op"
+      },
+      {
+        "id": "final",
+        "label": "Final RMSNorm",
+        "rank": 8,
+        "lane": 0.5,
+        "width": 0.68,
+        "evidence": [
+          {
+            "ref": "Qwen3MoeDecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py"
+          }
+        ]
+      },
+      {
+        "id": "head",
+        "label": "LM head",
+        "rank": 9,
+        "lane": 0.5,
+        "width": 0.68,
+        "evidence": [
+          {
+            "ref": "Qwen3MoeDecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py"
+          }
+        ]
+      },
+      {
+        "id": "logits",
+        "label": "Logits  [B, T, 151,936]",
+        "rank": 10,
+        "lane": 0.5,
+        "width": 0.68,
+        "evidence": [
+          {
+            "ref": "Qwen3MoeDecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py"
+          }
+        ],
+        "shape": "text"
+      }
+    ],
+    "edges": [
+      {
+        "from": "tokens",
+        "to": "embed",
+        "tensors": [
+          {
+            "name": "token_ids",
+            "shape": [
+              "B",
+              "T"
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "ref": "Qwen3MoeDecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py"
+          }
+        ],
+        "id": "tokens->embed",
+        "kind": "data"
+      },
+      {
+        "from": "embed",
+        "to": "norm1",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              4096
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "ref": "Qwen3MoeDecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py"
+          }
+        ],
+        "id": "embed->norm1",
+        "kind": "data"
+      },
+      {
+        "from": "norm1",
+        "to": "attention",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              4096
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "ref": "Qwen3MoeDecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py"
+          }
+        ],
+        "id": "norm1->attention",
+        "kind": "data"
+      },
+      {
+        "from": "attention",
+        "to": "sum1",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              4096
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "ref": "Qwen3MoeDecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py"
+          }
+        ],
+        "id": "attention->sum1",
+        "kind": "data"
+      },
+      {
+        "from": "sum1",
+        "to": "norm2",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              4096
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "ref": "Qwen3MoeDecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py"
+          }
+        ],
+        "id": "sum1->norm2",
+        "kind": "data"
+      },
+      {
+        "from": "norm2",
+        "to": "ffn",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              4096
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "ref": "Qwen3MoeDecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py"
+          }
+        ],
+        "id": "norm2->ffn",
+        "kind": "data"
+      },
+      {
+        "from": "ffn",
+        "to": "sum2",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              4096
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "ref": "Qwen3MoeDecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py"
+          }
+        ],
+        "id": "ffn->sum2",
+        "kind": "data"
+      },
+      {
+        "from": "sum2",
+        "to": "final",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              4096
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "ref": "Qwen3MoeDecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py"
+          }
+        ],
+        "id": "sum2->final",
+        "kind": "data"
+      },
+      {
+        "from": "final",
+        "to": "head",
+        "tensors": [
+          {
+            "name": "hidden",
+            "shape": [
+              "B",
+              "T",
+              4096
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "ref": "Qwen3MoeDecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py"
+          }
+        ],
+        "id": "final->head",
+        "kind": "data"
+      },
+      {
+        "from": "head",
+        "to": "logits",
+        "tensors": [
+          {
+            "name": "logits",
+            "shape": [
+              "B",
+              "T",
+              151936
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "ref": "Qwen3MoeDecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py"
+          }
+        ],
+        "id": "head->logits",
+        "kind": "data"
+      },
+      {
+        "from": "embed",
+        "to": "sum1",
+        "residual": true,
+        "tensors": [
+          {
+            "name": "residual",
+            "shape": [
+              "B",
+              "T",
+              4096
+            ]
+          }
+        ],
+        "route": "right",
+        "from_port": "top",
+        "to_port": "right",
+        "evidence": [
+          {
+            "ref": "Qwen3MoeDecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py"
+          }
+        ],
+        "id": "embed->sum1",
+        "kind": "residual"
+      },
+      {
+        "from": "sum1",
+        "to": "sum2",
+        "residual": true,
+        "tensors": [
+          {
+            "name": "residual",
+            "shape": [
+              "B",
+              "T",
+              4096
+            ]
+          }
+        ],
+        "route": "right",
+        "from_port": "top",
+        "to_port": "right",
+        "evidence": [
+          {
+            "ref": "Qwen3MoeDecoderLayer.forward",
+            "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py"
+          }
+        ],
+        "id": "sum1->sum2",
+        "kind": "residual"
+      }
+    ],
+    "inputs": [
+      "tokens"
+    ],
+    "outputs": [
+      "logits"
+    ],
+    "groups": [
+      {
+        "nodes": [
+          "norm1",
+          "attention",
+          "sum1",
+          "norm2",
+          "ffn",
+          "sum2"
+        ],
+        "label": "94 independent layers",
+        "repeat": 94,
+        "parameter_sharing": false
+      }
+    ]
+  },
+  "execution": {
+    "unit": "decoder layer",
+    "independent_parameter_layers": 94,
+    "executed_layers": 94,
+    "motif": null,
+    "parameter_sharing": false,
+    "embedding_head_shared": false
+  },
+  "training": null,
+  "modules": [
+    {
+      "id": "gqa",
+      "title": "Grouped-query attention",
+      "kind": "attention",
+      "graph": {
+        "nodes": [
+          {
+            "id": "x",
+            "label": "x  [B, T, 4,096]",
+            "rank": 0,
+            "lane": 0.5,
+            "width": 0.65,
+            "role": "normal",
+            "shape": "text",
+            "evidence": [
+              {
+                "ref": "Qwen3MoeAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L152-L191",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 152,
+                "end": 191
+              }
+            ]
+          },
+          {
+            "id": "qproj",
+            "label": "Q projection",
+            "rank": 1,
+            "lane": 0.18,
+            "width": 0.27,
+            "role": "normal",
+            "shape": "box",
+            "sub": "4,096 → 8,192",
+            "runtime": [
+              {
+                "path": "q_proj",
+                "output": [
+                  "B",
+                  "T",
+                  8192
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Qwen3MoeAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L152-L191",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 152,
+                "end": 191
+              }
+            ]
+          },
+          {
+            "id": "kproj",
+            "label": "K projection",
+            "rank": 1,
+            "lane": 0.5,
+            "width": 0.27,
+            "role": "normal",
+            "shape": "box",
+            "sub": "4,096 → 512",
+            "runtime": [
+              {
+                "path": "k_proj",
+                "output": [
+                  "B",
+                  "T",
+                  512
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Qwen3MoeAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L152-L191",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 152,
+                "end": 191
+              }
+            ]
+          },
+          {
+            "id": "vproj",
+            "label": "V projection",
+            "rank": 1,
+            "lane": 0.82,
+            "width": 0.27,
+            "role": "normal",
+            "shape": "box",
+            "sub": "4,096 → 512",
+            "runtime": [
+              {
+                "path": "v_proj",
+                "output": [
+                  "B",
+                  "T",
+                  512
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Qwen3MoeAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L152-L191",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 152,
+                "end": 191
+              }
+            ]
+          },
+          {
+            "id": "qnorm",
+            "label": "Q RMSNorm",
+            "rank": 2,
+            "lane": 0.18,
+            "width": 0.27,
+            "role": "normal",
+            "shape": "box",
+            "sub": "64 × 128",
+            "evidence": [
+              {
+                "ref": "Qwen3MoeAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L152-L191",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 152,
+                "end": 191
+              }
+            ]
+          },
+          {
+            "id": "knorm",
+            "label": "K RMSNorm",
+            "rank": 2,
+            "lane": 0.5,
+            "width": 0.27,
+            "role": "normal",
+            "shape": "box",
+            "sub": "4 × 128",
+            "evidence": [
+              {
+                "ref": "Qwen3MoeAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L152-L191",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 152,
+                "end": 191
+              }
+            ]
+          },
+          {
+            "id": "rope",
+            "label": "RoPE on Q / K",
+            "rank": 3,
+            "lane": 0.33999999999999997,
+            "width": 0.6,
+            "role": "normal",
+            "shape": "box",
+            "sub": "128 / 128 dimensions",
+            "evidence": [
+              {
+                "ref": "Qwen3MoeAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L152-L191",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 152,
+                "end": 191
+              }
+            ]
+          },
+          {
+            "id": "cache",
+            "label": "K/V · cache if enabled",
+            "rank": 4,
+            "lane": 0.7,
+            "width": 0.42,
+            "role": "key",
+            "shape": "box",
+            "sub": "4 KV heads × 128",
+            "evidence": [
+              {
+                "ref": "Qwen3MoeAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L152-L191",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 152,
+                "end": 191
+              }
+            ]
+          },
+          {
+            "id": "attn",
+            "label": "Causal attention",
+            "rank": 5,
+            "lane": 0.5,
+            "width": 0.8,
+            "role": "key",
+            "shape": "box",
+            "sub": "64 Q heads · 16:1 sharing",
+            "evidence": [
+              {
+                "ref": "Qwen3MoeAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L152-L191",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 152,
+                "end": 191
+              }
+            ]
+          },
+          {
+            "id": "out",
+            "label": "Output projection",
+            "rank": 6,
+            "lane": 0.5,
+            "width": 0.58,
+            "role": "normal",
+            "shape": "box",
+            "sub": "8,192 → 4,096",
+            "runtime": [
+              {
+                "path": "o_proj",
+                "output": [
+                  "B",
+                  "T",
+                  4096
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Qwen3MoeAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L152-L191",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 152,
+                "end": 191
+              }
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "from": "x",
+            "to": "qproj",
+            "from_frac": 0.12,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  4096
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Qwen3MoeAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L152-L191",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 152,
+                "end": 191
+              }
+            ],
+            "id": "x->qproj",
+            "kind": "data"
+          },
+          {
+            "from": "x",
+            "to": "kproj",
+            "from_frac": 0.63,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  4096
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Qwen3MoeAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L152-L191",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 152,
+                "end": 191
+              }
+            ],
+            "id": "x->kproj",
+            "kind": "data"
+          },
+          {
+            "from": "x",
+            "to": "vproj",
+            "from_frac": 0.95,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  4096
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Qwen3MoeAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L152-L191",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 152,
+                "end": 191
+              }
+            ],
+            "id": "x->vproj",
+            "kind": "data"
+          },
+          {
+            "from": "qproj",
+            "to": "qnorm",
+            "from_frac": 0.5,
+            "tensors": [
+              {
+                "name": "Q",
+                "shape": [
+                  "B",
+                  "T",
+                  64,
+                  128
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Qwen3MoeAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L152-L191",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 152,
+                "end": 191
+              }
+            ],
+            "id": "qproj->qnorm",
+            "kind": "data"
+          },
+          {
+            "from": "kproj",
+            "to": "knorm",
+            "tensors": [
+              {
+                "name": "K",
+                "shape": [
+                  "B",
+                  "T",
+                  4,
+                  128
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Qwen3MoeAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L152-L191",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 152,
+                "end": 191
+              }
+            ],
+            "id": "kproj->knorm",
+            "kind": "data"
+          },
+          {
+            "from": "qnorm",
+            "to": "rope",
+            "to_frac": 0.25,
+            "tensors": [
+              {
+                "name": "Q",
+                "shape": [
+                  "B",
+                  64,
+                  "T",
+                  128
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Qwen3MoeAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L152-L191",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 152,
+                "end": 191
+              }
+            ],
+            "id": "qnorm->rope",
+            "kind": "data"
+          },
+          {
+            "from": "knorm",
+            "to": "rope",
+            "to_frac": 0.75,
+            "tensors": [
+              {
+                "name": "K",
+                "shape": [
+                  "B",
+                  4,
+                  "T",
+                  128
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Qwen3MoeAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L152-L191",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 152,
+                "end": 191
+              }
+            ],
+            "id": "knorm->rope",
+            "kind": "data"
+          },
+          {
+            "from": "rope",
+            "to": "cache",
+            "from_frac": 0.75,
+            "to_frac": 0.28,
+            "tensors": [
+              {
+                "name": "K",
+                "shape": [
+                  "B",
+                  4,
+                  "T",
+                  128
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Qwen3MoeAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L152-L191",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 152,
+                "end": 191
+              }
+            ],
+            "id": "rope->cache",
+            "kind": "data"
+          },
+          {
+            "from": "vproj",
+            "to": "cache",
+            "to_frac": 0.8,
+            "label": "V",
+            "tensors": [
+              {
+                "name": "V",
+                "shape": [
+                  "B",
+                  4,
+                  "T",
+                  128
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Qwen3MoeAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L152-L191",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 152,
+                "end": 191
+              }
+            ],
+            "id": "vproj->cache",
+            "kind": "data"
+          },
+          {
+            "from": "rope",
+            "to": "attn",
+            "from_frac": 0.25,
+            "to_frac": 0.15,
+            "label": "Q",
+            "tensors": [
+              {
+                "name": "Q",
+                "shape": [
+                  "B",
+                  64,
+                  "T",
+                  128
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Qwen3MoeAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L152-L191",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 152,
+                "end": 191
+              }
+            ],
+            "id": "rope->attn",
+            "kind": "data"
+          },
+          {
+            "from": "cache",
+            "to": "attn",
+            "to_frac": 0.76,
+            "tensors": [
+              {
+                "name": "K",
+                "shape": [
+                  "B",
+                  4,
+                  "S",
+                  128
+                ]
+              },
+              {
+                "name": "V",
+                "shape": [
+                  "B",
+                  4,
+                  "S",
+                  128
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Qwen3MoeAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L152-L191",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 152,
+                "end": 191
+              }
+            ],
+            "id": "cache->attn",
+            "kind": "data"
+          },
+          {
+            "from": "attn",
+            "to": "out",
+            "tensors": [
+              {
+                "name": "attention output",
+                "shape": [
+                  "B",
+                  "T",
+                  8192
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Qwen3MoeAttention.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L152-L191",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 152,
+                "end": 191
+              }
+            ],
+            "id": "attn->out",
+            "kind": "data"
+          }
+        ],
+        "inputs": [
+          "x"
+        ],
+        "outputs": [
+          "out"
+        ],
+        "state_ports": [
+          {
+            "id": "kv",
+            "node": "cache",
+            "kind": "kv",
+            "count": 2,
+            "shape": [
+              "B",
+              4,
+              "S",
+              128
+            ],
+            "dtype": "activation",
+            "capacity": "growing",
+            "window": null,
+            "canonical_node": "cache"
+          }
+        ]
+      },
+      "abstraction": {
+        "groups": [
+          {
+            "id": "qk",
+            "members": [
+              "qnorm",
+              "knorm",
+              "rope"
+            ],
+            "label": "Q/K RMSNorm + RoPE",
+            "sub": "128 / 128 RoPE dims",
+            "lane": 0.33999999999999997,
+            "width": 0.6
+          },
+          {
+            "id": "attn",
+            "members": [
+              "cache",
+              "attn"
+            ],
+            "label": "Causal GQA",
+            "sub": "64 Q · 4 KV · 128 dims · KV cache",
+            "lane": 0.5,
+            "width": 0.76,
+            "role": "key"
+          }
+        ],
+        "edge_layout": {
+          "rope->attn": {
+            "from_frac": 0.25,
+            "to_frac": 0.18,
+            "label": "Q"
+          },
+          "rope->cache": {
+            "from_frac": 0.75,
+            "to_frac": 0.5,
+            "label": "K"
+          },
+          "vproj->cache": {
+            "to_frac": 0.84,
+            "label": "V"
+          },
+          "qproj->qnorm": {
+            "from_frac": 0.5,
+            "to_frac": 0.25
+          },
+          "kproj->knorm": {
+            "to_frac": 0.75
+          }
+        }
+      },
+      "views": {
+        "L1": {
+          "nodes": [
+            {
+              "id": "__module__",
+              "label": "Grouped-query attention",
+              "rank": 1,
+              "lane": 0.5,
+              "width": 0.75,
+              "role": "key",
+              "shape": "box",
+              "sub": "94 layers",
+              "evidence": [
+                {
+                  "ref": "Qwen3MoeAttention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L152-L191",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 152,
+                  "end": 191
+                }
+              ],
+              "canonical_nodes": [
+                "qproj",
+                "kproj",
+                "vproj",
+                "qnorm",
+                "knorm",
+                "rope",
+                "cache",
+                "attn"
+              ],
+              "internal_edges": [
+                "qproj->qnorm",
+                "kproj->knorm",
+                "qnorm->rope",
+                "knorm->rope",
+                "rope->cache",
+                "vproj->cache",
+                "rope->attn",
+                "cache->attn"
+              ],
+              "boundary_inputs": [
+                "x->qproj",
+                "x->kproj",
+                "x->vproj"
+              ],
+              "boundary_outputs": [
+                "attn->out"
+              ],
+              "input_tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    4096
+                  ]
+                },
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    4096
+                  ]
+                },
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    4096
+                  ]
+                }
+              ],
+              "output_tensors": [
+                {
+                  "name": "attention output",
+                  "shape": [
+                    "B",
+                    "T",
+                    8192
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "x",
+              "label": "x  [B, T, 4,096]",
+              "rank": 0,
+              "lane": 0.5,
+              "width": 0.65,
+              "role": "normal",
+              "shape": "text",
+              "evidence": [
+                {
+                  "ref": "Qwen3MoeAttention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L152-L191",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 152,
+                  "end": 191
+                }
+              ],
+              "canonical_nodes": [
+                "x"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [],
+              "boundary_outputs": [
+                "x->qproj",
+                "x->kproj",
+                "x->vproj"
+              ],
+              "input_tensors": [],
+              "output_tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    4096
+                  ]
+                },
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    4096
+                  ]
+                },
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    4096
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "out",
+              "label": "Output projection",
+              "rank": 2,
+              "lane": 0.5,
+              "width": 0.58,
+              "role": "normal",
+              "shape": "box",
+              "sub": "8,192 → 4,096",
+              "runtime": [
+                {
+                  "path": "o_proj",
+                  "output": [
+                    "B",
+                    "T",
+                    4096
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "Qwen3MoeAttention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L152-L191",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 152,
+                  "end": 191
+                }
+              ],
+              "canonical_nodes": [
+                "out"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "attn->out"
+              ],
+              "boundary_outputs": [],
+              "input_tensors": [
+                {
+                  "name": "attention output",
+                  "shape": [
+                    "B",
+                    "T",
+                    8192
+                  ]
+                }
+              ],
+              "output_tensors": []
+            }
+          ],
+          "edges": [
+            {
+              "from": "x",
+              "to": "__module__",
+              "from_frac": 0.12,
+              "tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    4096
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "Qwen3MoeAttention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L152-L191",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 152,
+                  "end": 191
+                }
+              ],
+              "id": "x->qproj",
+              "kind": "data",
+              "canonical_edges": [
+                "x->qproj"
+              ]
+            },
+            {
+              "from": "x",
+              "to": "__module__",
+              "from_frac": 0.63,
+              "tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    4096
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "Qwen3MoeAttention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L152-L191",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 152,
+                  "end": 191
+                }
+              ],
+              "id": "x->kproj",
+              "kind": "data",
+              "canonical_edges": [
+                "x->kproj"
+              ]
+            },
+            {
+              "from": "x",
+              "to": "__module__",
+              "from_frac": 0.95,
+              "tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    4096
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "Qwen3MoeAttention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L152-L191",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 152,
+                  "end": 191
+                }
+              ],
+              "id": "x->vproj",
+              "kind": "data",
+              "canonical_edges": [
+                "x->vproj"
+              ]
+            },
+            {
+              "from": "__module__",
+              "to": "out",
+              "tensors": [
+                {
+                  "name": "attention output",
+                  "shape": [
+                    "B",
+                    "T",
+                    8192
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "Qwen3MoeAttention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L152-L191",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 152,
+                  "end": 191
+                }
+              ],
+              "id": "attn->out",
+              "kind": "data",
+              "canonical_edges": [
+                "attn->out"
+              ]
+            }
+          ],
+          "inputs": [
+            "x"
+          ],
+          "outputs": [
+            "out"
+          ],
+          "canonical_partition": {
+            "x": "x",
+            "qproj": "__module__",
+            "kproj": "__module__",
+            "vproj": "__module__",
+            "qnorm": "__module__",
+            "knorm": "__module__",
+            "rope": "__module__",
+            "cache": "__module__",
+            "attn": "__module__",
+            "out": "out"
+          },
+          "state_ports": [
+            {
+              "id": "kv",
+              "node": "__module__",
+              "kind": "kv",
+              "count": 2,
+              "shape": [
+                "B",
+                4,
+                "S",
+                128
+              ],
+              "dtype": "activation",
+              "capacity": "growing",
+              "window": null,
+              "canonical_node": "cache"
+            }
+          ]
+        },
+        "L2": {
+          "nodes": [
+            {
+              "id": "qk",
+              "label": "Q/K RMSNorm + RoPE",
+              "rank": 2,
+              "lane": 0.33999999999999997,
+              "width": 0.6,
+              "role": "normal",
+              "shape": "box",
+              "sub": "128 / 128 RoPE dims",
+              "evidence": [
+                {
+                  "ref": "Qwen3MoeAttention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L152-L191",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 152,
+                  "end": 191
+                }
+              ],
+              "canonical_nodes": [
+                "qnorm",
+                "knorm",
+                "rope"
+              ],
+              "internal_edges": [
+                "qnorm->rope",
+                "knorm->rope"
+              ],
+              "boundary_inputs": [
+                "qproj->qnorm",
+                "kproj->knorm"
+              ],
+              "boundary_outputs": [
+                "rope->cache",
+                "rope->attn"
+              ],
+              "input_tensors": [
+                {
+                  "name": "Q",
+                  "shape": [
+                    "B",
+                    "T",
+                    64,
+                    128
+                  ]
+                },
+                {
+                  "name": "K",
+                  "shape": [
+                    "B",
+                    "T",
+                    4,
+                    128
+                  ]
+                }
+              ],
+              "output_tensors": [
+                {
+                  "name": "K",
+                  "shape": [
+                    "B",
+                    4,
+                    "T",
+                    128
+                  ]
+                },
+                {
+                  "name": "Q",
+                  "shape": [
+                    "B",
+                    64,
+                    "T",
+                    128
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "attn",
+              "label": "Causal GQA",
+              "rank": 3,
+              "lane": 0.5,
+              "width": 0.76,
+              "role": "key",
+              "shape": "box",
+              "sub": "64 Q · 4 KV · 128 dims · KV cache",
+              "evidence": [
+                {
+                  "ref": "Qwen3MoeAttention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L152-L191",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 152,
+                  "end": 191
+                }
+              ],
+              "canonical_nodes": [
+                "cache",
+                "attn"
+              ],
+              "internal_edges": [
+                "cache->attn"
+              ],
+              "boundary_inputs": [
+                "rope->cache",
+                "vproj->cache",
+                "rope->attn"
+              ],
+              "boundary_outputs": [
+                "attn->out"
+              ],
+              "input_tensors": [
+                {
+                  "name": "K",
+                  "shape": [
+                    "B",
+                    4,
+                    "T",
+                    128
+                  ]
+                },
+                {
+                  "name": "V",
+                  "shape": [
+                    "B",
+                    4,
+                    "T",
+                    128
+                  ]
+                },
+                {
+                  "name": "Q",
+                  "shape": [
+                    "B",
+                    64,
+                    "T",
+                    128
+                  ]
+                }
+              ],
+              "output_tensors": [
+                {
+                  "name": "attention output",
+                  "shape": [
+                    "B",
+                    "T",
+                    8192
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "x",
+              "label": "x  [B, T, 4,096]",
+              "rank": 0,
+              "lane": 0.5,
+              "width": 0.65,
+              "role": "normal",
+              "shape": "text",
+              "evidence": [
+                {
+                  "ref": "Qwen3MoeAttention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L152-L191",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 152,
+                  "end": 191
+                }
+              ],
+              "canonical_nodes": [
+                "x"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [],
+              "boundary_outputs": [
+                "x->qproj",
+                "x->kproj",
+                "x->vproj"
+              ],
+              "input_tensors": [],
+              "output_tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    4096
+                  ]
+                },
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    4096
+                  ]
+                },
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    4096
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "qproj",
+              "label": "Q projection",
+              "rank": 1,
+              "lane": 0.18,
+              "width": 0.27,
+              "role": "normal",
+              "shape": "box",
+              "sub": "4,096 → 8,192",
+              "runtime": [
+                {
+                  "path": "q_proj",
+                  "output": [
+                    "B",
+                    "T",
+                    8192
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "Qwen3MoeAttention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L152-L191",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 152,
+                  "end": 191
+                }
+              ],
+              "canonical_nodes": [
+                "qproj"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "x->qproj"
+              ],
+              "boundary_outputs": [
+                "qproj->qnorm"
+              ],
+              "input_tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    4096
+                  ]
+                }
+              ],
+              "output_tensors": [
+                {
+                  "name": "Q",
+                  "shape": [
+                    "B",
+                    "T",
+                    64,
+                    128
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "kproj",
+              "label": "K projection",
+              "rank": 1,
+              "lane": 0.5,
+              "width": 0.27,
+              "role": "normal",
+              "shape": "box",
+              "sub": "4,096 → 512",
+              "runtime": [
+                {
+                  "path": "k_proj",
+                  "output": [
+                    "B",
+                    "T",
+                    512
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "Qwen3MoeAttention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L152-L191",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 152,
+                  "end": 191
+                }
+              ],
+              "canonical_nodes": [
+                "kproj"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "x->kproj"
+              ],
+              "boundary_outputs": [
+                "kproj->knorm"
+              ],
+              "input_tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    4096
+                  ]
+                }
+              ],
+              "output_tensors": [
+                {
+                  "name": "K",
+                  "shape": [
+                    "B",
+                    "T",
+                    4,
+                    128
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "vproj",
+              "label": "V projection",
+              "rank": 1,
+              "lane": 0.82,
+              "width": 0.27,
+              "role": "normal",
+              "shape": "box",
+              "sub": "4,096 → 512",
+              "runtime": [
+                {
+                  "path": "v_proj",
+                  "output": [
+                    "B",
+                    "T",
+                    512
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "Qwen3MoeAttention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L152-L191",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 152,
+                  "end": 191
+                }
+              ],
+              "canonical_nodes": [
+                "vproj"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "x->vproj"
+              ],
+              "boundary_outputs": [
+                "vproj->cache"
+              ],
+              "input_tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    4096
+                  ]
+                }
+              ],
+              "output_tensors": [
+                {
+                  "name": "V",
+                  "shape": [
+                    "B",
+                    4,
+                    "T",
+                    128
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "out",
+              "label": "Output projection",
+              "rank": 4,
+              "lane": 0.5,
+              "width": 0.58,
+              "role": "normal",
+              "shape": "box",
+              "sub": "8,192 → 4,096",
+              "runtime": [
+                {
+                  "path": "o_proj",
+                  "output": [
+                    "B",
+                    "T",
+                    4096
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "Qwen3MoeAttention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L152-L191",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 152,
+                  "end": 191
+                }
+              ],
+              "canonical_nodes": [
+                "out"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "attn->out"
+              ],
+              "boundary_outputs": [],
+              "input_tensors": [
+                {
+                  "name": "attention output",
+                  "shape": [
+                    "B",
+                    "T",
+                    8192
+                  ]
+                }
+              ],
+              "output_tensors": []
+            }
+          ],
+          "edges": [
+            {
+              "from": "x",
+              "to": "qproj",
+              "from_frac": 0.12,
+              "tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    4096
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "Qwen3MoeAttention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L152-L191",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 152,
+                  "end": 191
+                }
+              ],
+              "id": "x->qproj",
+              "kind": "data",
+              "canonical_edges": [
+                "x->qproj"
+              ]
+            },
+            {
+              "from": "x",
+              "to": "kproj",
+              "from_frac": 0.63,
+              "tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    4096
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "Qwen3MoeAttention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L152-L191",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 152,
+                  "end": 191
+                }
+              ],
+              "id": "x->kproj",
+              "kind": "data",
+              "canonical_edges": [
+                "x->kproj"
+              ]
+            },
+            {
+              "from": "x",
+              "to": "vproj",
+              "from_frac": 0.95,
+              "tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    4096
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "Qwen3MoeAttention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L152-L191",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 152,
+                  "end": 191
+                }
+              ],
+              "id": "x->vproj",
+              "kind": "data",
+              "canonical_edges": [
+                "x->vproj"
+              ]
+            },
+            {
+              "from": "qproj",
+              "to": "qk",
+              "from_frac": 0.5,
+              "tensors": [
+                {
+                  "name": "Q",
+                  "shape": [
+                    "B",
+                    "T",
+                    64,
+                    128
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "Qwen3MoeAttention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L152-L191",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 152,
+                  "end": 191
+                }
+              ],
+              "id": "qproj->qnorm",
+              "kind": "data",
+              "canonical_edges": [
+                "qproj->qnorm"
+              ],
+              "to_frac": 0.25
+            },
+            {
+              "from": "kproj",
+              "to": "qk",
+              "tensors": [
+                {
+                  "name": "K",
+                  "shape": [
+                    "B",
+                    "T",
+                    4,
+                    128
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "Qwen3MoeAttention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L152-L191",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 152,
+                  "end": 191
+                }
+              ],
+              "id": "kproj->knorm",
+              "kind": "data",
+              "canonical_edges": [
+                "kproj->knorm"
+              ],
+              "to_frac": 0.75
+            },
+            {
+              "from": "qk",
+              "to": "attn",
+              "from_frac": 0.75,
+              "to_frac": 0.5,
+              "tensors": [
+                {
+                  "name": "K",
+                  "shape": [
+                    "B",
+                    4,
+                    "T",
+                    128
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "Qwen3MoeAttention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L152-L191",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 152,
+                  "end": 191
+                }
+              ],
+              "id": "rope->cache",
+              "kind": "data",
+              "canonical_edges": [
+                "rope->cache"
+              ],
+              "label": "K"
+            },
+            {
+              "from": "vproj",
+              "to": "attn",
+              "to_frac": 0.84,
+              "label": "V",
+              "tensors": [
+                {
+                  "name": "V",
+                  "shape": [
+                    "B",
+                    4,
+                    "T",
+                    128
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "Qwen3MoeAttention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L152-L191",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 152,
+                  "end": 191
+                }
+              ],
+              "id": "vproj->cache",
+              "kind": "data",
+              "canonical_edges": [
+                "vproj->cache"
+              ]
+            },
+            {
+              "from": "qk",
+              "to": "attn",
+              "from_frac": 0.25,
+              "to_frac": 0.18,
+              "label": "Q",
+              "tensors": [
+                {
+                  "name": "Q",
+                  "shape": [
+                    "B",
+                    64,
+                    "T",
+                    128
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "Qwen3MoeAttention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L152-L191",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 152,
+                  "end": 191
+                }
+              ],
+              "id": "rope->attn",
+              "kind": "data",
+              "canonical_edges": [
+                "rope->attn"
+              ]
+            },
+            {
+              "from": "attn",
+              "to": "out",
+              "tensors": [
+                {
+                  "name": "attention output",
+                  "shape": [
+                    "B",
+                    "T",
+                    8192
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "Qwen3MoeAttention.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L152-L191",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 152,
+                  "end": 191
+                }
+              ],
+              "id": "attn->out",
+              "kind": "data",
+              "canonical_edges": [
+                "attn->out"
+              ]
+            }
+          ],
+          "inputs": [
+            "x"
+          ],
+          "outputs": [
+            "out"
+          ],
+          "canonical_partition": {
+            "x": "x",
+            "qproj": "qproj",
+            "kproj": "kproj",
+            "vproj": "vproj",
+            "qnorm": "qk",
+            "knorm": "qk",
+            "rope": "qk",
+            "cache": "attn",
+            "attn": "attn",
+            "out": "out"
+          },
+          "state_ports": [
+            {
+              "id": "kv",
+              "node": "attn",
+              "kind": "kv",
+              "count": 2,
+              "shape": [
+                "B",
+                4,
+                "S",
+                128
+              ],
+              "dtype": "activation",
+              "capacity": "growing",
+              "window": null,
+              "canonical_node": "cache"
+            }
+          ]
+        }
+      },
+      "states": [
+        {
+          "id": "kv",
+          "node": "cache",
+          "kind": "kv",
+          "count": 2,
+          "shape": [
+            "B",
+            4,
+            "S",
+            128
+          ],
+          "dtype": "activation",
+          "capacity": "growing",
+          "window": null
+        }
+      ],
+      "cost": {
+        "kind": "gqa",
+        "layers": 94,
+        "hidden": 4096,
+        "heads": 64,
+        "kv_heads": 4,
+        "head_dim": 128,
+        "gated": false
+      },
+      "execution": null,
+      "runtime_path": "self_attn",
+      "operator_detail": {
+        "title": "Head geometry & KV cache",
+        "graph": {
+          "nodes": [
+            {
+              "id": "kv",
+              "label": "One shared K/V head",
+              "rank": 0,
+              "lane": 0.5,
+              "width": 0.72,
+              "role": "normal",
+              "shape": "box",
+              "sub": "4 KV heads total · 128 dims each"
+            },
+            {
+              "id": "qgroup",
+              "label": "16 query heads",
+              "rank": 1,
+              "lane": 0.5,
+              "width": 0.7,
+              "role": "key",
+              "shape": "box",
+              "sub": "64 Q heads total"
+            }
+          ],
+          "edges": [
+            {
+              "from": "kv",
+              "to": "qgroup"
+            }
+          ]
+        },
+        "metrics": [
+          {
+            "label": "BF16 KV / layer / token",
+            "value": "2 KiB"
+          },
+          {
+            "label": "KV / token · 94 layers",
+            "value": "188 KiB"
+          }
+        ],
+        "notes": [
+          "RoPE applies to 128 of 128 dimensions of Q/K only.",
+          "Q: 8,192 · K/V: 512 each.",
+          "O projection: 8,192 → 4,096."
+        ]
+      },
+      "learning_detail": null,
+      "detail_anchor": "cache",
+      "learning_illustration": null
+    },
+    {
+      "id": "moe",
+      "title": "Sparse Mixture of Experts",
+      "kind": "expert",
+      "graph": {
+        "nodes": [
+          {
+            "id": "x",
+            "label": "x  [B, T, 4,096]",
+            "rank": 0,
+            "lane": 0.5,
+            "width": 0.65,
+            "role": "normal",
+            "shape": "text",
+            "evidence": [
+              {
+                "ref": "Qwen3MoeSparseMoeBlock.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L277-L282",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 277,
+                "end": 282
+              },
+              {
+                "ref": "Qwen3MoeTopKRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L259-L268",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 259,
+                "end": 268
+              },
+              {
+                "ref": "Qwen3MoeExperts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L223-L247",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 223,
+                "end": 247
+              }
+            ]
+          },
+          {
+            "id": "logits",
+            "label": "Router logits",
+            "rank": 1,
+            "lane": 0.2,
+            "width": 0.27,
+            "role": "normal",
+            "shape": "box",
+            "sub": "4,096 → 128",
+            "evidence": [
+              {
+                "ref": "Qwen3MoeSparseMoeBlock.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L277-L282",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 277,
+                "end": 282
+              },
+              {
+                "ref": "Qwen3MoeTopKRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L259-L268",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 259,
+                "end": 268
+              },
+              {
+                "ref": "Qwen3MoeExperts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L223-L247",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 223,
+                "end": 247
+              }
+            ]
+          },
+          {
+            "id": "expert_in",
+            "label": "Select routed expert inputs",
+            "rank": 4,
+            "lane": 0.54,
+            "width": 0.29,
+            "role": "normal",
+            "shape": "box",
+            "sub": "Top 8 / 128",
+            "evidence": [
+              {
+                "ref": "Qwen3MoeSparseMoeBlock.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L277-L282",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 277,
+                "end": 282
+              },
+              {
+                "ref": "Qwen3MoeTopKRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L259-L268",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 259,
+                "end": 268
+              },
+              {
+                "ref": "Qwen3MoeExperts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L223-L247",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 223,
+                "end": 247
+              }
+            ]
+          },
+          {
+            "id": "up",
+            "label": "Gate / up projection",
+            "rank": 5,
+            "lane": 0.54,
+            "width": 0.29,
+            "role": "normal",
+            "shape": "box",
+            "sub": "4,096 → 2 × 1,536",
+            "evidence": [
+              {
+                "ref": "Qwen3MoeSparseMoeBlock.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L277-L282",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 277,
+                "end": 282
+              },
+              {
+                "ref": "Qwen3MoeTopKRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L259-L268",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 259,
+                "end": 268
+              },
+              {
+                "ref": "Qwen3MoeExperts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L223-L247",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 223,
+                "end": 247
+              }
+            ]
+          },
+          {
+            "id": "act",
+            "label": "SwiGLU",
+            "rank": 6,
+            "lane": 0.54,
+            "width": 0.29,
+            "role": "normal",
+            "shape": "box",
+            "sub": "SiLU(gate) × up",
+            "evidence": [
+              {
+                "ref": "Qwen3MoeSparseMoeBlock.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L277-L282",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 277,
+                "end": 282
+              },
+              {
+                "ref": "Qwen3MoeTopKRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L259-L268",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 259,
+                "end": 268
+              },
+              {
+                "ref": "Qwen3MoeExperts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L223-L247",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 223,
+                "end": 247
+              }
+            ]
+          },
+          {
+            "id": "down",
+            "label": "Down projection",
+            "rank": 7,
+            "lane": 0.54,
+            "width": 0.29,
+            "role": "normal",
+            "shape": "box",
+            "sub": "1,536 → 4,096",
+            "evidence": [
+              {
+                "ref": "Qwen3MoeSparseMoeBlock.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L277-L282",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 277,
+                "end": 282
+              },
+              {
+                "ref": "Qwen3MoeTopKRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L259-L268",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 259,
+                "end": 268
+              },
+              {
+                "ref": "Qwen3MoeExperts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L223-L247",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 223,
+                "end": 247
+              }
+            ]
+          },
+          {
+            "id": "merge",
+            "label": "Weighted expert sum",
+            "rank": 8,
+            "lane": 0.54,
+            "width": 0.32,
+            "role": "key",
+            "shape": "box",
+            "sub": "Σ pⱼ Eⱼ(x)",
+            "evidence": [
+              {
+                "ref": "Qwen3MoeSparseMoeBlock.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L277-L282",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 277,
+                "end": 282
+              },
+              {
+                "ref": "Qwen3MoeTopKRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L259-L268",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 259,
+                "end": 268
+              },
+              {
+                "ref": "Qwen3MoeExperts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L223-L247",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 223,
+                "end": 247
+              }
+            ]
+          },
+          {
+            "id": "scores",
+            "label": "Softmax all experts",
+            "rank": 2,
+            "lane": 0.2,
+            "width": 0.27,
+            "role": "normal",
+            "shape": "box",
+            "sub": "float32",
+            "evidence": [
+              {
+                "ref": "Qwen3MoeSparseMoeBlock.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L277-L282",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 277,
+                "end": 282
+              },
+              {
+                "ref": "Qwen3MoeTopKRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L259-L268",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 259,
+                "end": 268
+              },
+              {
+                "ref": "Qwen3MoeExperts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L223-L247",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 223,
+                "end": 247
+              }
+            ]
+          },
+          {
+            "id": "select",
+            "label": "Top-8 probabilities",
+            "rank": 3,
+            "lane": 0.2,
+            "width": 0.27,
+            "role": "normal",
+            "shape": "box",
+            "evidence": [
+              {
+                "ref": "Qwen3MoeSparseMoeBlock.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L277-L282",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 277,
+                "end": 282
+              },
+              {
+                "ref": "Qwen3MoeTopKRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L259-L268",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 259,
+                "end": 268
+              },
+              {
+                "ref": "Qwen3MoeExperts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L223-L247",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 223,
+                "end": 247
+              }
+            ]
+          },
+          {
+            "id": "weights",
+            "label": "Normalize selected",
+            "rank": 4,
+            "lane": 0.2,
+            "width": 0.27,
+            "role": "normal",
+            "shape": "box",
+            "evidence": [
+              {
+                "ref": "Qwen3MoeSparseMoeBlock.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L277-L282",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 277,
+                "end": 282
+              },
+              {
+                "ref": "Qwen3MoeTopKRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L259-L268",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 259,
+                "end": 268
+              },
+              {
+                "ref": "Qwen3MoeExperts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L223-L247",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 223,
+                "end": 247
+              }
+            ]
+          },
+          {
+            "id": "out",
+            "label": "MoE output",
+            "rank": 10,
+            "lane": 0.63,
+            "width": 0.55,
+            "role": "normal",
+            "shape": "text",
+            "sub": "[B,T,4,096]",
+            "evidence": [
+              {
+                "ref": "Qwen3MoeSparseMoeBlock.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L277-L282",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 277,
+                "end": 282
+              },
+              {
+                "ref": "Qwen3MoeTopKRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L259-L268",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 259,
+                "end": 268
+              },
+              {
+                "ref": "Qwen3MoeExperts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L223-L247",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 223,
+                "end": 247
+              }
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "from": "x",
+            "to": "logits",
+            "from_frac": 0.15,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  4096
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Qwen3MoeSparseMoeBlock.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L277-L282",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 277,
+                "end": 282
+              },
+              {
+                "ref": "Qwen3MoeTopKRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L259-L268",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 259,
+                "end": 268
+              },
+              {
+                "ref": "Qwen3MoeExperts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L223-L247",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 223,
+                "end": 247
+              }
+            ],
+            "id": "x->logits",
+            "kind": "data"
+          },
+          {
+            "from": "x",
+            "to": "expert_in",
+            "from_frac": 0.65,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  4096
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Qwen3MoeSparseMoeBlock.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L277-L282",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 277,
+                "end": 282
+              },
+              {
+                "ref": "Qwen3MoeTopKRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L259-L268",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 259,
+                "end": 268
+              },
+              {
+                "ref": "Qwen3MoeExperts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L223-L247",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 223,
+                "end": 247
+              }
+            ],
+            "id": "x->expert_in",
+            "kind": "data"
+          },
+          {
+            "from": "expert_in",
+            "to": "up",
+            "tensors": [
+              {
+                "name": "routed",
+                "shape": [
+                  "B",
+                  "T",
+                  8,
+                  4096
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Qwen3MoeSparseMoeBlock.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L277-L282",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 277,
+                "end": 282
+              },
+              {
+                "ref": "Qwen3MoeTopKRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L259-L268",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 259,
+                "end": 268
+              },
+              {
+                "ref": "Qwen3MoeExperts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L223-L247",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 223,
+                "end": 247
+              }
+            ],
+            "id": "expert_in->up",
+            "kind": "data"
+          },
+          {
+            "from": "up",
+            "to": "act",
+            "tensors": [
+              {
+                "name": "gate/up",
+                "shape": [
+                  "B",
+                  "T",
+                  8,
+                  3072
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Qwen3MoeSparseMoeBlock.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L277-L282",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 277,
+                "end": 282
+              },
+              {
+                "ref": "Qwen3MoeTopKRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L259-L268",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 259,
+                "end": 268
+              },
+              {
+                "ref": "Qwen3MoeExperts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L223-L247",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 223,
+                "end": 247
+              }
+            ],
+            "id": "up->act",
+            "kind": "data"
+          },
+          {
+            "from": "act",
+            "to": "down",
+            "tensors": [
+              {
+                "name": "activated",
+                "shape": [
+                  "B",
+                  "T",
+                  8,
+                  1536
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Qwen3MoeSparseMoeBlock.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L277-L282",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 277,
+                "end": 282
+              },
+              {
+                "ref": "Qwen3MoeTopKRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L259-L268",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 259,
+                "end": 268
+              },
+              {
+                "ref": "Qwen3MoeExperts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L223-L247",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 223,
+                "end": 247
+              }
+            ],
+            "id": "act->down",
+            "kind": "data"
+          },
+          {
+            "from": "down",
+            "to": "merge",
+            "tensors": [
+              {
+                "name": "experts",
+                "shape": [
+                  "B",
+                  "T",
+                  8,
+                  4096
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Qwen3MoeSparseMoeBlock.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L277-L282",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 277,
+                "end": 282
+              },
+              {
+                "ref": "Qwen3MoeTopKRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L259-L268",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 259,
+                "end": 268
+              },
+              {
+                "ref": "Qwen3MoeExperts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L223-L247",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 223,
+                "end": 247
+              }
+            ],
+            "id": "down->merge",
+            "kind": "data"
+          },
+          {
+            "from": "logits",
+            "to": "scores",
+            "tensors": [
+              {
+                "name": "logits",
+                "shape": [
+                  "B",
+                  "T",
+                  128
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Qwen3MoeSparseMoeBlock.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L277-L282",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 277,
+                "end": 282
+              },
+              {
+                "ref": "Qwen3MoeTopKRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L259-L268",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 259,
+                "end": 268
+              },
+              {
+                "ref": "Qwen3MoeExperts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L223-L247",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 223,
+                "end": 247
+              }
+            ],
+            "id": "logits->scores",
+            "kind": "data"
+          },
+          {
+            "from": "scores",
+            "to": "select",
+            "tensors": [
+              {
+                "name": "scores",
+                "shape": [
+                  "B",
+                  "T",
+                  128
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Qwen3MoeSparseMoeBlock.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L277-L282",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 277,
+                "end": 282
+              },
+              {
+                "ref": "Qwen3MoeTopKRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L259-L268",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 259,
+                "end": 268
+              },
+              {
+                "ref": "Qwen3MoeExperts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L223-L247",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 223,
+                "end": 247
+              }
+            ],
+            "id": "scores->select",
+            "kind": "data"
+          },
+          {
+            "from": "select",
+            "to": "weights",
+            "tensors": [
+              {
+                "name": "selected",
+                "shape": [
+                  "B",
+                  "T",
+                  8
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Qwen3MoeSparseMoeBlock.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L277-L282",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 277,
+                "end": 282
+              },
+              {
+                "ref": "Qwen3MoeTopKRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L259-L268",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 259,
+                "end": 268
+              },
+              {
+                "ref": "Qwen3MoeExperts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L223-L247",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 223,
+                "end": 247
+              }
+            ],
+            "id": "select->weights",
+            "kind": "data"
+          },
+          {
+            "from": "select",
+            "to": "expert_in",
+            "kind": "control",
+            "label": "IDs",
+            "tensors": [
+              {
+                "name": "expert IDs",
+                "shape": [
+                  "B",
+                  "T",
+                  8
+                ],
+                "dtype": "int64"
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Qwen3MoeSparseMoeBlock.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L277-L282",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 277,
+                "end": 282
+              },
+              {
+                "ref": "Qwen3MoeTopKRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L259-L268",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 259,
+                "end": 268
+              },
+              {
+                "ref": "Qwen3MoeExperts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L223-L247",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 223,
+                "end": 247
+              }
+            ],
+            "id": "select->expert_in"
+          },
+          {
+            "from": "weights",
+            "to": "merge",
+            "label": "pⱼ",
+            "from_port": "top",
+            "to_port": "left",
+            "route": "auto",
+            "tensors": [
+              {
+                "name": "routing weights",
+                "shape": [
+                  "B",
+                  "T",
+                  8
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Qwen3MoeSparseMoeBlock.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L277-L282",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 277,
+                "end": 282
+              },
+              {
+                "ref": "Qwen3MoeTopKRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L259-L268",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 259,
+                "end": 268
+              },
+              {
+                "ref": "Qwen3MoeExperts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L223-L247",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 223,
+                "end": 247
+              }
+            ],
+            "id": "weights->merge",
+            "kind": "data"
+          },
+          {
+            "from": "merge",
+            "to": "out",
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  4096
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "ref": "Qwen3MoeSparseMoeBlock.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L277-L282",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 277,
+                "end": 282
+              },
+              {
+                "ref": "Qwen3MoeTopKRouter.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L259-L268",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 259,
+                "end": 268
+              },
+              {
+                "ref": "Qwen3MoeExperts.forward",
+                "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L223-L247",
+                "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                "start": 223,
+                "end": 247
+              }
+            ],
+            "id": "merge->out",
+            "kind": "data"
+          }
+        ],
+        "inputs": [
+          "x"
+        ],
+        "outputs": [
+          "out"
+        ],
+        "state_ports": []
+      },
+      "abstraction": {
+        "groups": [
+          {
+            "id": "router",
+            "members": [
+              "logits",
+              "scores",
+              "select",
+              "weights"
+            ],
+            "label": "Router · Top 8/128",
+            "sub": "Softmax → Top-K",
+            "lane": 0.16,
+            "width": 0.29
+          },
+          {
+            "id": "routed",
+            "members": [
+              "expert_in",
+              "up",
+              "act",
+              "down",
+              "merge"
+            ],
+            "label": "8 routed SwiGLU experts",
+            "sub": "width 1,536 · weighted sum",
+            "lane": 0.67,
+            "width": 0.38,
+            "role": "key"
+          }
+        ]
+      },
+      "views": {
+        "L1": {
+          "nodes": [
+            {
+              "id": "__module__",
+              "label": "Sparse Mixture of Experts",
+              "rank": 1,
+              "lane": 0.5,
+              "width": 0.75,
+              "role": "key",
+              "shape": "box",
+              "sub": "94 layers",
+              "evidence": [
+                {
+                  "ref": "Qwen3MoeSparseMoeBlock.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L277-L282",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 277,
+                  "end": 282
+                },
+                {
+                  "ref": "Qwen3MoeTopKRouter.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L259-L268",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 259,
+                  "end": 268
+                },
+                {
+                  "ref": "Qwen3MoeExperts.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L223-L247",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 223,
+                  "end": 247
+                }
+              ],
+              "canonical_nodes": [
+                "logits",
+                "expert_in",
+                "up",
+                "act",
+                "down",
+                "merge",
+                "scores",
+                "select",
+                "weights"
+              ],
+              "internal_edges": [
+                "expert_in->up",
+                "up->act",
+                "act->down",
+                "down->merge",
+                "logits->scores",
+                "scores->select",
+                "select->weights",
+                "select->expert_in",
+                "weights->merge"
+              ],
+              "boundary_inputs": [
+                "x->logits",
+                "x->expert_in"
+              ],
+              "boundary_outputs": [
+                "merge->out"
+              ],
+              "input_tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    4096
+                  ]
+                },
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    4096
+                  ]
+                }
+              ],
+              "output_tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    4096
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "x",
+              "label": "x  [B, T, 4,096]",
+              "rank": 0,
+              "lane": 0.5,
+              "width": 0.65,
+              "role": "normal",
+              "shape": "text",
+              "evidence": [
+                {
+                  "ref": "Qwen3MoeSparseMoeBlock.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L277-L282",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 277,
+                  "end": 282
+                },
+                {
+                  "ref": "Qwen3MoeTopKRouter.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L259-L268",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 259,
+                  "end": 268
+                },
+                {
+                  "ref": "Qwen3MoeExperts.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L223-L247",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 223,
+                  "end": 247
+                }
+              ],
+              "canonical_nodes": [
+                "x"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [],
+              "boundary_outputs": [
+                "x->logits",
+                "x->expert_in"
+              ],
+              "input_tensors": [],
+              "output_tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    4096
+                  ]
+                },
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    4096
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "out",
+              "label": "MoE output",
+              "rank": 2,
+              "lane": 0.63,
+              "width": 0.55,
+              "role": "normal",
+              "shape": "text",
+              "sub": "[B,T,4,096]",
+              "evidence": [
+                {
+                  "ref": "Qwen3MoeSparseMoeBlock.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L277-L282",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 277,
+                  "end": 282
+                },
+                {
+                  "ref": "Qwen3MoeTopKRouter.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L259-L268",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 259,
+                  "end": 268
+                },
+                {
+                  "ref": "Qwen3MoeExperts.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L223-L247",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 223,
+                  "end": 247
+                }
+              ],
+              "canonical_nodes": [
+                "out"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "merge->out"
+              ],
+              "boundary_outputs": [],
+              "input_tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    4096
+                  ]
+                }
+              ],
+              "output_tensors": []
+            }
+          ],
+          "edges": [
+            {
+              "from": "x",
+              "to": "__module__",
+              "from_frac": 0.15,
+              "tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    4096
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "Qwen3MoeSparseMoeBlock.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L277-L282",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 277,
+                  "end": 282
+                },
+                {
+                  "ref": "Qwen3MoeTopKRouter.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L259-L268",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 259,
+                  "end": 268
+                },
+                {
+                  "ref": "Qwen3MoeExperts.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L223-L247",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 223,
+                  "end": 247
+                }
+              ],
+              "id": "x->logits",
+              "kind": "data",
+              "canonical_edges": [
+                "x->logits"
+              ]
+            },
+            {
+              "from": "x",
+              "to": "__module__",
+              "from_frac": 0.65,
+              "tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    4096
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "Qwen3MoeSparseMoeBlock.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L277-L282",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 277,
+                  "end": 282
+                },
+                {
+                  "ref": "Qwen3MoeTopKRouter.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L259-L268",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 259,
+                  "end": 268
+                },
+                {
+                  "ref": "Qwen3MoeExperts.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L223-L247",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 223,
+                  "end": 247
+                }
+              ],
+              "id": "x->expert_in",
+              "kind": "data",
+              "canonical_edges": [
+                "x->expert_in"
+              ]
+            },
+            {
+              "from": "__module__",
+              "to": "out",
+              "tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    4096
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "Qwen3MoeSparseMoeBlock.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L277-L282",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 277,
+                  "end": 282
+                },
+                {
+                  "ref": "Qwen3MoeTopKRouter.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L259-L268",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 259,
+                  "end": 268
+                },
+                {
+                  "ref": "Qwen3MoeExperts.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L223-L247",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 223,
+                  "end": 247
+                }
+              ],
+              "id": "merge->out",
+              "kind": "data",
+              "canonical_edges": [
+                "merge->out"
+              ]
+            }
+          ],
+          "inputs": [
+            "x"
+          ],
+          "outputs": [
+            "out"
+          ],
+          "canonical_partition": {
+            "x": "x",
+            "logits": "__module__",
+            "expert_in": "__module__",
+            "up": "__module__",
+            "act": "__module__",
+            "down": "__module__",
+            "merge": "__module__",
+            "scores": "__module__",
+            "select": "__module__",
+            "weights": "__module__",
+            "out": "out"
+          },
+          "state_ports": []
+        },
+        "L2": {
+          "nodes": [
+            {
+              "id": "router",
+              "label": "Router · Top 8/128",
+              "rank": 1,
+              "lane": 0.16,
+              "width": 0.29,
+              "role": "normal",
+              "shape": "box",
+              "sub": "Softmax → Top-K",
+              "evidence": [
+                {
+                  "ref": "Qwen3MoeSparseMoeBlock.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L277-L282",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 277,
+                  "end": 282
+                },
+                {
+                  "ref": "Qwen3MoeTopKRouter.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L259-L268",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 259,
+                  "end": 268
+                },
+                {
+                  "ref": "Qwen3MoeExperts.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L223-L247",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 223,
+                  "end": 247
+                }
+              ],
+              "canonical_nodes": [
+                "logits",
+                "scores",
+                "select",
+                "weights"
+              ],
+              "internal_edges": [
+                "logits->scores",
+                "scores->select",
+                "select->weights"
+              ],
+              "boundary_inputs": [
+                "x->logits"
+              ],
+              "boundary_outputs": [
+                "select->expert_in",
+                "weights->merge"
+              ],
+              "input_tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    4096
+                  ]
+                }
+              ],
+              "output_tensors": [
+                {
+                  "name": "expert IDs",
+                  "shape": [
+                    "B",
+                    "T",
+                    8
+                  ],
+                  "dtype": "int64"
+                },
+                {
+                  "name": "routing weights",
+                  "shape": [
+                    "B",
+                    "T",
+                    8
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "routed",
+              "label": "8 routed SwiGLU experts",
+              "rank": 2,
+              "lane": 0.67,
+              "width": 0.38,
+              "role": "key",
+              "shape": "box",
+              "sub": "width 1,536 · weighted sum",
+              "evidence": [
+                {
+                  "ref": "Qwen3MoeSparseMoeBlock.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L277-L282",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 277,
+                  "end": 282
+                },
+                {
+                  "ref": "Qwen3MoeTopKRouter.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L259-L268",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 259,
+                  "end": 268
+                },
+                {
+                  "ref": "Qwen3MoeExperts.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L223-L247",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 223,
+                  "end": 247
+                }
+              ],
+              "canonical_nodes": [
+                "expert_in",
+                "up",
+                "act",
+                "down",
+                "merge"
+              ],
+              "internal_edges": [
+                "expert_in->up",
+                "up->act",
+                "act->down",
+                "down->merge"
+              ],
+              "boundary_inputs": [
+                "x->expert_in",
+                "select->expert_in",
+                "weights->merge"
+              ],
+              "boundary_outputs": [
+                "merge->out"
+              ],
+              "input_tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    4096
+                  ]
+                },
+                {
+                  "name": "expert IDs",
+                  "shape": [
+                    "B",
+                    "T",
+                    8
+                  ],
+                  "dtype": "int64"
+                },
+                {
+                  "name": "routing weights",
+                  "shape": [
+                    "B",
+                    "T",
+                    8
+                  ]
+                }
+              ],
+              "output_tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    4096
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "x",
+              "label": "x  [B, T, 4,096]",
+              "rank": 0,
+              "lane": 0.5,
+              "width": 0.65,
+              "role": "normal",
+              "shape": "text",
+              "evidence": [
+                {
+                  "ref": "Qwen3MoeSparseMoeBlock.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L277-L282",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 277,
+                  "end": 282
+                },
+                {
+                  "ref": "Qwen3MoeTopKRouter.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L259-L268",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 259,
+                  "end": 268
+                },
+                {
+                  "ref": "Qwen3MoeExperts.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L223-L247",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 223,
+                  "end": 247
+                }
+              ],
+              "canonical_nodes": [
+                "x"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [],
+              "boundary_outputs": [
+                "x->logits",
+                "x->expert_in"
+              ],
+              "input_tensors": [],
+              "output_tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    4096
+                  ]
+                },
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    4096
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "out",
+              "label": "MoE output",
+              "rank": 3,
+              "lane": 0.63,
+              "width": 0.55,
+              "role": "normal",
+              "shape": "text",
+              "sub": "[B,T,4,096]",
+              "evidence": [
+                {
+                  "ref": "Qwen3MoeSparseMoeBlock.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L277-L282",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 277,
+                  "end": 282
+                },
+                {
+                  "ref": "Qwen3MoeTopKRouter.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L259-L268",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 259,
+                  "end": 268
+                },
+                {
+                  "ref": "Qwen3MoeExperts.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L223-L247",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 223,
+                  "end": 247
+                }
+              ],
+              "canonical_nodes": [
+                "out"
+              ],
+              "internal_edges": [],
+              "boundary_inputs": [
+                "merge->out"
+              ],
+              "boundary_outputs": [],
+              "input_tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    4096
+                  ]
+                }
+              ],
+              "output_tensors": []
+            }
+          ],
+          "edges": [
+            {
+              "from": "x",
+              "to": "router",
+              "from_frac": 0.15,
+              "tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    4096
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "Qwen3MoeSparseMoeBlock.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L277-L282",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 277,
+                  "end": 282
+                },
+                {
+                  "ref": "Qwen3MoeTopKRouter.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L259-L268",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 259,
+                  "end": 268
+                },
+                {
+                  "ref": "Qwen3MoeExperts.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L223-L247",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 223,
+                  "end": 247
+                }
+              ],
+              "id": "x->logits",
+              "kind": "data",
+              "canonical_edges": [
+                "x->logits"
+              ]
+            },
+            {
+              "from": "x",
+              "to": "routed",
+              "from_frac": 0.65,
+              "tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    4096
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "Qwen3MoeSparseMoeBlock.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L277-L282",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 277,
+                  "end": 282
+                },
+                {
+                  "ref": "Qwen3MoeTopKRouter.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L259-L268",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 259,
+                  "end": 268
+                },
+                {
+                  "ref": "Qwen3MoeExperts.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L223-L247",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 223,
+                  "end": 247
+                }
+              ],
+              "id": "x->expert_in",
+              "kind": "data",
+              "canonical_edges": [
+                "x->expert_in"
+              ]
+            },
+            {
+              "from": "router",
+              "to": "routed",
+              "kind": "control",
+              "label": "IDs",
+              "tensors": [
+                {
+                  "name": "expert IDs",
+                  "shape": [
+                    "B",
+                    "T",
+                    8
+                  ],
+                  "dtype": "int64"
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "Qwen3MoeSparseMoeBlock.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L277-L282",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 277,
+                  "end": 282
+                },
+                {
+                  "ref": "Qwen3MoeTopKRouter.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L259-L268",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 259,
+                  "end": 268
+                },
+                {
+                  "ref": "Qwen3MoeExperts.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L223-L247",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 223,
+                  "end": 247
+                }
+              ],
+              "id": "select->expert_in",
+              "canonical_edges": [
+                "select->expert_in"
+              ]
+            },
+            {
+              "from": "router",
+              "to": "routed",
+              "label": "pⱼ",
+              "from_port": "top",
+              "to_port": "left",
+              "route": "auto",
+              "tensors": [
+                {
+                  "name": "routing weights",
+                  "shape": [
+                    "B",
+                    "T",
+                    8
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "Qwen3MoeSparseMoeBlock.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L277-L282",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 277,
+                  "end": 282
+                },
+                {
+                  "ref": "Qwen3MoeTopKRouter.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L259-L268",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 259,
+                  "end": 268
+                },
+                {
+                  "ref": "Qwen3MoeExperts.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L223-L247",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 223,
+                  "end": 247
+                }
+              ],
+              "id": "weights->merge",
+              "kind": "data",
+              "canonical_edges": [
+                "weights->merge"
+              ]
+            },
+            {
+              "from": "routed",
+              "to": "out",
+              "tensors": [
+                {
+                  "name": "hidden",
+                  "shape": [
+                    "B",
+                    "T",
+                    4096
+                  ]
+                }
+              ],
+              "evidence": [
+                {
+                  "ref": "Qwen3MoeSparseMoeBlock.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L277-L282",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 277,
+                  "end": 282
+                },
+                {
+                  "ref": "Qwen3MoeTopKRouter.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L259-L268",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 259,
+                  "end": 268
+                },
+                {
+                  "ref": "Qwen3MoeExperts.forward",
+                  "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L223-L247",
+                  "sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+                  "start": 223,
+                  "end": 247
+                }
+              ],
+              "id": "merge->out",
+              "kind": "data",
+              "canonical_edges": [
+                "merge->out"
+              ]
+            }
+          ],
+          "inputs": [
+            "x"
+          ],
+          "outputs": [
+            "out"
+          ],
+          "canonical_partition": {
+            "x": "x",
+            "logits": "router",
+            "expert_in": "routed",
+            "up": "routed",
+            "act": "routed",
+            "down": "routed",
+            "merge": "routed",
+            "scores": "router",
+            "select": "router",
+            "weights": "router",
+            "out": "out"
+          },
+          "state_ports": []
+        }
+      },
+      "states": [],
+      "cost": {
+        "kind": "moe",
+        "layers": 94,
+        "hidden": 4096,
+        "experts": 128,
+        "topk": 8,
+        "width": 1536,
+        "shared_width": 0,
+        "shared_gate": false,
+        "projections": 3
+      },
+      "execution": null,
+      "runtime_path": null,
+      "operator_detail": null,
+      "learning_detail": {
+        "title": "Routing and expert mathematics",
+        "lines": [
+          "Top-K selection is discrete; selected probabilities supply continuous expert weights.",
+          "E(x) = W_down[SiLU(W_gate x) × W_up x]."
+        ]
+      },
+      "detail_anchor": null,
+      "learning_illustration": null
+    }
+  ]
+}

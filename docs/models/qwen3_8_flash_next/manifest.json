@@ -1,0 +1,224 @@
+{
+  "title": "Qwen3.8-Flash-Next",
+  "scenario": {
+    "batch": 1,
+    "prompt_tokens": 4096,
+    "activation_bytes": 2
+  },
+  "views": {
+    "architecture": [
+      {
+        "label": "Model dataflow",
+        "file": "architecture.svg"
+      }
+    ],
+    "mechanisms": [
+      {
+        "label": "N-gram Embedding (PLE)",
+        "file": "mechanisms/ple.svg"
+      },
+      {
+        "label": "Qwen Sparse Attention (QSA)",
+        "file": "mechanisms/qsa.svg"
+      },
+      {
+        "label": "Gated Residual (HC)",
+        "file": "mechanisms/hc.svg"
+      },
+      {
+        "label": "Gated DeltaNet",
+        "file": "mechanisms/gdn.svg"
+      },
+      {
+        "label": "Sparse MoE",
+        "file": "mechanisms/moe.svg"
+      }
+    ],
+    "additional scopes": [
+      {
+        "label": "Vision encoder and multimodal input",
+        "file": "scopes/vision_input.svg"
+      }
+    ],
+    "execution": [
+      {
+        "label": "Training · Prefill · Decode",
+        "file": "execution.svg"
+      },
+      {
+        "label": "Training dataflow",
+        "file": "stages/train.svg"
+      },
+      {
+        "label": "Prefill dataflow",
+        "file": "stages/prefill.svg"
+      },
+      {
+        "label": "Decode dataflow",
+        "file": "stages/decode.svg"
+      }
+    ],
+    "comparison": [
+      {
+        "label": "Logical state and cost comparison",
+        "file": "comparison.svg"
+      }
+    ]
+  },
+  "reviews": {
+    "architecture.svg": {
+      "quality": "passed",
+      "metrics": {
+        "score": 94.162,
+        "width": 1544.0,
+        "height": 1055.0,
+        "aspect_ratio": 1.464,
+        "column_balance": 1.0,
+        "main_content_span_ratio": 0.718,
+        "main_node_area_share": 0.377,
+        "reading_column_node_area_share": 0.377,
+        "backbone_height": 819,
+        "backbone_node_height_coverage": 0.496,
+        "backbone_stretch": 1.037,
+        "backbone_full_height_ratio": 1.0,
+        "module_columns": 2,
+        "inset_module": null,
+        "main_width_share": 0.318,
+        "panel_coverage": 0.973,
+        "composition": "multi-focus",
+        "body_dark_pixel_fraction": 0.0881,
+        "module_active_row_fraction": 0.3415,
+        "module_largest_blank_band": 0.061,
+        "font_p10_at_1200": 8.55,
+        "tiny_text_fraction": 0.0318,
+        "core_font_p10_at_1200": 9.33,
+        "core_tiny_text_fraction": 0.0398,
+        "defects": {
+          "text_outside_canvas": 0,
+          "text_collisions": 0,
+          "wire_node_intrusions": 0,
+          "ambiguous_shared_rails": 0
+        },
+        "outside_text": [],
+        "overlapping_text": [],
+        "crossed_nodes": [],
+        "shared_rails": []
+      }
+    },
+    "mechanisms/ple.svg": {
+      "svg": "ple.svg",
+      "quality": "passed",
+      "defects": {
+        "text_outside_canvas": [],
+        "text_collisions": [],
+        "wire_node_intrusions": [],
+        "ambiguous_shared_rails": []
+      },
+      "illustration": "ngram_embedding"
+    },
+    "mechanisms/qsa.svg": {
+      "svg": "qsa.svg",
+      "quality": "passed",
+      "defects": {
+        "text_outside_canvas": [],
+        "text_collisions": [],
+        "wire_node_intrusions": [],
+        "ambiguous_shared_rails": []
+      },
+      "illustration": "group_selection"
+    },
+    "mechanisms/hc.svg": {
+      "svg": "hc.svg",
+      "quality": "passed",
+      "defects": {
+        "text_outside_canvas": [],
+        "text_collisions": [],
+        "wire_node_intrusions": [],
+        "ambiguous_shared_rails": []
+      },
+      "illustration": "residual_streams"
+    },
+    "mechanisms/gdn.svg": {
+      "svg": "gdn.svg",
+      "quality": "passed",
+      "defects": {
+        "text_outside_canvas": [],
+        "text_collisions": [],
+        "wire_node_intrusions": [],
+        "ambiguous_shared_rails": []
+      },
+      "illustration": "gdn"
+    },
+    "mechanisms/moe.svg": {
+      "svg": "moe.svg",
+      "quality": "passed",
+      "defects": {
+        "text_outside_canvas": [],
+        "text_collisions": [],
+        "wire_node_intrusions": [],
+        "ambiguous_shared_rails": []
+      },
+      "illustration": "moe"
+    },
+    "scopes/vision_input.svg": {
+      "svg": "vision_input.svg",
+      "quality": "passed",
+      "defects": {
+        "text_outside_canvas": [],
+        "text_collisions": [],
+        "wire_node_intrusions": [],
+        "ambiguous_shared_rails": []
+      }
+    },
+    "execution.svg": {
+      "svg": "execution.svg",
+      "quality": "passed",
+      "defects": {
+        "text_outside_canvas": [],
+        "text_collisions": [],
+        "wire_node_intrusions": [],
+        "ambiguous_shared_rails": []
+      }
+    },
+    "stages/train.svg": {
+      "svg": "train.svg",
+      "quality": "passed",
+      "defects": {
+        "text_outside_canvas": [],
+        "text_collisions": [],
+        "wire_node_intrusions": [],
+        "ambiguous_shared_rails": []
+      }
+    },
+    "stages/prefill.svg": {
+      "svg": "prefill.svg",
+      "quality": "passed",
+      "defects": {
+        "text_outside_canvas": [],
+        "text_collisions": [],
+        "wire_node_intrusions": [],
+        "ambiguous_shared_rails": []
+      }
+    },
+    "stages/decode.svg": {
+      "svg": "decode.svg",
+      "quality": "passed",
+      "defects": {
+        "text_outside_canvas": [],
+        "text_collisions": [],
+        "wire_node_intrusions": [],
+        "ambiguous_shared_rails": []
+      }
+    },
+    "comparison.svg": {
+      "svg": "comparison.svg",
+      "quality": "passed",
+      "defects": {
+        "text_outside_canvas": [],
+        "text_collisions": [],
+        "wire_node_intrusions": [],
+        "ambiguous_shared_rails": []
+      }
+    }
+  }
+}
