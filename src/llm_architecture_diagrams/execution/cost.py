@@ -55,8 +55,8 @@ def module_compute(module,batch,tokens,past,phase):
     notes=[]
     if kind in {"gqa","indexed_attention"}:
         h,k,dim=cost["heads"],cost["kv_heads"],cost["head_dim"]
-        q=h*dim*(2 if cost.get("gated") else 1)
-        weight_params=d*(q+2*k*dim+h*dim)
+        q=h*dim+cost.get("gate_width",h*dim if cost.get("gated") else 0)
+        weight_params=d*(q+cost.get("kv_projection_count",2)*k*dim+h*dim)
         groups=cost.get("layer_groups",[{"layers":layers,"window":cost.get("window")}])
         if sum(group["layers"] for group in groups)!=layers:
             raise SpecError("Attention layer groups must account for all layers")
@@ -98,6 +98,10 @@ def module_compute(module,batch,tokens,past,phase):
         # and output read. This is a recurrent-equivalent algorithmic estimate.
         core=batch*tokens*layers*vh*(7*k*v+2*v)
         notes.append("Delta core counts recurrent-equivalent arithmetic; chunked prefill/training kernel FLOPs differ.")
+    elif kind=="short_conv":
+        weight_params=4*d*d
+        conv=2*batch*tokens*layers*d*cost["kernel"]
+        notes.append("Three input projections, one output projection and causal depthwise convolution; elementwise gates excluded.")
     elif kind=="ffn":
         weight_params=cost["projections"]*d*cost["width"]
     elif kind=="moe":

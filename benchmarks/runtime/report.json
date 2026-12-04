@@ -726,8 +726,173 @@
           "shape": null
         }
       ]
+    },
+    "granite_4_1_30b": {
+      "status": "passed",
+      "family": "granite",
+      "projection_widths": {
+        "q_proj": 32,
+        "k_proj": 16,
+        "v_proj": 16,
+        "o_proj": 32
+      },
+      "observed_projection_shapes": {
+        "q_proj": [
+          1,
+          1,
+          32
+        ],
+        "k_proj": [
+          1,
+          1,
+          16
+        ],
+        "v_proj": [
+          1,
+          1,
+          16
+        ],
+        "o_proj": [
+          1,
+          1,
+          32
+        ]
+      },
+      "full_logits_shape": [
+        1,
+        6,
+        64
+      ],
+      "decode_logits_shape": [
+        1,
+        1,
+        64
+      ],
+      "max_decode_abs_error": 7.450580596923828e-09,
+      "training_loss": 4.167974472045898,
+      "finite_input_embedding_gradient": true,
+      "exported_projection": "q_proj",
+      "export_graph": [
+        {
+          "op": "placeholder",
+          "target": "p_fn_weight",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        {
+          "op": "placeholder",
+          "target": "input",
+          "shape": [
+            1,
+            3,
+            32
+          ]
+        },
+        {
+          "op": "call_function",
+          "target": "aten.linear.default",
+          "shape": [
+            1,
+            3,
+            32
+          ]
+        },
+        {
+          "op": "output",
+          "target": "output",
+          "shape": null
+        }
+      ]
+    },
+    "seed_oss_36b": {
+      "status": "passed",
+      "family": "seed_oss",
+      "projection_widths": {
+        "q_proj": 32,
+        "k_proj": 16,
+        "v_proj": 16,
+        "o_proj": 32
+      },
+      "observed_projection_shapes": {
+        "q_proj": [
+          1,
+          1,
+          32
+        ],
+        "k_proj": [
+          1,
+          1,
+          16
+        ],
+        "v_proj": [
+          1,
+          1,
+          16
+        ],
+        "o_proj": [
+          1,
+          1,
+          32
+        ]
+      },
+      "full_logits_shape": [
+        1,
+        6,
+        64
+      ],
+      "decode_logits_shape": [
+        1,
+        1,
+        64
+      ],
+      "max_decode_abs_error": 2.9802322387695312e-08,
+      "training_loss": 4.197509765625,
+      "finite_input_embedding_gradient": true,
+      "exported_projection": "q_proj",
+      "export_graph": [
+        {
+          "op": "placeholder",
+          "target": "p_fn_weight",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        {
+          "op": "placeholder",
+          "target": "p_fn_bias",
+          "shape": [
+            32
+          ]
+        },
+        {
+          "op": "placeholder",
+          "target": "input",
+          "shape": [
+            1,
+            3,
+            32
+          ]
+        },
+        {
+          "op": "call_function",
+          "target": "aten.linear.default",
+          "shape": [
+            1,
+            3,
+            32
+          ]
+        },
+        {
+          "op": "output",
+          "target": "output",
+          "shape": null
+        }
+      ]
     }
   },
-  "passed": 9,
-  "total": 10
+  "passed": 11,
+  "total": 12
 }

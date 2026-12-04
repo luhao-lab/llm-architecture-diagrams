@@ -11,11 +11,14 @@
   ],
   "model_id": "allenai/olmicro-2.7b-base",
   "config_revision": "7a7826f1f95306b8e8f11da69a4ae6905dceab89",
-  "status": "overview-reviewed",
-  "scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
+  "status": "source-reviewed",
+  "scope": "Source-reviewed text backbone, tensor flow and declared logical state; production kernels, auxiliary heads and multimodal encoders excluded.",
   "notes": "",
   "repository_created": "2026-11-15",
   "repository_date_source": "https://huggingface.co/api/models/allenai/olmicro-2.7b-base",
   "model_repository": "allenai/olmicro-2.7b-base",
-  "coverage": "overview"
+  "coverage": "full",
+  "source_file": "data/upstream/sources/52ca5783cbb2e2d0/modeling_olmicro.py",
+  "source_sha256": "52ca5783cbb2e2d0889dc0b09ab3629d83df81fb70b0f0da3d207f28112a06b1",
+  "reference": "qwen3_8_max"
 }

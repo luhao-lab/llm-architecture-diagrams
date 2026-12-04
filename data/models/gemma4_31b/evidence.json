@@ -7,6 +7,138 @@
     "status": "exact"
   },
   "module_scope": {
-    "gqa": "context"
-  }
+    "local_gqa": "module",
+    "global_gqa": "module",
+    "geglu": "module"
+  },
+  "source_snapshot": {
+    "path": "data/upstream/sources/9485fcd93164ece7/modeling_gemma4.py",
+    "sha256": "9485fcd93164ece7ec077e39c608459ad7cd02227922459f4c0516dca426f53f",
+    "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/gemma4/modeling_gemma4.py"
+  },
+  "claims": {
+    "local_gqa": [
+      {
+        "targets": [
+          "qnorm",
+          "knorm",
+          "rope",
+          "vnorm"
+        ],
+        "statement": "Q and K have learned RMSNorm and RoPE; V has unscaled RMSNorm.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Gemma4TextAttention.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/gemma4/modeling_gemma4.py",
+          "start": 1185,
+          "end": 1245,
+          "sha256": "9485fcd93164ece7ec077e39c608459ad7cd02227922459f4c0516dca426f53f"
+        }
+      },
+      {
+        "targets": [
+          "attn"
+        ],
+        "statement": "Attention uses a score multiplier of 1.0.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Gemma4TextAttention.__init__",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/gemma4/modeling_gemma4.py",
+          "start": 1138,
+          "end": 1182,
+          "sha256": "9485fcd93164ece7ec077e39c608459ad7cd02227922459f4c0516dca426f53f"
+        }
+      },
+      {
+        "targets": [
+          "kproj",
+          "vproj"
+        ],
+        "statement": "Global K and V share the raw projection; local K and V are independently projected.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Gemma4TextAttention.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/gemma4/modeling_gemma4.py",
+          "start": 1185,
+          "end": 1245,
+          "sha256": "9485fcd93164ece7ec077e39c608459ad7cd02227922459f4c0516dca426f53f"
+        }
+      }
+    ],
+    "global_gqa": [
+      {
+        "targets": [
+          "qnorm",
+          "knorm",
+          "rope",
+          "vnorm"
+        ],
+        "statement": "Q and K have learned RMSNorm and RoPE; V has unscaled RMSNorm.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Gemma4TextAttention.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/gemma4/modeling_gemma4.py",
+          "start": 1185,
+          "end": 1245,
+          "sha256": "9485fcd93164ece7ec077e39c608459ad7cd02227922459f4c0516dca426f53f"
+        }
+      },
+      {
+        "targets": [
+          "attn"
+        ],
+        "statement": "Attention uses a score multiplier of 1.0.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Gemma4TextAttention.__init__",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/gemma4/modeling_gemma4.py",
+          "start": 1138,
+          "end": 1182,
+          "sha256": "9485fcd93164ece7ec077e39c608459ad7cd02227922459f4c0516dca426f53f"
+        }
+      },
+      {
+        "targets": [
+          "kproj",
+          "vnorm"
+        ],
+        "statement": "Global K and V share the raw projection; local K and V are independently projected.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Gemma4TextAttention.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/gemma4/modeling_gemma4.py",
+          "start": 1185,
+          "end": 1245,
+          "sha256": "9485fcd93164ece7ec077e39c608459ad7cd02227922459f4c0516dca426f53f"
+        }
+      }
+    ],
+    "geglu": [
+      {
+        "targets": [
+          "gate",
+          "up",
+          "silu",
+          "multiply",
+          "down"
+        ],
+        "statement": "Tanh-approximate GELU gate, multiply by up projection, then down-project.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Gemma4TextMLP.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/gemma4/modeling_gemma4.py",
+          "start": 1064,
+          "end": 1066,
+          "sha256": "9485fcd93164ece7ec077e39c608459ad7cd02227922459f4c0516dca426f53f"
+        }
+      }
+    ]
+  },
+  "supplemental_snapshots": [
+    {
+      "path": "data/upstream/sources/24d9279592571e22/configuration_gemma4.py",
+      "sha256": "24d9279592571e22b9d3377dede8d08dcfa78505d7ef18e26bbf344618f48c2a",
+      "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/gemma4/configuration_gemma4.py"
+    }
+  ]
 }

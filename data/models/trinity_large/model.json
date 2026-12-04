@@ -3,19 +3,23 @@
   "family": "Arcee",
   "name": "Trinity Large Preview",
   "parameters": "398B / 13B active",
-  "architecture": "Local/global GQA + sparse MoE",
-  "architecture_zh": "局部/全局 GQA 与稀疏 MoE",
+  "architecture": "Gated local/global GQA + sparse MoE",
+  "architecture_zh": "门控局部 / 全局 GQA 与稀疏 MoE",
   "mechanisms": [
     "GQA",
-    "MoE"
+    "MoE",
+    "Gated GQA"
   ],
   "model_id": "arcee-ai/Trinity-Large-Preview",
   "config_revision": "fe24811cce621d64a499aa22f6718c99d2fbee2d",
-  "status": "overview-reviewed",
-  "scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
+  "status": "source-reviewed",
+  "scope": "Source-reviewed text backbone, tensor flow and declared logical state; production kernels, auxiliary heads and multimodal encoders excluded.",
   "notes": "",
   "repository_created": "2026-01-27",
   "repository_date_source": "https://huggingface.co/api/models/arcee-ai/Trinity-Large-Preview",
   "model_repository": "arcee-ai/Trinity-Large-Preview",
-  "coverage": "overview"
+  "coverage": "full",
+  "source_file": "data/upstream/sources/866315c526f7ba36/modeling_afmoe.py",
+  "source_sha256": "866315c526f7ba366086e7405ef3fe31f011dce4c4939fa4e1cf46fe488d9cd0",
+  "reference": "qwen3_30b_a3b"
 }

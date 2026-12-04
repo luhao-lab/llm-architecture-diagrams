@@ -1,0 +1,110 @@
+{
+  "scope": "Reduced mathematical source-parity, input gradients and selected cached state checks. Source was read; no independent image-only or hardware-kernel claim.",
+  "torch": "2.6.0.dev20241112",
+  "models": {
+    "granite_4_1_30b": {
+      "passed": true,
+      "source_sha256": "a3a2cf9347e9e73b132309eda39dc03f6819a5f9699b59b8983702ac1f01baf5",
+      "output_shape": [
+        2,
+        3,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "gradient_max_abs_error": 0.0
+    },
+    "seed_oss_36b": {
+      "passed": true,
+      "source_sha256": "ed84b1377162f471d367654933fd8cefbcaba79ae6532c337fa83a375c9cac2f",
+      "output_shape": [
+        2,
+        4,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "gradient_max_abs_error": 0.0
+    },
+    "trinity_large": {
+      "passed": true,
+      "source_sha256": "866315c526f7ba366086e7405ef3fe31f011dce4c4939fa4e1cf46fe488d9cd0",
+      "output_shape": [
+        6,
+        3
+      ],
+      "max_abs_error": 5.960464477539063e-08,
+      "gradient_max_abs_error": 2.153683453798294e-09
+    },
+    "command_a_plus": {
+      "passed": true,
+      "source_sha256": "d77da5304fb60153b44eb29e0aa65db4a3163ff39e15aa210642cf6cf39cc09a",
+      "output_shape": [
+        6,
+        3
+      ],
+      "max_abs_error": 0.0,
+      "gradient_max_abs_error": 0.0
+    },
+    "olmicro_2_7b": {
+      "passed": true,
+      "source_sha256": "52ca5783cbb2e2d0889dc0b09ab3629d83df81fb70b0f0da3d207f28112a06b1",
+      "output_shape": [
+        1,
+        4,
+        2,
+        5
+      ],
+      "max_abs_error": 1.1920928955078125e-07,
+      "gradient_max_abs_error": 1.1175870895385742e-08,
+      "cached_decode_state_matches": true
+    },
+    "lfm3_1_7b": {
+      "passed": true,
+      "source_sha256": "e8cd5254ea99ce6bd731b57b10908c2e8b5010ce8315341f895a38484885eeab",
+      "output_shape": [
+        2,
+        9,
+        4
+      ],
+      "max_abs_error": 0.0,
+      "gradient_max_abs_error": 1.1641532182693481e-10,
+      "last_token_history": 6
+    },
+    "gemma4_31b": {
+      "passed": true,
+      "source_sha256": "9485fcd93164ece7ec077e39c608459ad7cd02227922459f4c0516dca426f53f",
+      "output_shape": [
+        1,
+        5,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "gradient_max_abs_error": 0.0,
+      "separate_transformed_key_value": true
+    },
+    "gemma4_12b": {
+      "passed": true,
+      "source_sha256": "510d2cae9ad38f9cf6549f379e08979c1c29de4de6cbfe2151ce5ae92732ab1e",
+      "output_shape": [
+        1,
+        5,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "gradient_max_abs_error": 0.0,
+      "separate_transformed_key_value": true
+    },
+    "muse_glimmer": {
+      "passed": true,
+      "source_sha256": "0bdd4135a84c2e8a985b8f967cb3b7d69eadea74a155db03725578f718e66825",
+      "output_shape": [
+        1,
+        5,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "gradient_max_abs_error": 0.0
+    }
+  },
+  "passed": 9,
+  "total": 9
+}

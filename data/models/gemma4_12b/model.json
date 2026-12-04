@@ -3,19 +3,23 @@
   "family": "Google",
   "name": "Gemma 4 12B",
   "parameters": "12B",
-  "architecture": "Local/global GQA + GeGLU",
-  "architecture_zh": "局部/全局 GQA 与 GeGLU",
+  "architecture": "Local/global GQA + shared K/V projection + GeGLU",
+  "architecture_zh": "局部 / 全局 GQA、共享 K/V 投影与 GeGLU",
   "mechanisms": [
     "GQA",
-    "GeGLU"
+    "GeGLU",
+    "Shared K/V projection"
   ],
   "model_id": "google/gemma-4-12B",
   "config_revision": "1a2c7729392586f5ecddae8807ee2ef741eabb9a",
-  "status": "overview-reviewed",
-  "scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
+  "status": "source-reviewed",
+  "scope": "Source-reviewed text backbone, tensor flow and declared logical state; production kernels, auxiliary heads and multimodal encoders excluded.",
   "notes": "",
   "repository_created": "2026-05-23",
   "repository_date_source": "https://huggingface.co/api/models/google/gemma-4-12B",
   "model_repository": "google/gemma-4-12B",
-  "coverage": "overview"
+  "coverage": "full",
+  "source_file": "data/upstream/sources/510d2cae9ad38f9c/modeling_gemma4_unified.py",
+  "source_sha256": "510d2cae9ad38f9cf6549f379e08979c1c29de4de6cbfe2151ce5ae92732ab1e",
+  "reference": "gemma4_31b"
 }

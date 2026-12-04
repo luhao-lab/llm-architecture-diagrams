@@ -1,6 +1,6 @@
 # Roadmap
 
-The current release supports 76 models across 27 families, including 33 full source-backed atlases and 43 architecture overviews. The upcoming work focuses on correctness, reading quality and sustainable model onboarding.
+The current release supports 76 models across 27 families, including 42 full source-backed atlases and 34 architecture overviews. The [coverage audit](docs/coverage.md) documents the nine upgraded backbones, 39 retrieved fixed-source references, and the independent frozen-image evaluation. The upcoming work focuses on correctness, reading quality and sustainable model onboarding.
 
 | Priority | Work | Acceptance |
 | --- | --- | --- |

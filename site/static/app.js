@@ -1,3 +1,20 @@
+function logicalStateRows(scenario, prompt, batch, activationBytes) {
+  return scenario.states.map(state => {
+    const length = state.mode === 'read' ? prompt : prompt + 1;
+    const visible = state.capacity === 'window' ? Math.min(length, state.window) : length;
+    const shape = state.shape.map(dim => dim === 'B' ? batch : dim === 'S' ? visible :
+      dim === 'G' ? Math.floor(visible / state.group_size) : dim);
+    const bytesPerElement = state.dtype === 'fp32_reference' ? 4 : state.dtype === 'int64' ? 8 : activationBytes;
+    const count = state.count ?? 1;
+    const bytes = state.mode === 'unknown' ? null : state.mode === 'off' ? 0 :
+      shape.reduce((product, dim) => product * dim, 1) * count * state.layers * bytesPerElement;
+    return {...state, shape, count, bytes};
+  });
+}
+
+if (typeof module !== 'undefined' && module.exports) module.exports = {logicalStateRows};
+
+if (typeof document !== 'undefined') {
 (() => {
   const languageKey = 'llm-atlas-language';
   const params = new URLSearchParams(location.search);
@@ -110,6 +127,60 @@
     right.addEventListener('change',renderComparison);
   }
 
+  let renderStateScenario = () => {};
+  const scenarioData = document.querySelector('#state-scenario-data');
+  if (scenarioData) {
+    const scenario = JSON.parse(scenarioData.textContent);
+    const prompt = document.querySelector('#state-prompt');
+    const batch = document.querySelector('#state-batch');
+    const dtype = document.querySelector('#state-dtype');
+    const rows = document.querySelector('#state-rows');
+    const total = document.querySelector('#state-total');
+    const coverage = document.querySelector('#state-coverage-label');
+    const bounded = (input, max, fallback) => {
+      const value = Math.min(max, Math.max(1, Math.round(Number(input.value) || fallback)));
+      return value;
+    };
+    const size = bytes => {
+      if (bytes === null) return '—';
+      const mib = bytes / (1024 * 1024);
+      return mib >= 1024 ? `${(mib / 1024).toLocaleString(undefined,{maximumFractionDigits:2})} GiB` :
+        `${mib.toLocaleString(undefined,{maximumFractionDigits:2})} MiB`;
+    };
+    renderStateScenario = () => {
+      const result = logicalStateRows(scenario,bounded(prompt,scenario.max_prompt,scenario.prompt),bounded(batch,32,1),Number(dtype.value));
+      rows.replaceChildren();
+      const maxBytes = Math.max(1,...result.map(state=>state.bytes || 0));
+      for (const state of result) {
+        const row = document.createElement('tr');
+        const label = document.createElement('td');
+        const title = document.createElement('b');
+        title.textContent = isChinese() ? state.module_zh : state.module;
+        const detail = document.createElement('small');
+        const kind = state.capacity === 'fixed' ? text('fixed','固定') :
+          state.capacity === 'window' ? text('windowed','滑窗') : text('growing','增长');
+        detail.textContent = `${state.label} · ${kind}`;
+        label.append(title,detail);
+        const shape = document.createElement('td');
+        shape.textContent = state.mode === 'unknown' ? '—' : `[${state.shape.join(', ')}] × ${state.layers}${state.count>1?' × '+state.count:''}`;
+        const capacity = document.createElement('td');
+        capacity.textContent = size(state.bytes);
+        if (state.bytes > 0) {
+          const meter = document.createElement('div');
+          meter.className='state-meter'; meter.style.width=`${100*state.bytes/maxBytes}%`;
+          capacity.append(meter);
+        }
+        row.append(label,shape,capacity); rows.append(row);
+      }
+      total.textContent=size(result.reduce((sum,state)=>sum+(state.bytes || 0),0));
+      coverage.textContent=scenario.coverage==='declared' ? text('Declared state coverage','已声明状态覆盖') :
+        text('Partial: additional state may exist','部分覆盖，可能存在其他状态');
+    };
+    for (const input of [prompt,batch,dtype]) input.addEventListener('input',renderStateScenario);
+    prompt.addEventListener('change',()=>{prompt.value=bounded(prompt,scenario.max_prompt,scenario.prompt);renderStateScenario();});
+    batch.addEventListener('change',()=>{batch.value=bounded(batch,32,1);renderStateScenario();});
+  }
+
   const viewer = document.querySelector('#diagram-viewer');
   if (viewer && typeof viewer.showModal === 'function') {
     const image = document.querySelector('#viewer-image');
@@ -209,7 +280,7 @@
     for (const {element,href} of pageLinks) element.href=pageURL(href);
     if (readmeLink) readmeLink.href=readmeLink.href.replace(/README(?:\.zh-CN)?\.md$/,text('README.md','README.zh-CN.md'));
     for (const button of languageButtons) button.setAttribute('aria-pressed',String(button.dataset.language===language));
-    filter(); renderComparison(); updateChapterNavigation();
+    filter(); renderComparison(); renderStateScenario(); updateChapterNavigation();
   }
   for (const button of languageButtons) {
     button.addEventListener('click', () => {
@@ -224,3 +295,4 @@
   if (validLanguage(params.get('lang'))) rememberLanguage();
   applyLanguage();
 })();
+}

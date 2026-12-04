@@ -7,7 +7,121 @@
     "status": "exact"
   },
   "module_scope": {
-    "linear": "context",
-    "gqa": "context"
+    "gdn": "module",
+    "gqa": "module",
+    "dense": "module"
+  },
+  "source_snapshot": {
+    "path": "data/upstream/sources/52ca5783cbb2e2d0/modeling_olmicro.py",
+    "sha256": "52ca5783cbb2e2d0889dc0b09ab3629d83df81fb70b0f0da3d207f28112a06b1",
+    "url": "https://huggingface.co/allenai/olmicro-2.7b-base/blob/7a7826f1f95306b8e8f11da69a4ae6905dceab89/modeling_olmicro.py"
+  },
+  "claims": {
+    "gdn": [
+      {
+        "targets": [
+          "qkv",
+          "pre",
+          "qk",
+          "v"
+        ],
+        "statement": "Independent Q/K/V projections and causal depthwise convolution; normalize Q/K in the delta kernel.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "OlmicroGatedDeltaNet.forward",
+          "url": "https://huggingface.co/allenai/olmicro-2.7b-base/blob/7a7826f1f95306b8e8f11da69a4ae6905dceab89/modeling_olmicro.py",
+          "start": 520,
+          "end": 611,
+          "sha256": "52ca5783cbb2e2d0889dc0b09ab3629d83df81fb70b0f0da3d207f28112a06b1"
+        }
+      },
+      {
+        "targets": [
+          "abproj",
+          "ab"
+        ],
+        "statement": "β is twice sigmoid(b); decay is −exp(A_log) softplus(a + dt_bias).",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "OlmicroGatedDeltaNet.forward",
+          "url": "https://huggingface.co/allenai/olmicro-2.7b-base/blob/7a7826f1f95306b8e8f11da69a4ae6905dceab89/modeling_olmicro.py",
+          "start": 520,
+          "end": 611,
+          "sha256": "52ca5783cbb2e2d0889dc0b09ab3629d83df81fb70b0f0da3d207f28112a06b1"
+        }
+      },
+      {
+        "targets": [
+          "delta"
+        ],
+        "statement": "Apply normalized Q/K, forget the previous state, correct and read the updated state.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "torch_recurrent_gated_delta_rule",
+          "url": "https://huggingface.co/allenai/olmicro-2.7b-base/blob/7a7826f1f95306b8e8f11da69a4ae6905dceab89/modeling_olmicro.py",
+          "start": 380,
+          "end": 421,
+          "sha256": "52ca5783cbb2e2d0889dc0b09ab3629d83df81fb70b0f0da3d207f28112a06b1"
+        }
+      },
+      {
+        "targets": [
+          "norm",
+          "zproj",
+          "z",
+          "mul",
+          "out"
+        ],
+        "statement": "Per-head gated RMSNorm and output projection.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "OlmicroGatedDeltaNet.forward",
+          "url": "https://huggingface.co/allenai/olmicro-2.7b-base/blob/7a7826f1f95306b8e8f11da69a4ae6905dceab89/modeling_olmicro.py",
+          "start": 520,
+          "end": 611,
+          "sha256": "52ca5783cbb2e2d0889dc0b09ab3629d83df81fb70b0f0da3d207f28112a06b1"
+        }
+      }
+    ],
+    "gqa": [
+      {
+        "targets": [
+          "qnorm",
+          "knorm",
+          "gateproj",
+          "sigmoid",
+          "mul"
+        ],
+        "statement": "Per-head Q/K RMSNorm and a separate sigmoid feature gate; no RoPE.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "OlmicroAttention.forward",
+          "url": "https://huggingface.co/allenai/olmicro-2.7b-base/blob/7a7826f1f95306b8e8f11da69a4ae6905dceab89/modeling_olmicro.py",
+          "start": 732,
+          "end": 785,
+          "sha256": "52ca5783cbb2e2d0889dc0b09ab3629d83df81fb70b0f0da3d207f28112a06b1"
+        }
+      }
+    ],
+    "dense": [
+      {
+        "targets": [
+          "gate",
+          "up",
+          "silu",
+          "multiply",
+          "down"
+        ],
+        "statement": "SwiGLU forward.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "OlmicroMLP.forward",
+          "url": "https://huggingface.co/allenai/olmicro-2.7b-base/blob/7a7826f1f95306b8e8f11da69a4ae6905dceab89/modeling_olmicro.py",
+          "start": 108,
+          "end": 110,
+          "sha256": "52ca5783cbb2e2d0889dc0b09ab3629d83df81fb70b0f0da3d207f28112a06b1"
+        }
+      }
+    ]
   }
 }

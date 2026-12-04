@@ -11,12 +11,15 @@
   ],
   "model_id": "CohereLabs/command-a-plus-05-2026-w4a4",
   "config_revision": "ebd2d72c0f9a84389c6b057136d38c435aea2700",
-  "status": "overview-reviewed",
-  "scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
+  "status": "source-reviewed",
+  "scope": "Source-reviewed text backbone, tensor flow and declared logical state; production kernels, auxiliary heads and multimodal encoders excluded.",
   "notes": "Forward uses parallel attention and FFN. Model-card parameter totals are published class values.",
   "notes_zh": "Forward 对同一归一化输入并行执行注意力与 FFN。参数规模采用官方披露口径。",
   "repository_created": "2026-05-18",
   "repository_date_source": "https://huggingface.co/api/models/CohereLabs/command-a-plus-05-2026-w4a4",
   "model_repository": "CohereLabs/command-a-plus-05-2026-w4a4",
-  "coverage": "overview"
+  "coverage": "full",
+  "source_file": "data/upstream/sources/d77da5304fb60153/modeling_cohere2_moe.py",
+  "source_sha256": "d77da5304fb60153b44eb29e0aa65db4a3163ff39e15aa210642cf6cf39cc09a",
+  "reference": "qwen3_30b_a3b"
 }

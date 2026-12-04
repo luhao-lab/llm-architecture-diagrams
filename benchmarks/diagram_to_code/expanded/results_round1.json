@@ -1,0 +1,86 @@
+{
+  "scope": "Clean-room candidate implementations received only a frozen mechanism image and tensor interface. Pinned-source reduced CPU output, gradient and applicable decode-state checks.",
+  "torch": "2.6.0.dev20241112",
+  "cases": [
+    {
+      "mechanism": "olmicro_delta",
+      "case": "sequence",
+      "passed": true,
+      "max_abs_error": 0.0,
+      "gradient_max_abs_error": 1.862645149230957e-09
+    },
+    {
+      "mechanism": "olmicro_delta",
+      "case": "cached_single",
+      "passed": true,
+      "max_abs_error": 0.0,
+      "gradient_max_abs_error": 1.862645149230957e-09
+    },
+    {
+      "mechanism": "olmicro_delta",
+      "case": "small_qk",
+      "passed": true,
+      "max_abs_error": 1.4551915228366852e-11,
+      "gradient_max_abs_error": 2.3283064365386963e-10
+    },
+    {
+      "mechanism": "lfm3_conv",
+      "case": "sequence",
+      "passed": true,
+      "max_abs_error": 1.3969838619232178e-09,
+      "gradient_max_abs_error": 1.862645149230957e-09
+    },
+    {
+      "mechanism": "lfm3_conv",
+      "case": "short_prefill",
+      "passed": true,
+      "max_abs_error": 9.313225746154785e-10,
+      "gradient_max_abs_error": 1.3969838619232178e-09
+    },
+    {
+      "mechanism": "lfm3_conv",
+      "case": "alternate_kernel",
+      "passed": true,
+      "max_abs_error": 0.0,
+      "gradient_max_abs_error": 4.656612873077393e-10
+    },
+    {
+      "mechanism": "gemma_global",
+      "case": "global_sequence",
+      "passed": true,
+      "max_abs_error": 0.0,
+      "gradient_max_abs_error": 0.0
+    },
+    {
+      "mechanism": "gemma_global",
+      "case": "partial_rotation",
+      "passed": true,
+      "max_abs_error": 0.0,
+      "gradient_max_abs_error": 0.0
+    },
+    {
+      "mechanism": "gemma_global",
+      "case": "single_token",
+      "passed": true,
+      "max_abs_error": 0.0,
+      "gradient_max_abs_error": 0.0
+    }
+  ],
+  "passed": 9,
+  "total": 9,
+  "candidate_sha256": {
+    "gemma_global": "7a22876f6321a8f6ec0ac5640372a6cbece2d329b82485f4f95a342137c481fa",
+    "olmicro_delta": "c999f234264fc79ac3904304657966dab796e926ae0962b71b7054ae37c058c1",
+    "lfm3_conv": "7f2197ecaf6a291f002be4a452dd3995af9504e14028765ccd42bc23e127e0db"
+  },
+  "review_notes": {
+    "olmicro_delta": "Diagram fully specifies the CPU recurrence; accumulation precision is not specified.",
+    "lfm3_conv": "Assumed chronological left history and PyTorch cross-correlation orientation.",
+    "gemma_global": "Supplied cos/sin encode the partial rotation; implementation precision is unspecified."
+  },
+  "source_sha256": {
+    "olmicro_2_7b": "52ca5783cbb2e2d0889dc0b09ab3629d83df81fb70b0f0da3d207f28112a06b1",
+    "lfm3_1_7b": "e8cd5254ea99ce6bd731b57b10908c2e8b5010ce8315341f895a38484885eeab",
+    "gemma4_31b": "9485fcd93164ece7ec077e39c608459ad7cd02227922459f4c0516dca426f53f"
+  }
+}

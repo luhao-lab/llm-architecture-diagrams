@@ -7,6 +7,69 @@
     "status": "exact"
   },
   "module_scope": {
-    "gqa": "context"
+    "gqa": "module",
+    "dense": "module"
+  },
+  "source_snapshot": {
+    "path": "data/upstream/sources/0bdd4135a84c2e8a/modeling_muse_glimmer.py",
+    "sha256": "0bdd4135a84c2e8a985b8f967cb3b7d69eadea74a155db03725578f718e66825",
+    "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/muse_glimmer/modeling_muse_glimmer.py"
+  },
+  "claims": {
+    "gqa": [
+      {
+        "targets": [
+          "qnorm",
+          "knorm",
+          "rope"
+        ],
+        "statement": "Q/K RMSNorm without learned gain; scale Q and optionally rotate.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "MuseGlimmerTextAttention.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/muse_glimmer/modeling_muse_glimmer.py",
+          "start": 302,
+          "end": 347,
+          "sha256": "0bdd4135a84c2e8a985b8f967cb3b7d69eadea74a155db03725578f718e66825"
+        }
+      },
+      {
+        "targets": [
+          "gateproj",
+          "sigmoid",
+          "mul",
+          "out"
+        ],
+        "statement": "Independent sigmoid feature gate.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "MuseGlimmerTextAttention.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/muse_glimmer/modeling_muse_glimmer.py",
+          "start": 302,
+          "end": 347,
+          "sha256": "0bdd4135a84c2e8a985b8f967cb3b7d69eadea74a155db03725578f718e66825"
+        }
+      }
+    ],
+    "dense": [
+      {
+        "targets": [
+          "gate",
+          "up",
+          "silu",
+          "multiply",
+          "down"
+        ],
+        "statement": "SwiGLU forward.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "MuseGlimmerTextMLP.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/muse_glimmer/modeling_muse_glimmer.py",
+          "start": 140,
+          "end": 142,
+          "sha256": "0bdd4135a84c2e8a985b8f967cb3b7d69eadea74a155db03725578f718e66825"
+        }
+      }
+    ]
   }
 }

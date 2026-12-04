@@ -23,6 +23,11 @@ def main():
     site.add_argument('--only',nargs='+',metavar='MODEL')
     site.add_argument('--incremental',action='store_true')
     site.add_argument('--web-only',action='store_true')
+    review=commands.add_parser('review',help='Review rendered architecture candidates for registered models')
+    review.add_argument('--models',nargs='+',required=True)
+    review.add_argument('--output',type=Path)
+    review.add_argument('--review-command',help='Independent vision reviewer as JSON argv')
+    review.add_argument('--require-vision',action='store_true')
     verify=commands.add_parser('verify',help='Validate generated artifacts and the current registry')
     verify.add_argument('--root',type=Path)
     registration=commands.add_parser('register',help='Register a compatible public checkpoint variant')
@@ -31,7 +36,7 @@ def main():
     registration.add_argument('--parameters',default='')
     registration.add_argument('--dry-run',action='store_true')
     benchmark=commands.add_parser('benchmark',help='Run reduced reference checks')
-    benchmark.add_argument('--suite',choices=('cross-family','backbone','qwen4','runtime','all'),default='cross-family')
+    benchmark.add_argument('--suite',choices=('cross-family','backbone','qwen4','expanded','heldout','runtime','all'),default='cross-family')
     benchmark.add_argument('--output',type=Path,help='Directory for newly generated reports')
     args=parser.parse_args()
     if args.repo:
@@ -54,6 +59,22 @@ def main():
         elif args.command=='build-site':
             from llm_architecture_diagrams.site.build import build
             build(args.output or DIST,args.only,args.web_only,args.incremental)
+        elif args.command=='review':
+            import tempfile
+            from llm_architecture_diagrams.registry.catalog import load_catalog_specs,write_json
+            from llm_architecture_diagrams.benchmarks.visual import benchmark as review_batch
+            from llm_architecture_diagrams.rendering.review import parse_command
+            _,specs=load_catalog_specs()
+            output=args.output or ROOT/'output/visual-review'
+            command=parse_command(args.review_command) if args.review_command else None
+            with tempfile.TemporaryDirectory() as directory:
+                spec_dir=Path(directory)
+                for slug in args.models:
+                    write_json(spec_dir/(slug+'.json'),specs[slug])
+                report=review_batch(spec_dir,output,command,args.require_vision,output/'packets')
+            print(f"{report['quality_passed']}/{len(report['models'])} visual reviews passed")
+            if report['quality_failed']:
+                raise ValueError('Visual review failed')
         elif args.command=='verify':
             from llm_architecture_diagrams.site.build import render_environment
             from llm_architecture_diagrams.registry.catalog import load_catalog_specs
@@ -72,9 +93,11 @@ def main():
                 'cross-family':['blind','--router-candidate',str(BENCHMARKS/'diagram_to_code/cross_family/round2/router.py'),'--output',str(output/'cross_family.json')],
                 'backbone':['backbone','--output',str(output/'backbone.json')],
                 'qwen4':['qwen4','--candidate-dir',str(BENCHMARKS/'diagram_to_code/qwen4/round2'),'--output',str(output/'qwen4.json')],
+                'expanded':['expanded','--output',str(output/'expanded.json')],
+                'heldout':['heldout_expanded','--output',str(output/'heldout.json')],
                 'runtime':['runtime_evidence','--output',str(output/'runtime.json')],
             }
-            suites=('cross-family','backbone','qwen4') if args.suite=='all' else (args.suite,)
+            suites=('cross-family','backbone','qwen4','expanded','heldout') if args.suite=='all' else (args.suite,)
             for suite in suites:
                 name,*options=tasks[suite]
                 subprocess.run([sys.executable,'-m',module+name,*options],check=True)

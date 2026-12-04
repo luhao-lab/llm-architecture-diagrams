@@ -126,6 +126,8 @@ def render_registered(slug, output):
 def build_staged(output, previous, only, web_only, incremental):
     catalog,specs=load_catalog_specs()
     runtime_path=BENCHMARKS/'runtime/report.json'
+    expanded_path=BENCHMARKS/'expanded/report.json'
+    expanded=read(expanded_path).get('models',{}) if expanded_path.is_file() else {}
     cross_family=BENCHMARKS/'diagram_to_code/cross_family'
     qwen4=BENCHMARKS/'diagram_to_code/qwen4/results_round2.json'
     runtime=read(runtime_path) if runtime_path.is_file() else {}
@@ -134,6 +136,17 @@ def build_staged(output, previous, only, web_only, incremental):
                     [('gpt_oss_20b','sink'),('deepseek_v3_2','indexer'),('glm_5','router'),('nemotron_3_nano','mamba')]}
     if qwen4.is_file():
         blind_by_model['qwen4_35b_a3b']=read(qwen4)
+    heldout_dir=BENCHMARKS/'diagram_to_code/expanded'
+    if (heldout_dir/'results_round1.json').is_file():
+        protocol=read(heldout_dir/'protocol.json')['cases']
+        heldout_report=read(heldout_dir/'results_round1.json')
+        heldout=heldout_report['cases']
+        for key,entry in protocol.items():
+            cases=[case for case in heldout if case['mechanism']==key]
+            raw=ROOT/'data/models'/entry['model']/'architecture.json'
+            resolved=read(raw.parent/'evidence.json')['source_snapshot']['sha256']
+            if cases and heldout_report.get('source_sha256',{}).get(entry['model'])==resolved:
+                blind_by_model[entry['model']]={'passed':sum(case['passed'] for case in cases),'total':len(cases),'frozen':True}
     backbone=read(cross_family/'backbone.json').get('models',{}) if (cross_family/'backbone.json').is_file() else {}
     output.mkdir(parents=True,exist_ok=True)
     for asset in ['style.css','app.js']:shutil.copy2(STATIC/asset,output/asset)
@@ -189,9 +202,13 @@ def build_staged(output, previous, only, web_only, incremental):
             row['config_url']=spec['sources'][0].get('url')
         if blind_result:=blind_by_model.get(slug):
             row['blind_cases']=f"{blind_result['passed']}/{blind_result['total']}"
+            if blind_result.get('frozen'):row['frozen_blind_image']=True
         if backbone_result:=backbone.get(slug):
             passed=int(backbone_result['schedule'])+sum(c['passed'] for c in backbone_result['cases'])
             row['backbone_checks']=f"{passed}/{1+len(backbone_result['cases'])}"
+        parity=expanded.get(item['id'],{})
+        if parity.get('passed') and parity.get('source_sha256')==item.get('source_sha256'):
+            row['source_parity']=True
         row=localize_model(row)
         write(destination/'index.html',model_page(row,spec,manifest,destination));models.append(row)
         checks.append({'id':slug,'views':len(manifest['reviews']),'reviews':{k:v['quality'] for k,v in manifest['reviews'].items()}})

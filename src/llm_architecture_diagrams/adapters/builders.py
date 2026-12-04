@@ -588,6 +588,9 @@ def from_config(config:dict,name=None):
     if kind=="qwen3_5_moe":
         kind="qwen3_5_moe_text"
     if kind not in SOURCES:
+        from llm_architecture_diagrams.adapters.expanded import FAMILIES as EXPANDED, build as expanded_build
+        if kind in EXPANDED:
+            return expanded_build(config, name)
         from llm_architecture_diagrams.adapters.catalog import FAMILIES, build
         if kind in FAMILIES:
             return build(config, name)

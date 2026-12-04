@@ -494,9 +494,34 @@ def module_reference_label(module, source=None):
     return short if len(short)<=8 else identifier[:8]
 
 
-def reference_callout(c, start, boundary, label, color):
+def expansion_route(boxes, source_id, start, boundary_x, target_y):
+    """Route an expansion connector through a clear lane inside the backbone."""
+    source=boxes[source_id]
+    obstacles=[box for identifier,box in boxes.items() if identifier!=source_id]
+    def clear(a,b):
+        if abs(a[1]-b[1])<.01:
+            return not any(box.y+3<a[1]<box.y+box.h-3 and
+                           max(min(a[0],b[0]),box.x+3)<min(max(a[0],b[0]),box.x+box.w-3)
+                           for box in obstacles)
+        return not any(box.x+3<a[0]<box.x+box.w-3 and
+                       max(min(a[1],b[1]),box.y+3)<min(max(a[1],b[1]),box.y+box.h-3)
+                       for box in obstacles)
+    direct=[start,(boundary_x,start[1])]
+    if clear(*direct):
+        return direct
+    preferred=("top","bottom") if target_y<start[1] else ("bottom","top")
+    for port in preferred:
+        origin=source.port(port,.86)
+        lane=origin[1]+(-8 if port=="top" else 8)
+        points=[origin,(origin[0],lane),(boundary_x,lane)]
+        if all(clear(a,b) for a,b in zip(points,points[1:])):
+            return points
+    return direct
+
+
+def reference_callout(c, start, boundary, label, color, points=None):
     """Connect to a semantic reference badge, not to a downstream operation."""
-    c.dotted([start,boundary],color,6.6,1.3)
+    c.dotted(points or [start,boundary],color,6.6,1.3)
     size=min(12,42/max(1,len(label))/.56)
     width=10+len(label)*size*.56
     c.rect(boundary[0]+4,boundary[1]-10,width,20,WHITE,color,1.1,5)
@@ -818,10 +843,14 @@ def render_figure(spec, *, profile="auto", expanded_modules=(), audit=None, leve
                 if node.get("expansion_anchor"):
                     a=(box.x+box.w,box.y+15*scale)
                 accent=palette(lookup[ref].get("kind"))[0]
+                path=expansion_route(boxes,node["id"],a,outer.x+outer.w,target.y+target.h/2)
+                boundary=path[-1]
+                if c.audit is not None:
+                    c.audit["wires"].append({"panel":"main","points":path})
                 if ref in distant_refs:
-                    reference_callout(c,a,(outer.x+outer.w,a[1]),reference_labels[ref],accent)
+                    reference_callout(c,path[0],boundary,reference_labels[ref],accent,path)
                 else:
-                    c.dotted([a,(outer.x+outer.w,a[1]),(target.x,module_target_y(target,a[1]))],accent,6.6,1.3)
+                    c.dotted(path+[(target.x,module_target_y(target,boundary[1]))],accent,6.6,1.3)
     for module in modules:
         mid=module["id"]
         c.panel="module:"+mid

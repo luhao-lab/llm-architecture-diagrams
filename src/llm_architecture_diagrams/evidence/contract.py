@@ -90,6 +90,8 @@ def annotate_evidence(spec, row, root, record):
     source_path=checked_snapshot(root,snapshot,slug) if snapshot else None
     if source_path and (row.get('source_file')!=snapshot['path'] or row.get('source_sha256')!=snapshot['sha256']):
         raise ValueError(f'{slug}: model and source snapshot identities differ')
+    for supplemental in record.get('supplemental_snapshots',[]):
+        checked_snapshot(root,supplemental,slug)
     configuration=record['configuration']
     if configuration['status'] not in {'exact','adapted','unavailable'}:
         raise ValueError(f'{slug}: invalid configuration evidence status')
@@ -111,6 +113,20 @@ def annotate_evidence(spec, row, root, record):
             if '/blob/main/' in url and 'github.com/huggingface/transformers/' in url:
                 replacements[url]=snapshot['url']
     replace_source_links(spec,replacements)
+    if source_path:
+        for item in spec['sources']:
+            if item.get('url') == snapshot['url']:
+                item['sha256'] = snapshot['sha256']
+                item['snapshot_path'] = snapshot['path']
+        source_lines = source_path.read_text().splitlines()
+        symbols = {}
+        for entry in ast.parse('\n'.join(source_lines)).body:
+            if isinstance(entry, ast.FunctionDef):
+                symbols[entry.name] = (entry.lineno, entry.end_lineno)
+            if isinstance(entry, ast.ClassDef):
+                for method in entry.body:
+                    if isinstance(method, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                        symbols[f'{entry.name}.{method.name}'] = (method.lineno, method.end_lineno)
     source=spec['sources'][1] if not overview and len(spec['sources'])>1 else None
     scopes=record.get('module_scope',{})
     claims_by_module=record.get('claims',{})
@@ -128,8 +144,15 @@ def annotate_evidence(spec, row, root, record):
             for claim in claims_by_module[mid]:
                 if not set(claim['targets'])<=node_ids:
                     raise ValueError(f'{slug}/{mid}: invalid claim target')
-                if source_path and claim['evidence']['sha256']!=snapshot['sha256']:
-                    raise ValueError(f'{slug}/{mid}: claim source identity differs')
+                if source_path:
+                    cited=claim['evidence']
+                    if cited['sha256']!=snapshot['sha256']:
+                        raise ValueError(f'{slug}/{mid}: claim source identity differs')
+                    start,end=cited['start'],cited['end']
+                    if not 1<=start<=end<=len(source_lines):
+                        raise ValueError(f'{slug}/{mid}: claim line range outside snapshot')
+                    if cited.get('ref') and symbols.get(cited['ref'])!=(start,end):
+                        raise ValueError(f'{slug}/{mid}: claim symbol and line range disagree')
             module['claims']=deepcopy(claims_by_module[mid])
     revisions=[{'url':s.get('url'),'status':'pinned' if re.search(r'/blob/[0-9a-f]{40}/',s.get('url','')) else 'reference-link'}
                for s in spec['sources']]
@@ -137,4 +160,8 @@ def annotate_evidence(spec, row, root, record):
                                'source_revisions':revisions,
                                'module_scope':{m['id']:m['evidence_scope'] for m in spec['modules']},
                                'scope':'Configuration matches and source navigation; module citations do not establish numerical equivalence.'}
+    if snapshot:
+        spec['evidence_contract']['source_snapshot']=deepcopy(snapshot)
+    if record.get('supplemental_snapshots'):
+        spec['evidence_contract']['supplemental_snapshots']=deepcopy(record['supplemental_snapshots'])
     return spec

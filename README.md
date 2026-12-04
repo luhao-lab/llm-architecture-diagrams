@@ -12,7 +12,7 @@ Understand large language models through source-backed architecture diagrams, fr
 - **Mechanisms** — progressively detailed dataflows with mathematical operators, state and cache contracts, and source references.
 - **Execution** — training, prefill and decode, logical state capacity, modeled arithmetic and comparisons with a related model.
 
-Each model has original SVG diagrams, a uniform-page-size vector PDF and a machine-readable canonical IR. The bilingual website includes model search, mechanism navigation and comparison. The atlas covers **76 models across 27 families**, with 33 full source-backed atlases and 43 architecture overviews. Overviews have explicitly limited mechanism detail and execution evidence.
+Each model has original SVG diagrams, a uniform-page-size vector PDF and a machine-readable canonical IR. The bilingual website includes model search, mechanism navigation and comparison. The atlas covers **76 models across 27 families**, with 42 full source-backed atlases and 34 architecture overviews. Overviews have explicitly limited mechanism detail and execution evidence.
 
 | Representative families | Mechanisms |
 | --- | --- |
@@ -53,8 +53,11 @@ Open http://localhost:8000 to browse the local atlas. Rendering works offline on
 | `llm-diagrams verify` | Check site coverage, links, provenance and digests |
 | `llm-diagrams register --help` | Register a compatible public checkpoint variant |
 | `llm-diagrams benchmark --suite all` | Reproduce reduced numerical checks |
+| `llm-diagrams review --models MODEL` | Evaluate rendered composition candidates |
 
 The default website output is `dist/`. Use `--repo /path/to/checkout` before a subcommand to select another dataset checkout. Partial builds require existing valid artifacts for other models.
+
+The model execution section includes a live logical state calculator. [Coverage and verification details](docs/coverage.md) · [Visual review](benchmarks/visual/expanded_review/README.md).
 
 ## Architecture and evidence
 
@@ -75,7 +78,9 @@ The engine validates reviewed configuration and source links, compiles a canonic
 | Qwen4 five-mechanism diagram-to-code benchmark | [21/21 reduced cases](benchmarks/diagram_to_code/qwen4/results_round2.json) |
 | Cross-family mechanism reconstruction | [16/16 reduced cases](benchmarks/diagram_to_code/cross_family/results_round2.json) |
 | GPT-OSS and Nemotron backbone reconstruction | [6/6 checks](benchmarks/diagram_to_code/cross_family/backbone.json) |
-| Miniature Transformers execution | [Runtime report](benchmarks/runtime/report.json) |
+| New mechanism image-only reconstruction | [9/9 reduced cases](benchmarks/diagram_to_code/expanded/results_round1.json) |
+| New mechanism source parity | [9/9 checks](benchmarks/expanded/report.json) |
+| Miniature Transformers execution | [11 passed, 1 unavailable](benchmarks/runtime/report.json) |
 
 To reproduce the numerical benchmarks:
 

@@ -3,18 +3,22 @@
   "family": "Liquid AI",
   "name": "LFM3-1.7B",
   "parameters": "1.7B",
-  "architecture": "Gated short convolution + local/global GQA",
-  "architecture_zh": "门控短卷积与局部/全局 GQA",
+  "architecture": "Gated short convolution + gated GQA",
+  "architecture_zh": "门控短卷积与门控 GQA",
   "mechanisms": [
-    "GQA"
+    "GQA",
+    "Gated GQA"
   ],
   "model_id": "LiquidAI/LFM3-1.7B",
   "config_revision": "f382538cba9c99c6706a608e91c567c7b530b751",
-  "status": "overview-reviewed",
-  "scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
+  "status": "source-reviewed",
+  "scope": "Source-reviewed text backbone, tensor flow and declared logical state; production kernels, auxiliary heads and multimodal encoders excluded.",
   "notes": "",
   "repository_created": "2026-10-23",
   "repository_date_source": "https://huggingface.co/api/models/LiquidAI/LFM3-1.7B",
   "model_repository": "LiquidAI/LFM3-1.7B",
-  "coverage": "overview"
+  "coverage": "full",
+  "source_file": "data/upstream/sources/e8cd5254ea99ce6b/modeling_lfm3.py",
+  "source_sha256": "e8cd5254ea99ce6bd731b57b10908c2e8b5010ce8315341f895a38484885eeab",
+  "reference": "olmicro_2_7b"
 }

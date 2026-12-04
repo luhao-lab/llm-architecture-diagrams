@@ -25,3 +25,17 @@
 .viewer-scroll{height:calc(100% - 59px);overflow:auto;overscroll-behavior:contain;background:white}.viewer-scroll img{display:block;width:100%;max-width:none;height:auto}
 .diagram-image{cursor:zoom-in}
 @media(max-width:780px){nav .navlinks{gap:10px;flex-wrap:wrap}nav .navlinks a{font-size:12px}#diagram-viewer{width:100vw;height:100dvh;border-radius:0;border:0}.viewer-toolbar{gap:5px;padding:8px}.viewer-toolbar button{padding:5px 9px}.viewer-toolbar output{min-width:40px;font-size:13px}}
+
+.state-scenario{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:18px 0;color:var(--ink)}
+.state-scenario-heading h3{margin:0 0 6px;font-size:18px}.state-scenario-heading p,.state-caption{margin:0;color:var(--muted);font-size:13px;line-height:1.55}
+.state-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.state-controls label{display:grid;gap:5px;font-size:12px;font-weight:650;color:var(--text)}
+.state-controls input,.state-controls select{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font:inherit;color:var(--ink)}
+.state-total{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:baseline;padding:12px 15px;background:var(--accent);border-radius:9px;margin-bottom:14px}
+.state-total span,.state-total small{font-size:12px;color:var(--text)}.state-total output{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--brand)}
+.state-table-wrap{overflow:auto}.state-table{width:100%;border-collapse:collapse;font-size:12px}
+.state-table th,.state-table td{text-align:left;vertical-align:top;padding:9px 7px;border-bottom:1px solid var(--line)}
+.state-table th{color:var(--muted);white-space:nowrap;font-size:11px}.state-table td small{display:block;margin-top:3px;color:var(--muted)}
+.state-table td:nth-child(2){font-family:ui-monospace,monospace;white-space:nowrap}.state-table td:last-child{min-width:105px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.state-meter{height:4px;min-width:2px;background:#6c9b97;border-radius:2px;margin-top:5px}.state-caption{margin-top:12px}
+@media(max-width:620px){.state-scenario{padding:14px}.state-controls{grid-template-columns:1fr 1fr}.state-controls label:last-child{grid-column:1/-1}}

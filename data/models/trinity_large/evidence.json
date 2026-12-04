@@ -7,7 +7,105 @@
     "status": "exact"
   },
   "module_scope": {
-    "gqa": "context",
-    "moe": "context"
+    "gqa": "module",
+    "moe": "module",
+    "dense": "module"
+  },
+  "source_snapshot": {
+    "path": "data/upstream/sources/866315c526f7ba36/modeling_afmoe.py",
+    "sha256": "866315c526f7ba366086e7405ef3fe31f011dce4c4939fa4e1cf46fe488d9cd0",
+    "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/afmoe/modeling_afmoe.py"
+  },
+  "claims": {
+    "gqa": [
+      {
+        "targets": [
+          "qnorm",
+          "knorm",
+          "rope"
+        ],
+        "statement": "Local layers rotate Q/K and global layers skip RoPE.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "AfmoeAttention.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/afmoe/modeling_afmoe.py",
+          "start": 339,
+          "end": 385,
+          "sha256": "866315c526f7ba366086e7405ef3fe31f011dce4c4939fa4e1cf46fe488d9cd0"
+        }
+      },
+      {
+        "targets": [
+          "gateproj",
+          "sigmoid",
+          "mul",
+          "out"
+        ],
+        "statement": "Independent feature gate before the output projection.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "AfmoeAttention.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/afmoe/modeling_afmoe.py",
+          "start": 339,
+          "end": 385,
+          "sha256": "866315c526f7ba366086e7405ef3fe31f011dce4c4939fa4e1cf46fe488d9cd0"
+        }
+      }
+    ],
+    "moe": [
+      {
+        "targets": [
+          "logits",
+          "scores",
+          "select",
+          "weights"
+        ],
+        "statement": "Select using bias-corrected sigmoid scores, normalize gathered original scores with 1e-20 and scale.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "AfmoeTokenChoiceRouter.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/afmoe/modeling_afmoe.py",
+          "start": 141,
+          "end": 153,
+          "sha256": "866315c526f7ba366086e7405ef3fe31f011dce4c4939fa4e1cf46fe488d9cd0"
+        }
+      },
+      {
+        "targets": [
+          "shared",
+          "merge",
+          "sum"
+        ],
+        "statement": "Sum weighted routed output with the always-on shared expert.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "AfmoeSparseMoeBlock.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/afmoe/modeling_afmoe.py",
+          "start": 212,
+          "end": 224,
+          "sha256": "866315c526f7ba366086e7405ef3fe31f011dce4c4939fa4e1cf46fe488d9cd0"
+        }
+      }
+    ],
+    "dense": [
+      {
+        "targets": [
+          "gate",
+          "up",
+          "silu",
+          "multiply",
+          "down"
+        ],
+        "statement": "SwiGLU FFN.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "AfmoeMLP.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/afmoe/modeling_afmoe.py",
+          "start": 121,
+          "end": 123,
+          "sha256": "866315c526f7ba366086e7405ef3fe31f011dce4c4939fa4e1cf46fe488d9cd0"
+        }
+      }
+    ]
   }
 }

@@ -3,18 +3,22 @@
   "family": "Meta",
   "name": "Muse Glimmer 30B",
   "parameters": "29.6B",
-  "architecture": "Local / global GQA + sandwich norm",
-  "architecture_zh": "局部/全局 GQA 与前后归一化",
+  "architecture": "Gated local/global GQA + sandwich norm",
+  "architecture_zh": "门控局部 / 全局 GQA 与前后归一化",
   "mechanisms": [
-    "GQA"
+    "GQA",
+    "Gated GQA"
   ],
   "model_id": "meta-models/Muse-Glimmer-30B",
   "config_revision": "1297fd7dfeac4598948a5d15886968435c81c2b7",
-  "status": "overview-reviewed",
-  "scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
+  "status": "source-reviewed",
+  "scope": "Source-reviewed text backbone, tensor flow and declared logical state; production kernels, auxiliary heads and multimodal encoders excluded.",
   "notes": "",
   "repository_created": "2026-08-09",
   "repository_date_source": "https://huggingface.co/api/models/meta-models/Muse-Glimmer-30B",
   "model_repository": "meta-models/Muse-Glimmer-30B",
-  "coverage": "overview"
+  "coverage": "full",
+  "source_file": "data/upstream/sources/0bdd4135a84c2e8a/modeling_muse_glimmer.py",
+  "source_sha256": "0bdd4135a84c2e8a985b8f967cb3b7d69eadea74a155db03725578f718e66825",
+  "reference": "gemma3_4b"
 }

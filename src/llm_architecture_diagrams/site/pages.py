@@ -120,8 +120,13 @@ def model_preview(item,figure_count):
         provenance.append(f'<a href="{h(item["repository_date_source"])}">{translated("Repository created")} {h(item["repository_created"])}</a>')
     if item.get('claim_count'):
         provenance.append(translated(f'{item["claim_count"]} node-level claims',f'{item["claim_count"]} 项节点级证据'))
+    if item.get('source_parity'):
+        provenance.append(f'<a href="{REPO}/blob/main/benchmarks/expanded/report.json">{translated("Reduced source-parity check passed","精简源码数值对照通过")}</a>')
     if item.get('blind_cases'):
-        provenance.append(translated(f'{item["blind_cases"]} reduced image-to-code cases',f'{item["blind_cases"]} 个图到代码精简案例'))
+        if item.get('frozen_blind_image'):
+            provenance.append(f'<a href="{REPO}/blob/main/benchmarks/diagram_to_code/expanded/results_round1.json">{translated(item["blind_cases"]+" frozen-image reconstruction cases",item["blind_cases"]+" 个冻结图片重建案例")}</a>')
+        else:
+            provenance.append(translated(f'{item["blind_cases"]} reduced image-to-code cases',f'{item["blind_cases"]} 个图到代码精简案例'))
     if item.get('backbone_checks'):
         provenance.append(translated(f'{item["backbone_checks"]} backbone control-flow checks',f'{item["backbone_checks"]} 个主干控制流检查'))
     provenance_html=f'<p class="preview-scope">{" · ".join(provenance)}</p>' if provenance else ''
@@ -180,6 +185,43 @@ def chapter_navigation(manifest):
 <div class="contents-body" id="chapter-contents">{''.join(groups)}</div></aside>'''
 
 
+def state_scenario(spec):
+    """Serialize exactly the same decode contracts used by the Python cost model."""
+    from llm_architecture_diagrams.execution.cost import phase_report
+    context=spec["main"].get("context")
+    if not context or context<2:
+        return None
+    prompt=min(context-1,4096)
+    report=phase_report(spec,"decode",prompt)
+    modules={module["id"]:module for module in report["modules"]}
+    states=[]
+    for module in spec["modules"]:
+        for state in module.get("states",[]):
+            declaration=next(item for item in modules[module["id"]]["states"] if item["id"]==state["id"])
+            states.append({**state,"module":module["title"],"module_zh":zh(module["title"]),
+                           "label":declaration["label"],"layers":declaration["layers"],"mode":declaration["mode"]})
+    if not states:
+        return None
+    coverage=report["coverage"]["persistent_state"]
+    return {"max_prompt":context-1,"prompt":prompt,"states":states,"coverage":coverage["status"],
+            "unknown_modules":[item["module"] for item in coverage["unknown_modules"]]}
+
+
+def state_scenario_panel(spec):
+    scenario=state_scenario(spec)
+    if scenario is None:
+        return ""
+    data=json.dumps(scenario,ensure_ascii=False).replace("<","\\u003c")
+    return f'''<section class="state-scenario" aria-labelledby="state-scenario-heading">
+<div class="state-scenario-heading"><h3 id="state-scenario-heading">{translated("Explore cache and state capacity","探索缓存与状态容量")}</h3><p>{translated("Change the prompt and batch to see declared logical buffers after one decode token.","调整 Prompt 长度和 Batch，观察生成一个 Token 后的逻辑缓存与状态。")}</p></div>
+<div class="state-controls"><label>{translated("Prompt tokens","Prompt Token 数")}<input id="state-prompt" type="number" inputmode="numeric" min="1" max="{scenario['max_prompt']}" value="{scenario['prompt']}"></label>
+<label>{translated("Batch","Batch")}<input id="state-batch" type="number" inputmode="numeric" min="1" max="32" value="1"></label>
+<label>{translated("Activation precision","激活精度")}<select id="state-dtype"><option value="2">BF16 / FP16</option><option value="4">FP32</option><option value="1">8-bit</option></select></label></div>
+<div class="state-total"><span>{translated("Modeled state after decode","已建模 Decode 后状态")}</span><output id="state-total" aria-live="polite">—</output><small id="state-coverage-label"></small></div>
+<div class="state-table-wrap"><table class="state-table"><thead><tr><th>{translated("Module / state","模块 / 状态")}</th><th>{translated("Logical shape × layers","逻辑 Shape × 层数")}</th><th>{translated("Capacity","容量")}</th></tr></thead><tbody id="state-rows"></tbody></table></div>
+<p class="state-caption">{translated("Declared logical state only. Fixed state uses its declared precision, and windowed or grouped buffers follow their capacity rules.","仅统计声明的逻辑状态。固定状态遵循声明精度，滑窗与分组缓存按照各自容量规则计算。")}</p>
+<script type="application/json" id="state-scenario-data">{data}</script></section>'''
+
 def model_page(item,spec,manifest,destination):
     cards=[];lookup={m['id']:m for m in spec['modules']+spec.get('learning_scopes',[])}
     for section,views in manifest['views'].items():
@@ -191,6 +233,11 @@ def model_page(item,spec,manifest,destination):
             svg=ElementTree.parse(destination/file).getroot()
             dimensions=f'width="{h(svg.attrib["width"])}" height="{h(svg.attrib["height"])}"'
             cards.append(f'<section class="diagram-card" id="{h(anchor)}"><div class="diagram-head"><h3>{translated(label)}</h3><a class="action" href="{h(file)}" target="_blank" rel="noopener">{translated("Full-size SVG")}</a></div><a class="diagram-image" href="{h(file)}" target="_blank" rel="noopener"><img loading="{"eager" if section=="architecture" else "lazy"}" src="{h(file)}" {dimensions} {alt}></a>{caption}</section>')
+    if item.get('coverage')!='overview':
+        panel=state_scenario_panel(spec)
+        execution_index=next((i for i,card in enumerate(cards) if 'id="execution"' in card),None)
+        if execution_index is not None and panel:
+            cards.insert(execution_index+1,panel)
     sources=[]
     for s in spec['sources']:
         label=translated(s['label'],source_zh(s['label']));url=s.get('url','');link=f'<a href="{h(url)}">{label}</a>' if url.startswith('https://') else label

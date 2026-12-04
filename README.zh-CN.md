@@ -12,7 +12,7 @@
 - **机制子图**：逐步展开关键计算，标注数学算子、状态、缓存与源码证据。
 - **执行与对比**：训练、Prefill、Decode，逻辑状态容量、已建模计算量和相关模型比较。
 
-当前覆盖 **27 个模型家族、76 个模型**，其中 33 个完整源码图册，43 个架构概览。概览明确标注机制和执行证据的覆盖范围。每个模型均提供 SVG、统一页幅矢量 PDF 和 canonical IR。
+当前覆盖 **27 个模型家族、76 个模型**，其中 42 个完整源码图册，34 个架构概览。概览明确标注机制和执行证据的覆盖范围。每个模型均提供 SVG、统一页幅矢量 PDF 和 canonical IR。
 
 [所有模型](https://luhao-lab.github.io/llm-architecture-diagrams/?lang=zh) · [机制索引](https://luhao-lab.github.io/llm-architecture-diagrams/mechanisms.html?lang=zh) · [模型数据目录](data/catalog.json)
 
@@ -44,6 +44,9 @@ python -m http.server 8000 --directory dist
 | `llm-diagrams verify` | 校验站点、证据和产物 |
 | `llm-diagrams register --help` | 注册兼容模型变体 |
 | `llm-diagrams benchmark --suite all` | 运行数值参考测试 |
+| `llm-diagrams review --models MODEL` | 审阅构图候选 |
+
+完整图册的执行章节提供可调 Prompt 长度、Batch 和激活精度的逻辑状态容量计算器。[本轮覆盖与验证](docs/coverage.md) · [独立视觉复审](benchmarks/visual/expanded_review/README.md)。
 
 ## 实现与验证
 
@@ -54,7 +57,9 @@ python -m http.server 8000 --directory dist
 | Qwen4 五个机制看图写代码 | [21/21 个精简数值场景](benchmarks/diagram_to_code/qwen4/results_round2.json) |
 | 跨家族机制重建 | [16/16 个精简场景](benchmarks/diagram_to_code/cross_family/results_round2.json) |
 | GPT-OSS、Nemotron 主干重建 | [6/6 项检查](benchmarks/diagram_to_code/cross_family/backbone.json) |
-| 随机权重小规模 Transformers 执行 | [Runtime report](benchmarks/runtime/report.json) |
+| 新机制独立看图写代码 | [9/9 个精简场景](benchmarks/diagram_to_code/expanded/results_round1.json) |
+| 新机制源码数值对照 | [9/9 项检查](benchmarks/expanded/report.json) |
+| 随机权重小规模 Transformers 执行 | [11 个通过，1 个不可用](benchmarks/runtime/report.json) |
 
 ```bash
 python -m pip install -e '.[numerical]'

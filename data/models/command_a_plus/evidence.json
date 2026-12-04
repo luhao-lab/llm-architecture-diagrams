@@ -7,7 +7,73 @@
     "status": "exact"
   },
   "module_scope": {
-    "gqa": "context",
-    "moe": "context"
-  }
+    "gqa": "module",
+    "moe": "module"
+  },
+  "source_snapshot": {
+    "path": "data/upstream/sources/d77da5304fb60153/modeling_cohere2_moe.py",
+    "sha256": "d77da5304fb60153b44eb29e0aa65db4a3163ff39e15aa210642cf6cf39cc09a",
+    "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/cohere2_moe/modeling_cohere2_moe.py"
+  },
+  "claims": {
+    "gqa": [
+      {
+        "targets": [
+          "rope",
+          "cache"
+        ],
+        "statement": "Local layers rotate Q/K; global layers skip rotation. Update K/V cache.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Cohere2MoeAttention.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/cohere2_moe/modeling_cohere2_moe.py",
+          "start": 304,
+          "end": 344,
+          "sha256": "d77da5304fb60153b44eb29e0aa65db4a3163ff39e15aa210642cf6cf39cc09a"
+        }
+      }
+    ],
+    "moe": [
+      {
+        "targets": [
+          "logits",
+          "select",
+          "weights"
+        ],
+        "statement": "Top-K logits, sigmoid selected logits, normalize their sum.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Cohere2MoeTopKRouter.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/cohere2_moe/modeling_cohere2_moe.py",
+          "start": 150,
+          "end": 165,
+          "sha256": "d77da5304fb60153b44eb29e0aa65db4a3163ff39e15aa210642cf6cf39cc09a"
+        }
+      },
+      {
+        "targets": [
+          "shared",
+          "merge",
+          "sum",
+          "average"
+        ],
+        "statement": "Average routed and shared outputs.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Cohere2MoeSparseMoeBlock.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/cohere2_moe/modeling_cohere2_moe.py",
+          "start": 182,
+          "end": 197,
+          "sha256": "d77da5304fb60153b44eb29e0aa65db4a3163ff39e15aa210642cf6cf39cc09a"
+        }
+      }
+    ]
+  },
+  "supplemental_snapshots": [
+    {
+      "path": "data/upstream/sources/515b58eedf2ed59a/configuration_cohere2_moe.py",
+      "sha256": "515b58eedf2ed59a58c415059f08179c6c0ec597cfb5561ab7ad33d94097551b",
+      "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/cohere2_moe/configuration_cohere2_moe.py"
+    }
+  ]
 }

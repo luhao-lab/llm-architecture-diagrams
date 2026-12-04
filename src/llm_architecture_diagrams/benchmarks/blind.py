@@ -22,9 +22,9 @@ from llm_architecture_diagrams.paths import ROOT, BENCHMARKS, source_snapshot
 SOURCE_REVISION='ec9fd15da16b732438520fad3acdf891c33ea282'
 
 
-def source_functions(file, names, methods=None):
+def source_functions(file, names, methods=None, *, sha256=None):
     """Extract pure fallback functions/methods, dropping optional kernel decorators."""
-    tree=ast.parse(source_snapshot(file).read_text())
+    tree=ast.parse(source_snapshot(file,sha256=sha256).read_text())
     functions=[]
     for node in tree.body:
         if isinstance(node,ast.FunctionDef) and node.name in names:

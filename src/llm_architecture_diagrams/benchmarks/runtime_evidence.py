@@ -15,6 +15,7 @@ FIXTURES={
     'qwen3_4b':'qwen3', 'qwen3_30b_a3b':'qwen3_moe', 'mistral_7b_v03':'mistral',
     'mixtral_8x7b':'mixtral', 'gpt_oss_20b':'gpt_oss', 'glm_4_5':'glm4_moe',
     'minimax_m2_5':'minimax_m2', 'phi_4':'phi3', 'deepseek_v3_2':'deepseek_v32', 'glm_5':'glm_moe_dsa',
+    'granite_4_1_30b':'granite', 'seed_oss_36b':'seed_oss',
 }
 
 
@@ -78,7 +79,8 @@ def check_fixture(slug):
     # Use known real projections and compare their observed outputs with config facts.
     attn=model.model.layers[0].self_attn; observed={}; handles=[]
     from llm_architecture_diagrams.adapters.builders import from_config
-    spec=from_config(config)
+    metadata=json.loads(config_path(slug).read_text()).get("_diagram",{})
+    spec=from_config({**config,"_diagram":metadata})
     attention=next(module for module in spec['modules'] if module['id'] in {'gqa','mla'})
     diagram_contracts={item['path']:item['output'][-1] for node in attention['graph']['nodes'] for item in node.get('runtime',[])}
     expectations=projection_expectations(config)

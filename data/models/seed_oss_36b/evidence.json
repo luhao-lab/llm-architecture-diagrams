@@ -7,6 +7,70 @@
     "status": "exact"
   },
   "module_scope": {
-    "gqa": "context"
+    "gqa": "module",
+    "dense": "module"
+  },
+  "source_snapshot": {
+    "path": "data/upstream/sources/ed84b1377162f471/modeling_seed_oss.py",
+    "sha256": "ed84b1377162f471d367654933fd8cefbcaba79ae6532c337fa83a375c9cac2f",
+    "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/seed_oss/modeling_seed_oss.py"
+  },
+  "claims": {
+    "gqa": [
+      {
+        "targets": [
+          "qproj",
+          "kproj",
+          "vproj",
+          "rope",
+          "cache",
+          "attn",
+          "out"
+        ],
+        "statement": "Project and rotate Q/K, update causal K/V cache, then attend and output-project.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "SeedOssAttention.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/seed_oss/modeling_seed_oss.py",
+          "start": 186,
+          "end": 226,
+          "sha256": "ed84b1377162f471d367654933fd8cefbcaba79ae6532c337fa83a375c9cac2f"
+        }
+      },
+      {
+        "targets": [
+          "attn"
+        ],
+        "statement": "Attention probabilities and output use training dropout (0.1, 0.1).",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "SeedOssAttention.__init__",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/seed_oss/modeling_seed_oss.py",
+          "start": 158,
+          "end": 183,
+          "sha256": "ed84b1377162f471d367654933fd8cefbcaba79ae6532c337fa83a375c9cac2f"
+        }
+      }
+    ],
+    "dense": [
+      {
+        "targets": [
+          "gate",
+          "up",
+          "silu",
+          "multiply",
+          "down"
+        ],
+        "statement": "SwiGLU gate, elementwise product and down projection.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "SeedOssMLP.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/seed_oss/modeling_seed_oss.py",
+          "start": 81,
+          "end": 84,
+          "sha256": "ed84b1377162f471d367654933fd8cefbcaba79ae6532c337fa83a375c9cac2f"
+        }
+      }
+    ]
   }
 }

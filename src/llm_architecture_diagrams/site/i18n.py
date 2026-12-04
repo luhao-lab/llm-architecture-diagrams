@@ -5,6 +5,29 @@ import re
 
 
 ZH = {
+    'Gated local/global GQA + sparse MoE': '门控局部 / 全局 GQA 与稀疏 MoE',
+    'Gated local/global GQA + sandwich norm': '门控局部 / 全局 GQA 与前后归一化',
+    'Gated short convolution + gated GQA': '门控短卷积与门控 GQA',
+    'Local/global GQA + shared K/V projection + GeGLU': '局部 / 全局 GQA、共享 K/V 投影与 GeGLU',
+    'Shared K/V projection': '共享 K/V 投影',
+
+    'Gated DeltaNet + gated GQA + peri-norm': 'Gated DeltaNet、门控 GQA 与前后归一化',
+    'Local/global GQA + GeGLU': '局部/全局 GQA 与 GeGLU',
+    'Local / global GQA + sandwich norm': '局部/全局 GQA 与前后归一化',
+    'Gated short convolution + local/global GQA': '门控短卷积与局部/全局 GQA',
+    'Parallel attention and MoE + local/global GQA': '并行注意力与 MoE、局部/全局 GQA',
+    'Dense GQA + scaled residual': 'Dense GQA 与残差缩放',
+    'Local/global GQA + sparse MoE': '局部/全局 GQA 与稀疏 MoE',
+    'Dense GQA + SwiGLU': 'Dense GQA 与 SwiGLU',
+    'Source-reviewed text backbone, tensor flow and declared logical state; production kernels, auxiliary heads and multimodal encoders excluded.': '已审阅文本主干、张量流和逻辑状态，范围不包含生产算子、附加训练头和多模态编码器。',
+    'Pinned reference forward': '固定版本 Forward 源码',
+    'Pinned configuration implementation': '固定版本配置实现',
+    'Local GQA': '局部 GQA',
+    'Global GQA · shared K/V projection': '全局 GQA · 共享 K/V 投影',
+    'Gated causal short convolution': '门控因果短卷积',
+    'Gated GQA · NoPE': '门控 GQA · 无位置编码',
+    'GeGLU FFN': 'GeGLU FFN',
+
     'Mechanisms': '机制索引',
     'Mechanism index': '机制索引',
     'Explore models sharing the same architecture mechanism.': '按架构机制查找采用该机制的模型。',

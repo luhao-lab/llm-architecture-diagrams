@@ -7,7 +7,91 @@
     "status": "exact"
   },
   "module_scope": {
-    "conv": "context",
-    "gqa": "context"
+    "conv": "module",
+    "gqa": "module",
+    "dense": "module"
+  },
+  "source_snapshot": {
+    "path": "data/upstream/sources/e8cd5254ea99ce6b/modeling_lfm3.py",
+    "sha256": "e8cd5254ea99ce6bd731b57b10908c2e8b5010ce8315341f895a38484885eeab",
+    "url": "https://huggingface.co/LiquidAI/LFM3-1.7B/blob/f382538cba9c99c6706a608e91c567c7b530b751/modeling_lfm3.py"
+  },
+  "claims": {
+    "conv": [
+      {
+        "targets": [
+          "proj",
+          "b",
+          "c",
+          "conv",
+          "mul",
+          "out"
+        ],
+        "statement": "Project B/C/x, causal depthwise-convolve B × x and multiply by C, then output-project.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Lfm3ShortConv.forward",
+          "url": "https://huggingface.co/LiquidAI/LFM3-1.7B/blob/f382538cba9c99c6706a608e91c567c7b530b751/modeling_lfm3.py",
+          "start": 361,
+          "end": 425,
+          "sha256": "e8cd5254ea99ce6bd731b57b10908c2e8b5010ce8315341f895a38484885eeab"
+        }
+      }
+    ],
+    "gqa": [
+      {
+        "targets": [
+          "gateproj",
+          "sigmoid",
+          "mul"
+        ],
+        "statement": "One sigmoid scalar per query head.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Lfm3Attention.forward",
+          "url": "https://huggingface.co/LiquidAI/LFM3-1.7B/blob/f382538cba9c99c6706a608e91c567c7b530b751/modeling_lfm3.py",
+          "start": 234,
+          "end": 273,
+          "sha256": "e8cd5254ea99ce6bd731b57b10908c2e8b5010ce8315341f895a38484885eeab"
+        }
+      },
+      {
+        "targets": [
+          "qnorm",
+          "knorm",
+          "rope",
+          "cache"
+        ],
+        "statement": "Q/K normalized before layer-specific RoPE and cache update.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Lfm3Attention.forward",
+          "url": "https://huggingface.co/LiquidAI/LFM3-1.7B/blob/f382538cba9c99c6706a608e91c567c7b530b751/modeling_lfm3.py",
+          "start": 234,
+          "end": 273,
+          "sha256": "e8cd5254ea99ce6bd731b57b10908c2e8b5010ce8315341f895a38484885eeab"
+        }
+      }
+    ],
+    "dense": [
+      {
+        "targets": [
+          "gate",
+          "up",
+          "silu",
+          "multiply",
+          "down"
+        ],
+        "statement": "SwiGLU via w1/w3/w2.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Lfm3MLP.forward",
+          "url": "https://huggingface.co/LiquidAI/LFM3-1.7B/blob/f382538cba9c99c6706a608e91c567c7b530b751/modeling_lfm3.py",
+          "start": 156,
+          "end": 157,
+          "sha256": "e8cd5254ea99ce6bd731b57b10908c2e8b5010ce8315341f895a38484885eeab"
+        }
+      }
+    ]
   }
 }

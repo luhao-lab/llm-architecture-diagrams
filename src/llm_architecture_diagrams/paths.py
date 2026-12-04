@@ -1,6 +1,7 @@
 """Locate the separately versioned model dataset and site source."""
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -30,9 +31,17 @@ def model_directory(slug, root=ROOT):
     return root/'data/models'/slug
 
 
-def source_snapshot(filename, root=ROOT):
+def source_snapshot(filename, root=ROOT, *, sha256=None):
     """Return a registered content-addressed upstream reference file."""
     index = json.loads((root/'data/upstream/index.json').read_text())
+    if sha256:
+        record = next((item for item in index.values() if item['sha256'] == sha256), None)
+        if record is None:
+            raise KeyError(sha256)
+        path=root/record['path']
+        if hashlib.sha256(path.read_bytes()).hexdigest()!=sha256:
+            raise ValueError(f'Source snapshot digest mismatch: {path}')
+        return path
     return root/index[filename]['path']
 
 
