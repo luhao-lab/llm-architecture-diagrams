@@ -1,0 +1,18 @@
+{
+  "configuration": {
+    "label": "openai/gpt-oss-120b config (b5c939de)",
+    "url": "https://huggingface.co/openai/gpt-oss-120b/blob/b5c939de8f754692c1647ca79fbf85e8c1e70f8a/config.json",
+    "sha256": "933aeb666a3fd851133ddd7686414f369bc564c4185fb5704416550879f10566",
+    "path": "data/models/gpt_oss_120b/config.raw.json",
+    "status": "exact"
+  },
+  "module_scope": {
+    "gqa": "module",
+    "moe": "module"
+  },
+  "source_snapshot": {
+    "path": "data/upstream/sources/c5e56488731c1964/modeling_gpt_oss.py",
+    "sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+    "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_gpt_oss.py"
+  }
+}

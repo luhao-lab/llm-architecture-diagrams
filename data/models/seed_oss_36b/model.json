@@ -1,0 +1,21 @@
+{
+  "id": "seed_oss_36b",
+  "family": "ByteDance",
+  "name": "Seed-OSS-36B-Instruct",
+  "parameters": "36B",
+  "architecture": "Dense GQA + SwiGLU",
+  "architecture_zh": "Dense GQA 与 SwiGLU",
+  "mechanisms": [
+    "GQA",
+    "SwiGLU"
+  ],
+  "model_id": "ByteDance-Seed/Seed-OSS-36B-Instruct",
+  "config_revision": "497f1dca95ebdec98e41d517b9f060ee753c902f",
+  "status": "overview-reviewed",
+  "scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
+  "notes": "",
+  "repository_created": "2025-08-20",
+  "repository_date_source": "https://huggingface.co/api/models/ByteDance-Seed/Seed-OSS-36B-Instruct",
+  "model_repository": "ByteDance-Seed/Seed-OSS-36B-Instruct",
+  "coverage": "overview"
+}

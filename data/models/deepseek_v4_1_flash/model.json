@@ -1,0 +1,20 @@
+{
+  "id": "deepseek_v4_1_flash",
+  "family": "DeepSeek",
+  "name": "DeepSeek-V4.1-Flash-1017",
+  "parameters": "552B backbone / 8B prefill / 16B decode active",
+  "architecture": "Causal encoder–decoder + shared KV + mHC",
+  "architecture_zh": "因果 Encoder-Decoder、KV 共享与 mHC",
+  "mechanisms": [
+    "mHC"
+  ],
+  "model_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "config_revision": "08c8657f02291e11b6f6b63e0e16014f8e748518",
+  "status": "overview-reviewed",
+  "scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
+  "notes": "",
+  "repository_created": "2026-10-17",
+  "repository_date_source": "https://huggingface.co/api/models/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "model_repository": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "coverage": "overview"
+}

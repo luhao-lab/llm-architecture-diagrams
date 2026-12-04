@@ -1,0 +1,20 @@
+{
+  "configuration": {
+    "label": "Reviewed config snapshot",
+    "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/configs/gemma2_9b_it.json",
+    "sha256": "7b881c1a317cc0ff34d36efdbd3668c10a2e7e6d5acae600a07f62bdd74d2cf8",
+    "upstream_sha256": "254c9ec00ccbe74996e1926f2629e6a4e4a1b5ebd97ed5f0cb7a6ab726689d3b",
+    "upstream_url": "https://huggingface.co/unsloth/gemma-2-9b-it/blob/main/config.json",
+    "path": "data/models/gemma2_9b_it/config.json",
+    "status": "adapted"
+  },
+  "module_scope": {
+    "gqa": "module",
+    "geglu": "module"
+  },
+  "source_snapshot": {
+    "path": "data/upstream/sources/79611ed9e2e55a21/modeling_gemma2.py",
+    "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06",
+    "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_gemma2.py"
+  }
+}

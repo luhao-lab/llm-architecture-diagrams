@@ -1,0 +1,30 @@
+{
+  "id": "glm_5",
+  "family": "Z.ai",
+  "name": "GLM-5",
+  "architecture": "MLA + DSA + sparse MoE",
+  "parameters": "",
+  "model_id": "zai-org/GLM-5",
+  "config_revision": "c183ef8c61faee82855eca1ed9bb3a9a7ce3b0b2",
+  "config_url": "https://huggingface.co/zai-org/GLM-5/blob/c183ef8c61faee82855eca1ed9bb3a9a7ce3b0b2/config.json",
+  "source_revision": "c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c",
+  "source_url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/glm_moe_dsa/modeling_glm_moe_dsa.py",
+  "source_sha256": "f3313b7c1273f1989c68e45735d810541ca2249389051f41d192b036b38d5e4a",
+  "source_file": "data/upstream/sources/f3313b7c1273f198/modeling_glm_moe_dsa.py",
+  "scope": "Text backbone; no checkpoint weights or MTP training path",
+  "status": "source-reviewed",
+  "license": "mit",
+  "config_origin": "official",
+  "holdout_variant": false,
+  "mechanisms": [
+    "MLA",
+    "DSA",
+    "MoE"
+  ],
+  "reference": "glm_4_7",
+  "runtime_fixture": null,
+  "repository_created": "2026-02-11",
+  "repository_date_source": "https://huggingface.co/api/models/zai-org/GLM-5",
+  "model_repository": "zai-org/GLM-5",
+  "coverage": "full"
+}

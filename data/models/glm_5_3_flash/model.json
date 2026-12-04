@@ -1,0 +1,23 @@
+{
+  "id": "glm_5_3_flash",
+  "family": "Z.ai",
+  "name": "GLM-5.3-Flash",
+  "parameters": "320B / 18B active",
+  "architecture": "KDA + DSA + mHC + MoE",
+  "architecture_zh": "KDA/DSA、mHC 与 MoE",
+  "mechanisms": [
+    "DSA",
+    "MoE",
+    "KDA",
+    "mHC"
+  ],
+  "model_id": "zai-org/GLM-5.3-Flash",
+  "config_revision": "46a050bec13002ad29ee795c16e61cf4fa3c4a9c",
+  "status": "overview-reviewed",
+  "scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
+  "notes": "",
+  "repository_created": "2026-08-25",
+  "repository_date_source": "https://huggingface.co/api/models/zai-org/GLM-5.3-Flash",
+  "model_repository": "zai-org/GLM-5.3-Flash",
+  "coverage": "overview"
+}

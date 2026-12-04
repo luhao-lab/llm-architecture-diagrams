@@ -1,13 +1,13 @@
 """Record a tiny measured CPU attention trace with PyTorch profiler.
 
-Run from repository root with PYTHONPATH=. and an installed PyTorch.
+Run from the repository root after installing the package with its numerical extras.
 """
 import argparse
 import json
 from pathlib import Path
 import torch
 from torch.profiler import profile, record_function, ProfilerActivity
-from learning_views import parse_chrome_trace, render_trace, save_view
+from llm_architecture_diagrams.rendering.atlas import parse_chrome_trace, render_trace, save_view
 
 
 def capture(output):

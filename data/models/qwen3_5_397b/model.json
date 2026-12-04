@@ -1,0 +1,27 @@
+{
+  "id": "qwen3_5_397b",
+  "family": "Qwen",
+  "architecture": "Gated GQA + Gated DeltaNet + MoE",
+  "mechanisms": [
+    "GQA",
+    "Gated DeltaNet",
+    "MoE"
+  ],
+  "parameters": "397B / 17B active",
+  "model_id": "Qwen/Qwen3.5-397B-A17B",
+  "config_revision": "8472618112abcbd45acbcdc58436aff4233c23f7",
+  "config_url": "https://huggingface.co/Qwen/Qwen3.5-397B-A17B/blob/8472618112abcbd45acbcdc58436aff4233c23f7/config.json",
+  "source_file": "data/upstream/sources/0d8c4de0515f57c1/modeling_qwen3_5_moe_expansion.py",
+  "source_sha256": "0d8c4de0515f57c1adb3016303b1b79370570cd2efd24911b5771302a453c3d0",
+  "source_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+  "scope": "Reviewed compatible text-backbone variant; auxiliary training and serving paths excluded.",
+  "reference": "qwen3_8_max",
+  "status": "source-reviewed",
+  "config_origin": "public checkpoint snapshot",
+  "source_revision": "a8007138aa16822b56ed839c3dfbc0e578250328",
+  "repository_created": "2026-02-16",
+  "repository_date_source": "https://huggingface.co/api/models/Qwen/Qwen3.5-397B-A17B",
+  "model_repository": "Qwen/Qwen3.5-397B-A17B",
+  "coverage": "full",
+  "name": "Qwen3.5-397B-A17B"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "inkling_2_mini",
+  "family": "Thinking Machines",
+  "name": "Inkling 2 Mini",
+  "parameters": "26.4B / 3.4B active",
+  "architecture": "Loop + AttnRes + local/global attention + MoE",
+  "architecture_zh": "循环共享层、Attention Residual、局部/全局注意力与 MoE",
+  "mechanisms": [
+    "MoE",
+    "Attention Residual",
+    "Loop Transformer"
+  ],
+  "model_id": "thinkingmachines/Inkling-2-Mini",
+  "config_revision": "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
+  "status": "overview-reviewed",
+  "scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
+  "notes": "",
+  "repository_created": "2026-11-17",
+  "repository_date_source": "https://huggingface.co/api/models/thinkingmachines/Inkling-2-Mini",
+  "model_repository": "thinkingmachines/Inkling-2-Mini",
+  "coverage": "overview"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "llama_4_maverick",
+  "family": "Meta",
+  "name": "Llama 4 Maverick",
+  "parameters": "400B / 17B active",
+  "architecture": "GQA + interleaved MoE",
+  "architecture_zh": "GQA 与 MoE 交替",
+  "mechanisms": [
+    "GQA",
+    "MoE"
+  ],
+  "model_id": "meta-llama/Llama-4-Maverick-17B-128E",
+  "config_revision": "10751cb97a4d7c90f7ed89196b98eb8220cfa1c2",
+  "status": "overview-reviewed",
+  "scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
+  "notes": " Config from a public architecture-compatible mirror; official checkpoint config is gated.",
+  "notes_zh": "官方 checkpoint 配置受限，使用公开兼容架构镜像的配置。",
+  "repository_created": "2025-04-06",
+  "repository_date_source": "https://huggingface.co/api/models/unsloth/Llama-4-Maverick-17B-128E-Instruct",
+  "model_repository": "unsloth/Llama-4-Maverick-17B-128E-Instruct",
+  "coverage": "overview"
+}

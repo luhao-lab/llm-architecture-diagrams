@@ -1,0 +1,29 @@
+{
+  "id": "minimax_m2",
+  "family": "MiniMax",
+  "name": "MiniMax-M2",
+  "architecture": "Per-layer QK RMSNorm + sparse MoE",
+  "parameters": "",
+  "model_id": "MiniMaxAI/MiniMax-M2",
+  "config_revision": "2a6104622dd83ee7e424e7d218736021a56745bd",
+  "config_url": "https://huggingface.co/MiniMaxAI/MiniMax-M2/blob/2a6104622dd83ee7e424e7d218736021a56745bd/config.json",
+  "source_revision": "c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c",
+  "source_url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/minimax_m2/modeling_minimax_m2.py",
+  "source_sha256": "d735307df382a41ec35d7deccd6a8aa1bec848f491996453e6e7f40fc7265282",
+  "source_file": "data/upstream/sources/d735307df382a41e/modeling_minimax_m2.py",
+  "scope": "Text backbone; no checkpoint weights or MTP training path",
+  "status": "source-reviewed",
+  "license": "other",
+  "config_origin": "official",
+  "holdout_variant": true,
+  "mechanisms": [
+    "MoE",
+    "QK norm"
+  ],
+  "reference": "minimax_m2_5",
+  "runtime_fixture": "minimax_m2_5",
+  "repository_created": "2025-10-22",
+  "repository_date_source": "https://huggingface.co/api/models/MiniMaxAI/MiniMax-M2",
+  "model_repository": "MiniMaxAI/MiniMax-M2",
+  "coverage": "full"
+}

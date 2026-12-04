@@ -1,0 +1,29 @@
+{
+  "id": "mistral_7b_v03",
+  "family": "Mistral",
+  "name": "Mistral 7B Instruct v0.3",
+  "architecture": "Dense GQA",
+  "parameters": "7B",
+  "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+  "config_revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+  "config_url": "https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3/blob/c170c708c41dac9275d15a8fff4eca08d52bab71/config.json",
+  "source_revision": "c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c",
+  "source_url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/mistral/modeling_mistral.py",
+  "source_sha256": "28da84fbf15a182ed8dd0288035678d77ba0cdb263269f876e7c809e3f57d265",
+  "source_file": "data/upstream/sources/28da84fbf15a182e/modeling_mistral.py",
+  "scope": "Text backbone; no checkpoint weights or MTP training path",
+  "status": "source-reviewed",
+  "license": "apache-2.0",
+  "config_origin": "official",
+  "holdout_variant": false,
+  "mechanisms": [
+    "GQA",
+    "SwiGLU"
+  ],
+  "reference": "mixtral_8x7b",
+  "runtime_fixture": null,
+  "repository_created": "2024-05-22",
+  "repository_date_source": "https://huggingface.co/api/models/mistralai/Mistral-7B-Instruct-v0.3",
+  "model_repository": "mistralai/Mistral-7B-Instruct-v0.3",
+  "coverage": "full"
+}

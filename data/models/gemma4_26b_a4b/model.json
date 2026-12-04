@@ -1,0 +1,21 @@
+{
+  "id": "gemma4_26b_a4b",
+  "family": "Google",
+  "name": "Gemma 4 26B-A4B",
+  "parameters": "26B / 4B active",
+  "architecture": "Local/global GQA + MoE + dense FFN",
+  "architecture_zh": "局部/全局 GQA 与 MoE + Dense FFN",
+  "mechanisms": [
+    "GQA",
+    "MoE"
+  ],
+  "model_id": "google/gemma-4-26B-A4B",
+  "config_revision": "24548b62aa021d562695c04aaf7758a1ea47990b",
+  "status": "overview-reviewed",
+  "scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
+  "notes": "",
+  "repository_created": "2026-03-12",
+  "repository_date_source": "https://huggingface.co/api/models/google/gemma-4-26B-A4B",
+  "model_repository": "google/gemma-4-26B-A4B",
+  "coverage": "overview"
+}

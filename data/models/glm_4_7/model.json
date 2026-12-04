@@ -1,0 +1,29 @@
+{
+  "id": "glm_4_7",
+  "family": "Z.ai",
+  "name": "GLM-4.7",
+  "architecture": "Partial RoPE GQA + sigmoid-routed MoE",
+  "parameters": "",
+  "model_id": "zai-org/GLM-4.7",
+  "config_revision": "602d01efcdd332c5238ca4bcede555defbe83eb7",
+  "config_url": "https://huggingface.co/zai-org/GLM-4.7/blob/602d01efcdd332c5238ca4bcede555defbe83eb7/config.json",
+  "source_revision": "c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c",
+  "source_url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/glm4_moe/modeling_glm4_moe.py",
+  "source_sha256": "84e05b3778f689a36f0e3af61fb4f29a9c6ca709b2788ef386b3afe992cfe413",
+  "source_file": "data/upstream/sources/84e05b3778f689a3/modeling_glm4_moe.py",
+  "scope": "Text backbone; no checkpoint weights or MTP training path",
+  "status": "source-reviewed",
+  "license": "mit",
+  "config_origin": "official",
+  "holdout_variant": false,
+  "mechanisms": [
+    "GQA",
+    "MoE"
+  ],
+  "reference": "glm_4_5",
+  "runtime_fixture": "glm_4_5",
+  "repository_created": "2025-12-22",
+  "repository_date_source": "https://huggingface.co/api/models/zai-org/GLM-4.7",
+  "model_repository": "zai-org/GLM-4.7",
+  "coverage": "full"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "qwen4_35b_a3b",
+  "family": "Qwen",
+  "architecture": "Hybrid QSA/GDN, Gated Residual, PLE, MoE",
+  "mechanisms": [
+    "QSA",
+    "Gated DeltaNet",
+    "Gated residual",
+    "N-gram embedding",
+    "MoE"
+  ],
+  "parameters": "35B / 3B active · +20B N-gram · +2B MTP",
+  "source_file": "data/upstream/sources/c9631783e2a1ed97/modeling_qwen4_moe.py",
+  "source_sha256": "c9631783e2a1ed9719a325a7a681f19b4e53b3763eaf943bc18d40e5ee0ed164",
+  "scope": "Text backbone; only publicly evidenced forward and logical cost/state. Additional evidenced vision input path; MTP forward unavailable in the snapshot.",
+  "reference": "qwen3_8_flash_next",
+  "status": "source-reviewed",
+  "config_origin": "public checkpoint snapshot",
+  "repository_created": "2026-12-03",
+  "repository_date_source": "https://huggingface.co/api/models/Qwen/Qwen4-35B-A3B",
+  "model_repository": "Qwen/Qwen4-35B-A3B",
+  "coverage": "full",
+  "name": "Qwen4-35B-A3B"
+}

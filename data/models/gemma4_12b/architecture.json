@@ -1,0 +1,371 @@
+{
+  "schema_version": 1,
+  "coverage": "overview",
+  "title": "Gemma 4 12B",
+  "subtitle": "Local/global GQA + GeGLU",
+  "parameter_summary": "12B",
+  "summary": "48 layers / blocks · D = 3,840",
+  "main": {
+    "hidden": 3840,
+    "vocab": 262144,
+    "layers": 48,
+    "context": 262144,
+    "tied_embeddings": true,
+    "kind": "graph",
+    "graph": {
+      "nodes": [
+        {
+          "id": "tokens",
+          "label": "Token IDs [B,T]",
+          "rank": 0,
+          "lane": 0.5,
+          "width": 0.76,
+          "role": "normal",
+          "shape": "text"
+        },
+        {
+          "id": "embedding",
+          "label": "Token embedding",
+          "rank": 1,
+          "lane": 0.5,
+          "width": 0.76,
+          "role": "normal",
+          "shape": "box",
+          "sub": "D = 3,840"
+        },
+        {
+          "id": "anorm",
+          "label": "RMSNorm (pre)",
+          "rank": 2,
+          "lane": 0.5,
+          "width": 0.76,
+          "role": "normal",
+          "shape": "box"
+        },
+        {
+          "id": "attention",
+          "label": "Grouped-query attention",
+          "rank": 3,
+          "lane": 0.5,
+          "width": 0.76,
+          "role": "strong",
+          "shape": "box",
+          "sub": "40 local · 8 global",
+          "kind": "attention",
+          "refs": [
+            "gqa"
+          ]
+        },
+        {
+          "id": "apost",
+          "label": "RMSNorm (post)",
+          "rank": 4,
+          "lane": 0.5,
+          "width": 0.76,
+          "role": "normal",
+          "shape": "box"
+        },
+        {
+          "id": "sum1",
+          "label": "+",
+          "rank": 5,
+          "lane": 0.5,
+          "width": 0.76,
+          "role": "normal",
+          "shape": "op"
+        },
+        {
+          "id": "fnorm",
+          "label": "RMSNorm (pre)",
+          "rank": 6,
+          "lane": 0.5,
+          "width": 0.76,
+          "role": "normal",
+          "shape": "box"
+        },
+        {
+          "id": "ffn",
+          "label": "GeGLU FFN",
+          "rank": 7,
+          "lane": 0.5,
+          "width": 0.76,
+          "role": "normal",
+          "shape": "box",
+          "sub": "Dense feed-forward",
+          "kind": "dense"
+        },
+        {
+          "id": "fpost",
+          "label": "RMSNorm (post)",
+          "rank": 8,
+          "lane": 0.5,
+          "width": 0.76,
+          "role": "normal",
+          "shape": "box"
+        },
+        {
+          "id": "sum2",
+          "label": "+",
+          "rank": 9,
+          "lane": 0.5,
+          "width": 0.76,
+          "role": "normal",
+          "shape": "op"
+        },
+        {
+          "id": "final",
+          "label": "Final RMSNorm",
+          "rank": 10,
+          "lane": 0.5,
+          "width": 0.76,
+          "role": "normal",
+          "shape": "box"
+        },
+        {
+          "id": "head",
+          "label": "LM head",
+          "rank": 11,
+          "lane": 0.5,
+          "width": 0.76,
+          "role": "normal",
+          "shape": "box",
+          "sub": "3,840 → 262,144"
+        },
+        {
+          "id": "logits",
+          "label": "Logits [B,T,262,144]",
+          "rank": 12,
+          "lane": 0.5,
+          "width": 0.76,
+          "role": "normal",
+          "shape": "text"
+        }
+      ],
+      "edges": [
+        {
+          "from": "tokens",
+          "to": "embedding"
+        },
+        {
+          "from": "embedding",
+          "to": "anorm"
+        },
+        {
+          "from": "anorm",
+          "to": "attention"
+        },
+        {
+          "from": "attention",
+          "to": "apost"
+        },
+        {
+          "from": "apost",
+          "to": "sum1"
+        },
+        {
+          "from": "sum1",
+          "to": "fnorm"
+        },
+        {
+          "from": "fnorm",
+          "to": "ffn"
+        },
+        {
+          "from": "ffn",
+          "to": "fpost"
+        },
+        {
+          "from": "fpost",
+          "to": "sum2"
+        },
+        {
+          "from": "sum2",
+          "to": "final"
+        },
+        {
+          "from": "final",
+          "to": "head"
+        },
+        {
+          "from": "head",
+          "to": "logits"
+        },
+        {
+          "from": "embedding",
+          "to": "sum1",
+          "residual": true,
+          "route": "right",
+          "to_port": "right"
+        },
+        {
+          "from": "sum1",
+          "to": "sum2",
+          "residual": true,
+          "route": "right",
+          "to_port": "right"
+        }
+      ],
+      "spine": [
+        "tokens",
+        "embedding",
+        "anorm",
+        "attention",
+        "apost",
+        "sum1",
+        "fnorm",
+        "ffn",
+        "fpost",
+        "sum2",
+        "final",
+        "head",
+        "logits"
+      ],
+      "groups": [
+        {
+          "nodes": [
+            "anorm",
+            "attention",
+            "apost",
+            "sum1",
+            "fnorm",
+            "ffn",
+            "fpost",
+            "sum2"
+          ],
+          "label": "48 layers",
+          "label_right": "40 local · 8 global"
+        }
+      ]
+    }
+  },
+  "modules": [
+    {
+      "id": "gqa",
+      "title": "Local and global grouped-query attention",
+      "kind": "attention",
+      "graph": {
+        "nodes": [
+          {
+            "id": "x",
+            "label": "Hidden states",
+            "rank": 0,
+            "lane": 0.5,
+            "width": 0.65,
+            "role": "normal",
+            "shape": "text"
+          },
+          {
+            "id": "b0_0",
+            "label": "Query projection",
+            "rank": 1,
+            "lane": 0.25,
+            "width": 0.44,
+            "role": "normal",
+            "shape": "box",
+            "sub": "Q heads"
+          },
+          {
+            "id": "b1_0",
+            "label": "Key / value path",
+            "rank": 1,
+            "lane": 0.75,
+            "width": 0.44,
+            "role": "normal",
+            "shape": "box",
+            "sub": "Local / global KV"
+          },
+          {
+            "id": "merge",
+            "label": "Causal attention",
+            "rank": 2,
+            "lane": 0.5,
+            "width": 0.78,
+            "role": "key",
+            "shape": "box",
+            "sub": "Causal visibility"
+          },
+          {
+            "id": "out",
+            "label": "Output projection",
+            "rank": 3,
+            "lane": 0.5,
+            "width": 0.72,
+            "role": "normal",
+            "shape": "box",
+            "sub": "Back to hidden size"
+          }
+        ],
+        "edges": [
+          {
+            "from": "x",
+            "to": "b0_0",
+            "from_frac": 0.25
+          },
+          {
+            "from": "b0_0",
+            "to": "merge",
+            "to_frac": 0.25
+          },
+          {
+            "from": "x",
+            "to": "b1_0",
+            "from_frac": 0.75
+          },
+          {
+            "from": "b1_0",
+            "to": "merge",
+            "to_frac": 0.75
+          },
+          {
+            "from": "merge",
+            "to": "out"
+          }
+        ]
+      },
+      "overview_level": 2,
+      "overview": true,
+      "evidence": [
+        {
+          "ref": "Model overview",
+          "url": "https://huggingface.co/google/gemma-4-12B/blob/1a2c7729392586f5ecddae8807ee2ef741eabb9a/README.md"
+        },
+        {
+          "ref": "Gemma4UnifiedTextDecoderLayer.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/gemma4_unified/modeling_gemma4_unified.py",
+          "start": 466,
+          "end": 499
+        },
+        {
+          "ref": "Gemma4UnifiedTextModel.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/gemma4_unified/modeling_gemma4_unified.py",
+          "start": 581,
+          "end": 664
+        }
+      ],
+      "learning_detail": {
+        "title": "Published mechanism overview",
+        "lines": [
+          "Layer type controls sliding visibility and global KV head configuration."
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "Model config",
+      "url": "https://huggingface.co/google/gemma-4-12B/blob/1a2c7729392586f5ecddae8807ee2ef741eabb9a/config.json",
+      "sha256": "14f38c5492ffc9cbcdf808647ca0c025bb5b9b4eb737526347134d500ace6098"
+    },
+    {
+      "label": "Model overview",
+      "url": "https://huggingface.co/google/gemma-4-12B/blob/1a2c7729392586f5ecddae8807ee2ef741eabb9a/README.md",
+      "sha256": "131e26f7f1fa69445dc4b0ab98a2251811f8c3128426bf09fcef6ac5ee16e7e4"
+    },
+    {
+      "label": "Reference forward",
+      "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/gemma4_unified/modeling_gemma4_unified.py",
+      "sha256": "510d2cae9ad38f9cf6549f379e08979c1c29de4de6cbfe2151ce5ae92732ab1e"
+    }
+  ],
+  "footnote": "Architecture overview · operator and execution contracts are pending"
+}

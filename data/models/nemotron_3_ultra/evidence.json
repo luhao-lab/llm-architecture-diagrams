@@ -1,0 +1,14 @@
+{
+  "configuration": {
+    "label": "Model config",
+    "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4/blob/02462641f13d3af838b904f48195b9bb8a1e4ebc/config.json",
+    "sha256": "0c939f324c8910f5ebdafbe2a56d7e4e074c50042a3b4f26326bf71a3fe33929",
+    "path": "data/models/nemotron_3_ultra/config.raw.json",
+    "status": "exact"
+  },
+  "module_scope": {
+    "mamba": "context",
+    "gqa": "context",
+    "moe": "context"
+  }
+}

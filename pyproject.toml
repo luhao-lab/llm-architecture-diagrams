@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-architecture-diagrams"
+version = "0.2.0"
+description = "Source-backed LLM architecture diagrams and learning atlases"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+dependencies = ["PyMuPDF==1.27.2.3"]
+
+[project.optional-dependencies]
+numerical = ["torch>=2.6"]
+runtime = ["torch>=2.6", "transformers>=5.3"]
+
+[project.scripts]
+llm-diagrams = "llm_architecture_diagrams.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"llm_architecture_diagrams.analysis" = ["prompt.md"]

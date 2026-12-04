@@ -1,0 +1,19 @@
+{
+  "configuration": {
+    "label": "zai-org/GLM-4.5-Air config (a24ceef6)",
+    "url": "https://huggingface.co/zai-org/GLM-4.5-Air/blob/a24ceef6ce4f3536971efe9b778bdaa1bab18daa/config.json",
+    "sha256": "e59f21d7be4b4b917d80bb3a2d1211356d29cf3aeff93372523daf7d0ffb839d",
+    "path": "data/models/glm_4_5_air/config.raw.json",
+    "status": "exact"
+  },
+  "module_scope": {
+    "gqa": "module",
+    "moe": "module",
+    "dense": "module"
+  },
+  "source_snapshot": {
+    "path": "data/upstream/sources/84e05b3778f689a3/modeling_glm4_moe.py",
+    "sha256": "84e05b3778f689a36f0e3af61fb4f29a9c6ca709b2788ef386b3afe992cfe413",
+    "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_glm4_moe.py"
+  }
+}

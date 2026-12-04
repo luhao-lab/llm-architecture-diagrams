@@ -1,0 +1,21 @@
+{
+  "configuration": {
+    "label": "Reviewed config snapshot",
+    "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/configs/deepseek_v3.json",
+    "upstream_sha256": null,
+    "sha256": "f84b12e19adf784f3ccdc860eb26cbc4f54f4d1fe61bebf434a10c57bbd20632",
+    "upstream_url": "https://huggingface.co/deepseek-ai/DeepSeek-V3/blob/main/config.json",
+    "path": "data/models/deepseek_v3/config.json",
+    "status": "adapted"
+  },
+  "module_scope": {
+    "dense": "module",
+    "moe": "module",
+    "mla": "module"
+  },
+  "source_snapshot": {
+    "path": "data/upstream/sources/5d7d49e04ff97409/modeling_deepseek_v3.py",
+    "sha256": "5d7d49e04ff97409400f186879f3464beb6bd2c5a4a562426ebb6e142a331a2e",
+    "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_deepseek_v3.py"
+  }
+}

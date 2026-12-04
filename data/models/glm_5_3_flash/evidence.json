@@ -1,0 +1,15 @@
+{
+  "configuration": {
+    "label": "Model config",
+    "url": "https://huggingface.co/zai-org/GLM-5.3-Flash/blob/46a050bec13002ad29ee795c16e61cf4fa3c4a9c/config.json",
+    "sha256": "bb8f01c42cb92a52ca72e65afb4d5bd8d11aef083cd210e8de25dfb904f23e9f",
+    "path": "data/models/glm_5_3_flash/config.raw.json",
+    "status": "exact"
+  },
+  "module_scope": {
+    "linear": "context",
+    "dsa": "context",
+    "moe": "context",
+    "mhc": "context"
+  }
+}

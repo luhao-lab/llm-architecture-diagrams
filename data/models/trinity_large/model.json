@@ -1,0 +1,21 @@
+{
+  "id": "trinity_large",
+  "family": "Arcee",
+  "name": "Trinity Large Preview",
+  "parameters": "398B / 13B active",
+  "architecture": "Local/global GQA + sparse MoE",
+  "architecture_zh": "局部/全局 GQA 与稀疏 MoE",
+  "mechanisms": [
+    "GQA",
+    "MoE"
+  ],
+  "model_id": "arcee-ai/Trinity-Large-Preview",
+  "config_revision": "fe24811cce621d64a499aa22f6718c99d2fbee2d",
+  "status": "overview-reviewed",
+  "scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
+  "notes": "",
+  "repository_created": "2026-01-27",
+  "repository_date_source": "https://huggingface.co/api/models/arcee-ai/Trinity-Large-Preview",
+  "model_repository": "arcee-ai/Trinity-Large-Preview",
+  "coverage": "overview"
+}

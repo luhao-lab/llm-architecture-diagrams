@@ -1,0 +1,26 @@
+{
+  "id": "qwen3_8_27b",
+  "family": "Qwen",
+  "architecture": "Gated GQA + Gated DeltaNet + SwiGLU",
+  "mechanisms": [
+    "GQA",
+    "Gated DeltaNet",
+    "SwiGLU"
+  ],
+  "parameters": "27B",
+  "model_id": "Qwen/Qwen3.8-27B",
+  "config_revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+  "config_url": "https://huggingface.co/Qwen/Qwen3.8-27B/blob/37561816e66b5b9153b1b64c10968c18c1e6f4a0/config.json",
+  "source_file": "data/upstream/sources/80ae053db19ba6e1/modeling_qwen3_5.py",
+  "source_sha256": "80ae053db19ba6e1e7e0a2a77de13e59e0f2617e10ea3b8908ec743eaba4b17b",
+  "source_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/qwen3_5/modeling_qwen3_5.py",
+  "scope": "Reviewed compatible text-backbone variant; auxiliary training and serving paths excluded.",
+  "reference": "qwen3_8_max",
+  "status": "source-reviewed",
+  "config_origin": "public checkpoint snapshot",
+  "repository_created": "2026-08-05",
+  "repository_date_source": "https://huggingface.co/api/models/Qwen/Qwen3.8-27B",
+  "model_repository": "Qwen/Qwen3.8-27B",
+  "coverage": "full",
+  "name": "Qwen3.8-27B"
+}

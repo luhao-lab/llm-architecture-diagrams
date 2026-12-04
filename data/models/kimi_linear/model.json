@@ -1,0 +1,22 @@
+{
+  "id": "kimi_linear",
+  "family": "Moonshot AI",
+  "name": "Kimi-Linear-48B-A3B",
+  "parameters": "48B / 3B active",
+  "architecture": "KDA + MLA + MoE",
+  "architecture_zh": "KDA、MLA 与 MoE",
+  "mechanisms": [
+    "MLA",
+    "MoE",
+    "KDA"
+  ],
+  "model_id": "moonshotai/Kimi-Linear-48B-A3B-Base",
+  "config_revision": "3b171c17bfc4ee348599b6781a2ca8715c21c8dc",
+  "status": "overview-reviewed",
+  "scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
+  "notes": "",
+  "repository_created": "2025-10-30",
+  "repository_date_source": "https://huggingface.co/api/models/moonshotai/Kimi-Linear-48B-A3B-Base",
+  "model_repository": "moonshotai/Kimi-Linear-48B-A3B-Base",
+  "coverage": "overview"
+}

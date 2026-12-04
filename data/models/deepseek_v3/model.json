@@ -1,0 +1,21 @@
+{
+  "id": "deepseek_v3",
+  "family": "DeepSeek",
+  "architecture": "MLA + grouped expert routing",
+  "mechanisms": [
+    "MLA",
+    "MoE"
+  ],
+  "parameters": "671B total / 37B active",
+  "source_file": "data/upstream/sources/5d7d49e04ff97409/modeling_deepseek_v3.py",
+  "source_sha256": "5d7d49e04ff97409400f186879f3464beb6bd2c5a4a562426ebb6e142a331a2e",
+  "scope": "Text backbone; only publicly evidenced forward and logical cost/state. Auxiliary training/serving implementation excluded.",
+  "reference": "deepseek_v3_2",
+  "status": "source-reviewed",
+  "config_origin": "public checkpoint snapshot",
+  "repository_created": "2024-12-25",
+  "repository_date_source": "https://huggingface.co/api/models/deepseek-ai/DeepSeek-V3",
+  "model_repository": "deepseek-ai/DeepSeek-V3",
+  "coverage": "full",
+  "name": "DeepSeek-V3"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "longcat_2_5",
+  "family": "Meituan",
+  "name": "LongCat-2.5",
+  "parameters": "1.6T / 48B active",
+  "architecture": "Multimodal MLA + sparse MoE + zero experts",
+  "architecture_zh": "多模态 MLA、稀疏 MoE 与零专家",
+  "mechanisms": [
+    "MLA",
+    "MoE"
+  ],
+  "model_id": "meituan-longcat/LongCat-2.5",
+  "config_revision": "60032d966e6369b822f0e61d2eff01368d38b111",
+  "status": "overview-reviewed",
+  "scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
+  "notes": "Official config identifies the mechanisms. Exact sublayer topology and routing require the forward implementation.",
+  "notes_zh": "官方配置确认这些机制。具体子层拓扑和路由规则仍待 Forward 源码核对。",
+  "repository_created": "2026-11-04",
+  "repository_date_source": "https://huggingface.co/api/models/meituan-longcat/LongCat-2.5",
+  "model_repository": "meituan-longcat/LongCat-2.5",
+  "coverage": "overview"
+}

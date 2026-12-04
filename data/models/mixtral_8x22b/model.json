@@ -1,0 +1,29 @@
+{
+  "id": "mixtral_8x22b",
+  "family": "Mistral",
+  "name": "Mixtral 8×22B",
+  "architecture": "GQA + sparse MoE",
+  "parameters": "8 × 22B class",
+  "model_id": "mistralai/Mixtral-8x22B-Instruct-v0.1",
+  "config_revision": "cc88a6cc19fbd17d9f1c0ee0b0d70a748dce698d",
+  "config_url": "https://huggingface.co/mistralai/Mixtral-8x22B-Instruct-v0.1/blob/cc88a6cc19fbd17d9f1c0ee0b0d70a748dce698d/config.json",
+  "source_revision": "c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c",
+  "source_url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/mixtral/modeling_mixtral.py",
+  "source_sha256": "fd6f8d14ccbf491387ebc04a850821a7fbc069c3f5edd30a8e4a6da6be9429b9",
+  "source_file": "data/upstream/sources/fd6f8d14ccbf4913/modeling_mixtral.py",
+  "scope": "Text backbone; no checkpoint weights or MTP training path",
+  "status": "source-reviewed",
+  "license": "apache-2.0",
+  "config_origin": "official",
+  "holdout_variant": true,
+  "mechanisms": [
+    "GQA",
+    "MoE"
+  ],
+  "reference": "mixtral_8x7b",
+  "runtime_fixture": "mixtral_8x7b",
+  "repository_created": "2024-04-16",
+  "repository_date_source": "https://huggingface.co/api/models/mistralai/Mixtral-8x22B-Instruct-v0.1",
+  "model_repository": "mistralai/Mixtral-8x22B-Instruct-v0.1",
+  "coverage": "full"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "mistral_large_4",
+  "family": "Mistral",
+  "name": "Mistral-Large-4-1T-A52B",
+  "parameters": "1T / 52B active incl. embeddings",
+  "architecture": "MLA + DSA + cross-layer KV reuse",
+  "architecture_zh": "MLA、DSA 与跨层 KV 复用",
+  "mechanisms": [
+    "MLA",
+    "DSA"
+  ],
+  "model_id": "mistralai/Mistral-Large-4-1T-A52B",
+  "config_revision": "6c0166e17ab8a3d504ff1553804abec9fb0993dc",
+  "status": "overview-reviewed",
+  "scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
+  "notes": "",
+  "repository_created": "2026-09-30",
+  "repository_date_source": "https://huggingface.co/api/models/mistralai/Mistral-Large-4-1T-A52B",
+  "model_repository": "mistralai/Mistral-Large-4-1T-A52B",
+  "coverage": "overview"
+}

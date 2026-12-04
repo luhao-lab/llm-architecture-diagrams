@@ -1,0 +1,23 @@
+{
+  "id": "nemotron_3_5_bolt",
+  "family": "NVIDIA",
+  "name": "Nemotron-3.5-Bolt",
+  "parameters": "74B / 9B active",
+  "architecture": "Mamba-2 + GQA + LatentMoE",
+  "architecture_zh": "Mamba-2、GQA 与 LatentMoE",
+  "mechanisms": [
+    "GQA",
+    "MoE",
+    "Mamba-2"
+  ],
+  "model_id": "nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB",
+  "config_revision": "e0590ed2f3a564fd99725d9d891cb09deb7cc201",
+  "status": "overview-reviewed",
+  "scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
+  "notes": "",
+  "context_display": "262,144",
+  "repository_created": "2026-10-07",
+  "repository_date_source": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB",
+  "model_repository": "nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB",
+  "coverage": "overview"
+}

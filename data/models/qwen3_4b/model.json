@@ -1,0 +1,30 @@
+{
+  "id": "qwen3_4b",
+  "family": "Qwen",
+  "name": "Qwen3-4B",
+  "architecture": "Dense GQA + QK RMSNorm",
+  "parameters": "4B",
+  "model_id": "Qwen/Qwen3-4B",
+  "config_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "config_url": "https://huggingface.co/Qwen/Qwen3-4B/blob/1cfa9a7208912126459214e8b04321603b3df60c/config.json",
+  "source_revision": "c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c",
+  "source_url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3/modeling_qwen3.py",
+  "source_sha256": "49acd3901cf143ef59bdedecde6dde2389b3b2b36e82edfda7d0bd8e2f2b14d4",
+  "source_file": "data/upstream/sources/49acd3901cf143ef/modeling_qwen3.py",
+  "scope": "Text backbone; no checkpoint weights or MTP training path",
+  "status": "source-reviewed",
+  "license": "apache-2.0",
+  "config_origin": "official",
+  "holdout_variant": false,
+  "mechanisms": [
+    "GQA",
+    "QK norm",
+    "SwiGLU"
+  ],
+  "reference": "qwen3_8b",
+  "runtime_fixture": "qwen3_4b",
+  "repository_created": "2025-04-27",
+  "repository_date_source": "https://huggingface.co/api/models/Qwen/Qwen3-4B",
+  "model_repository": "Qwen/Qwen3-4B",
+  "coverage": "full"
+}

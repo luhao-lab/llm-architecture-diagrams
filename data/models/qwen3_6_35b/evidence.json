@@ -1,0 +1,19 @@
+{
+  "configuration": {
+    "label": "Qwen/Qwen3.6-35B-A3B config (345d467b)",
+    "url": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B/blob/345d467b117d1fd5eda9b879a5988de9ae5f47a7/config.json",
+    "sha256": "93a4693fa9d8392fbfccd4b3c9873f4bfdcb14fdede978b123d07d19675efe99",
+    "path": "data/models/qwen3_6_35b/config.raw.json",
+    "status": "exact"
+  },
+  "module_scope": {
+    "moe": "module",
+    "gqa": "module",
+    "gdn": "module"
+  },
+  "source_snapshot": {
+    "path": "data/upstream/sources/0d8c4de0515f57c1/modeling_qwen3_5_moe_expansion.py",
+    "sha256": "0d8c4de0515f57c1adb3016303b1b79370570cd2efd24911b5771302a453c3d0",
+    "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_qwen3_5_moe_expansion.py"
+  }
+}

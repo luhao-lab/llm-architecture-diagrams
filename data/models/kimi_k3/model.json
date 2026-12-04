@@ -1,0 +1,23 @@
+{
+  "id": "kimi_k3",
+  "family": "Moonshot AI",
+  "name": "Kimi-K3",
+  "parameters": "2.8T / 104B active",
+  "architecture": "KDA + MLA + AttnRes + Latent MoE",
+  "architecture_zh": "KDA、MLA、Attention Residual 与潜在 MoE",
+  "mechanisms": [
+    "MLA",
+    "MoE",
+    "KDA",
+    "Attention Residual"
+  ],
+  "model_id": "moonshotai/Kimi-K3",
+  "config_revision": "0352df43ab9ad7b90c37b473adbcdda2d4a7a66b",
+  "status": "overview-reviewed",
+  "scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
+  "notes": "",
+  "repository_created": "2026-06-13",
+  "repository_date_source": "https://huggingface.co/api/models/moonshotai/Kimi-K3",
+  "model_repository": "moonshotai/Kimi-K3",
+  "coverage": "overview"
+}

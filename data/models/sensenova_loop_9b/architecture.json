@@ -1,0 +1,471 @@
+{
+  "schema_version": 1,
+  "coverage": "overview",
+  "title": "SenseNova-Loop-9B",
+  "subtitle": "Loop + mHC + GDN/GQA",
+  "parameter_summary": "9B",
+  "summary": "32 layers / blocks · D = 4,096",
+  "main": {
+    "hidden": 4096,
+    "vocab": 248320,
+    "layers": 32,
+    "context": 524288,
+    "tied_embeddings": false,
+    "kind": "graph",
+    "graph": {
+      "nodes": [
+        {
+          "id": "tokens",
+          "label": "Token IDs [B,T]",
+          "rank": 0,
+          "lane": 0.5,
+          "width": 0.76,
+          "role": "normal",
+          "shape": "text"
+        },
+        {
+          "id": "embedding",
+          "label": "Token embedding",
+          "rank": 1,
+          "lane": 0.5,
+          "width": 0.76,
+          "role": "normal",
+          "shape": "box",
+          "sub": "D = 4,096"
+        },
+        {
+          "id": "block0",
+          "label": "Prelude",
+          "rank": 2,
+          "lane": 0.5,
+          "width": 0.76,
+          "role": "normal",
+          "shape": "box",
+          "sub": "4 layers"
+        },
+        {
+          "id": "block1",
+          "label": "Shared loop core",
+          "rank": 3,
+          "lane": 0.5,
+          "width": 0.76,
+          "role": "strong",
+          "shape": "box",
+          "sub": "24 layers × 2 · two-stream mHC",
+          "kind": "recurrent",
+          "refs": [
+            "loop",
+            "linear",
+            "gqa"
+          ]
+        },
+        {
+          "id": "block2",
+          "label": "Coda",
+          "rank": 4,
+          "lane": 0.5,
+          "width": 0.76,
+          "role": "normal",
+          "shape": "box",
+          "sub": "4 layers"
+        },
+        {
+          "id": "final",
+          "label": "Final RMSNorm",
+          "rank": 5,
+          "lane": 0.5,
+          "width": 0.76,
+          "role": "normal",
+          "shape": "box"
+        },
+        {
+          "id": "head",
+          "label": "LM head",
+          "rank": 6,
+          "lane": 0.5,
+          "width": 0.76,
+          "role": "normal",
+          "shape": "box",
+          "sub": "4,096 → 248,320"
+        },
+        {
+          "id": "logits",
+          "label": "Logits [B,T,248,320]",
+          "rank": 7,
+          "lane": 0.5,
+          "width": 0.76,
+          "role": "normal",
+          "shape": "text"
+        }
+      ],
+      "edges": [
+        {
+          "from": "tokens",
+          "to": "embedding"
+        },
+        {
+          "from": "embedding",
+          "to": "block0"
+        },
+        {
+          "from": "block0",
+          "to": "block1"
+        },
+        {
+          "from": "block1",
+          "to": "block2"
+        },
+        {
+          "from": "block2",
+          "to": "final"
+        },
+        {
+          "from": "final",
+          "to": "head"
+        },
+        {
+          "from": "head",
+          "to": "logits"
+        }
+      ],
+      "spine": [
+        "tokens",
+        "embedding",
+        "block0",
+        "block1",
+        "block2",
+        "final",
+        "head",
+        "logits"
+      ],
+      "groups": [
+        {
+          "nodes": [
+            "block0",
+            "block1",
+            "block2"
+          ],
+          "label": "32 parameter layers · 56 executions",
+          "label_right": "4 + 24 × 2 + 4"
+        }
+      ]
+    },
+    "execution": {
+      "unit": "decoder layer",
+      "independent_parameter_layers": 32,
+      "executed_layers": 56,
+      "parameter_sharing": true
+    }
+  },
+  "modules": [
+    {
+      "id": "loop",
+      "title": "Shared layer loop",
+      "kind": "recurrent",
+      "graph": {
+        "nodes": [
+          {
+            "id": "n0",
+            "label": "Prelude",
+            "rank": 0,
+            "lane": 0.5,
+            "width": 0.76,
+            "role": "normal",
+            "shape": "box",
+            "sub": "4 layers",
+            "kind": "other"
+          },
+          {
+            "id": "n1",
+            "label": "Shared middle",
+            "rank": 1,
+            "lane": 0.5,
+            "width": 0.76,
+            "role": "key",
+            "shape": "box",
+            "sub": "24 parameter layers × 2 visits",
+            "kind": "recurrent"
+          },
+          {
+            "id": "n2",
+            "label": "Coda",
+            "rank": 2,
+            "lane": 0.5,
+            "width": 0.76,
+            "role": "normal",
+            "shape": "box",
+            "sub": "4 layers",
+            "kind": "other"
+          }
+        ],
+        "edges": [
+          {
+            "from": "n0",
+            "to": "n1"
+          },
+          {
+            "from": "n1",
+            "to": "n2"
+          }
+        ],
+        "spine": [
+          "n0",
+          "n1",
+          "n2"
+        ]
+      },
+      "overview_level": 2,
+      "overview": true,
+      "evidence": [
+        {
+          "ref": "Model overview",
+          "url": "https://huggingface.co/sensenova/SenseNova-Loop-9B/blob/ca05fa026b14e19a897afaa0c38d07809e84aabb/README.md"
+        },
+        {
+          "ref": "SenseNovaLoopTextModel.forward",
+          "url": "https://huggingface.co/sensenova/SenseNova-Loop-9B/blob/ca05fa026b14e19a897afaa0c38d07809e84aabb/modeling_sensenova_loop.py",
+          "start": 208,
+          "end": 329
+        },
+        {
+          "ref": "MHCDecoderLayer.forward",
+          "url": "https://huggingface.co/sensenova/SenseNova-Loop-9B/blob/ca05fa026b14e19a897afaa0c38d07809e84aabb/modeling_sensenova_loop.py",
+          "start": 333,
+          "end": 351
+        }
+      ],
+      "learning_detail": {
+        "title": "Published mechanism overview",
+        "lines": [
+          "Each execution visit maintains its own cache state."
+        ]
+      }
+    },
+    {
+      "id": "linear",
+      "title": "Gated DeltaNet",
+      "kind": "recurrent",
+      "graph": {
+        "nodes": [
+          {
+            "id": "x",
+            "label": "Hidden states",
+            "rank": 0,
+            "lane": 0.5,
+            "width": 0.65,
+            "role": "normal",
+            "shape": "text"
+          },
+          {
+            "id": "b0_0",
+            "label": "Q / K / V",
+            "rank": 1,
+            "lane": 0.25,
+            "width": 0.44,
+            "role": "normal",
+            "shape": "box",
+            "sub": "Q / K / V + convolution"
+          },
+          {
+            "id": "b1_0",
+            "label": "Decay / write gates",
+            "rank": 1,
+            "lane": 0.75,
+            "width": 0.44,
+            "role": "normal",
+            "shape": "box",
+            "sub": "Input-dependent"
+          },
+          {
+            "id": "merge",
+            "label": "Gated delta state",
+            "rank": 2,
+            "lane": 0.5,
+            "width": 0.78,
+            "role": "key",
+            "shape": "box",
+            "sub": "Update → read"
+          },
+          {
+            "id": "out",
+            "label": "Output projection",
+            "rank": 3,
+            "lane": 0.5,
+            "width": 0.72,
+            "role": "normal",
+            "shape": "box",
+            "sub": "Back to hidden size"
+          }
+        ],
+        "edges": [
+          {
+            "from": "x",
+            "to": "b0_0",
+            "from_frac": 0.25
+          },
+          {
+            "from": "b0_0",
+            "to": "merge",
+            "to_frac": 0.25
+          },
+          {
+            "from": "x",
+            "to": "b1_0",
+            "from_frac": 0.75
+          },
+          {
+            "from": "b1_0",
+            "to": "merge",
+            "to_frac": 0.75
+          },
+          {
+            "from": "merge",
+            "to": "out"
+          }
+        ]
+      },
+      "overview_level": 2,
+      "overview": true,
+      "evidence": [
+        {
+          "ref": "Model overview",
+          "url": "https://huggingface.co/sensenova/SenseNova-Loop-9B/blob/ca05fa026b14e19a897afaa0c38d07809e84aabb/README.md"
+        },
+        {
+          "ref": "SenseNovaLoopTextModel.forward",
+          "url": "https://huggingface.co/sensenova/SenseNova-Loop-9B/blob/ca05fa026b14e19a897afaa0c38d07809e84aabb/modeling_sensenova_loop.py",
+          "start": 208,
+          "end": 329
+        },
+        {
+          "ref": "MHCDecoderLayer.forward",
+          "url": "https://huggingface.co/sensenova/SenseNova-Loop-9B/blob/ca05fa026b14e19a897afaa0c38d07809e84aabb/modeling_sensenova_loop.py",
+          "start": 333,
+          "end": 351
+        }
+      ]
+    },
+    {
+      "id": "gqa",
+      "title": "Gated grouped-query attention",
+      "kind": "attention",
+      "graph": {
+        "nodes": [
+          {
+            "id": "x",
+            "label": "Hidden states",
+            "rank": 0,
+            "lane": 0.5,
+            "width": 0.65,
+            "role": "normal",
+            "shape": "text"
+          },
+          {
+            "id": "b0_0",
+            "label": "Query projection",
+            "rank": 1,
+            "lane": 0.25,
+            "width": 0.44,
+            "role": "normal",
+            "shape": "box",
+            "sub": "16 query heads"
+          },
+          {
+            "id": "b1_0",
+            "label": "Key / value path",
+            "rank": 1,
+            "lane": 0.75,
+            "width": 0.44,
+            "role": "normal",
+            "shape": "box",
+            "sub": "4 KV heads"
+          },
+          {
+            "id": "merge",
+            "label": "Causal GQA",
+            "rank": 2,
+            "lane": 0.5,
+            "width": 0.78,
+            "role": "key",
+            "shape": "box",
+            "sub": "Causal visibility"
+          },
+          {
+            "id": "out",
+            "label": "Output projection",
+            "rank": 3,
+            "lane": 0.5,
+            "width": 0.72,
+            "role": "normal",
+            "shape": "box",
+            "sub": "Back to hidden size"
+          }
+        ],
+        "edges": [
+          {
+            "from": "x",
+            "to": "b0_0",
+            "from_frac": 0.25
+          },
+          {
+            "from": "b0_0",
+            "to": "merge",
+            "to_frac": 0.25
+          },
+          {
+            "from": "x",
+            "to": "b1_0",
+            "from_frac": 0.75
+          },
+          {
+            "from": "b1_0",
+            "to": "merge",
+            "to_frac": 0.75
+          },
+          {
+            "from": "merge",
+            "to": "out"
+          }
+        ]
+      },
+      "overview_level": 2,
+      "overview": true,
+      "evidence": [
+        {
+          "ref": "Model overview",
+          "url": "https://huggingface.co/sensenova/SenseNova-Loop-9B/blob/ca05fa026b14e19a897afaa0c38d07809e84aabb/README.md"
+        },
+        {
+          "ref": "SenseNovaLoopTextModel.forward",
+          "url": "https://huggingface.co/sensenova/SenseNova-Loop-9B/blob/ca05fa026b14e19a897afaa0c38d07809e84aabb/modeling_sensenova_loop.py",
+          "start": 208,
+          "end": 329
+        },
+        {
+          "ref": "MHCDecoderLayer.forward",
+          "url": "https://huggingface.co/sensenova/SenseNova-Loop-9B/blob/ca05fa026b14e19a897afaa0c38d07809e84aabb/modeling_sensenova_loop.py",
+          "start": 333,
+          "end": 351
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Model config",
+      "url": "https://huggingface.co/sensenova/SenseNova-Loop-9B/blob/ca05fa026b14e19a897afaa0c38d07809e84aabb/config.json",
+      "sha256": "614dbd44b3a7fba8cd3adf5118b91ee40d51765b874de9dfadf67ea4e16ba68e"
+    },
+    {
+      "label": "Model overview",
+      "url": "https://huggingface.co/sensenova/SenseNova-Loop-9B/blob/ca05fa026b14e19a897afaa0c38d07809e84aabb/README.md",
+      "sha256": "111873bd76ca0c33fc3d275063cfa852415ec3be1f592b64f3d7797ace4202fc"
+    },
+    {
+      "label": "Reference forward",
+      "url": "https://huggingface.co/sensenova/SenseNova-Loop-9B/blob/ca05fa026b14e19a897afaa0c38d07809e84aabb/modeling_sensenova_loop.py",
+      "sha256": "26e11d3522aa730c0ba031340ce42632bc2834da8cc0b6804006bb207d979a5b"
+    }
+  ],
+  "footnote": "Architecture overview · operator and execution contracts are pending"
+}

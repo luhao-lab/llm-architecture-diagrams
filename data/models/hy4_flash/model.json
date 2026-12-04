@@ -1,0 +1,23 @@
+{
+  "id": "hy4_flash",
+  "family": "Tencent",
+  "name": "Hy4-flash",
+  "parameters": "220B / 12B active",
+  "architecture": "SWA / Gated DSA + Engram + MoE",
+  "architecture_zh": "SWA/门控 DSA、Engram 与 MoE",
+  "mechanisms": [
+    "DSA",
+    "MoE",
+    "Engram"
+  ],
+  "model_id": "tencent/Hy4-flash",
+  "config_revision": "1e3e4005da28b6ef7f53c1298b09c8e00bfc659e",
+  "status": "overview-reviewed",
+  "scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
+  "notes": " Exact forward implementation has not been matched.",
+  "notes_zh": "根据官方配置与模型概述绘制，Forward 实现待核对。",
+  "repository_created": "2026-11-17",
+  "repository_date_source": "https://huggingface.co/api/models/tencent/Hy4-flash",
+  "model_repository": "tencent/Hy4-flash",
+  "coverage": "overview"
+}

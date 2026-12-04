@@ -1,0 +1,435 @@
+{
+  "configuration": {
+    "label": "Reviewed config snapshot",
+    "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/configs/qwen4_35b_a3b.json",
+    "sha256": "e7a7aa3c2acb6c8f54695e6098522a6b0200af9a9376c4a909965b2985bc5dbc",
+    "upstream_sha256": "a986f57cd507ed1c2dc4030e438479e63ddf2537e0dbf06717896dfe87c78f20",
+    "upstream_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/a35667515bad69354d760993f9bb9630622bfc6d/config.json",
+    "path": "data/models/qwen4_35b_a3b/config.json",
+    "status": "adapted"
+  },
+  "module_scope": {
+    "ple": "module",
+    "qsa": "module",
+    "hc": "module",
+    "gdn": "module",
+    "moe": "module"
+  },
+  "source_snapshot": {
+    "path": "data/upstream/sources/c9631783e2a1ed97/modeling_qwen4_moe.py",
+    "sha256": "c9631783e2a1ed9719a325a7a681f19b4e53b3763eaf943bc18d40e5ee0ed164",
+    "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_qwen4_moe.py"
+  },
+  "claims": {
+    "ple": [
+      {
+        "targets": [
+          "shift",
+          "xor",
+          "hash",
+          "ng"
+        ],
+        "statement": "Build causal hashed n-gram indices and concatenate table lookups.",
+        "status": "source-verified",
+        "evidence": {
+          "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_qwen4_moe.py",
+          "start": 855,
+          "end": 908,
+          "sha256": "c9631783e2a1ed9719a325a7a681f19b4e53b3763eaf943bc18d40e5ee0ed164"
+        }
+      },
+      {
+        "targets": [
+          "k_lin",
+          "k",
+          "v",
+          "qn",
+          "q",
+          "gate_dot",
+          "gate_sqrt",
+          "gate",
+          "weighted"
+        ],
+        "statement": "Project K/V, normalize stream queries and keys, scale and signed-root the dot product, then gate V.",
+        "status": "source-verified",
+        "evidence": {
+          "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_qwen4_moe.py",
+          "start": 977,
+          "end": 983,
+          "sha256": "c9631783e2a1ed9719a325a7a681f19b4e53b3763eaf943bc18d40e5ee0ed164"
+        }
+      },
+      {
+        "targets": [
+          "conv_norm",
+          "conv",
+          "delta"
+        ],
+        "statement": "Normalize the gated values, apply optional padding mask and add the short causal convolution.",
+        "status": "source-verified",
+        "evidence": {
+          "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_qwen4_moe.py",
+          "start": 984,
+          "end": 990,
+          "sha256": "c9631783e2a1ed9719a325a7a681f19b4e53b3763eaf943bc18d40e5ee0ed164"
+        }
+      },
+      {
+        "targets": [
+          "sum"
+        ],
+        "statement": "Apply PLE as a residual only when the layer has a PLE module.",
+        "status": "source-verified",
+        "evidence": {
+          "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_qwen4_moe.py",
+          "start": 1547,
+          "end": 1550,
+          "sha256": "c9631783e2a1ed9719a325a7a681f19b4e53b3763eaf943bc18d40e5ee0ed164"
+        }
+      }
+    ],
+    "qsa": [
+      {
+        "targets": [
+          "qproj",
+          "qsplit"
+        ],
+        "statement": "Split Q and gate within each head.",
+        "status": "source-verified",
+        "evidence": {
+          "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_qwen4_moe.py",
+          "start": 1439,
+          "end": 1442,
+          "sha256": "c9631783e2a1ed9719a325a7a681f19b4e53b3763eaf943bc18d40e5ee0ed164"
+        }
+      },
+      {
+        "targets": [
+          "q_norm",
+          "q",
+          "kv",
+          "kv_split",
+          "k_norm",
+          "k_rope"
+        ],
+        "statement": "Normalize Q and K, reshape V independently, and apply RoPE to Q/K.",
+        "status": "source-verified",
+        "evidence": {
+          "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_qwen4_moe.py",
+          "start": 1444,
+          "end": 1449,
+          "sha256": "c9631783e2a1ed9719a325a7a681f19b4e53b3763eaf943bc18d40e5ee0ed164"
+        }
+      },
+      {
+        "targets": [
+          "cache"
+        ],
+        "statement": "Update the original token K/V cache.",
+        "status": "source-verified",
+        "evidence": {
+          "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_qwen4_moe.py",
+          "start": 1451,
+          "end": 1452,
+          "sha256": "c9631783e2a1ed9719a325a7a681f19b4e53b3763eaf943bc18d40e5ee0ed164"
+        }
+      },
+      {
+        "targets": [
+          "index_proj",
+          "index_split",
+          "index_q"
+        ],
+        "statement": "Separate index Q/K projection and index Q normalization and RoPE.",
+        "status": "source-verified",
+        "evidence": {
+          "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_qwen4_moe.py",
+          "start": 1325,
+          "end": 1333,
+          "sha256": "c9631783e2a1ed9719a325a7a681f19b4e53b3763eaf943bc18d40e5ee0ed164"
+        }
+      },
+      {
+        "targets": [
+          "index_pool",
+          "index_cache"
+        ],
+        "statement": "Mean-pool groups, normalize pooled keys, use group-start RoPE, and retain cache/tail.",
+        "status": "source-verified",
+        "evidence": {
+          "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_qwen4_moe.py",
+          "start": 1335,
+          "end": 1353,
+          "sha256": "c9631783e2a1ed9719a325a7a681f19b4e53b3763eaf943bc18d40e5ee0ed164"
+        }
+      },
+      {
+        "targets": [
+          "index"
+        ],
+        "statement": "ReLU of per-head scores summed across heads and scaled by the index width.",
+        "status": "source-verified",
+        "evidence": {
+          "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_qwen4_moe.py",
+          "start": 1355,
+          "end": 1359,
+          "sha256": "c9631783e2a1ed9719a325a7a681f19b4e53b3763eaf943bc18d40e5ee0ed164"
+        }
+      },
+      {
+        "targets": [
+          "select_top",
+          "select"
+        ],
+        "statement": "Select compression indices subject to the causal groups and tail.",
+        "status": "source-verified",
+        "evidence": {
+          "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_qwen4_moe.py",
+          "start": 1182,
+          "end": 1244,
+          "sha256": "c9631783e2a1ed9719a325a7a681f19b4e53b3763eaf943bc18d40e5ee0ed164"
+        }
+      },
+      {
+        "targets": [
+          "attn"
+        ],
+        "statement": "Build the mask from selected indices and invoke attention with original K/V.",
+        "status": "source-verified",
+        "evidence": {
+          "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_qwen4_moe.py",
+          "start": 1462,
+          "end": 1483,
+          "sha256": "c9631783e2a1ed9719a325a7a681f19b4e53b3763eaf943bc18d40e5ee0ed164"
+        }
+      },
+      {
+        "targets": [
+          "sig",
+          "mul",
+          "o"
+        ],
+        "statement": "Apply sigmoid gate to attention output before output projection.",
+        "status": "source-verified",
+        "evidence": {
+          "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_qwen4_moe.py",
+          "start": 1485,
+          "end": 1488,
+          "sha256": "c9631783e2a1ed9719a325a7a681f19b4e53b3763eaf943bc18d40e5ee0ed164"
+        }
+      }
+    ],
+    "hc": [
+      {
+        "targets": [
+          "norm",
+          "mix_down",
+          "mix_act",
+          "mix_up",
+          "mix_sig",
+          "mix"
+        ],
+        "statement": "Normalize, compute feature gates, and average gated streams.",
+        "status": "source-verified",
+        "evidence": {
+          "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_qwen4_moe.py",
+          "start": 1509,
+          "end": 1515,
+          "sha256": "c9631783e2a1ed9719a325a7a681f19b4e53b3763eaf943bc18d40e5ee0ed164"
+        }
+      },
+      {
+        "targets": [
+          "inject_lin",
+          "inject"
+        ],
+        "statement": "Injection weights are twice sigmoid of logits divided by stream count.",
+        "status": "source-verified",
+        "evidence": {
+          "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_qwen4_moe.py",
+          "start": 1516,
+          "end": 1519,
+          "sha256": "c9631783e2a1ed9719a325a7a681f19b4e53b3763eaf943bc18d40e5ee0ed164"
+        }
+      },
+      {
+        "targets": [
+          "op",
+          "out"
+        ],
+        "statement": "Apply attention or FFN and add the gated contribution to the prior streams.",
+        "status": "source-verified",
+        "evidence": {
+          "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_qwen4_moe.py",
+          "start": 1552,
+          "end": 1572,
+          "sha256": "c9631783e2a1ed9719a325a7a681f19b4e53b3763eaf943bc18d40e5ee0ed164"
+        }
+      }
+    ],
+    "gdn": [
+      {
+        "targets": [
+          "qkv_proj",
+          "qkv_conv",
+          "qkv_split"
+        ],
+        "statement": "Fused QKV projection, causal convolution, then split and reshape.",
+        "status": "source-verified",
+        "evidence": {
+          "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_qwen4_moe.py",
+          "start": 526,
+          "end": 557,
+          "sha256": "c9631783e2a1ed9719a325a7a681f19b4e53b3763eaf943bc18d40e5ee0ed164"
+        }
+      },
+      {
+        "targets": [
+          "qkv"
+        ],
+        "statement": "Repeat each Q/K head for its consecutive value heads.",
+        "status": "source-verified",
+        "evidence": {
+          "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_qwen4_moe.py",
+          "start": 404,
+          "end": 407,
+          "sha256": "c9631783e2a1ed9719a325a7a681f19b4e53b3763eaf943bc18d40e5ee0ed164"
+        }
+      },
+      {
+        "targets": [
+          "qk_norm"
+        ],
+        "statement": "L2-normalize Q/K; scale Q by the square root of head dimension.",
+        "status": "source-verified",
+        "evidence": {
+          "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_qwen4_moe.py",
+          "start": 414,
+          "end": 420,
+          "sha256": "c9631783e2a1ed9719a325a7a681f19b4e53b3763eaf943bc18d40e5ee0ed164"
+        }
+      },
+      {
+        "targets": [
+          "ab_proj",
+          "decay",
+          "ab"
+        ],
+        "statement": "Beta is sigmoid(b); log-decay is negative exp(A_log) times softplus(a + bias).",
+        "status": "source-verified",
+        "evidence": {
+          "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_qwen4_moe.py",
+          "start": 532,
+          "end": 561,
+          "sha256": "c9631783e2a1ed9719a325a7a681f19b4e53b3763eaf943bc18d40e5ee0ed164"
+        }
+      },
+      {
+        "targets": [
+          "delta"
+        ],
+        "statement": "Initialize or read state, decay it, correct the value prediction, then read with Q.",
+        "status": "source-verified",
+        "evidence": {
+          "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_qwen4_moe.py",
+          "start": 424,
+          "end": 443,
+          "sha256": "c9631783e2a1ed9719a325a7a681f19b4e53b3763eaf943bc18d40e5ee0ed164"
+        }
+      },
+      {
+        "targets": [
+          "norm",
+          "z",
+          "mul"
+        ],
+        "statement": "Normalize before applying the configured output-gate activation.",
+        "status": "source-verified",
+        "evidence": {
+          "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_qwen4_moe.py",
+          "start": 111,
+          "end": 120,
+          "sha256": "c9631783e2a1ed9719a325a7a681f19b4e53b3763eaf943bc18d40e5ee0ed164"
+        }
+      },
+      {
+        "targets": [
+          "out"
+        ],
+        "statement": "Reshape gated value-head outputs and apply output projection.",
+        "status": "source-verified",
+        "evidence": {
+          "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_qwen4_moe.py",
+          "start": 641,
+          "end": 648,
+          "sha256": "c9631783e2a1ed9719a325a7a681f19b4e53b3763eaf943bc18d40e5ee0ed164"
+        }
+      }
+    ],
+    "moe": [
+      {
+        "targets": [
+          "r_logits",
+          "r_softmax",
+          "r_top",
+          "r"
+        ],
+        "statement": "Router projects, softmaxes, selects top-k, and conditionally renormalizes.",
+        "status": "source-verified",
+        "evidence": {
+          "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_qwen4_moe.py",
+          "start": 716,
+          "end": 725,
+          "sha256": "c9631783e2a1ed9719a325a7a681f19b4e53b3763eaf943bc18d40e5ee0ed164"
+        }
+      },
+      {
+        "targets": [
+          "dispatch",
+          "expert_up",
+          "expert_act",
+          "expert_down",
+          "exp"
+        ],
+        "statement": "Dispatch and compute selected expert outputs, weighted by routing probabilities.",
+        "status": "source-verified",
+        "evidence": {
+          "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_qwen4_moe.py",
+          "start": 680,
+          "end": 704,
+          "sha256": "c9631783e2a1ed9719a325a7a681f19b4e53b3763eaf943bc18d40e5ee0ed164"
+        }
+      },
+      {
+        "targets": [
+          "shared_up",
+          "shared_act",
+          "shared_down"
+        ],
+        "statement": "Shared expert uses gated MLP.",
+        "status": "source-verified",
+        "evidence": {
+          "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_qwen4_moe.py",
+          "start": 662,
+          "end": 664,
+          "sha256": "c9631783e2a1ed9719a325a7a681f19b4e53b3763eaf943bc18d40e5ee0ed164"
+        }
+      },
+      {
+        "targets": [
+          "shared_gate",
+          "shared",
+          "sum"
+        ],
+        "statement": "Multiply the shared expert by its sigmoid gate, then add routed expert outputs.",
+        "status": "source-verified",
+        "evidence": {
+          "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_qwen4_moe.py",
+          "start": 736,
+          "end": 747,
+          "sha256": "c9631783e2a1ed9719a325a7a681f19b4e53b3763eaf943bc18d40e5ee0ed164"
+        }
+      }
+    ]
+  }
+}

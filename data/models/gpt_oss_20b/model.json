@@ -1,0 +1,31 @@
+{
+  "id": "gpt_oss_20b",
+  "family": "OpenAI",
+  "name": "gpt-oss-20b",
+  "architecture": "Alternating sliding/full GQA + sink + MoE",
+  "parameters": "20B class",
+  "model_id": "openai/gpt-oss-20b",
+  "config_revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+  "config_url": "https://huggingface.co/openai/gpt-oss-20b/blob/6cee5e81ee83917806bbde320786a8fb61efebee/config.json",
+  "source_revision": "c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c",
+  "source_url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py",
+  "source_sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+  "source_file": "data/upstream/sources/c5e56488731c1964/modeling_gpt_oss.py",
+  "scope": "Text backbone; no checkpoint weights or MTP training path",
+  "status": "source-reviewed",
+  "license": "apache-2.0",
+  "config_origin": "official",
+  "holdout_variant": false,
+  "mechanisms": [
+    "GQA",
+    "MoE",
+    "Sliding-window",
+    "Attention sink"
+  ],
+  "reference": "gpt_oss_120b",
+  "runtime_fixture": "gpt_oss_20b",
+  "repository_created": "2025-08-04",
+  "repository_date_source": "https://huggingface.co/api/models/openai/gpt-oss-20b",
+  "model_repository": "openai/gpt-oss-20b",
+  "coverage": "full"
+}

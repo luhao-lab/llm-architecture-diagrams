@@ -1,0 +1,22 @@
+{
+  "id": "nemotron_3_nano",
+  "family": "NVIDIA",
+  "architecture": "Heterogeneous Mamba-2, GQA and MoE",
+  "mechanisms": [
+    "GQA",
+    "Mamba-2",
+    "MoE"
+  ],
+  "parameters": "30B total / 3B active",
+  "source_file": "data/upstream/sources/e469efaf59df2a3a/modeling_nemotron_h.py",
+  "source_sha256": "e469efaf59df2a3a3d2b373fac5fb09cc3e9298a523c793bf650c54bedb05894",
+  "scope": "Text backbone; only publicly evidenced forward and logical cost/state. Auxiliary training/serving implementation excluded.",
+  "reference": null,
+  "status": "source-reviewed",
+  "config_origin": "public checkpoint snapshot",
+  "repository_created": "2025-12-03",
+  "repository_date_source": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-Base-BF16",
+  "model_repository": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-Base-BF16",
+  "coverage": "full",
+  "name": "Nemotron 3 Nano (30B-A3B)"
+}

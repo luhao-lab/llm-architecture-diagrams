@@ -1,0 +1,22 @@
+{
+  "id": "step_5_preview",
+  "family": "StepFun",
+  "name": "Step-5-Preview",
+  "parameters": "600B / 27B active",
+  "architecture": "Sliding attention + CSA sparse GQA + MoE",
+  "architecture_zh": "滑动窗口注意力、CSA 稀疏 GQA 与 MoE",
+  "mechanisms": [
+    "GQA",
+    "MoE",
+    "CSA"
+  ],
+  "model_id": "stepfun-ai/Step-5-Preview",
+  "config_revision": "364b3b03fed2477aa0953fe855a2c4c8c48ee3cc",
+  "status": "overview-reviewed",
+  "scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
+  "notes": "",
+  "repository_created": "2026-09-20",
+  "repository_date_source": "https://huggingface.co/api/models/stepfun-ai/Step-5-Preview",
+  "model_repository": "stepfun-ai/Step-5-Preview",
+  "coverage": "overview"
+}

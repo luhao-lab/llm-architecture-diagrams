@@ -1,0 +1,21 @@
+{
+  "id": "mistral_small_4",
+  "family": "Mistral",
+  "name": "Mistral-Small-4",
+  "parameters": "119B / 6.5B active",
+  "architecture": "MLA + sparse MoE",
+  "architecture_zh": "MLA 与稀疏 MoE",
+  "mechanisms": [
+    "MLA",
+    "MoE"
+  ],
+  "model_id": "mistralai/Mistral-Small-4-119B-2603",
+  "config_revision": "7ecb947bde3885a67436a956c76681660eb32456",
+  "status": "overview-reviewed",
+  "scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
+  "notes": "",
+  "repository_created": "2026-01-23",
+  "repository_date_source": "https://huggingface.co/api/models/mistralai/Mistral-Small-4-119B-2603",
+  "model_repository": "mistralai/Mistral-Small-4-119B-2603",
+  "coverage": "overview"
+}

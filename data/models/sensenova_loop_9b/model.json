@@ -1,0 +1,23 @@
+{
+  "id": "sensenova_loop_9b",
+  "family": "SenseTime",
+  "name": "SenseNova-Loop-9B",
+  "parameters": "9B",
+  "architecture": "Loop + mHC + GDN/GQA",
+  "architecture_zh": "循环共享层、mHC 与 GDN/GQA",
+  "mechanisms": [
+    "GQA",
+    "Gated DeltaNet",
+    "mHC",
+    "Loop Transformer"
+  ],
+  "model_id": "sensenova/SenseNova-Loop-9B",
+  "config_revision": "ca05fa026b14e19a897afaa0c38d07809e84aabb",
+  "status": "overview-reviewed",
+  "scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
+  "notes": "",
+  "repository_created": "2026-11-17",
+  "repository_date_source": "https://huggingface.co/api/models/sensenova/SenseNova-Loop-9B",
+  "model_repository": "sensenova/SenseNova-Loop-9B",
+  "coverage": "overview"
+}

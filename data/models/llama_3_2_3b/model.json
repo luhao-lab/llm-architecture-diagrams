@@ -1,0 +1,21 @@
+{
+  "id": "llama_3_2_3b",
+  "family": "Meta",
+  "architecture": "Dense grouped-query attention",
+  "mechanisms": [
+    "GQA",
+    "SwiGLU"
+  ],
+  "parameters": "3B class",
+  "source_file": "data/upstream/sources/372c7cbc56a0d265/modeling_llama.py",
+  "source_sha256": "372c7cbc56a0d265b43ab5acf96b0e3bc4cdd01010ef64106558206e51258432",
+  "scope": "Text backbone; only publicly evidenced forward and logical cost/state. Configuration from a public mirror.",
+  "reference": "llama_3_1_8b",
+  "status": "source-reviewed",
+  "config_origin": "public mirror",
+  "repository_created": "2026-06-17",
+  "repository_date_source": "https://huggingface.co/api/models/project-free-llama/Llama-3.2-3B",
+  "model_repository": "project-free-llama/Llama-3.2-3B",
+  "coverage": "full",
+  "name": "Llama 3.2 3B"
+}

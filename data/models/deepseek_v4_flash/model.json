@@ -1,0 +1,23 @@
+{
+  "id": "deepseek_v4_flash",
+  "family": "DeepSeek",
+  "name": "DeepSeek-V4-Flash",
+  "parameters": "284B / 13B active",
+  "architecture": "CSA / HCA + mHC + MoE",
+  "architecture_zh": "CSA/HCA 混合注意力、mHC 与 MoE",
+  "mechanisms": [
+    "MoE",
+    "mHC",
+    "CSA",
+    "HCA"
+  ],
+  "model_id": "deepseek-ai/DeepSeek-V4-Flash",
+  "config_revision": "60d8d70770c6776ff598c94bb586a859a38244f1",
+  "status": "overview-reviewed",
+  "scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
+  "notes": "",
+  "repository_created": "2026-04-22",
+  "repository_date_source": "https://huggingface.co/api/models/deepseek-ai/DeepSeek-V4-Flash",
+  "model_repository": "deepseek-ai/DeepSeek-V4-Flash",
+  "coverage": "overview"
+}

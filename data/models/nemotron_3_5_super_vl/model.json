@@ -1,0 +1,23 @@
+{
+  "id": "nemotron_3_5_super_vl",
+  "family": "NVIDIA",
+  "name": "Nemotron-3.5-Super-VL",
+  "parameters": "120B / 12B active",
+  "architecture": "Mamba-2 + GQA + LatentMoE",
+  "architecture_zh": "Mamba-2、GQA 与 LatentMoE",
+  "mechanisms": [
+    "GQA",
+    "MoE",
+    "Mamba-2"
+  ],
+  "model_id": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+  "config_revision": "fb0ee0bc6b3f70342afd8d84cb80dbadbaa8a1fe",
+  "status": "overview-reviewed",
+  "scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
+  "notes": "",
+  "context_display": "1,048,576",
+  "repository_created": "2026-10-12",
+  "repository_date_source": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+  "model_repository": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+  "coverage": "overview"
+}

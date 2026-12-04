@@ -1,0 +1,23 @@
+{
+  "id": "muse_spark_open",
+  "family": "Meta",
+  "name": "Muse Spark Open",
+  "parameters": "816B / 42B active",
+  "architecture": "Local/global gated GQA + MoE + gated residual",
+  "architecture_zh": "局部/全局门控 GQA、MoE 与门控残差",
+  "mechanisms": [
+    "GQA",
+    "MoE"
+  ],
+  "model_id": "meta-models/Muse-Spark-Open-816B-A42B",
+  "config_revision": "a604fa753b672b5dca3304d8648cf756120e29db",
+  "status": "overview-reviewed",
+  "scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
+  "notes": " Official checkpoint config is gated; dimensions from model card and public model implementation.",
+  "notes_zh": "官方 checkpoint 配置受限。维度取自官方模型概述和公开参考实现。",
+  "context_display": "1M (reported)",
+  "repository_created": "2026-09-15",
+  "repository_date_source": "https://huggingface.co/api/models/meta-models/Muse-Spark-Open-816B-A42B",
+  "model_repository": "meta-models/Muse-Spark-Open-816B-A42B",
+  "coverage": "overview"
+}

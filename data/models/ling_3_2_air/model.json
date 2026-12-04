@@ -1,0 +1,22 @@
+{
+  "id": "ling_3_2_air",
+  "family": "Ant / inclusionAI",
+  "name": "Ling-3.2-air",
+  "parameters": "124B / 5.5B active",
+  "architecture": "KDA + gated MLA + MoE",
+  "architecture_zh": "KDA、门控 MLA 与 MoE",
+  "mechanisms": [
+    "MLA",
+    "MoE",
+    "KDA"
+  ],
+  "model_id": "inclusionAI/Ling-3.2-air",
+  "config_revision": "ff099487f6f57165e6fa9386ad61fddfafc78b76",
+  "status": "overview-reviewed",
+  "scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
+  "notes": "",
+  "repository_created": "2026-11-23",
+  "repository_date_source": "https://huggingface.co/api/models/inclusionAI/Ling-3.2-air",
+  "model_repository": "inclusionAI/Ling-3.2-air",
+  "coverage": "overview"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "ernie_5_5_flash",
+  "family": "Baidu",
+  "name": "ERNIE-5.5-Flash-Base",
+  "parameters": "280B / 14B active",
+  "architecture": "HCA + MLA/DSA + Multi-Router Latent MoE",
+  "architecture_zh": "HCA、MLA/DSA 与 Multi-Router Latent MoE",
+  "mechanisms": [
+    "MLA",
+    "DSA",
+    "MoE",
+    "HCA"
+  ],
+  "model_id": "baidu/ERNIE-5.5-Flash-Base",
+  "config_revision": "028544b2ffceea189b2d8768ed2b9d09b06f2343",
+  "status": "overview-reviewed",
+  "scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
+  "notes": "Official model card and configuration support the hybrid schedule. Residual and detailed operator contracts await source review. Exact forward implementation has not been matched.",
+  "notes_zh": "官方模型卡和配置确认混合注意力层数。残差连接与底层算子仍需源码核对。",
+  "repository_created": "2026-10-21",
+  "repository_date_source": "https://huggingface.co/api/models/baidu/ERNIE-5.5-Flash-Base",
+  "model_repository": "baidu/ERNIE-5.5-Flash-Base",
+  "coverage": "overview"
+}

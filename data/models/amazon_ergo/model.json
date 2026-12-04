@@ -1,0 +1,20 @@
+{
+  "id": "amazon_ergo",
+  "family": "Amazon FMR",
+  "name": "Amazon Ergo",
+  "parameters": "1.1T / 55B active",
+  "architecture": "Local/global GQA + squared ReLU + gated residual",
+  "architecture_zh": "局部/全局 GQA、ReLU² 专家与门控残差",
+  "mechanisms": [
+    "GQA"
+  ],
+  "model_id": "Amazon-FMR/Ergo",
+  "config_revision": "6c3135eb42c8ef2ae46eb693e1a503f57432ff26",
+  "status": "overview-reviewed",
+  "scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
+  "notes": "",
+  "repository_created": "2026-11-23",
+  "repository_date_source": "https://huggingface.co/api/models/Amazon-FMR/Ergo",
+  "model_repository": "Amazon-FMR/Ergo",
+  "coverage": "overview"
+}

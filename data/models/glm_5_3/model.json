@@ -1,0 +1,26 @@
+{
+  "id": "glm_5_3",
+  "family": "Z.ai",
+  "architecture": "MLA + DSA + sparse MoE",
+  "mechanisms": [
+    "MLA",
+    "DSA",
+    "MoE"
+  ],
+  "parameters": "744B class",
+  "model_id": "zai-org/GLM-5.3",
+  "config_revision": "ba32f8c19c8738e2c57c71798c601d477a7bf844",
+  "config_url": "https://huggingface.co/zai-org/GLM-5.3/blob/ba32f8c19c8738e2c57c71798c601d477a7bf844/config.json",
+  "source_file": "data/upstream/sources/f3313b7c1273f198/modeling_glm_moe_dsa.py",
+  "source_sha256": "f3313b7c1273f1989c68e45735d810541ca2249389051f41d192b036b38d5e4a",
+  "source_url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/glm_moe_dsa/modeling_glm_moe_dsa.py",
+  "scope": "Reviewed compatible text-backbone variant; auxiliary training and serving paths excluded.",
+  "reference": "glm_5",
+  "status": "source-reviewed",
+  "config_origin": "public checkpoint snapshot",
+  "repository_created": "2026-08-25",
+  "repository_date_source": "https://huggingface.co/api/models/zai-org/GLM-5.3",
+  "model_repository": "zai-org/GLM-5.3",
+  "coverage": "full",
+  "name": "GLM-5.3"
+}

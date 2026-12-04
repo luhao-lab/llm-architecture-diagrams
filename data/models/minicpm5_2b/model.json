@@ -1,0 +1,25 @@
+{
+  "id": "minicpm5_2b",
+  "family": "OpenBMB",
+  "architecture": "Dense GQA",
+  "mechanisms": [
+    "GQA",
+    "SwiGLU"
+  ],
+  "parameters": "2B",
+  "model_id": "openbmb/MiniCPM5-2B",
+  "config_revision": "42433e90dad95123ab87729fd7011e7110629556",
+  "config_url": "https://huggingface.co/openbmb/MiniCPM5-2B/blob/42433e90dad95123ab87729fd7011e7110629556/config.json",
+  "source_file": "data/upstream/sources/372c7cbc56a0d265/modeling_llama.py",
+  "source_sha256": "372c7cbc56a0d265b43ab5acf96b0e3bc4cdd01010ef64106558206e51258432",
+  "source_url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/llama/modeling_llama.py",
+  "scope": "Reviewed compatible text-backbone variant; auxiliary training and serving paths excluded.",
+  "reference": "llama_3_1_8b",
+  "status": "source-reviewed",
+  "config_origin": "public checkpoint snapshot",
+  "repository_created": "2026-09-06",
+  "repository_date_source": "https://huggingface.co/api/models/openbmb/MiniCPM5-2B",
+  "model_repository": "openbmb/MiniCPM5-2B",
+  "coverage": "full",
+  "name": "MiniCPM5-2B"
+}

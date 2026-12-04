@@ -1,0 +1,22 @@
+{
+  "id": "qwen3_8b",
+  "family": "Qwen",
+  "architecture": "Dense GQA with QK normalization",
+  "mechanisms": [
+    "GQA",
+    "SwiGLU",
+    "QK norm"
+  ],
+  "parameters": "8B class",
+  "source_file": "data/upstream/sources/49acd3901cf143ef/modeling_qwen3.py",
+  "source_sha256": "49acd3901cf143ef59bdedecde6dde2389b3b2b36e82edfda7d0bd8e2f2b14d4",
+  "scope": "Text backbone; only publicly evidenced forward and logical cost/state. Auxiliary training/serving implementation excluded.",
+  "reference": "qwen3_4b",
+  "status": "source-reviewed",
+  "config_origin": "public checkpoint snapshot",
+  "repository_created": "2025-04-27",
+  "repository_date_source": "https://huggingface.co/api/models/Qwen/Qwen3-8B",
+  "model_repository": "Qwen/Qwen3-8B",
+  "coverage": "full",
+  "name": "Qwen3-8B"
+}

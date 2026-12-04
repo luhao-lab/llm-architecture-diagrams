@@ -1,0 +1,14 @@
+{
+  "configuration": {
+    "label": "Model config",
+    "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB/blob/e0590ed2f3a564fd99725d9d891cb09deb7cc201/config.json",
+    "sha256": "cf4e46f4d6d241e67a91ed949681531d3f378ca0a7e04e3f8af66324098d9587",
+    "path": "data/models/nemotron_3_5_bolt/config.raw.json",
+    "status": "exact"
+  },
+  "module_scope": {
+    "mamba": "context",
+    "gqa": "context",
+    "moe": "context"
+  }
+}

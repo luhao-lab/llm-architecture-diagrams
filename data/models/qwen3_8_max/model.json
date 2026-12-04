@@ -1,0 +1,22 @@
+{
+  "id": "qwen3_8_max",
+  "family": "Qwen",
+  "architecture": "Gated GQA + Gated DeltaNet + MoE",
+  "mechanisms": [
+    "GQA",
+    "Gated DeltaNet",
+    "MoE"
+  ],
+  "parameters": "2.4T total / 95B active",
+  "source_file": "data/upstream/sources/5b94f3aabcb4602c/modeling_qwen3_5_moe.py",
+  "source_sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae",
+  "scope": "Text backbone; only publicly evidenced forward and logical cost/state. Auxiliary training/serving implementation excluded.",
+  "reference": "qwen4_35b_a3b",
+  "status": "source-reviewed",
+  "config_origin": "public checkpoint snapshot",
+  "repository_created": "2026-08-08",
+  "repository_date_source": "https://huggingface.co/api/models/Qwen/Qwen3.8-2.4T-A95B",
+  "model_repository": "Qwen/Qwen3.8-2.4T-A95B",
+  "coverage": "full",
+  "name": "Qwen3.8-Max"
+}

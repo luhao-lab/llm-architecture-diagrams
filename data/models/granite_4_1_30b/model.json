@@ -1,0 +1,21 @@
+{
+  "id": "granite_4_1_30b",
+  "family": "IBM",
+  "name": "Granite-4.1-30B-Base",
+  "parameters": "30B",
+  "architecture": "Dense GQA + scaled residual",
+  "architecture_zh": "Dense GQA 与残差缩放",
+  "mechanisms": [
+    "GQA"
+  ],
+  "model_id": "ibm-granite/granite-4.1-30b-base",
+  "config_revision": "9bb22a92d17f4a51788c4750d32764ed068d94f2",
+  "status": "overview-reviewed",
+  "scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
+  "notes": "The source applies a residual multiplier to each branch output before addition.",
+  "notes_zh": "源码对每个残差分支的输出执行乘法缩放，再与主干相加。",
+  "repository_created": "2026-04-06",
+  "repository_date_source": "https://huggingface.co/api/models/ibm-granite/granite-4.1-30b-base",
+  "model_repository": "ibm-granite/granite-4.1-30b-base",
+  "coverage": "overview"
+}

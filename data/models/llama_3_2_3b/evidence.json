@@ -1,0 +1,18 @@
+{
+  "configuration": {
+    "label": "Llama 3.2 3B config mirror (b5ad1fc)",
+    "url": "https://huggingface.co/project-free-llama/Llama-3.2-3B/blob/b5ad1fc554552663cba7169f6ae42f908344d8d6/config.json",
+    "sha256": "35f063e9f381e8678eea34bc56c3ecef3c6d10149f6b2cbdf27b8ee1bad3073d",
+    "path": "data/models/llama_3_2_3b/config.raw.json",
+    "status": "exact"
+  },
+  "module_scope": {
+    "dense": "module",
+    "gqa": "module"
+  },
+  "source_snapshot": {
+    "path": "data/upstream/sources/372c7cbc56a0d265/modeling_llama.py",
+    "sha256": "372c7cbc56a0d265b43ab5acf96b0e3bc4cdd01010ef64106558206e51258432",
+    "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_llama.py"
+  }
+}

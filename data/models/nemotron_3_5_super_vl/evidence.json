@@ -1,0 +1,14 @@
+{
+  "configuration": {
+    "label": "Model config",
+    "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16/blob/fb0ee0bc6b3f70342afd8d84cb80dbadbaa8a1fe/config.json",
+    "sha256": "be121eafe4c174c8bc7204da2cd063baa0392c0adfd41dd82fc9e0bba5b0f9a0",
+    "path": "data/models/nemotron_3_5_super_vl/config.raw.json",
+    "status": "exact"
+  },
+  "module_scope": {
+    "mamba": "context",
+    "gqa": "context",
+    "moe": "context"
+  }
+}

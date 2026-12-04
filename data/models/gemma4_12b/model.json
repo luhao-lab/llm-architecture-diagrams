@@ -1,0 +1,21 @@
+{
+  "id": "gemma4_12b",
+  "family": "Google",
+  "name": "Gemma 4 12B",
+  "parameters": "12B",
+  "architecture": "Local/global GQA + GeGLU",
+  "architecture_zh": "局部/全局 GQA 与 GeGLU",
+  "mechanisms": [
+    "GQA",
+    "GeGLU"
+  ],
+  "model_id": "google/gemma-4-12B",
+  "config_revision": "1a2c7729392586f5ecddae8807ee2ef741eabb9a",
+  "status": "overview-reviewed",
+  "scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
+  "notes": "",
+  "repository_created": "2026-05-23",
+  "repository_date_source": "https://huggingface.co/api/models/google/gemma-4-12B",
+  "model_repository": "google/gemma-4-12B",
+  "coverage": "overview"
+}

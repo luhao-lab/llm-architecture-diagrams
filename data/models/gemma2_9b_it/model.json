@@ -1,0 +1,22 @@
+{
+  "id": "gemma2_9b_it",
+  "family": "Google",
+  "architecture": "Alternating local/global attention + GeGLU",
+  "mechanisms": [
+    "GQA",
+    "Sliding-window",
+    "GeGLU"
+  ],
+  "parameters": "",
+  "source_file": "data/upstream/sources/79611ed9e2e55a21/modeling_gemma2.py",
+  "source_sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06",
+  "scope": "Text backbone; only publicly evidenced forward and logical cost/state. Configuration from a public mirror.",
+  "reference": "gemma3_4b",
+  "status": "source-reviewed",
+  "config_origin": "public mirror",
+  "repository_created": "2024-07-03",
+  "repository_date_source": "https://huggingface.co/api/models/unsloth/gemma-2-9b-it",
+  "model_repository": "unsloth/gemma-2-9b-it",
+  "coverage": "full",
+  "name": "Gemma 2 (9B)"
+}

@@ -1,0 +1,29 @@
+{
+  "id": "deepseek_v3_1",
+  "family": "DeepSeek",
+  "name": "DeepSeek-V3.1",
+  "architecture": "MLA + sparse MoE",
+  "parameters": "",
+  "model_id": "deepseek-ai/DeepSeek-V3.1",
+  "config_revision": "c0781d039fb7a1ba2abc4add0bdc293e92d2b8db",
+  "config_url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.1/blob/c0781d039fb7a1ba2abc4add0bdc293e92d2b8db/config.json",
+  "source_revision": "c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c",
+  "source_url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v3/modeling_deepseek_v3.py",
+  "source_sha256": "5d7d49e04ff97409400f186879f3464beb6bd2c5a4a562426ebb6e142a331a2e",
+  "source_file": "data/upstream/sources/5d7d49e04ff97409/modeling_deepseek_v3.py",
+  "scope": "Text backbone; no checkpoint weights or MTP training path",
+  "status": "source-reviewed",
+  "license": "mit",
+  "config_origin": "official",
+  "holdout_variant": true,
+  "mechanisms": [
+    "MLA",
+    "MoE"
+  ],
+  "reference": "deepseek_v3",
+  "runtime_fixture": null,
+  "repository_created": "2025-08-21",
+  "repository_date_source": "https://huggingface.co/api/models/deepseek-ai/DeepSeek-V3.1",
+  "model_repository": "deepseek-ai/DeepSeek-V3.1",
+  "coverage": "full"
+}

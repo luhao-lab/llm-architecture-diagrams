@@ -1,0 +1,19 @@
+{
+  "configuration": {
+    "label": "NVIDIA Nemotron 3 Nano Base BF16 config (9cd006e)",
+    "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-Base-BF16/blob/9cd006ec038eff4313b6dfb2cbb355584cdf51eb/config.json",
+    "sha256": "c78db134b3aecd82042b9a573bd0d71acabfee3f1b4d082fe78d1c1d317cebfb",
+    "path": "data/models/nemotron_3_nano/config.raw.json",
+    "status": "exact"
+  },
+  "module_scope": {
+    "mamba": "module",
+    "gqa": "module",
+    "moe": "module"
+  },
+  "source_snapshot": {
+    "path": "data/upstream/sources/e469efaf59df2a3a/modeling_nemotron_h.py",
+    "sha256": "e469efaf59df2a3a3d2b373fac5fb09cc3e9298a523c793bf650c54bedb05894",
+    "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_nemotron_h.py"
+  }
+}

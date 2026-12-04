@@ -1,0 +1,29 @@
+{
+  "id": "llama_3_1_8b",
+  "family": "Meta",
+  "name": "Llama 3.1 8B",
+  "architecture": "Dense GQA",
+  "parameters": "8B",
+  "model_id": "unsloth/Meta-Llama-3.1-8B-Instruct",
+  "config_revision": "a2856192dd7c25b842431f39c179a6c2c2f627d1",
+  "config_url": "https://huggingface.co/unsloth/Meta-Llama-3.1-8B-Instruct/blob/a2856192dd7c25b842431f39c179a6c2c2f627d1/config.json",
+  "source_revision": "c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c",
+  "source_url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/llama/modeling_llama.py",
+  "source_sha256": "372c7cbc56a0d265b43ab5acf96b0e3bc4cdd01010ef64106558206e51258432",
+  "source_file": "data/upstream/sources/372c7cbc56a0d265/modeling_llama.py",
+  "scope": "Text backbone; no checkpoint weights or MTP training path; public mirror configuration, reviewed text forward only",
+  "status": "source-reviewed",
+  "license": "llama3.1",
+  "config_origin": "public mirror",
+  "holdout_variant": false,
+  "mechanisms": [
+    "GQA",
+    "SwiGLU"
+  ],
+  "reference": "llama_3_2_3b",
+  "runtime_fixture": null,
+  "repository_created": "2024-07-23",
+  "repository_date_source": "https://huggingface.co/api/models/unsloth/Meta-Llama-3.1-8B-Instruct",
+  "model_repository": "unsloth/Meta-Llama-3.1-8B-Instruct",
+  "coverage": "full"
+}

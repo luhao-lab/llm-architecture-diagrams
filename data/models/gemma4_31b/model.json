@@ -1,0 +1,21 @@
+{
+  "id": "gemma4_31b",
+  "family": "Google",
+  "name": "Gemma 4 31B",
+  "parameters": "31B",
+  "architecture": "Local/global GQA + GeGLU",
+  "architecture_zh": "局部/全局 GQA 与 GeGLU",
+  "mechanisms": [
+    "GQA",
+    "GeGLU"
+  ],
+  "model_id": "google/gemma-4-31B",
+  "config_revision": "5bbc2fb1c1b2c611d06e3d9f23c170ba21659d89",
+  "status": "overview-reviewed",
+  "scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
+  "notes": "",
+  "repository_created": "2026-03-12",
+  "repository_date_source": "https://huggingface.co/api/models/google/gemma-4-31B",
+  "model_repository": "google/gemma-4-31B",
+  "coverage": "overview"
+}

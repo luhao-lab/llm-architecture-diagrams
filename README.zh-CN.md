@@ -1,40 +1,68 @@
-# LLM Architecture Diagrams
+# LLM Architecture Diagrams · 大模型架构图册
 
-[打开在线模型图册（中文）](https://luhao-lab.github.io/llm-architecture-diagrams/?lang=zh) · [English](https://luhao-lab.github.io/llm-architecture-diagrams/?lang=en)
+**[在线图册（中文）](https://luhao-lab.github.io/llm-architecture-diagrams/?lang=zh)** · [English README](README.md) · [贡献指南](CONTRIBUTING.md)
 
-面向大语言模型架构学习的开源绘图引擎。由公开配置、源码及官方架构说明构建统一架构语义 IR，将模型压缩成可以顺着读完的总图，并提供机制详情、训练/Prefill/Decode、状态和成本比较。每个模型均提供 SVG、统一页幅 PDF、JSON spec 和公开证据。
+以公开源码、配置和官方架构说明为证据，将大模型从 token 到 logits 的完整数据流、关键机制及执行路径呈现为可阅读、可下载、可验证的架构图。
 
-当前覆盖 **27 个模型家族、76 个模型**，包括 33 个完整源码图册和 43 个架构概览（含报告公开的 MiniMax M4）。架构概览依据已固定的公开配置、模型说明、报告及可读源码展示主干和关键机制，算子验证与执行成本分析待补全。完整图册见 [catalog](examples/catalog.json)，架构概览见 [overview catalog](examples/overview_catalog.json)，网站合并目录见 [catalog](docs/catalog.json)。
+[![Qwen4-35B-A3B 架构图](https://luhao-lab.github.io/llm-architecture-diagrams/models/qwen4_35b_a3b/architecture.svg)](https://luhao-lab.github.io/llm-architecture-diagrams/models/qwen4_35b_a3b/?lang=zh)
 
-## 运行
+## 图册内容
+
+- **架构主图**：层数、重复结构、关键维度、残差数据流和决定架构差异的模块。
+- **机制子图**：逐步展开关键计算，标注数学算子、状态、缓存与源码证据。
+- **执行与对比**：训练、Prefill、Decode，逻辑状态容量、已建模计算量和相关模型比较。
+
+当前覆盖 **27 个模型家族、76 个模型**，其中 33 个完整源码图册，43 个架构概览。概览明确标注机制和执行证据的覆盖范围。每个模型均提供 SVG、统一页幅矢量 PDF 和 canonical IR。
+
+[所有模型](https://luhao-lab.github.io/llm-architecture-diagrams/?lang=zh) · [机制索引](https://luhao-lab.github.io/llm-architecture-diagrams/mechanisms.html?lang=zh) · [模型数据目录](data/catalog.json)
+
+## 快速开始
+
+使用 Python 3.10+，先克隆仓库获取固定版本的模型数据及源码证据。
 
 ```bash
-python -m pip install -r requirements.txt
-python build_site.py --output docs
-python verify_site.py
-python -m http.server 8000 --directory docs
+git clone https://github.com/luhao-lab/llm-architecture-diagrams.git
+cd llm-architecture-diagrams
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -e .
+
+llm-diagrams list
+llm-diagrams render qwen4_35b_a3b --output output/qwen4
+llm-diagrams build-site
+llm-diagrams verify
+python -m http.server 8000 --directory dist
 ```
 
-`--incremental` 仅复用输入指纹和产物摘要均匹配的图册。`--only MODEL_ID` 更新模型时保留完整站点目录，其他模型必须具备可复用产物。所有构建先在临时目录生成并验收，成功后才替换发布目录。
+打开 http://localhost:8000。安装依赖后可以完全离线生成图册，无需下载模型权重或使用 LLM API。单模型生成与网站采用统一的证据和发布流程。
 
-生成单个模型图册：
+| 命令 | 用途 |
+| --- | --- |
+| `llm-diagrams list --json` | 查看模型目录 |
+| `llm-diagrams render MODEL` | 生成单个图册 |
+| `llm-diagrams build-site --incremental` | 增量生成 |
+| `llm-diagrams verify` | 校验站点、证据和产物 |
+| `llm-diagrams register --help` | 注册兼容模型变体 |
+| `llm-diagrams benchmark --suite all` | 运行数值参考测试 |
+
+## 实现与验证
+
+[绘图引擎](src/llm_architecture_diagrams/) 分为架构语义、模型适配、源码分析、证据、渲染、执行分析和网站生成。每个模型的数据集中放在 [data/models](data/models/)，共用的固定源码存于 [data/upstream](data/upstream/)。
+
+| 核验 | 已记录结果 |
+| --- | --- |
+| Qwen4 五个机制看图写代码 | [21/21 个精简数值场景](benchmarks/diagram_to_code/qwen4/results_round2.json) |
+| 跨家族机制重建 | [16/16 个精简场景](benchmarks/diagram_to_code/cross_family/results_round2.json) |
+| GPT-OSS、Nemotron 主干重建 | [6/6 项检查](benchmarks/diagram_to_code/cross_family/backbone.json) |
+| 随机权重小规模 Transformers 执行 | [Runtime report](benchmarks/runtime/report.json) |
 
 ```bash
-python learning_views.py --spec examples/specs/qwen4_35b_a3b.json \
-  --reference-spec examples/specs/qwen3_8_flash_next.json \
-  --output output/qwen4 --pdf
+python -m pip install -e '.[numerical]'
+llm-diagrams benchmark --suite all
 ```
 
-## 验证
+运行官方模型类的小规模执行需要 `.[runtime]` 依赖。数值测试覆盖明确声明的数学契约，逻辑成本来自已建模算术及状态，实际硬件延迟和完整训练成本仍需实测。
 
-- 已固定的配置与源码用于形状、拓扑、数学语义和运行状态的交叉检查。
-- 数学 L3 图收缩得到 L2 模块概览，保留输入输出和依赖关系；总图优先完整主干与关键结构。
-- 实际 PyTorch 及 Transformers 降维模型验证投影维度、缓存推理与整序列 logits、一阶梯度与部分 `torch.export` 图。
-- Qwen4 五个机制进行独立看图写代码实验。第一轮 18/21，通过修复 GDN 的 epsilon 语义后，共 21/21 个数值场景通过。
-- 新增 GPT-OSS Attention Sink、DeepSeek-V3.2 DSA Indexer、GLM-5 MoE 和 Nemotron-3-Nano Mamba-2 的独立盲测。第一轮 15/16，修正 GLM 路由归一化分母的 `1e-20` 后，新的独立实现通过 16/16。使用仓库固定源码中的纯 PyTorch 数学路径对照精简张量；复现命令为 `python benchmark_blind.py`，第二轮使用 `--router-candidate validation/blind_vnext_round2/router.py`。
-- GPT-OSS 和 Nemotron 3 Nano 两个主干的独立重建也验证了层序列、残差路径、数值输出、操作顺序及梯度，共 6/6 项检查通过。算子采用测试提供的 callable，复现命令为 `python benchmark_backbone.py`。
-- 所有发布图经过几何检查，结果见 `docs/quality.json`。
+[工程设计](docs/architecture.md) · [数据规范](docs/data-format.md) · [贡献指南](CONTRIBUTING.md) · [路线图](ROADMAP.md) · [更新日志](CHANGELOG.md)
 
-统一架构 IR 现包含原始配置摘要、字段匹配结果、模块级证据和已审核的计算节点级证据。概览的可用图粒度标记为 L2。网站支持[机制索引](https://luhao-lab.github.io/llm-architecture-diagrams/mechanisms.html?lang=zh)、按 Hugging Face 配置仓库创建日期排序，以及图内放大阅读。模型对比单列计算量覆盖范围。
-
-成本属于已知逻辑状态和算术估计。实际完整模型性能、硬件优化和无法取得的源代码保留其证据边界。更多内容见英文 README 和 [ROADMAP](ROADMAP.md)。
+Apache-2.0 许可。保留原始 Transformers 源码的版权和许可证，不分发模型权重。本项目独立于模型提供商和 Sebastian Raschka 的架构图库，借鉴其架构教学图的信息组织方式。

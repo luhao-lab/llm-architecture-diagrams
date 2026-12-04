@@ -1,0 +1,23 @@
+{
+  "id": "deepseek_v4_pro",
+  "family": "DeepSeek",
+  "name": "DeepSeek-V4-Pro",
+  "parameters": "1.6T / 49B active",
+  "architecture": "CSA / HCA + mHC + MoE",
+  "architecture_zh": "CSA/HCA 混合注意力、mHC 与 MoE",
+  "mechanisms": [
+    "MoE",
+    "mHC",
+    "CSA",
+    "HCA"
+  ],
+  "model_id": "deepseek-ai/DeepSeek-V4-Pro",
+  "config_revision": "b5968e9190ef611bbf34a7229255be88a0e937c1",
+  "status": "overview-reviewed",
+  "scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
+  "notes": "",
+  "repository_created": "2026-04-22",
+  "repository_date_source": "https://huggingface.co/api/models/deepseek-ai/DeepSeek-V4-Pro",
+  "model_repository": "deepseek-ai/DeepSeek-V4-Pro",
+  "coverage": "overview"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "minimax_m4",
+  "family": "MiniMax",
+  "name": "MiniMax M4",
+  "parameters": "2.74T / 66B active",
+  "architecture": "MSA2 + lookahead indexer + MoE",
+  "architecture_zh": "MSA2、提前两层索引与 MoE",
+  "mechanisms": [
+    "MoE",
+    "MSA2",
+    "MSA"
+  ],
+  "model_id": "",
+  "config_revision": "",
+  "status": "report-reviewed",
+  "scope": "Text-backbone technical-report overview. Operator-level validation and execution costs are pending.",
+  "notes": "Technical report §2.1 and §4.2 support this overview. Vocabulary size and checkpoint forward remain unverified.",
+  "context_display": "1M (report)",
+  "notes_zh": "根据技术报告 §2.1 与 §4.2 绘制。词表大小和 checkpoint Forward 实现仍待确认。",
+  "coverage": "overview"
+}

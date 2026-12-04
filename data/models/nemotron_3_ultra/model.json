@@ -1,0 +1,23 @@
+{
+  "id": "nemotron_3_ultra",
+  "family": "NVIDIA",
+  "name": "Nemotron-3-Ultra",
+  "parameters": "550B / 55B active",
+  "architecture": "Mamba-2 + GQA + LatentMoE",
+  "architecture_zh": "Mamba-2、GQA 与 LatentMoE",
+  "mechanisms": [
+    "GQA",
+    "MoE",
+    "Mamba-2"
+  ],
+  "model_id": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4",
+  "config_revision": "02462641f13d3af838b904f48195b9bb8a1e4ebc",
+  "status": "overview-reviewed",
+  "scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
+  "notes": "",
+  "context_display": "262,144",
+  "repository_created": "2026-06-03",
+  "repository_date_source": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4",
+  "model_repository": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4",
+  "coverage": "overview"
+}

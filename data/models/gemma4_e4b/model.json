@@ -1,0 +1,21 @@
+{
+  "id": "gemma4_e4b",
+  "family": "Google",
+  "name": "Gemma 4 E4B",
+  "parameters": "4.5B effective / 8B incl. embeddings",
+  "architecture": "Local/global GQA + GeGLU + per-layer input",
+  "architecture_zh": "局部/全局 GQA 与 GeGLU、逐层输入",
+  "mechanisms": [
+    "GQA",
+    "GeGLU"
+  ],
+  "model_id": "google/gemma-4-E4B",
+  "config_revision": "11b8250ef59eb3ebc5dae7b21144d7b84f2c06dd",
+  "status": "overview-reviewed",
+  "scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
+  "notes": "",
+  "repository_created": "2026-03-02",
+  "repository_date_source": "https://huggingface.co/api/models/google/gemma-4-E4B",
+  "model_repository": "google/gemma-4-E4B",
+  "coverage": "overview"
+}

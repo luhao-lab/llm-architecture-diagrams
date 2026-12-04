@@ -1,0 +1,21 @@
+{
+  "id": "inkling_2_small",
+  "family": "Thinking Machines",
+  "name": "Inkling 2 Small",
+  "parameters": "594B / 17B active",
+  "architecture": "AttnRes + local/global attention + MoE",
+  "architecture_zh": "Attention Residual、局部/全局注意力与 MoE",
+  "mechanisms": [
+    "MoE",
+    "Attention Residual"
+  ],
+  "model_id": "thinkingmachines/Inkling-2-Small",
+  "config_revision": "885d78bfca61a7e9a498e33cfa7ad35850533b8c",
+  "status": "overview-reviewed",
+  "scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
+  "notes": "",
+  "repository_created": "2026-11-04",
+  "repository_date_source": "https://huggingface.co/api/models/thinkingmachines/Inkling-2-Small",
+  "model_repository": "thinkingmachines/Inkling-2-Small",
+  "coverage": "overview"
+}

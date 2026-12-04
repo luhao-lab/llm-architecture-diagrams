@@ -1,0 +1,29 @@
+{
+  "id": "qwen3_30b_a3b",
+  "family": "Qwen",
+  "name": "Qwen3-30B-A3B",
+  "architecture": "GQA + sparse MoE",
+  "parameters": "30B / 3B active",
+  "model_id": "Qwen/Qwen3-30B-A3B",
+  "config_revision": "ad44e777bcd18fa416d9da3bd8f70d33ebb85d39",
+  "config_url": "https://huggingface.co/Qwen/Qwen3-30B-A3B/blob/ad44e777bcd18fa416d9da3bd8f70d33ebb85d39/config.json",
+  "source_revision": "c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c",
+  "source_url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py",
+  "source_sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+  "source_file": "data/upstream/sources/dc3c5db0fef900d7/modeling_qwen3_moe.py",
+  "scope": "Text backbone; no checkpoint weights or MTP training path",
+  "status": "source-reviewed",
+  "license": "apache-2.0",
+  "config_origin": "official",
+  "holdout_variant": false,
+  "mechanisms": [
+    "GQA",
+    "MoE"
+  ],
+  "reference": "qwen3_8b",
+  "runtime_fixture": "qwen3_30b_a3b",
+  "repository_created": "2025-04-27",
+  "repository_date_source": "https://huggingface.co/api/models/Qwen/Qwen3-30B-A3B",
+  "model_repository": "Qwen/Qwen3-30B-A3B",
+  "coverage": "full"
+}
