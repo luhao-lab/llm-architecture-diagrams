@@ -3,23 +3,26 @@
   "family": "NVIDIA",
   "name": "Nemotron-3.5-Bolt",
   "parameters": "74B / 9B active",
-  "architecture": "Mamba-2 + GQA + LatentMoE",
-  "architecture_zh": "Mamba-2、GQA 与 LatentMoE",
+  "architecture": "Mamba-2 + GQA + heterogeneous latent MoE",
+  "architecture_zh": "Mamba-2 + GQA + 异构潜在 MoE",
   "mechanisms": [
+    "Mamba-2",
     "GQA",
-    "MoE",
-    "Mamba-2"
+    "MoE"
   ],
   "model_id": "nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB",
   "config_revision": "e0590ed2f3a564fd99725d9d891cb09deb7cc201",
-  "status": "overview-reviewed",
-  "scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
-  "notes": "",
+  "status": "source-reviewed",
+  "scope": "Reviewed text-backbone forward with exact checkpoint config and fixed source snapshots. Multimodal encoders, auxiliary training heads and serving kernels are outside this scope.",
   "context_display": "262,144",
   "repository_created": "2026-10-07",
   "repository_date_source": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB",
   "model_repository": "nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB",
-  "coverage": "overview",
+  "coverage": "full",
   "source_file": "data/upstream/sources/e1cb5fc02e887983/modeling_nemotron_h.py",
-  "source_sha256": "e1cb5fc02e887983f0a445bf4c1a2604453b2cb2db4624c7004dcf663bbb1b6e"
+  "source_sha256": "e1cb5fc02e887983f0a445bf4c1a2604453b2cb2db4624c7004dcf663bbb1b6e",
+  "reference": "nemotron_3_nano",
+  "config_origin": "public checkpoint snapshot",
+  "config_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB/blob/e0590ed2f3a564fd99725d9d891cb09deb7cc201/config.json",
+  "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB/blob/e0590ed2f3a564fd99725d9d891cb09deb7cc201/modeling_nemotron_h.py"
 }

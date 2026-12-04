@@ -587,6 +587,9 @@ def from_config(config:dict,name=None):
     kind=c.get("model_type",config.get("model_type"))
     from llm_architecture_diagrams.adapters.compatibility import validate_activation
     validate_activation(c,kind=kind)
+    from llm_architecture_diagrams.adapters.variants import FAMILIES as VARIANTS, build as variant_build
+    if kind in VARIANTS:
+        return variant_build(config,name)
     from llm_architecture_diagrams.adapters.recurrent import FAMILIES as RECURRENT, build as recurrent_build
     if kind in RECURRENT:
         return recurrent_build(config,name)

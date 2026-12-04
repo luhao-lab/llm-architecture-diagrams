@@ -7,12 +7,199 @@
     "status": "exact"
   },
   "module_scope": {
-    "dsa": "context",
-    "moe": "context"
+    "mla": "module",
+    "indexer": "module",
+    "ihc": "module",
+    "moe": "module",
+    "dense": "module"
   },
   "source_snapshot": {
     "path": "data/upstream/sources/420085fc0a53a8b3/modeling_hy_v4_vl.py",
     "sha256": "420085fc0a53a8b3b1174fc8864a81ed2728a9285e4071f229b3e9247ee57928",
     "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/hy_v4_vl/modeling_hy_v4_vl.py"
+  },
+  "supplemental_snapshots": [
+    {
+      "path": "data/upstream/sources/8d1ba17f80c1d2f5/configuration_hy_v4_vl.py",
+      "sha256": "8d1ba17f80c1d2f53769e361c6152abeb200c46d81ffe37b5625bc279bfce405",
+      "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/hy_v4_vl/configuration_hy_v4_vl.py"
+    },
+    {
+      "path": "data/upstream/sources/f476c8945b9bfdd7/configuration_utils.py",
+      "sha256": "f476c8945b9bfdd7b0cc33fa85c3ad86073fec0f1d673e3cbe926271add0117f",
+      "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/configuration_utils.py"
+    }
+  ],
+  "external_references": [],
+  "claims": {
+    "mla": [
+      {
+        "targets": [
+          "x",
+          "q",
+          "kv",
+          "qexpand",
+          "cache",
+          "qrot",
+          "expand",
+          "attn",
+          "out",
+          "ids",
+          "gate",
+          "mul"
+        ],
+        "statement": "Forward projections, cache representation, causal attention and sigmoid gate.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "HYV4VLAttention.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/hy_v4_vl/modeling_hy_v4_vl.py",
+          "start": 429,
+          "end": 506,
+          "sha256": "420085fc0a53a8b3b1174fc8864a81ed2728a9285e4071f229b3e9247ee57928"
+        }
+      }
+    ],
+    "indexer": [
+      {
+        "targets": [
+          "q0",
+          "x",
+          "q",
+          "k",
+          "weight",
+          "rope",
+          "cache",
+          "score",
+          "sum",
+          "select",
+          "out"
+        ],
+        "statement": "Detached index score computation, raw token key cache and selection.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "HYV4VLIndexer.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/hy_v4_vl/modeling_hy_v4_vl.py",
+          "start": 235,
+          "end": 303,
+          "sha256": "420085fc0a53a8b3b1174fc8864a81ed2728a9285e4071f229b3e9247ee57928"
+        }
+      }
+    ],
+    "ihc": [
+      {
+        "targets": [
+          "x",
+          "proj",
+          "pre",
+          "post",
+          "collapse"
+        ],
+        "statement": "FP32 projection, pre/post gates and weighted sum.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "HYV4VLHyperConnection.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/hy_v4_vl/modeling_hy_v4_vl.py",
+          "start": 663,
+          "end": 682,
+          "sha256": "420085fc0a53a8b3b1174fc8864a81ed2728a9285e4071f229b3e9247ee57928"
+        }
+      },
+      {
+        "targets": [
+          "core",
+          "expand",
+          "sum",
+          "out"
+        ],
+        "statement": "Post gate multiplies core result; add each original residual stream.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "HYV4VLDecoderLayer.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/hy_v4_vl/modeling_hy_v4_vl.py",
+          "start": 723,
+          "end": 760,
+          "sha256": "420085fc0a53a8b3b1174fc8864a81ed2728a9285e4071f229b3e9247ee57928"
+        }
+      }
+    ],
+    "moe": [
+      {
+        "targets": [
+          "logits",
+          "scores",
+          "select",
+          "weights"
+        ],
+        "statement": "Biased selection, normalized unbiased sigmoid weights.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "HYV4VLTopkRouter.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/hy_v4_vl/modeling_hy_v4_vl.py",
+          "start": 548,
+          "end": 573,
+          "sha256": "420085fc0a53a8b3b1174fc8864a81ed2728a9285e4071f229b3e9247ee57928"
+        }
+      },
+      {
+        "targets": [
+          "up",
+          "act",
+          "down"
+        ],
+        "statement": "Clamp raw gate and up before SiLU/product.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "HYV4VLExperts._apply_gate",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/hy_v4_vl/modeling_hy_v4_vl.py",
+          "start": 611,
+          "end": 616,
+          "sha256": "420085fc0a53a8b3b1174fc8864a81ed2728a9285e4071f229b3e9247ee57928"
+        }
+      },
+      {
+        "targets": [
+          "merge",
+          "shared",
+          "sum"
+        ],
+        "statement": "Add shared expert output.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "HYV4VLMoE.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/hy_v4_vl/modeling_hy_v4_vl.py",
+          "start": 633,
+          "end": 640,
+          "sha256": "420085fc0a53a8b3b1174fc8864a81ed2728a9285e4071f229b3e9247ee57928"
+        }
+      }
+    ],
+    "dense": [
+      {
+        "targets": [
+          "gate",
+          "up",
+          "silu",
+          "multiply",
+          "down"
+        ],
+        "statement": "Ordinary dense SwiGLU.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "HYV4VLMLP.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/hy_v4_vl/modeling_hy_v4_vl.py",
+          "start": 530,
+          "end": 532,
+          "sha256": "420085fc0a53a8b3b1174fc8864a81ed2728a9285e4071f229b3e9247ee57928"
+        }
+      }
+    ]
+  },
+  "architecture_review": {
+    "version": 1,
+    "mode": "adapter-replay",
+    "normalized_config_sha256": "320893c4cb6a35362d3202547bd458d75f0e8ff16c362588b9a2c740347a44af",
+    "architecture_sha256": "a691eeecdfa46a383951f2241d2fec8aa20cb000f73aee5bd8f547032af7b538",
+    "configuration_sha256": "dab00b0f4c9265f650eabccc1033bd6aa29080cf1459856a9f2a06ae074d7714",
+    "source_sha256": "420085fc0a53a8b3b1174fc8864a81ed2728a9285e4071f229b3e9247ee57928"
   }
 }

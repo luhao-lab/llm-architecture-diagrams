@@ -1,20 +1,19 @@
 {
   "schema_version": 1,
-  "coverage": "overview",
   "title": "Phi-4-multimodal-instruct",
-  "subtitle": "Phi-4-Mini language backbone + vision/audio adapters",
+  "subtitle": "Text backbone · Fused GQA + partial LongRoPE + SwiGLU",
   "parameter_summary": "5.6B",
-  "summary": "32 layers / blocks · D = 3,072",
+  "summary": "32 layers · D = 3,072",
   "main": {
+    "kind": "decoder",
     "hidden": 3072,
-    "vocab": 200064,
     "layers": 32,
+    "vocab": 200064,
     "context": 131072,
     "tied_embeddings": true,
-    "kind": "decoder",
     "attention": {
       "label": "Grouped-query attention",
-      "sub": "24 Q / 8 KV heads",
+      "sub": "24 Q · 8 KV · partial LongRoPE",
       "kind": "attention",
       "refs": [
         "gqa"
@@ -22,25 +21,122 @@
     },
     "ffn": {
       "label": "SwiGLU FFN",
-      "sub": "8,192 wide",
+      "sub": "Intermediate 8,192",
       "kind": "dense",
-      "refs": []
+      "refs": [
+        "dense"
+      ]
     },
-    "schedule": [
-      "Layer pattern",
-      "32 text layers"
+    "execution": {
+      "unit": "decoder layer",
+      "independent_parameter_layers": 32,
+      "executed_layers": 32,
+      "parameter_sharing": false,
+      "layer_types": [
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention"
+      ],
+      "ffn_types": [
+        "dense",
+        "dense",
+        "dense",
+        "dense",
+        "dense",
+        "dense",
+        "dense",
+        "dense",
+        "dense",
+        "dense",
+        "dense",
+        "dense",
+        "dense",
+        "dense",
+        "dense",
+        "dense",
+        "dense",
+        "dense",
+        "dense",
+        "dense",
+        "dense",
+        "dense",
+        "dense",
+        "dense",
+        "dense",
+        "dense",
+        "dense",
+        "dense",
+        "dense",
+        "dense",
+        "dense",
+        "dense"
+      ],
+      "embedding_head_shared": true
+    },
+    "evidence": [
+      {
+        "ref": "Phi4MMDecoderLayer.forward",
+        "url": "https://huggingface.co/microsoft/Phi-4-multimodal-instruct/blob/93f923e1a7727d1c4f446756212d9d3e8fcc5d81/modeling_phi4mm.py",
+        "start": 1420,
+        "end": 1484,
+        "sha256": "e2b44eb7a66d6cc54524cee1ff9ba92d0658d435ea8900329ea0dbdb85c6439d"
+      },
+      {
+        "ref": "Phi4MMModel.forward",
+        "url": "https://huggingface.co/microsoft/Phi-4-multimodal-instruct/blob/93f923e1a7727d1c4f446756212d9d3e8fcc5d81/modeling_phi4mm.py",
+        "start": 1652,
+        "end": 1790,
+        "sha256": "e2b44eb7a66d6cc54524cee1ff9ba92d0658d435ea8900329ea0dbdb85c6439d"
+      },
+      {
+        "ref": "Phi4MMForCausalLM.forward",
+        "url": "https://huggingface.co/microsoft/Phi-4-multimodal-instruct/blob/93f923e1a7727d1c4f446756212d9d3e8fcc5d81/modeling_phi4mm.py",
+        "start": 2030,
+        "end": 2153,
+        "sha256": "e2b44eb7a66d6cc54524cee1ff9ba92d0658d435ea8900329ea0dbdb85c6439d"
+      }
     ]
   },
   "modules": [
     {
       "id": "gqa",
-      "title": "Fused QKV attention",
+      "title": "Fused GQA with partial LongRoPE",
       "kind": "attention",
+      "count": "32 layers",
       "graph": {
         "nodes": [
           {
             "id": "x",
-            "label": "Hidden states",
+            "label": "x  [B, T, 3,072]",
             "rank": 0,
             "lane": 0.5,
             "width": 0.65,
@@ -48,218 +144,698 @@
             "shape": "text"
           },
           {
-            "id": "proj",
-            "label": "Fused QKV projection",
-            "rank": 1,
-            "lane": 0.5,
-            "width": 0.72,
+            "id": "qproj",
+            "label": "Q slice",
+            "rank": 2,
+            "lane": 0.18,
+            "width": 0.27,
             "role": "normal",
             "shape": "box",
-            "sub": "3,072 → 5,120"
+            "sub": "3,072 channels",
+            "runtime": []
           },
           {
-            "id": "split",
-            "label": "Split Q / K / V",
+            "id": "kproj",
+            "label": "K slice",
             "rank": 2,
             "lane": 0.5,
-            "width": 0.72,
+            "width": 0.27,
             "role": "normal",
             "shape": "box",
-            "sub": "24 Q · 8 KV · dim 128"
+            "sub": "1,024 channels",
+            "runtime": []
+          },
+          {
+            "id": "vproj",
+            "label": "V slice",
+            "rank": 2,
+            "lane": 0.82,
+            "width": 0.27,
+            "role": "normal",
+            "shape": "box",
+            "sub": "1,024 channels",
+            "runtime": []
           },
           {
             "id": "rope",
-            "label": "RoPE on Q / K",
+            "label": "Partial LongRoPE",
             "rank": 3,
-            "lane": 0.5,
-            "width": 0.72,
+            "lane": 0.33999999999999997,
+            "width": 0.6,
             "role": "normal",
-            "shape": "box"
+            "shape": "box",
+            "sub": "96 of 128 dims"
+          },
+          {
+            "id": "cache",
+            "label": "K/V · cache if enabled",
+            "rank": 4,
+            "lane": 0.7,
+            "width": 0.42,
+            "role": "key",
+            "shape": "box",
+            "sub": "8 KV heads × 128"
           },
           {
             "id": "attn",
-            "label": "Causal grouped-query attention",
-            "rank": 4,
+            "label": "Causal attention",
+            "rank": 5,
             "lane": 0.5,
-            "width": 0.76,
+            "width": 0.8,
             "role": "key",
-            "shape": "box"
+            "shape": "box",
+            "sub": "24 Q heads · 3:1 sharing"
           },
           {
             "id": "out",
             "label": "Output projection",
-            "rank": 5,
+            "rank": 6,
             "lane": 0.5,
-            "width": 0.72,
+            "width": 0.58,
             "role": "normal",
             "shape": "box",
-            "sub": "3,072 → 3,072"
+            "sub": "3,072 → 3,072",
+            "runtime": [
+              {
+                "path": "o_proj",
+                "output": [
+                  "B",
+                  "T",
+                  3072
+                ]
+              }
+            ]
+          },
+          {
+            "id": "qkv",
+            "label": "Fused QKV linear",
+            "rank": 1,
+            "lane": 0.5,
+            "width": 0.76,
+            "role": "key",
+            "shape": "box",
+            "sub": "3,072 → 5,120",
+            "runtime": [
+              {
+                "path": "qkv_proj",
+                "output": [
+                  "B",
+                  "T",
+                  5120
+                ]
+              }
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "from": "qproj",
+            "to": "rope",
+            "to_frac": 0.25,
+            "tensors": [
+              {
+                "name": "Q",
+                "shape": [
+                  "B",
+                  24,
+                  "T",
+                  128
+                ]
+              }
+            ]
+          },
+          {
+            "from": "kproj",
+            "to": "rope",
+            "to_frac": 0.75,
+            "tensors": [
+              {
+                "name": "K",
+                "shape": [
+                  "B",
+                  8,
+                  "T",
+                  128
+                ]
+              }
+            ]
+          },
+          {
+            "from": "rope",
+            "to": "cache",
+            "from_frac": 0.75,
+            "to_frac": 0.28,
+            "tensors": [
+              {
+                "name": "K",
+                "shape": [
+                  "B",
+                  8,
+                  "T",
+                  128
+                ]
+              }
+            ]
+          },
+          {
+            "from": "vproj",
+            "to": "cache",
+            "to_frac": 0.8,
+            "label": "V",
+            "tensors": [
+              {
+                "name": "V",
+                "shape": [
+                  "B",
+                  8,
+                  "T",
+                  128
+                ]
+              }
+            ]
+          },
+          {
+            "from": "rope",
+            "to": "attn",
+            "from_frac": 0.25,
+            "to_frac": 0.15,
+            "label": "Q",
+            "tensors": [
+              {
+                "name": "Q",
+                "shape": [
+                  "B",
+                  24,
+                  "T",
+                  128
+                ]
+              }
+            ]
+          },
+          {
+            "from": "cache",
+            "to": "attn",
+            "to_frac": 0.76,
+            "tensors": [
+              {
+                "name": "K",
+                "shape": [
+                  "B",
+                  8,
+                  "S",
+                  128
+                ]
+              },
+              {
+                "name": "V",
+                "shape": [
+                  "B",
+                  8,
+                  "S",
+                  128
+                ]
+              }
+            ]
+          },
+          {
+            "from": "attn",
+            "to": "out",
+            "tensors": [
+              {
+                "name": "attention output",
+                "shape": [
+                  "B",
+                  "T",
+                  3072
+                ]
+              }
+            ]
+          },
+          {
+            "from": "x",
+            "to": "qkv",
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  3072
+                ]
+              }
+            ]
+          },
+          {
+            "from": "qkv",
+            "to": "qproj",
+            "tensors": [
+              {
+                "name": "qproj",
+                "shape": [
+                  "B",
+                  "T",
+                  3072
+                ]
+              }
+            ]
+          },
+          {
+            "from": "qkv",
+            "to": "kproj",
+            "tensors": [
+              {
+                "name": "kproj",
+                "shape": [
+                  "B",
+                  "T",
+                  1024
+                ]
+              }
+            ]
+          },
+          {
+            "from": "qkv",
+            "to": "vproj",
+            "tensors": [
+              {
+                "name": "vproj",
+                "shape": [
+                  "B",
+                  "T",
+                  1024
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "abstraction": {
+        "groups": [
+          {
+            "id": "qk",
+            "members": [
+              "rope"
+            ],
+            "label": "Partial LongRoPE",
+            "sub": "96 / 128 dimensions",
+            "lane": 0.33999999999999997,
+            "width": 0.6
+          },
+          {
+            "id": "attn",
+            "members": [
+              "cache",
+              "attn"
+            ],
+            "label": "Causal GQA",
+            "sub": "24 Q · 8 KV · 128 dims · KV cache",
+            "lane": 0.5,
+            "width": 0.76,
+            "role": "key"
+          }
+        ],
+        "edge_layout": {
+          "rope->attn": {
+            "from_frac": 0.25,
+            "to_frac": 0.18,
+            "label": "Q"
+          },
+          "rope->cache": {
+            "from_frac": 0.75,
+            "to_frac": 0.5,
+            "label": "K"
+          },
+          "vproj->cache": {
+            "to_frac": 0.84,
+            "label": "V"
+          },
+          "qproj->rope": {
+            "from_frac": 0.5,
+            "to_frac": 0.25
+          },
+          "kproj->rope": {
+            "to_frac": 0.75
+          }
+        }
+      },
+      "runtime_path": "self_attn",
+      "states": [
+        {
+          "id": "kv",
+          "node": "cache",
+          "kind": "kv",
+          "count": 2,
+          "shape": [
+            "B",
+            8,
+            "S",
+            128
+          ],
+          "dtype": "activation",
+          "capacity": "growing",
+          "window": null
+        }
+      ],
+      "cost": {
+        "kind": "gqa",
+        "layers": 32,
+        "hidden": 3072,
+        "heads": 24,
+        "kv_heads": 8,
+        "head_dim": 128,
+        "gated": false
+      },
+      "detail_anchor": "cache",
+      "figure_detail": {
+        "facts": [
+          {
+            "label": "BF16 KV cache / token",
+            "value": "4 KiB/layer · 128 KiB total"
+          }
+        ],
+        "lines": [
+          "LongRoPE: 96/128 dims · short/long threshold 4,096."
+        ]
+      },
+      "overview_detail": {
+        "title": "KV sharing & cache",
+        "metrics": [
+          {
+            "label": "Query heads per KV head",
+            "value": "3"
+          },
+          {
+            "label": "BF16 KV / layer / token",
+            "value": "4 KiB"
+          },
+          {
+            "label": "All 32 layers / token",
+            "value": "128 KiB"
+          }
+        ],
+        "lines": [
+          "K and V each [B, 8, T, 128]"
+        ]
+      },
+      "detail": {
+        "title": "Head geometry & KV cache",
+        "graph": {
+          "nodes": [
+            {
+              "id": "kv",
+              "label": "One shared K/V head",
+              "rank": 0,
+              "lane": 0.5,
+              "width": 0.72,
+              "role": "normal",
+              "shape": "box",
+              "sub": "8 KV heads total · 128 dims each"
+            },
+            {
+              "id": "qgroup",
+              "label": "3 query heads",
+              "rank": 1,
+              "lane": 0.5,
+              "width": 0.7,
+              "role": "key",
+              "shape": "box",
+              "sub": "24 Q heads total"
+            }
+          ],
+          "edges": [
+            {
+              "from": "kv",
+              "to": "qgroup"
+            }
+          ]
+        },
+        "metrics": [
+          {
+            "label": "BF16 KV / layer / token",
+            "value": "4 KiB"
+          },
+          {
+            "label": "KV / token · 32 layers",
+            "value": "128 KiB"
+          }
+        ],
+        "notes": [
+          "RoPE applies to 96 of 128 dimensions of Q/K only.",
+          "Q: 3,072 · K/V: 1,024 each.",
+          "O projection: 3,072 → 3,072."
+        ]
+      },
+      "learning_detail": {
+        "title": "LongRoPE frequency selection",
+        "lines": [
+          "One fused linear projects Q, K and V; slice before reshaping. Rotate the configured first rotary coordinates; the remaining coordinates pass through.",
+          "Choose short factors if sequence length ≤ 4,096, long factors otherwise; each rotary frequency has its own factor.",
+          "Position length defaults to max(position_ids)+1. Target length 131,072; rotary scaling multiplies both cosine and sine.",
+          "Amplitude = 1 when target length ≤ original length. Duplicate each angle vector by concatenation [angles, angles]. For the rotary slice r=[r₁,r₂], rotate_half(r)=[−r₂,r₁]. Apply r·cos + rotate_half(r)·sin.",
+          "Cached K already contains its applied rotary transform; the reference does not retroactively re-rotate old keys when switching factors."
+        ],
+        "equations": [
+          {
+            "label": "Frequency",
+            "formula": "ωᵢ = 1 / (factorᵢ × θ^(2i / d_rot))"
+          },
+          {
+            "label": "Amplitude",
+            "formula": "a = √(1 + ln(L_target / L_original) / ln(L_original))"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "Phi4MMAttention.forward",
+          "url": "https://huggingface.co/microsoft/Phi-4-multimodal-instruct/blob/93f923e1a7727d1c4f446756212d9d3e8fcc5d81/modeling_phi4mm.py",
+          "start": 1105,
+          "end": 1176,
+          "sha256": "e2b44eb7a66d6cc54524cee1ff9ba92d0658d435ea8900329ea0dbdb85c6439d"
+        },
+        {
+          "ref": "Phi4MMLongRoPEScaledRotaryEmbedding.forward",
+          "url": "https://huggingface.co/microsoft/Phi-4-multimodal-instruct/blob/93f923e1a7727d1c4f446756212d9d3e8fcc5d81/modeling_phi4mm.py",
+          "start": 949,
+          "end": 978,
+          "sha256": "e2b44eb7a66d6cc54524cee1ff9ba92d0658d435ea8900329ea0dbdb85c6439d"
+        },
+        {
+          "ref": "apply_rotary_pos_emb",
+          "url": "https://huggingface.co/microsoft/Phi-4-multimodal-instruct/blob/93f923e1a7727d1c4f446756212d9d3e8fcc5d81/modeling_phi4mm.py",
+          "start": 989,
+          "end": 1018,
+          "sha256": "e2b44eb7a66d6cc54524cee1ff9ba92d0658d435ea8900329ea0dbdb85c6439d"
+        }
+      ]
+    },
+    {
+      "id": "dense",
+      "title": "Dense SwiGLU FFN",
+      "kind": "dense",
+      "count": "32 layers",
+      "expand": false,
+      "graph": {
+        "nodes": [
+          {
+            "id": "x",
+            "label": "x  [B, T, 3,072]",
+            "rank": 0,
+            "lane": 0.5,
+            "width": 0.65,
+            "role": "normal",
+            "shape": "text"
+          },
+          {
+            "id": "gate_up",
+            "label": "Fused gate/up linear",
+            "rank": 1,
+            "lane": 0.5,
+            "width": 0.7,
+            "role": "normal",
+            "shape": "box",
+            "sub": "3,072 → 16,384"
+          },
+          {
+            "id": "gate",
+            "label": "Gate → SiLU",
+            "rank": 2,
+            "lane": 0.25,
+            "width": 0.42,
+            "role": "normal",
+            "shape": "box",
+            "sub": "8,192"
+          },
+          {
+            "id": "up",
+            "label": "Up slice",
+            "rank": 2,
+            "lane": 0.75,
+            "width": 0.42,
+            "role": "normal",
+            "shape": "box",
+            "sub": "8,192"
+          },
+          {
+            "id": "mul",
+            "label": "×",
+            "rank": 3,
+            "lane": 0.5,
+            "width": 0.65,
+            "role": "normal",
+            "shape": "op"
+          },
+          {
+            "id": "down",
+            "label": "Down projection",
+            "rank": 4,
+            "lane": 0.5,
+            "width": 0.63,
+            "role": "normal",
+            "shape": "box",
+            "sub": "8,192 → 3,072"
+          },
+          {
+            "id": "out",
+            "label": "Output",
+            "rank": 5,
+            "lane": 0.5,
+            "width": 0.65,
+            "role": "normal",
+            "shape": "text"
           }
         ],
         "edges": [
           {
             "from": "x",
-            "to": "proj"
+            "to": "gate_up",
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  3072
+                ]
+              }
+            ]
           },
           {
-            "from": "proj",
-            "to": "split"
+            "from": "gate_up",
+            "to": "gate",
+            "tensors": [
+              {
+                "name": "intermediate",
+                "shape": [
+                  "B",
+                  "T",
+                  8192
+                ]
+              }
+            ]
           },
           {
-            "from": "split",
-            "to": "rope"
+            "from": "gate_up",
+            "to": "up",
+            "tensors": [
+              {
+                "name": "intermediate",
+                "shape": [
+                  "B",
+                  "T",
+                  8192
+                ]
+              }
+            ]
           },
           {
-            "from": "rope",
-            "to": "attn"
+            "from": "gate",
+            "to": "mul",
+            "to_port": "left",
+            "tensors": [
+              {
+                "name": "intermediate",
+                "shape": [
+                  "B",
+                  "T",
+                  8192
+                ]
+              }
+            ]
           },
           {
-            "from": "attn",
-            "to": "out"
+            "from": "up",
+            "to": "mul",
+            "to_port": "right",
+            "tensors": [
+              {
+                "name": "intermediate",
+                "shape": [
+                  "B",
+                  "T",
+                  8192
+                ]
+              }
+            ]
+          },
+          {
+            "from": "mul",
+            "to": "down",
+            "tensors": [
+              {
+                "name": "intermediate",
+                "shape": [
+                  "B",
+                  "T",
+                  8192
+                ]
+              }
+            ]
+          },
+          {
+            "from": "down",
+            "to": "out",
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  3072
+                ]
+              }
+            ]
           }
-        ],
-        "spine": [
-          "x",
-          "proj",
-          "split",
-          "rope",
-          "attn",
-          "out"
         ]
       },
-      "overview_level": 2,
-      "overview": true,
+      "cost": {
+        "kind": "ffn",
+        "layers": 32,
+        "hidden": 3072,
+        "width": 8192,
+        "projections": 3
+      },
+      "detail": {
+        "title": "FFN parameter count",
+        "expand": false,
+        "metrics": [
+          {
+            "label": "Linear weights / FFN",
+            "value": "75.50M"
+          }
+        ],
+        "notes": [
+          "3 × 3,072 × 8,192 linear weights (bias excluded).",
+          "Gate and up project independently to 8,192; down returns to 3,072."
+        ]
+      },
       "evidence": [
-        {
-          "ref": "Model overview",
-          "url": "https://huggingface.co/microsoft/Phi-4-multimodal-instruct/blob/93f923e1a7727d1c4f446756212d9d3e8fcc5d81/README.md"
-        },
-        {
-          "ref": "Phi4MMDecoderLayer.forward",
-          "url": "https://huggingface.co/microsoft/Phi-4-multimodal-instruct/blob/93f923e1a7727d1c4f446756212d9d3e8fcc5d81/modeling_phi4mm.py",
-          "start": 1420,
-          "end": 1484
-        },
-        {
-          "ref": "Phi4MMAttention.forward",
-          "url": "https://huggingface.co/microsoft/Phi-4-multimodal-instruct/blob/93f923e1a7727d1c4f446756212d9d3e8fcc5d81/modeling_phi4mm.py",
-          "start": 1105,
-          "end": 1176
-        },
         {
           "ref": "Phi4MMMLP.forward",
           "url": "https://huggingface.co/microsoft/Phi-4-multimodal-instruct/blob/93f923e1a7727d1c4f446756212d9d3e8fcc5d81/modeling_phi4mm.py",
           "start": 1031,
-          "end": 1037
-        },
-        {
-          "ref": "Phi4MMModel.forward",
-          "url": "https://huggingface.co/microsoft/Phi-4-multimodal-instruct/blob/93f923e1a7727d1c4f446756212d9d3e8fcc5d81/modeling_phi4mm.py",
-          "start": 1652,
-          "end": 1790
-        }
-      ]
-    },
-    {
-      "id": "vision_audio",
-      "title": "Multimodal input adapter",
-      "kind": "other",
-      "graph": {
-        "nodes": [
-          {
-            "id": "n0",
-            "label": "Image / audio",
-            "rank": 0,
-            "lane": 0.5,
-            "width": 0.76,
-            "role": "normal",
-            "shape": "box",
-            "kind": "other"
-          },
-          {
-            "id": "n1",
-            "label": "Vision / speech encoders",
-            "rank": 1,
-            "lane": 0.5,
-            "width": 0.76,
-            "role": "normal",
-            "shape": "box",
-            "sub": "Modality-specific",
-            "kind": "other"
-          },
-          {
-            "id": "n2",
-            "label": "Projection / adapters",
-            "rank": 2,
-            "lane": 0.5,
-            "width": 0.76,
-            "role": "normal",
-            "shape": "box",
-            "sub": "Hidden space",
-            "kind": "other"
-          },
-          {
-            "id": "n3",
-            "label": "Language-model input",
-            "rank": 3,
-            "lane": 0.5,
-            "width": 0.76,
-            "role": "normal",
-            "shape": "box",
-            "kind": "other"
-          }
-        ],
-        "edges": [
-          {
-            "from": "n0",
-            "to": "n1"
-          },
-          {
-            "from": "n1",
-            "to": "n2"
-          },
-          {
-            "from": "n2",
-            "to": "n3"
-          }
-        ],
-        "spine": [
-          "n0",
-          "n1",
-          "n2",
-          "n3"
-        ]
-      },
-      "overview_level": 2,
-      "overview": false,
-      "evidence": [
-        {
-          "ref": "Model overview",
-          "url": "https://huggingface.co/microsoft/Phi-4-multimodal-instruct/blob/93f923e1a7727d1c4f446756212d9d3e8fcc5d81/README.md"
-        },
-        {
-          "ref": "Phi4MMDecoderLayer.forward",
-          "url": "https://huggingface.co/microsoft/Phi-4-multimodal-instruct/blob/93f923e1a7727d1c4f446756212d9d3e8fcc5d81/modeling_phi4mm.py",
-          "start": 1420,
-          "end": 1484
-        },
-        {
-          "ref": "Phi4MMAttention.forward",
-          "url": "https://huggingface.co/microsoft/Phi-4-multimodal-instruct/blob/93f923e1a7727d1c4f446756212d9d3e8fcc5d81/modeling_phi4mm.py",
-          "start": 1105,
-          "end": 1176
-        },
-        {
-          "ref": "Phi4MMMLP.forward",
-          "url": "https://huggingface.co/microsoft/Phi-4-multimodal-instruct/blob/93f923e1a7727d1c4f446756212d9d3e8fcc5d81/modeling_phi4mm.py",
-          "start": 1031,
-          "end": 1037
-        },
-        {
-          "ref": "Phi4MMModel.forward",
-          "url": "https://huggingface.co/microsoft/Phi-4-multimodal-instruct/blob/93f923e1a7727d1c4f446756212d9d3e8fcc5d81/modeling_phi4mm.py",
-          "start": 1652,
-          "end": 1790
+          "end": 1037,
+          "sha256": "e2b44eb7a66d6cc54524cee1ff9ba92d0658d435ea8900329ea0dbdb85c6439d"
         }
       ]
     }
@@ -267,8 +843,12 @@
   "sources": [
     {
       "label": "Model config",
-      "url": "https://huggingface.co/microsoft/Phi-4-multimodal-instruct/blob/93f923e1a7727d1c4f446756212d9d3e8fcc5d81/config.json",
-      "sha256": "49e1c05f93d43d7f17715b779a2576235b019f587285d7d914e5b05156253f62"
+      "url": "https://huggingface.co/microsoft/Phi-4-multimodal-instruct/blob/93f923e1a7727d1c4f446756212d9d3e8fcc5d81/config.json"
+    },
+    {
+      "label": "Pinned reference forward",
+      "url": "https://huggingface.co/microsoft/Phi-4-multimodal-instruct/blob/93f923e1a7727d1c4f446756212d9d3e8fcc5d81/modeling_phi4mm.py",
+      "sha256": "e2b44eb7a66d6cc54524cee1ff9ba92d0658d435ea8900329ea0dbdb85c6439d"
     },
     {
       "label": "Model overview",
@@ -276,10 +856,10 @@
       "sha256": "c79dc706ea8478e931981a048164233ae2256b229114e05744610b87f9301293"
     },
     {
-      "label": "Reference forward",
-      "url": "https://huggingface.co/microsoft/Phi-4-multimodal-instruct/blob/93f923e1a7727d1c4f446756212d9d3e8fcc5d81/modeling_phi4mm.py",
-      "sha256": "e2b44eb7a66d6cc54524cee1ff9ba92d0658d435ea8900329ea0dbdb85c6439d"
+      "label": "Pinned configuration class",
+      "url": "https://huggingface.co/microsoft/Phi-4-multimodal-instruct/blob/93f923e1a7727d1c4f446756212d9d3e8fcc5d81/configuration_phi4mm.py",
+      "sha256": "bd9609bd47ba0c87788011e5158a8bd3e1e93165a82a9b764eb7cb048006c949"
     }
   ],
-  "footnote": "Architecture overview · operator and execution contracts are pending"
+  "footnote": "Reviewed text-only reference backbone; multimodal encoders, auxiliary prediction heads and hardware kernels are outside this scope."
 }

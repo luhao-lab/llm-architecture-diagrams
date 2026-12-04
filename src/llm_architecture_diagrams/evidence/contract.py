@@ -21,6 +21,7 @@ CONFIG_FIELDS = {'hidden': 'hidden_size', 'layers': 'num_hidden_layers',
 # total shared-expert width or number of recurrent layers) are reviewed via
 # adapter replay or the explicit specification rather than guessed aliases.
 COST_FIELDS = {
+    'ihc': {'streams': ('hc_mult',)},
     'mhc': {'streams': ('hc_mult',), 'sinkhorn_steps': ('hc_sinkhorn_iters',)},
     'compressed_dsa_indexer': {'qrank': ('q_lora_rank',), 'index_heads': ('index_n_heads',), 'index_head_dim': ('index_head_dim',), 'group_size': ('index_kpool',)},
     'inkling_attention': {'heads': ('num_attention_heads',), 'kv_heads': ('num_key_value_heads',), 'head_dim': ('head_dim',), 'rel_dim': ('d_rel',), 'kernel': ('sconv_kernel_size',)},
@@ -58,6 +59,8 @@ def operator_facts(spec, raw, status):
         fields = dict(COST_FIELDS.get(cost.get('kind'), {}))
         fields['hidden'] = ('hidden_size',)
         if cost.get('kind') == 'moe':
+            if cost.get('heterogeneous'):
+                fields.pop('experts', None); fields.pop('topk', None); fields.pop('width', None)
             fields['shared_width'] = ('shared_expert_intermediate_size', 'moe_shared_expert_intermediate_size')
             if config.get('model_type') in {'gemma4_text','llama4_text'}:
                 fields['shared_width'] = ('intermediate_size',)
@@ -110,6 +113,22 @@ def operator_facts(spec, raw, status):
         if layer_types and module['id'] in {'local_gqa','global_gqa'}:
             layer_type='sliding_attention' if module['id']=='local_gqa' else 'full_attention'
             derived.append(('layers',layer_types.count(layer_type),'layer_types',f'count({layer_type})'))
+        if model_kind=='bailing_hybrid':
+            l,group,first=config['num_hidden_layers'],config['layer_group_size'],config['first_k_dense_replace']
+            full=sum((i+1)%group==0 or i>=l//group*group for i in range(l))
+            if cost.get('kind')=='kda':
+                derived.extend([('layers',l-full,'layer_group_size','count KDA layers'),('heads',config['num_attention_heads'],'num_attention_heads','direct KDA heads'),('head_dim',config['head_dim'],'head_dim','direct KDA dimensions'),('kernel',config['short_conv_kernel_size'],'short_conv_kernel_size','direct kernel width')])
+            if cost.get('kind')=='mla':derived.append(('layers',full,'layer_group_size','count periodic MLA layers'))
+            if cost.get('kind') in {'moe','ffn'}:derived.append(('layers',l-first if cost['kind']=='moe' else first,'first_k_dense_replace','count decoder FFN types'))
+        if model_kind=='hy_v4':
+            if cost.get('kind')=='ihc':derived.append(('layers',2*config['num_hidden_layers'],'num_hidden_layers','two sublayer wrappers per layer'))
+            if cost.get('kind')=='dsa_indexer':derived.append(('layers',config['indexer_types'].count('full'),'indexer_types','count independent indexers'))
+            if cost.get('kind') in {'moe','ffn'}:derived.append(('layers',config['mlp_layer_types'].count('sparse' if cost['kind']=='moe' else 'dense'),'mlp_layer_types','count matching feedforward'))
+        if model_kind=='nemotron_h_puzzle' and cost.get('heterogeneous'):
+            from collections import Counter
+            groups=Counter((b['n_routed_experts'],b['num_experts_per_tok'],b['moe_intermediate_size']) for b in config['block_configs'] if b['block_type']=='moe')
+            expected=[{'layers':v,'experts':n,'topk':k,'width':w} for (n,k,w),v in sorted(groups.items())]
+            derived.append(('layer_groups',expected,'block_configs','group exact per-block overrides'))
         if model_kind in {'inkling2','inkling2_text','inkling2_loop_text'}:
             l=config['num_hidden_layers']; loop=config.get('loop_config',{}); start=loop.get('core_start',0); end=loop.get('core_end',l); passes=loop.get('num_passes',1)
             order=list(range(start))+list(range(start,end))*passes+list(range(end,l))

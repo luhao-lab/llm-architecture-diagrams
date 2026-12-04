@@ -71,7 +71,7 @@ The [frozen-image reconstruction](../benchmarks/diagram_to_code/sharing/README.m
 
 The [frozen reconstruction](../benchmarks/diagram_to_code/recurrent/README.md) evaluates source-extracted mechanisms on reduced CPU tensors with independent writers. Model execution schedules now distinguish the parameter layer order and actual visits; separate execution slots handle the loop's persistent cache and convolution state. Pinned configuration and cache classes establish the legacy layer type mapping, fixed convolution storage and incomplete compressed index candidates. The GLM indexer is explicitly no-grad in the reviewed forward. The source scope is the text backbone and excludes multimodal encoders and auxiliary training heads.
 
-The remaining 18 overview models retain their declared coverage. Five have both an exact configuration and a checked-in source snapshot, one has a snapshot but lacks the exact configuration, eleven have an exact configuration without a checked-in source, and one lacks both. A downloaded file establishes source identity; an upgrade requires review of the architecture and operator contracts.
+The following v0.8 cohort completes the five remaining exact-config candidates with checked-in forward snapshots. Of the remaining 13 overview models, one has a source snapshot but lacks the exact configuration, eleven have an exact configuration without a checked-in source, and one lacks both. A downloaded file establishes source identity; an upgrade requires review of the architecture and operator contracts.
 
 ## Visual review
 
@@ -93,9 +93,9 @@ The checked-in visual report records geometry and raster review. A separate [ind
 
 Full atlas pages expose an interactive state calculation. Vary prompt length, batch and activation precision. The values reproduce the declared decode calculations in the Python execution model; fixed, windowed and growing states follow their respective shape contracts. The browser arithmetic is tested against the Python implementation across hybrid, recurrent, GQA and sparse attention fixtures. This estimate includes declared logical state, not physical allocator overhead or measured device memory.
 
-## Next coverage cohort · reviewed, pending artifact validation
+## Fifth coverage cohort · v0.8
 
-The five remaining exact-config candidates have undergone an initial forward review. The current published coverage labels are retained until adapter replay, rendered-image and numerical checks have completed.
+Five exact-config text backbones have been promoted after adapter replay, source review, geometry evaluation and independent numerical reconstruction.
 
 | Model | Source-specific finding to preserve |
 | --- | --- |
@@ -105,4 +105,4 @@ The five remaining exact-config candidates have undergone an initial forward rev
 | [Nemotron 3.5 Bolt](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB/blob/e0590ed2f3a564fd99725d9d891cb09deb7cc201/modeling_nemotron_h_puzzle.py) | 88 blocks with heterogeneous routed expert counts (240–496) and widths (1,536–2,560); top-9 routed experts per token. The pinned base reference cache passes the model dtype for SSM allocation despite the requested FP32 config field. |
 | [Phi-4-multimodal](https://huggingface.co/microsoft/Phi-4-multimodal-instruct/blob/93f923e1a7727d1c4f446756212d9d3e8fcc5d81/modeling_phi4mm.py) | Text path: fused QKV and gate/up projections, 96 of 128 rotary dimensions, per-frequency short/long LongRoPE factors selected at 4,096 positions. Existing cached keys have their original applied rotary transform. Vision/speech adapters require a separate scope. |
 
-Next acceptance checks freeze the mechanism images and independently reconstruct the reduced math, compare exact per-layer cost sums and cache placement, verify the original checkpoint identities, then build and render the full site. Results will be recorded only after the checks run.
+The [frozen-image reconstruction](../benchmarks/diagram_to_code/variants/README.md) passes 15/15 reduced CPU cases in both rounds. The second round makes contiguous expert grouping explicit and clarifies the fused QKV slice labels. All five overview images and 18 mechanism views pass the [geometry review](../benchmarks/visual/variants_2026-12-04.json). Bolt expert arithmetic is derived from the exact block configuration. The base forward files and Apache-licensed configuration classes are checked in; additional source references with other or unconfirmed redistribution terms retain fixed URLs and observed digests.

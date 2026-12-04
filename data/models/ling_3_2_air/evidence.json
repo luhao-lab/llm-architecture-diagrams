@@ -7,13 +7,156 @@
     "status": "exact"
   },
   "module_scope": {
-    "linear": "context",
-    "mla": "context",
-    "moe": "context"
+    "mla": "module",
+    "kda": "module",
+    "moe": "module",
+    "dense": "module"
   },
   "source_snapshot": {
     "path": "data/upstream/sources/5d86ace917478cba/modeling_bailing_moe_v3_vl.py",
     "sha256": "5d86ace917478cba64eec013e7328d5d4b8168df8da5290639379ca35d6f7864",
     "url": "https://huggingface.co/inclusionAI/Ling-3.2-air/blob/ff099487f6f57165e6fa9386ad61fddfafc78b76/modeling_bailing_moe_v3_vl.py"
+  },
+  "supplemental_snapshots": [
+    {
+      "path": "data/upstream/sources/7a0d4c326a7ee01b/configuration_bailing_moe_v3_vl.py",
+      "sha256": "7a0d4c326a7ee01ba18636f4c307c7427c5a4c208bcb179ba9764703e8b92373",
+      "url": "https://huggingface.co/inclusionAI/Ling-3.2-air/blob/ff099487f6f57165e6fa9386ad61fddfafc78b76/configuration_bailing_moe_v3_vl.py"
+    }
+  ],
+  "external_references": [],
+  "claims": {
+    "mla": [
+      {
+        "targets": [
+          "x",
+          "q",
+          "kv",
+          "cache",
+          "qrot",
+          "expand",
+          "attn",
+          "out",
+          "expanded_cache",
+          "gate",
+          "mul"
+        ],
+        "statement": "Forward projections, cache representation, causal attention and sigmoid gate.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "BailingMoeV3MultiLatentAttention.forward",
+          "url": "https://huggingface.co/inclusionAI/Ling-3.2-air/blob/ff099487f6f57165e6fa9386ad61fddfafc78b76/modeling_bailing_moe_v3_vl.py",
+          "start": 1161,
+          "end": 1234,
+          "sha256": "5d86ace917478cba64eec013e7328d5d4b8168df8da5290639379ca35d6f7864"
+        }
+      }
+    ],
+    "kda": [
+      {
+        "targets": [
+          "qkv",
+          "conv",
+          "norm",
+          "f",
+          "decay",
+          "beta",
+          "state",
+          "z",
+          "gate",
+          "readout",
+          "mul",
+          "out"
+        ],
+        "statement": "Separate projections and convolutions, direct gates, normalized KDA and recurrent/conv state cache.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "BailingMoeV3KimiDeltaAttention.forward",
+          "url": "https://huggingface.co/inclusionAI/Ling-3.2-air/blob/ff099487f6f57165e6fa9386ad61fddfafc78b76/modeling_bailing_moe_v3_vl.py",
+          "start": 1301,
+          "end": 1439,
+          "sha256": "5d86ace917478cba64eec013e7328d5d4b8168df8da5290639379ca35d6f7864"
+        }
+      }
+    ],
+    "moe": [
+      {
+        "targets": [
+          "logits",
+          "scores",
+          "select",
+          "weights"
+        ],
+        "statement": "Group-limited corrected scores select experts; original scores give weights.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "BailingMoeV3Gate.forward",
+          "url": "https://huggingface.co/inclusionAI/Ling-3.2-air/blob/ff099487f6f57165e6fa9386ad61fddfafc78b76/modeling_bailing_moe_v3_vl.py",
+          "start": 480,
+          "end": 495,
+          "sha256": "5d86ace917478cba64eec013e7328d5d4b8168df8da5290639379ca35d6f7864"
+        }
+      },
+      {
+        "targets": [
+          "up",
+          "act",
+          "down"
+        ],
+        "statement": "Apply SiLU before optional per-layer clipping.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "BailingMoeV3MLP.forward",
+          "url": "https://huggingface.co/inclusionAI/Ling-3.2-air/blob/ff099487f6f57165e6fa9386ad61fddfafc78b76/modeling_bailing_moe_v3_vl.py",
+          "start": 422,
+          "end": 428,
+          "sha256": "5d86ace917478cba64eec013e7328d5d4b8168df8da5290639379ca35d6f7864"
+        }
+      },
+      {
+        "targets": [
+          "merge",
+          "shared",
+          "sum"
+        ],
+        "statement": "Sum weighted routed experts and shared expert.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "BailingMoeV3SparseMoeBlock.forward",
+          "url": "https://huggingface.co/inclusionAI/Ling-3.2-air/blob/ff099487f6f57165e6fa9386ad61fddfafc78b76/modeling_bailing_moe_v3_vl.py",
+          "start": 540,
+          "end": 557,
+          "sha256": "5d86ace917478cba64eec013e7328d5d4b8168df8da5290639379ca35d6f7864"
+        }
+      }
+    ],
+    "dense": [
+      {
+        "targets": [
+          "gate",
+          "up",
+          "silu",
+          "multiply",
+          "down"
+        ],
+        "statement": "Dense layers use unclipped SwiGLU.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "BailingMoeV3MLP.forward",
+          "url": "https://huggingface.co/inclusionAI/Ling-3.2-air/blob/ff099487f6f57165e6fa9386ad61fddfafc78b76/modeling_bailing_moe_v3_vl.py",
+          "start": 422,
+          "end": 428,
+          "sha256": "5d86ace917478cba64eec013e7328d5d4b8168df8da5290639379ca35d6f7864"
+        }
+      }
+    ]
+  },
+  "architecture_review": {
+    "version": 1,
+    "mode": "adapter-replay",
+    "normalized_config_sha256": "71ccb3628a29c216ca903f83bc74e7dfa518fe66649533c38b24ef6c03336332",
+    "architecture_sha256": "f6382aa62f9ce680e3f22641a1a025fcc4e60a2fbdac0a27e65b9affe74a9852",
+    "configuration_sha256": "4ec6b169201d9c543cb03fc9645dbbfad391eb34b7b3e189cc058ae80c2ec7c1",
+    "source_sha256": "5d86ace917478cba64eec013e7328d5d4b8168df8da5290639379ca35d6f7864"
   }
 }

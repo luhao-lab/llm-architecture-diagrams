@@ -1,0 +1,169 @@
+{
+  "scope": "Frozen-image CPU reconstructions against pinned source methods; supplied rotary/core callbacks isolate the tested contracts.",
+  "torch": "2.6.0.dev20241112",
+  "oracle_sha256": "7c15bc343f647df7d5a1b45a7f4fc325d33ff8ed985db5aa704e5f476d8ab3c7",
+  "protocol_sha256": "01578534b4876b51a6a43a08261bb3941e5cd72beebb6bf10541164da120911d",
+  "candidate_sha256": {
+    "ihc": "5bd9b1dcb40360bc3cbb3c1f629e45703ea879965de72bb6f2b6211e3edf6ce4",
+    "ling_moe": "b1043986f8ee4b08482b031e94712b3152c424a0864b4fccc7c371c1f7140abe",
+    "ling_mla": "5fc5f3ba524f89cf1d65dee0ca6f9915763caf89ab7a78d90a930dbd12eb5edc",
+    "bolt_moe": "c36ff5308c630d64382b7e42b9d0cbcca78a317b383cf7b8da5f64c40240ffcc",
+    "longrope": "8e35d4925020e122df9b96fab2e55ac19a3be3ee2c41fc0f983f94248a264db0"
+  },
+  "bindings": {
+    "ihc": {
+      "normalized_config_sha256": "320893c4cb6a35362d3202547bd458d75f0e8ff16c362588b9a2c740347a44af",
+      "architecture_sha256": "a691eeecdfa46a383951f2241d2fec8aa20cb000f73aee5bd8f547032af7b538",
+      "configuration_sha256": "dab00b0f4c9265f650eabccc1033bd6aa29080cf1459856a9f2a06ae074d7714",
+      "source_sha256": "420085fc0a53a8b3b1174fc8864a81ed2728a9285e4071f229b3e9247ee57928"
+    },
+    "ling_moe": {
+      "normalized_config_sha256": "eb4343c84a20a7c2024a38669f718a4099e28f061b27fadb671bc44ef3e24839",
+      "architecture_sha256": "f6549197bf8ec197e305203f594616bfb51a6c4ab546b0424264984d7383b777",
+      "configuration_sha256": "7b1732fd23b932c203bf77ded8f3af00e16895fa126e8b34d6bdffe1258de256",
+      "source_sha256": "0825ff7b97b41a70410fcbcd100f23b85df830eea209ffe46d11586ca6970bfd"
+    },
+    "ling_mla": {
+      "normalized_config_sha256": "eb4343c84a20a7c2024a38669f718a4099e28f061b27fadb671bc44ef3e24839",
+      "architecture_sha256": "f6549197bf8ec197e305203f594616bfb51a6c4ab546b0424264984d7383b777",
+      "configuration_sha256": "7b1732fd23b932c203bf77ded8f3af00e16895fa126e8b34d6bdffe1258de256",
+      "source_sha256": "0825ff7b97b41a70410fcbcd100f23b85df830eea209ffe46d11586ca6970bfd"
+    },
+    "bolt_moe": {
+      "normalized_config_sha256": "cef2bfa9399081c1f1c9c3c9a7c44be4f491174f31416daecba854f467b3385c",
+      "architecture_sha256": "62b796f0a743edc7cb5bdaeea1dc6281dbd7ce782cf349e2d95a0476272babe2",
+      "configuration_sha256": "cf4e46f4d6d241e67a91ed949681531d3f378ca0a7e04e3f8af66324098d9587",
+      "source_sha256": "e1cb5fc02e887983f0a445bf4c1a2604453b2cb2db4624c7004dcf663bbb1b6e"
+    },
+    "longrope": {
+      "normalized_config_sha256": "2830cc7a707bc56074658adf572fb031cfbb920a24f1113da3e104d80a1c0cdf",
+      "architecture_sha256": "3c09b94a2624fc7ec4de275d79b5237c581654bb6bffdf540e81062e3d206ea8",
+      "configuration_sha256": "49e1c05f93d43d7f17715b779a2576235b019f587285d7d914e5b05156253f62",
+      "source_sha256": "e2b44eb7a66d6cc54524cee1ff9ba92d0658d435ea8900329ea0dbdb85c6439d"
+    }
+  },
+  "cases": [
+    {
+      "mechanism": "ihc",
+      "case": "four_streams",
+      "model": "hy4",
+      "passed": true,
+      "max_abs_error": 0.0,
+      "gradient_max_abs_error": 0.0
+    },
+    {
+      "mechanism": "ihc",
+      "case": "near_zero",
+      "model": "hy4",
+      "passed": true,
+      "max_abs_error": 0.0,
+      "gradient_max_abs_error": 0.0
+    },
+    {
+      "mechanism": "ihc",
+      "case": "saturation",
+      "model": "hy4",
+      "passed": true,
+      "max_abs_error": 0.0,
+      "gradient_max_abs_error": 0.0
+    },
+    {
+      "mechanism": "ling_moe",
+      "case": "group_routing",
+      "model": "ling_3_1_flash",
+      "passed": true,
+      "max_abs_error": 4.76837158203125e-07,
+      "gradient_max_abs_error": 1.1920928955078125e-07
+    },
+    {
+      "mechanism": "ling_moe",
+      "case": "different_clips",
+      "model": "ling_3_2_air",
+      "passed": true,
+      "max_abs_error": 1.1920928955078125e-07,
+      "gradient_max_abs_error": 7.450580596923828e-09
+    },
+    {
+      "mechanism": "ling_moe",
+      "case": "top1",
+      "model": "ling_3_2_air",
+      "passed": true,
+      "max_abs_error": 2.9802322387695312e-08,
+      "gradient_max_abs_error": 1.9073486328125e-06
+    },
+    {
+      "mechanism": "ling_mla",
+      "case": "flash_lowrank",
+      "model": "ling_3_1_flash",
+      "passed": true,
+      "max_abs_error": 0.0,
+      "gradient_max_abs_error": 0.0
+    },
+    {
+      "mechanism": "ling_mla",
+      "case": "air_direct",
+      "model": "ling_3_2_air",
+      "passed": true,
+      "max_abs_error": 0.0,
+      "gradient_max_abs_error": 0.0
+    },
+    {
+      "mechanism": "ling_mla",
+      "case": "cached_decode",
+      "model": "ling_3_2_air",
+      "passed": true,
+      "max_abs_error": 0.0,
+      "gradient_max_abs_error": 0.0
+    },
+    {
+      "mechanism": "bolt_moe",
+      "case": "small_layer",
+      "model": "nemotron_3_5_bolt",
+      "passed": true,
+      "max_abs_error": 8.940696716308594e-08,
+      "gradient_max_abs_error": 1.4901161193847656e-08
+    },
+    {
+      "mechanism": "bolt_moe",
+      "case": "larger_layer",
+      "model": "nemotron_3_5_bolt",
+      "passed": true,
+      "max_abs_error": 2.384185791015625e-07,
+      "gradient_max_abs_error": 2.421438694000244e-08
+    },
+    {
+      "mechanism": "bolt_moe",
+      "case": "single_token",
+      "model": "nemotron_3_5_bolt",
+      "passed": true,
+      "max_abs_error": 3.5762786865234375e-07,
+      "gradient_max_abs_error": 7.152557373046875e-07
+    },
+    {
+      "mechanism": "longrope",
+      "case": "at_short_boundary",
+      "model": "phi_4_multimodal",
+      "passed": true,
+      "max_abs_error": 0.0,
+      "gradient_max_abs_error": 0.0
+    },
+    {
+      "mechanism": "longrope",
+      "case": "past_boundary",
+      "model": "phi_4_multimodal",
+      "passed": true,
+      "max_abs_error": 0.0,
+      "gradient_max_abs_error": 0.0
+    },
+    {
+      "mechanism": "longrope",
+      "case": "explicit_length",
+      "model": "phi_4_multimodal",
+      "passed": true,
+      "max_abs_error": 0.0,
+      "gradient_max_abs_error": 0.0
+    }
+  ],
+  "passed": 15,
+  "total": 15
+}

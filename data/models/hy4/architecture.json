@@ -1,17 +1,264 @@
 {
   "schema_version": 1,
-  "coverage": "overview",
   "title": "Hy4",
-  "subtitle": "Gated DSA + Hyper-connections + MoE",
+  "subtitle": "Text backbone · iHC + sparse gated MLA + MoE",
   "parameter_summary": "770B / 49B active",
-  "summary": "78 layers / blocks · D = 6,144",
+  "summary": "78 layers · D = 6,144",
   "main": {
+    "kind": "graph",
     "hidden": 6144,
-    "vocab": 120832,
     "layers": 78,
+    "vocab": 120832,
     "context": 1048576,
     "tied_embeddings": false,
-    "kind": "graph",
+    "execution": {
+      "unit": "decoder layer",
+      "independent_parameter_layers": 78,
+      "executed_layers": 78,
+      "parameter_sharing": false,
+      "layer_types": [
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention",
+        "indexed_attention"
+      ],
+      "ffn_types": [
+        "dense",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse",
+        "sparse"
+      ],
+      "embedding_head_shared": false,
+      "residual_streams": 4,
+      "indexer_types": [
+        "full",
+        "full",
+        "shared",
+        "shared",
+        "shared",
+        "full",
+        "shared",
+        "shared",
+        "shared",
+        "full",
+        "shared",
+        "shared",
+        "shared",
+        "full",
+        "shared",
+        "shared",
+        "shared",
+        "full",
+        "shared",
+        "shared",
+        "shared",
+        "full",
+        "shared",
+        "shared",
+        "shared",
+        "full",
+        "shared",
+        "shared",
+        "shared",
+        "full",
+        "shared",
+        "shared",
+        "shared",
+        "full",
+        "shared",
+        "shared",
+        "shared",
+        "full",
+        "shared",
+        "shared",
+        "shared",
+        "full",
+        "shared",
+        "shared",
+        "shared",
+        "full",
+        "shared",
+        "shared",
+        "shared",
+        "full",
+        "shared",
+        "shared",
+        "shared",
+        "full",
+        "shared",
+        "shared",
+        "shared",
+        "full",
+        "shared",
+        "shared",
+        "shared",
+        "full",
+        "shared",
+        "shared",
+        "shared",
+        "full",
+        "shared",
+        "shared",
+        "shared",
+        "full",
+        "shared",
+        "shared",
+        "shared",
+        "full",
+        "shared",
+        "shared",
+        "shared",
+        "full"
+      ]
+    },
     "graph": {
       "nodes": [
         {
@@ -19,117 +266,151 @@
           "label": "Token IDs [B,T]",
           "rank": 0,
           "lane": 0.5,
-          "width": 0.76,
+          "width": 0.73,
           "role": "normal",
           "shape": "text"
         },
         {
-          "id": "embedding",
+          "id": "embed",
           "label": "Token embedding",
           "rank": 1,
           "lane": 0.5,
-          "width": 0.76,
+          "width": 0.73,
           "role": "normal",
           "shape": "box",
           "sub": "D = 6,144"
         },
         {
-          "id": "block0",
-          "label": "Expand residual streams",
+          "id": "streams",
+          "label": "Replicate embedding",
           "rank": 2,
           "lane": 0.5,
-          "width": 0.76,
+          "width": 0.73,
           "role": "normal",
           "shape": "box",
-          "sub": "Configured HC streams"
+          "sub": "4 residual streams"
         },
         {
-          "id": "block1",
-          "label": "HC attention read + RMSNorm",
+          "id": "hc1",
+          "label": "iHC collapse",
           "rank": 3,
           "lane": 0.5,
-          "width": 0.76,
-          "role": "normal",
-          "shape": "box"
-        },
-        {
-          "id": "block2",
-          "label": "Gated DSA",
-          "rank": 4,
-          "lane": 0.5,
-          "width": 0.76,
+          "width": 0.73,
           "role": "strong",
           "shape": "box",
-          "sub": "78 DSA layers",
-          "kind": "attention",
+          "sub": "4D → D",
           "refs": [
-            "dsa"
-          ]
+            "ihc"
+          ],
+          "kind": "other"
         },
         {
-          "id": "block3",
-          "label": "Gated residual add",
-          "rank": 5,
+          "id": "norm1",
+          "label": "RMSNorm",
+          "rank": 4,
           "lane": 0.5,
-          "width": 0.76,
-          "role": "normal",
-          "shape": "box",
-          "sub": "Inject attention output"
-        },
-        {
-          "id": "block4",
-          "label": "HC FFN read + RMSNorm",
-          "rank": 6,
-          "lane": 0.5,
-          "width": 0.76,
+          "width": 0.73,
           "role": "normal",
           "shape": "box"
         },
         {
-          "id": "block5",
-          "label": "Dense FFN or MoE",
-          "rank": 7,
+          "id": "attention",
+          "label": "Sparse MLA + DSA",
+          "rank": 5,
           "lane": 0.5,
-          "width": 0.76,
+          "width": 0.73,
+          "role": "strong",
+          "shape": "box",
+          "sub": "21 new · 57 shared selections",
+          "refs": [
+            "mla",
+            "indexer"
+          ],
+          "kind": "attention"
+        },
+        {
+          "id": "hc2",
+          "label": "iHC gated residual add",
+          "rank": 6,
+          "lane": 0.5,
+          "width": 0.73,
           "role": "normal",
           "shape": "box",
-          "sub": "1 dense · 77 MoE · top 8/256",
+          "sub": "D → 4D"
+        },
+        {
+          "id": "hc3",
+          "label": "iHC collapse",
+          "rank": 7,
+          "lane": 0.5,
+          "width": 0.73,
+          "role": "strong",
+          "shape": "box",
+          "sub": "4D → D",
+          "refs": [
+            "ihc"
+          ],
+          "kind": "other"
+        },
+        {
+          "id": "norm2",
+          "label": "RMSNorm",
+          "rank": 8,
+          "lane": 0.5,
+          "width": 0.73,
+          "role": "normal",
+          "shape": "box"
+        },
+        {
+          "id": "ffn",
+          "label": "SwiGLU FFN",
+          "rank": 9,
+          "lane": 0.5,
+          "width": 0.73,
+          "role": "strong",
+          "shape": "box",
+          "sub": "1 dense · 77 MoE",
+          "refs": [
+            "moe",
+            "dense"
+          ],
           "kind": "expert"
         },
         {
-          "id": "block6",
-          "label": "Gated residual add",
-          "rank": 8,
+          "id": "hc4",
+          "label": "iHC gated residual add",
+          "rank": 10,
           "lane": 0.5,
-          "width": 0.76,
+          "width": 0.73,
           "role": "normal",
           "shape": "box",
-          "sub": "Inject FFN output"
+          "sub": "D → 4D"
         },
         {
-          "id": "block7",
-          "label": "Collapse residual streams",
-          "rank": 9,
+          "id": "head_collapse",
+          "label": "Hyper-head · weighted sum",
+          "rank": 11,
           "lane": 0.5,
-          "width": 0.76,
+          "width": 0.73,
           "role": "normal",
-          "shape": "box"
+          "shape": "box",
+          "sub": "4D → D"
         },
         {
           "id": "final",
           "label": "Final RMSNorm",
-          "rank": 10,
+          "rank": 12,
           "lane": 0.5,
-          "width": 0.76,
+          "width": 0.73,
           "role": "normal",
           "shape": "box"
         },
         {
           "id": "head",
           "label": "LM head",
-          "rank": 11,
+          "rank": 13,
           "lane": 0.5,
-          "width": 0.76,
+          "width": 0.73,
           "role": "normal",
           "shape": "box",
           "sub": "6,144 → 120,832"
@@ -137,9 +418,9 @@
         {
           "id": "logits",
           "label": "Logits [B,T,120,832]",
-          "rank": 12,
+          "rank": 14,
           "lane": 0.5,
-          "width": 0.76,
+          "width": 0.73,
           "role": "normal",
           "shape": "text"
         }
@@ -147,94 +428,349 @@
       "edges": [
         {
           "from": "tokens",
-          "to": "embedding"
+          "to": "embed",
+          "tensors": [
+            {
+              "name": "IDs",
+              "shape": [
+                "B",
+                "T"
+              ]
+            }
+          ]
         },
         {
-          "from": "embedding",
-          "to": "block0"
+          "from": "embed",
+          "to": "streams",
+          "tensors": [
+            {
+              "name": "hidden",
+              "shape": [
+                "B",
+                "T",
+                6144
+              ]
+            }
+          ]
         },
         {
-          "from": "block0",
-          "to": "block1"
+          "from": "streams",
+          "to": "hc1",
+          "tensors": [
+            {
+              "name": "streams",
+              "shape": [
+                "B",
+                "T",
+                4,
+                6144
+              ]
+            }
+          ]
         },
         {
-          "from": "block1",
-          "to": "block2"
+          "from": "hc1",
+          "to": "norm1",
+          "tensors": [
+            {
+              "name": "hidden",
+              "shape": [
+                "B",
+                "T",
+                6144
+              ]
+            }
+          ]
         },
         {
-          "from": "block2",
-          "to": "block3"
+          "from": "norm1",
+          "to": "attention",
+          "tensors": [
+            {
+              "name": "hidden",
+              "shape": [
+                "B",
+                "T",
+                6144
+              ]
+            }
+          ]
         },
         {
-          "from": "block3",
-          "to": "block4"
+          "from": "attention",
+          "to": "hc2",
+          "tensors": [
+            {
+              "name": "hidden",
+              "shape": [
+                "B",
+                "T",
+                6144
+              ]
+            }
+          ]
         },
         {
-          "from": "block4",
-          "to": "block5"
+          "from": "hc2",
+          "to": "hc3",
+          "tensors": [
+            {
+              "name": "streams",
+              "shape": [
+                "B",
+                "T",
+                4,
+                6144
+              ]
+            }
+          ]
         },
         {
-          "from": "block5",
-          "to": "block6"
+          "from": "hc3",
+          "to": "norm2",
+          "tensors": [
+            {
+              "name": "hidden",
+              "shape": [
+                "B",
+                "T",
+                6144
+              ]
+            }
+          ]
         },
         {
-          "from": "block6",
-          "to": "block7"
+          "from": "norm2",
+          "to": "ffn",
+          "tensors": [
+            {
+              "name": "hidden",
+              "shape": [
+                "B",
+                "T",
+                6144
+              ]
+            }
+          ]
         },
         {
-          "from": "block7",
-          "to": "final"
+          "from": "ffn",
+          "to": "hc4",
+          "tensors": [
+            {
+              "name": "hidden",
+              "shape": [
+                "B",
+                "T",
+                6144
+              ]
+            }
+          ]
+        },
+        {
+          "from": "hc4",
+          "to": "head_collapse",
+          "tensors": [
+            {
+              "name": "streams",
+              "shape": [
+                "B",
+                "T",
+                4,
+                6144
+              ]
+            }
+          ]
+        },
+        {
+          "from": "head_collapse",
+          "to": "final",
+          "tensors": [
+            {
+              "name": "hidden",
+              "shape": [
+                "B",
+                "T",
+                6144
+              ]
+            }
+          ]
         },
         {
           "from": "final",
-          "to": "head"
+          "to": "head",
+          "tensors": [
+            {
+              "name": "hidden",
+              "shape": [
+                "B",
+                "T",
+                6144
+              ]
+            }
+          ]
         },
         {
           "from": "head",
-          "to": "logits"
+          "to": "logits",
+          "tensors": [
+            {
+              "name": "logits",
+              "shape": [
+                "B",
+                "T",
+                120832
+              ]
+            }
+          ]
+        },
+        {
+          "from": "streams",
+          "to": "hc2",
+          "route": "right",
+          "from_port": "right",
+          "to_port": "right",
+          "tensors": [
+            {
+              "name": "streams",
+              "shape": [
+                "B",
+                "T",
+                4,
+                6144
+              ]
+            }
+          ]
+        },
+        {
+          "from": "hc2",
+          "to": "hc4",
+          "route": "right",
+          "from_port": "right",
+          "to_port": "right",
+          "tensors": [
+            {
+              "name": "streams",
+              "shape": [
+                "B",
+                "T",
+                4,
+                6144
+              ]
+            }
+          ]
         }
       ],
       "spine": [
         "tokens",
-        "embedding",
-        "block0",
-        "block1",
-        "block2",
-        "block3",
-        "block4",
-        "block5",
-        "block6",
-        "block7",
+        "embed",
+        "streams",
+        "hc1",
+        "norm1",
+        "attention",
+        "hc2",
+        "hc3",
+        "norm2",
+        "ffn",
+        "hc4",
+        "head_collapse",
         "final",
         "head",
         "logits"
       ],
       "groups": [
         {
+          "label": "78 independent layers",
+          "label_right": "21 new index selections",
           "nodes": [
-            "block1",
-            "block2",
-            "block3",
-            "block4",
-            "block5",
-            "block6"
-          ],
-          "label": "78 layers",
-          "label_right": "78 DSA layers"
+            "hc1",
+            "norm1",
+            "attention",
+            "hc2",
+            "hc3",
+            "norm2",
+            "ffn",
+            "hc4"
+          ]
         }
       ]
-    }
+    },
+    "abstraction": {
+      "groups": [
+        {
+          "id": "attn_wrap",
+          "members": [
+            "hc1",
+            "norm1",
+            "attention",
+            "hc2"
+          ],
+          "label": "Sparse MLA + DSA",
+          "sub": "21 indexers · 57 reuse",
+          "wrapper": {
+            "ref": "ihc",
+            "body": "attention",
+            "contract": "4D → 4D"
+          },
+          "width": 0.75
+        },
+        {
+          "id": "ffn_wrap",
+          "members": [
+            "hc3",
+            "norm2",
+            "ffn",
+            "hc4"
+          ],
+          "label": "SwiGLU FFN",
+          "sub": "1 dense · 77 MoE",
+          "wrapper": {
+            "ref": "ihc",
+            "body": "ffn",
+            "contract": "4D → 4D"
+          },
+          "width": 0.75
+        }
+      ],
+      "bundles": [
+        [
+          "streams->hc1",
+          "streams->hc2"
+        ],
+        [
+          "hc2->hc3",
+          "hc2->hc4"
+        ]
+      ]
+    },
+    "evidence": [
+      {
+        "ref": "HYV4VLTextModel.forward",
+        "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/hy_v4_vl/modeling_hy_v4_vl.py",
+        "start": 1237,
+        "end": 1301,
+        "sha256": "420085fc0a53a8b3b1174fc8864a81ed2728a9285e4071f229b3e9247ee57928"
+      },
+      {
+        "ref": "HYV4VLDecoderLayer.forward",
+        "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/hy_v4_vl/modeling_hy_v4_vl.py",
+        "start": 723,
+        "end": 760,
+        "sha256": "420085fc0a53a8b3b1174fc8864a81ed2728a9285e4071f229b3e9247ee57928"
+      }
+    ]
   },
   "modules": [
     {
-      "id": "dsa",
-      "title": "Gated DeepSeek Sparse Attention",
+      "id": "mla",
+      "title": "Elementwise-gated sparse MLA",
       "kind": "attention",
+      "count": "78 layers",
       "graph": {
         "nodes": [
           {
             "id": "x",
-            "label": "Hidden states",
+            "label": "x  [B, T, 6,144]",
             "rank": 0,
             "lane": 0.5,
             "width": 0.65,
@@ -242,125 +778,1172 @@
             "shape": "text"
           },
           {
-            "id": "b0_0",
-            "label": "Query projection",
+            "id": "q",
+            "label": "Q low-rank projection",
             "rank": 1,
-            "lane": 0.16666666666666666,
-            "width": 0.29333333333333333,
+            "lane": 0.24,
+            "width": 0.4,
             "role": "normal",
             "shape": "box",
-            "sub": "Query heads"
+            "sub": "6,144 → 2,048"
           },
           {
-            "id": "b1_0",
-            "label": "Key / value path",
+            "id": "kv",
+            "label": "Compressed KV + RoPE key",
             "rank": 1,
-            "lane": 0.5,
-            "width": 0.29333333333333333,
-            "role": "normal",
-            "shape": "box",
-            "sub": "Compressed KV latent"
-          },
-          {
-            "id": "b2_0",
-            "label": "Index features",
-            "rank": 1,
-            "lane": 0.8333333333333334,
-            "width": 0.29333333333333333,
-            "role": "normal",
-            "shape": "box",
-            "sub": "Cross-layer indexer"
-          },
-          {
-            "id": "b2_1",
-            "label": "Select positions",
-            "rank": 2,
-            "lane": 0.8333333333333334,
-            "width": 0.29333333333333333,
-            "role": "normal",
-            "shape": "box",
-            "sub": "Selected positions / reuse"
-          },
-          {
-            "id": "merge",
-            "label": "Sparse attention",
-            "rank": 3,
-            "lane": 0.5,
-            "width": 0.78,
+            "lane": 0.64,
+            "width": 0.34,
             "role": "key",
             "shape": "box",
-            "sub": "Causal visibility"
+            "sub": "6,144 → 512 + 64"
+          },
+          {
+            "id": "qexpand",
+            "label": "Q RMSNorm + expand",
+            "rank": 2,
+            "lane": 0.24,
+            "width": 0.4,
+            "role": "normal",
+            "shape": "box",
+            "sub": "64 × (192 + 64)"
+          },
+          {
+            "id": "cache",
+            "label": "Latent norm + K RoPE cache",
+            "rank": 2,
+            "lane": 0.64,
+            "width": 0.34,
+            "role": "key",
+            "shape": "box",
+            "sub": "512 latent + 64 shared key"
+          },
+          {
+            "id": "qrot",
+            "label": "Q RoPE + NoPE",
+            "rank": 3,
+            "lane": 0.34,
+            "width": 0.29,
+            "role": "normal",
+            "shape": "box"
+          },
+          {
+            "id": "expand",
+            "label": "Expand K/V",
+            "rank": 3,
+            "lane": 0.65,
+            "width": 0.3,
+            "role": "normal",
+            "shape": "box",
+            "sub": "K: 192+64 · V: 256"
+          },
+          {
+            "id": "attn",
+            "label": "Selected-token attention",
+            "rank": 4,
+            "lane": 0.5,
+            "width": 0.74,
+            "role": "key",
+            "shape": "box",
+            "sub": "Top-2,048 · learned softmax sink"
           },
           {
             "id": "out",
             "label": "Output projection",
-            "rank": 4,
+            "rank": 6,
             "lane": 0.5,
-            "width": 0.72,
+            "width": 0.58,
             "role": "normal",
             "shape": "box",
-            "sub": "Back to hidden size"
+            "sub": "16,384 → 6,144"
+          },
+          {
+            "id": "ids",
+            "label": "DSA token IDs",
+            "rank": 3,
+            "lane": 0.08,
+            "width": 0.15,
+            "role": "normal",
+            "shape": "text"
+          },
+          {
+            "id": "gate",
+            "label": "Linear + sigmoid",
+            "rank": 1,
+            "lane": 0.91,
+            "width": 0.16,
+            "role": "normal",
+            "shape": "box",
+            "sub": "64 × 256"
+          },
+          {
+            "id": "mul",
+            "label": "×",
+            "rank": 5,
+            "lane": 0.5,
+            "width": 0.65,
+            "role": "normal",
+            "shape": "op"
           }
         ],
         "edges": [
           {
             "from": "x",
-            "to": "b0_0",
-            "from_frac": 0.16666666666666666
-          },
-          {
-            "from": "b0_0",
-            "to": "merge",
-            "to_frac": 0.16666666666666666
-          },
-          {
-            "from": "x",
-            "to": "b1_0",
-            "from_frac": 0.5
-          },
-          {
-            "from": "b1_0",
-            "to": "merge",
-            "to_frac": 0.5
+            "to": "q",
+            "from_frac": 0.15,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  6144
+                ]
+              }
+            ]
           },
           {
             "from": "x",
-            "to": "b2_0",
-            "from_frac": 0.8333333333333334
+            "to": "kv",
+            "from_frac": 0.85,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  6144
+                ]
+              }
+            ]
           },
           {
-            "from": "b2_0",
-            "to": "b2_1"
+            "from": "q",
+            "to": "qexpand",
+            "tensors": [
+              {
+                "name": "Q latent",
+                "shape": [
+                  "B",
+                  "T",
+                  2048
+                ]
+              }
+            ]
           },
           {
-            "from": "b2_1",
-            "to": "merge",
-            "to_frac": 0.8333333333333334
+            "from": "kv",
+            "to": "cache",
+            "tensors": [
+              {
+                "name": "KV latent",
+                "shape": [
+                  "B",
+                  "T",
+                  512
+                ]
+              },
+              {
+                "name": "RoPE key",
+                "shape": [
+                  "B",
+                  "T",
+                  64
+                ]
+              }
+            ]
           },
           {
-            "from": "merge",
-            "to": "out"
+            "from": "qexpand",
+            "to": "qrot",
+            "tensors": [
+              {
+                "name": "Q",
+                "shape": [
+                  "B",
+                  "T",
+                  64,
+                  256
+                ]
+              }
+            ]
+          },
+          {
+            "from": "cache",
+            "to": "expand",
+            "tensors": [
+              {
+                "name": "KV latent",
+                "shape": [
+                  "B",
+                  "S",
+                  512
+                ]
+              },
+              {
+                "name": "RoPE key",
+                "shape": [
+                  "B",
+                  "S",
+                  64
+                ]
+              }
+            ]
+          },
+          {
+            "from": "qrot",
+            "to": "attn",
+            "to_frac": 0.2,
+            "tensors": [
+              {
+                "name": "Q",
+                "shape": [
+                  "B",
+                  64,
+                  "T",
+                  256
+                ]
+              }
+            ]
+          },
+          {
+            "from": "expand",
+            "to": "attn",
+            "to_frac": 0.8,
+            "tensors": [
+              {
+                "name": "K",
+                "shape": [
+                  "B",
+                  64,
+                  "S",
+                  256
+                ]
+              },
+              {
+                "name": "V",
+                "shape": [
+                  "B",
+                  64,
+                  "S",
+                  256
+                ]
+              }
+            ]
+          },
+          {
+            "from": "ids",
+            "to": "attn",
+            "kind": "control",
+            "to_frac": 0.1,
+            "tensors": [
+              {
+                "name": "index IDs",
+                "shape": [
+                  "B",
+                  "T",
+                  2048
+                ],
+                "dtype": "int32"
+              }
+            ]
+          },
+          {
+            "from": "x",
+            "to": "gate",
+            "from_frac": 0.96,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  6144
+                ]
+              }
+            ]
+          },
+          {
+            "from": "gate",
+            "to": "mul",
+            "from_port": "top",
+            "to_port": "right",
+            "tensors": [
+              {
+                "name": "gate",
+                "shape": [
+                  "B",
+                  "T",
+                  64,
+                  256
+                ]
+              }
+            ]
+          },
+          {
+            "from": "attn",
+            "to": "mul",
+            "tensors": [
+              {
+                "name": "AV",
+                "shape": [
+                  "B",
+                  "T",
+                  64,
+                  256
+                ]
+              }
+            ]
+          },
+          {
+            "from": "mul",
+            "to": "out",
+            "tensors": [
+              {
+                "name": "AV",
+                "shape": [
+                  "B",
+                  "T",
+                  16384
+                ]
+              }
+            ]
           }
         ]
       },
+      "states": [
+        {
+          "id": "latent",
+          "node": "cache",
+          "kind": "kv",
+          "shape": [
+            "B",
+            "S",
+            576
+          ],
+          "dtype": "activation",
+          "capacity": "growing",
+          "count": 1,
+          "logical": true
+        }
+      ],
+      "cost": {
+        "kind": "mla",
+        "layers": 78,
+        "hidden": 6144,
+        "heads": 64,
+        "qrank": 2048,
+        "kvrank": 512,
+        "nope": 192,
+        "rope": 64,
+        "value_dim": 256,
+        "topk": 2048,
+        "gate_width": 16384
+      },
+      "detail_anchor": "cache",
+      "figure_detail": {
+        "facts": [
+          {
+            "label": "Compressed KV / token",
+            "value": "512 + 64 values · 87.75 KiB total (BF16)"
+          }
+        ],
+        "lines": [
+          "Shared rotary key and normalized KV latent are stored before expansion.",
+          "Index IDs can be reused across layers; each layer keeps its own latent cache."
+        ]
+      },
+      "overview_detail": {
+        "title": "Compressed KV cache",
+        "metrics": [
+          {
+            "label": "Values / layer / token",
+            "value": "512 + 64 = 576"
+          },
+          {
+            "label": "BF16 / layer / token",
+            "value": "1.125 KiB"
+          },
+          {
+            "label": "All 78 layers / token",
+            "value": "87.75 KiB"
+          }
+        ],
+        "lines": [
+          "KV latent + shared positional key"
+        ]
+      },
+      "detail": {
+        "title": "Compressed KV representation",
+        "graph": {
+          "nodes": [
+            {
+              "id": "latent",
+              "label": "KV latent · 512",
+              "rank": 0,
+              "lane": 0.25,
+              "width": 0.44,
+              "role": "key",
+              "shape": "box"
+            },
+            {
+              "id": "rope",
+              "label": "RoPE key · 64",
+              "rank": 0,
+              "lane": 0.75,
+              "width": 0.44,
+              "role": "normal",
+              "shape": "box"
+            },
+            {
+              "id": "cached",
+              "label": "Cache entry · 576 values",
+              "rank": 1,
+              "lane": 0.5,
+              "width": 0.9,
+              "role": "key",
+              "shape": "box"
+            }
+          ],
+          "edges": [
+            {
+              "from": "latent",
+              "to": "cached",
+              "to_frac": 0.25
+            },
+            {
+              "from": "rope",
+              "to": "cached",
+              "to_frac": 0.75
+            }
+          ]
+        },
+        "metrics": [
+          {
+            "label": "BF16 KV / layer / token",
+            "value": "1.125 KiB"
+          },
+          {
+            "label": "KV / token · 78 layers",
+            "value": "87.75 KiB"
+          }
+        ],
+        "notes": [
+          "Q rank 2048 · KV rank 512.",
+          "Per head: Q/K NoPE 192 + RoPE 64, V 256.",
+          "Reference forward: cache latents, then expand K/V."
+        ]
+      },
       "overview_level": 2,
-      "overview": true,
+      "learning_detail": {
+        "title": "KV representation and gated readout",
+        "lines": [
+          "Q down projection → RMSNorm → per-head expansion (rank 2048).",
+          "Interleaved RoPE on 64 rotary coordinates; concatenate with 192 non-rotary coordinates.",
+          "Reference cache stores the normalized latent and shared rotary key before per-head expansion.",
+          "Independent featurewise sigmoid gates multiply the attention output before the output projection.",
+          "Text-only causal path; no vision encoding.",
+          "Pinned config class replaces the checkpoint KV-head field with the Q-head count; the expanded K/V head count is 64 for Hy4. The learned per-head sink adds a softmax logit with zero value."
+        ]
+      },
       "evidence": [
         {
-          "ref": "Model overview",
-          "url": "https://huggingface.co/tencent/Hy4/blob/d5189e504c89ca3bcf58a2d1b58e5a9f2ecdbe3d/README.md"
+          "ref": "HYV4VLAttention.__init__",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/hy_v4_vl/modeling_hy_v4_vl.py",
+          "start": 361,
+          "end": 407,
+          "sha256": "420085fc0a53a8b3b1174fc8864a81ed2728a9285e4071f229b3e9247ee57928"
+        },
+        {
+          "ref": "HYV4VLAttention.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/hy_v4_vl/modeling_hy_v4_vl.py",
+          "start": 429,
+          "end": 506,
+          "sha256": "420085fc0a53a8b3b1174fc8864a81ed2728a9285e4071f229b3e9247ee57928"
+        }
+      ]
+    },
+    {
+      "id": "indexer",
+      "title": "Cross-layer DSA indexer",
+      "kind": "index",
+      "count": "21 independent indexers",
+      "overview_level": 2,
+      "graph": {
+        "nodes": [
+          {
+            "id": "q0",
+            "label": "Normalized Q latent",
+            "rank": 0,
+            "lane": 0.19,
+            "width": 0.3,
+            "role": "normal",
+            "shape": "text",
+            "sub": "2048"
+          },
+          {
+            "id": "x",
+            "label": "Hidden x",
+            "rank": 0,
+            "lane": 0.72,
+            "width": 0.47,
+            "role": "normal",
+            "shape": "text",
+            "sub": "6144"
+          },
+          {
+            "id": "q",
+            "label": "Index Q projection",
+            "rank": 1,
+            "lane": 0.19,
+            "width": 0.3,
+            "role": "normal",
+            "shape": "box",
+            "sub": "32 × 128"
+          },
+          {
+            "id": "k",
+            "label": "Index K + LayerNorm",
+            "rank": 1,
+            "lane": 0.5,
+            "width": 0.3,
+            "role": "normal",
+            "shape": "box",
+            "sub": "1 × 128"
+          },
+          {
+            "id": "weight",
+            "label": "Head weights",
+            "rank": 1,
+            "lane": 0.84,
+            "width": 0.27,
+            "role": "normal",
+            "shape": "box",
+            "sub": "32 · scaled linear"
+          },
+          {
+            "id": "rope",
+            "label": "Partial RoPE on Q / K",
+            "rank": 2,
+            "lane": 0.35,
+            "width": 0.62,
+            "role": "normal",
+            "shape": "box",
+            "sub": "Last 64 of 128 dims"
+          },
+          {
+            "id": "cache",
+            "label": "Index key bank",
+            "rank": 3,
+            "lane": 0.64,
+            "width": 0.36,
+            "role": "key",
+            "shape": "box",
+            "sub": "One raw key / token"
+          },
+          {
+            "id": "score",
+            "label": "ReLU(QKᵀ)",
+            "rank": 4,
+            "lane": 0.3,
+            "width": 0.5,
+            "role": "normal",
+            "shape": "box",
+            "sub": "All valid keys"
+          },
+          {
+            "id": "sum",
+            "label": "Weighted head sum",
+            "rank": 5,
+            "lane": 0.5,
+            "width": 0.7,
+            "role": "key",
+            "shape": "box",
+            "sub": "Σ wₕ·ReLU(qₕ·k)"
+          },
+          {
+            "id": "select",
+            "label": "Causal Top-K token IDs",
+            "rank": 6,
+            "lane": 0.5,
+            "width": 0.7,
+            "role": "key",
+            "shape": "box",
+            "sub": "2,048 · pad unavailable with −1"
+          },
+          {
+            "id": "out",
+            "label": "Used by current / shared layers",
+            "rank": 7,
+            "lane": 0.5,
+            "width": 0.75,
+            "role": "normal",
+            "shape": "text"
+          }
+        ],
+        "edges": [
+          {
+            "from": "q0",
+            "to": "q",
+            "tensors": [
+              {
+                "name": "q latent",
+                "shape": [
+                  "B",
+                  "T",
+                  2048
+                ]
+              }
+            ]
+          },
+          {
+            "from": "x",
+            "to": "k",
+            "from_frac": 0.35,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  6144
+                ]
+              }
+            ]
+          },
+          {
+            "from": "x",
+            "to": "weight",
+            "from_frac": 0.86,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  6144
+                ]
+              }
+            ]
+          },
+          {
+            "from": "q",
+            "to": "rope",
+            "to_frac": 0.18,
+            "tensors": [
+              {
+                "name": "q",
+                "shape": [
+                  "B",
+                  "T",
+                  32,
+                  128
+                ]
+              }
+            ]
+          },
+          {
+            "from": "k",
+            "to": "rope",
+            "to_frac": 0.82,
+            "tensors": [
+              {
+                "name": "k",
+                "shape": [
+                  "B",
+                  "T",
+                  1,
+                  128
+                ]
+              }
+            ]
+          },
+          {
+            "from": "rope",
+            "to": "cache",
+            "from_frac": 0.8,
+            "tensors": [
+              {
+                "name": "k",
+                "shape": [
+                  "B",
+                  "T",
+                  128
+                ]
+              }
+            ]
+          },
+          {
+            "from": "rope",
+            "to": "score",
+            "from_frac": 0.18,
+            "to_frac": 0.27,
+            "tensors": [
+              {
+                "name": "q",
+                "shape": [
+                  "B",
+                  "T",
+                  32,
+                  128
+                ]
+              }
+            ]
+          },
+          {
+            "from": "cache",
+            "to": "score",
+            "to_frac": 0.83,
+            "tensors": [
+              {
+                "name": "k",
+                "shape": [
+                  "B",
+                  "S",
+                  128
+                ]
+              }
+            ]
+          },
+          {
+            "from": "score",
+            "to": "sum",
+            "tensors": [
+              {
+                "name": "scores",
+                "shape": [
+                  "B",
+                  "T",
+                  32,
+                  "S"
+                ]
+              }
+            ]
+          },
+          {
+            "from": "weight",
+            "to": "sum",
+            "from_port": "top",
+            "from_frac": 0.95,
+            "to_port": "right",
+            "tensors": [
+              {
+                "name": "weights",
+                "shape": [
+                  "B",
+                  "T",
+                  32
+                ]
+              }
+            ]
+          },
+          {
+            "from": "sum",
+            "to": "select",
+            "tensors": [
+              {
+                "name": "scores",
+                "shape": [
+                  "B",
+                  "T",
+                  "S"
+                ]
+              }
+            ]
+          },
+          {
+            "from": "select",
+            "to": "out",
+            "tensors": [
+              {
+                "name": "IDs",
+                "shape": [
+                  "B",
+                  "T",
+                  2048
+                ],
+                "dtype": "int32"
+              }
+            ]
+          }
+        ]
+      },
+      "states": [
+        {
+          "id": "index_key",
+          "node": "cache",
+          "kind": "kv",
+          "shape": [
+            "B",
+            "S",
+            128
+          ],
+          "dtype": "activation",
+          "capacity": "growing",
+          "count": 1,
+          "logical": true
+        }
+      ],
+      "cost": {
+        "kind": "dsa_indexer",
+        "hidden": 6144,
+        "layers": 21,
+        "qrank": 2048,
+        "index_heads": 32,
+        "index_head_dim": 128
+      },
+      "figure_detail": {
+        "lines": [
+          "21 indexers; only token IDs are shared across other layers.",
+          "One 128-dimensional index key per valid token."
+        ]
+      },
+      "learning_detail": {
+        "title": "Shared token selection",
+        "lines": [
+          "Query uses the already normalized MLA Q latent; index key has FP32 LayerNorm then activation dtype.",
+          "Index weights are linear (no softmax), scaled by 1/√H and 1/√d_index. ReLU is applied to raw QK before head reduction.",
+          "The indexer runs under no_grad, and selection is causal. Index-key bank is separate from compressed MLA K/V."
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "HYV4VLIndexer.__init__",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/hy_v4_vl/modeling_hy_v4_vl.py",
+          "start": 215,
+          "end": 231,
+          "sha256": "420085fc0a53a8b3b1174fc8864a81ed2728a9285e4071f229b3e9247ee57928"
+        },
+        {
+          "ref": "HYV4VLIndexer.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/hy_v4_vl/modeling_hy_v4_vl.py",
+          "start": 235,
+          "end": 303,
+          "sha256": "420085fc0a53a8b3b1174fc8864a81ed2728a9285e4071f229b3e9247ee57928"
+        }
+      ]
+    },
+    {
+      "id": "ihc",
+      "title": "Independent Hyper-Connection",
+      "kind": "other",
+      "count": "156 sublayer wrappers",
+      "graph": {
+        "nodes": [
+          {
+            "id": "x",
+            "label": "Residual streams",
+            "rank": 0,
+            "lane": 0.5,
+            "width": 0.7,
+            "role": "normal",
+            "shape": "text",
+            "sub": "[B,T,4,6,144]"
+          },
+          {
+            "id": "proj",
+            "label": "Flatten → FP32 linear × RMS scale",
+            "rank": 1,
+            "lane": 0.5,
+            "width": 0.8,
+            "role": "normal",
+            "shape": "box",
+            "sub": "24,576 → 8"
+          },
+          {
+            "id": "pre",
+            "label": "Pre gate",
+            "rank": 2,
+            "lane": 0.23,
+            "width": 0.36,
+            "role": "normal",
+            "shape": "box",
+            "sub": "σ(scale·logit + bias)+ε"
+          },
+          {
+            "id": "post",
+            "label": "Post gate",
+            "rank": 2,
+            "lane": 0.74,
+            "width": 0.36,
+            "role": "normal",
+            "shape": "box",
+            "sub": "2σ(scale·logit+bias)+ε"
+          },
+          {
+            "id": "collapse",
+            "label": "Weighted stream sum",
+            "rank": 3,
+            "lane": 0.23,
+            "width": 0.43,
+            "role": "normal",
+            "shape": "box",
+            "sub": "4D → D"
+          },
+          {
+            "id": "core",
+            "label": "RMSNorm + sublayer",
+            "rank": 4,
+            "lane": 0.23,
+            "width": 0.43,
+            "role": "key",
+            "shape": "box",
+            "sub": "Attention or FFN"
+          },
+          {
+            "id": "expand",
+            "label": "Post-scaled output",
+            "rank": 5,
+            "lane": 0.4,
+            "width": 0.55,
+            "role": "normal",
+            "shape": "box",
+            "sub": "D → 4D"
+          },
+          {
+            "id": "sum",
+            "label": "+",
+            "rank": 6,
+            "lane": 0.5,
+            "width": 0.65,
+            "role": "normal",
+            "shape": "op"
+          },
+          {
+            "id": "out",
+            "label": "Updated streams",
+            "rank": 7,
+            "lane": 0.5,
+            "width": 0.66,
+            "role": "normal",
+            "shape": "text",
+            "sub": "[B,T,4,6,144]"
+          }
+        ],
+        "edges": [
+          {
+            "from": "x",
+            "to": "proj",
+            "tensors": [
+              {
+                "name": "streams",
+                "shape": [
+                  "B",
+                  "T",
+                  4,
+                  6144
+                ]
+              }
+            ]
+          },
+          {
+            "from": "proj",
+            "to": "pre",
+            "from_frac": 0.25,
+            "tensors": [
+              {
+                "name": "gates",
+                "shape": [
+                  "B",
+                  "T",
+                  4
+                ]
+              }
+            ]
+          },
+          {
+            "from": "proj",
+            "to": "post",
+            "from_frac": 0.75,
+            "tensors": [
+              {
+                "name": "gates",
+                "shape": [
+                  "B",
+                  "T",
+                  4
+                ]
+              }
+            ]
+          },
+          {
+            "from": "x",
+            "to": "collapse",
+            "route": "left",
+            "from_port": "left",
+            "to_port": "left",
+            "tensors": [
+              {
+                "name": "streams",
+                "shape": [
+                  "B",
+                  "T",
+                  4,
+                  6144
+                ]
+              }
+            ]
+          },
+          {
+            "from": "pre",
+            "to": "collapse",
+            "tensors": [
+              {
+                "name": "gates",
+                "shape": [
+                  "B",
+                  "T",
+                  4
+                ]
+              }
+            ]
+          },
+          {
+            "from": "collapse",
+            "to": "core",
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  6144
+                ]
+              }
+            ]
+          },
+          {
+            "from": "core",
+            "to": "expand",
+            "to_frac": 0.22,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  6144
+                ]
+              }
+            ]
+          },
+          {
+            "from": "post",
+            "to": "expand",
+            "to_frac": 0.85,
+            "tensors": [
+              {
+                "name": "gates",
+                "shape": [
+                  "B",
+                  "T",
+                  4
+                ]
+              }
+            ]
+          },
+          {
+            "from": "expand",
+            "to": "sum",
+            "tensors": [
+              {
+                "name": "streams",
+                "shape": [
+                  "B",
+                  "T",
+                  4,
+                  6144
+                ]
+              }
+            ]
+          },
+          {
+            "from": "x",
+            "to": "sum",
+            "route": "right",
+            "from_port": "right",
+            "to_port": "right",
+            "residual": true,
+            "tensors": [
+              {
+                "name": "streams",
+                "shape": [
+                  "B",
+                  "T",
+                  4,
+                  6144
+                ]
+              }
+            ]
+          },
+          {
+            "from": "sum",
+            "to": "out",
+            "tensors": [
+              {
+                "name": "streams",
+                "shape": [
+                  "B",
+                  "T",
+                  4,
+                  6144
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "states": [],
+      "cost": {
+        "kind": "ihc",
+        "hidden": 6144,
+        "streams": 4,
+        "layers": 156
+      },
+      "figure_detail": {
+        "lines": [
+          "4 streams · independent pre/post gates · original residual streams unchanged."
+        ],
+        "equations": [
+          {
+            "label": "Collapse",
+            "formula": "u = Σᵢ preᵢ xᵢ"
+          },
+          {
+            "label": "Update",
+            "formula": "x′ᵢ = xᵢ + postᵢ F(RMSNorm(u))"
+          }
+        ]
+      },
+      "learning_detail": {
+        "title": "Stream read, write, and final head",
+        "lines": [
+          "Flatten streams, perform FP32 linear and multiply by rsqrt(mean(flat²)+RMS epsilon). Split 8 logits into pre/post of 4 each.",
+          "Each gate has learned scalar scale and per-stream bias. Pre = sigmoid + 1e-06; post = 2 × sigmoid + 1e-06.",
+          "Collapse by sum; run RMSNorm and attention/FFN; broadcast through post gate, add original stream independently in FP32 and cast back.",
+          "Final hyper-head has its own 4 × 24,576 weights, one scale and 4 biases. Pre-weighted sum, then final RMSNorm; no post gate."
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "HYV4VLHyperConnection.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/hy_v4_vl/modeling_hy_v4_vl.py",
+          "start": 663,
+          "end": 682,
+          "sha256": "420085fc0a53a8b3b1174fc8864a81ed2728a9285e4071f229b3e9247ee57928"
         },
         {
           "ref": "HYV4VLDecoderLayer.forward",
           "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/hy_v4_vl/modeling_hy_v4_vl.py",
           "start": 723,
-          "end": 760
+          "end": 760,
+          "sha256": "420085fc0a53a8b3b1174fc8864a81ed2728a9285e4071f229b3e9247ee57928"
         },
         {
-          "ref": "HYV4VLTextModel.forward",
+          "ref": "HYV4VLHyperHead.forward",
           "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/hy_v4_vl/modeling_hy_v4_vl.py",
-          "start": 1237,
-          "end": 1301
+          "start": 697,
+          "end": 706,
+          "sha256": "420085fc0a53a8b3b1174fc8864a81ed2728a9285e4071f229b3e9247ee57928"
         }
       ]
     },
@@ -368,11 +1951,12 @@
       "id": "moe",
       "title": "Sparse Mixture of Experts",
       "kind": "expert",
+      "count": "77 layers",
       "graph": {
         "nodes": [
           {
             "id": "x",
-            "label": "Hidden states",
+            "label": "x  [B, T, 6,144]",
             "rank": 0,
             "lane": 0.5,
             "width": 0.65,
@@ -380,59 +1964,527 @@
             "shape": "text"
           },
           {
-            "id": "router",
-            "label": "Router",
+            "id": "logits",
+            "label": "Router logits",
             "rank": 1,
-            "lane": 0.18,
-            "width": 0.3,
+            "lane": 0.2,
+            "width": 0.27,
             "role": "normal",
             "shape": "box",
-            "sub": "8 / 256 selected"
+            "sub": "6,144 → 256"
           },
           {
-            "id": "routed",
-            "label": "Routed experts",
-            "rank": 2,
+            "id": "expert_in",
+            "label": "Select routed expert inputs",
+            "rank": 4,
             "lane": 0.54,
-            "width": 0.35,
+            "width": 0.29,
             "role": "normal",
             "shape": "box",
-            "sub": "Selected expert FFN"
+            "sub": "Top 8 / 256"
+          },
+          {
+            "id": "up",
+            "label": "Gate / up projection",
+            "rank": 5,
+            "lane": 0.54,
+            "width": 0.29,
+            "role": "normal",
+            "shape": "box",
+            "sub": "6,144 → 2 × 2,048"
+          },
+          {
+            "id": "act",
+            "label": "Clipped SwiGLU",
+            "rank": 6,
+            "lane": 0.54,
+            "width": 0.29,
+            "role": "normal",
+            "shape": "box",
+            "sub": "Clamp raw gate / up"
+          },
+          {
+            "id": "down",
+            "label": "Down projection",
+            "rank": 7,
+            "lane": 0.54,
+            "width": 0.29,
+            "role": "normal",
+            "shape": "box",
+            "sub": "2,048 → 6,144"
           },
           {
             "id": "merge",
             "label": "Weighted expert sum",
-            "rank": 3,
+            "rank": 8,
             "lane": 0.54,
-            "width": 0.4,
+            "width": 0.32,
             "role": "key",
-            "shape": "box"
+            "shape": "box",
+            "sub": "Σ pⱼ Eⱼ(x)"
+          },
+          {
+            "id": "scores",
+            "label": "Sigmoid scores",
+            "rank": 2,
+            "lane": 0.2,
+            "width": 0.27,
+            "role": "normal",
+            "shape": "box",
+            "sub": "s = σ(logits)"
+          },
+          {
+            "id": "select",
+            "label": "Top-8 by s + bias",
+            "rank": 3,
+            "lane": 0.2,
+            "width": 0.27,
+            "role": "normal",
+            "shape": "box",
+            "sub": "Bias selects only"
+          },
+          {
+            "id": "weights",
+            "label": "Gather original scores",
+            "rank": 4,
+            "lane": 0.2,
+            "width": 0.27,
+            "role": "normal",
+            "shape": "box",
+            "sub": "Normalize × 2.827"
           },
           {
             "id": "shared",
             "label": "Shared expert",
             "rank": 2,
             "lane": 0.88,
-            "width": 0.24,
-            "role": "normal",
+            "width": 0.23,
+            "role": "key",
             "shape": "box",
-            "sub": "1 shared"
+            "sub": "width 2,048"
           },
           {
-            "id": "add",
+            "id": "sum",
             "label": "+",
-            "rank": 4,
-            "lane": 0.54,
+            "rank": 9,
+            "lane": 0.63,
             "width": 0.65,
             "role": "normal",
             "shape": "op"
           },
           {
             "id": "out",
-            "label": "FFN output",
+            "label": "MoE output",
+            "rank": 10,
+            "lane": 0.63,
+            "width": 0.55,
+            "role": "normal",
+            "shape": "text",
+            "sub": "[B,T,6,144]"
+          }
+        ],
+        "edges": [
+          {
+            "from": "x",
+            "to": "logits",
+            "from_frac": 0.15,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  6144
+                ]
+              }
+            ]
+          },
+          {
+            "from": "x",
+            "to": "expert_in",
+            "from_frac": 0.65,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  6144
+                ]
+              }
+            ]
+          },
+          {
+            "from": "expert_in",
+            "to": "up",
+            "tensors": [
+              {
+                "name": "routed",
+                "shape": [
+                  "B",
+                  "T",
+                  8,
+                  6144
+                ]
+              }
+            ]
+          },
+          {
+            "from": "up",
+            "to": "act",
+            "tensors": [
+              {
+                "name": "gate/up",
+                "shape": [
+                  "B",
+                  "T",
+                  8,
+                  4096
+                ]
+              }
+            ]
+          },
+          {
+            "from": "act",
+            "to": "down",
+            "tensors": [
+              {
+                "name": "activated",
+                "shape": [
+                  "B",
+                  "T",
+                  8,
+                  2048
+                ]
+              }
+            ]
+          },
+          {
+            "from": "down",
+            "to": "merge",
+            "tensors": [
+              {
+                "name": "experts",
+                "shape": [
+                  "B",
+                  "T",
+                  8,
+                  6144
+                ]
+              }
+            ]
+          },
+          {
+            "from": "logits",
+            "to": "scores",
+            "tensors": [
+              {
+                "name": "logits",
+                "shape": [
+                  "B",
+                  "T",
+                  256
+                ]
+              }
+            ]
+          },
+          {
+            "from": "scores",
+            "to": "select",
+            "tensors": [
+              {
+                "name": "scores",
+                "shape": [
+                  "B",
+                  "T",
+                  256
+                ]
+              }
+            ]
+          },
+          {
+            "from": "select",
+            "to": "weights",
+            "tensors": [
+              {
+                "name": "selected",
+                "shape": [
+                  "B",
+                  "T",
+                  8
+                ]
+              }
+            ]
+          },
+          {
+            "from": "scores",
+            "to": "weights",
+            "route": "left",
+            "from_port": "left",
+            "to_port": "left",
+            "tensors": [
+              {
+                "name": "scores",
+                "shape": [
+                  "B",
+                  "T",
+                  256
+                ]
+              }
+            ]
+          },
+          {
+            "from": "select",
+            "to": "expert_in",
+            "kind": "control",
+            "label": "IDs",
+            "tensors": [
+              {
+                "name": "expert IDs",
+                "shape": [
+                  "B",
+                  "T",
+                  8
+                ],
+                "dtype": "int64"
+              }
+            ]
+          },
+          {
+            "from": "weights",
+            "to": "merge",
+            "label": "pⱼ",
+            "from_port": "top",
+            "to_port": "left",
+            "route": "auto",
+            "tensors": [
+              {
+                "name": "routing weights",
+                "shape": [
+                  "B",
+                  "T",
+                  8
+                ]
+              }
+            ]
+          },
+          {
+            "from": "x",
+            "to": "shared",
+            "from_frac": 0.94,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  6144
+                ]
+              }
+            ]
+          },
+          {
+            "from": "merge",
+            "to": "sum",
+            "to_port": "left",
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  6144
+                ]
+              }
+            ]
+          },
+          {
+            "from": "shared",
+            "to": "sum",
+            "route": "right",
+            "to_port": "right",
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  6144
+                ]
+              }
+            ]
+          },
+          {
+            "from": "sum",
+            "to": "out",
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  6144
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "abstraction": {
+        "groups": [
+          {
+            "id": "router",
+            "members": [
+              "logits",
+              "scores",
+              "select",
+              "weights"
+            ],
+            "label": "Router · Top 8/256",
+            "sub": "Sigmoid · bias-corrected Top-K",
+            "lane": 0.16,
+            "width": 0.29
+          },
+          {
+            "id": "routed",
+            "members": [
+              "expert_in",
+              "up",
+              "act",
+              "down",
+              "merge"
+            ],
+            "label": "8 routed clipped SwiGLU experts",
+            "sub": "width 2,048 · weighted sum",
+            "lane": 0.55,
+            "width": 0.38,
+            "role": "key"
+          }
+        ]
+      },
+      "states": [],
+      "cost": {
+        "kind": "moe",
+        "layers": 77,
+        "hidden": 6144,
+        "experts": 256,
+        "topk": 8,
+        "width": 2048,
+        "shared_width": 2048,
+        "shared_gate": false,
+        "projections": 3
+      },
+      "figure_detail": {
+        "title": "Expert routing",
+        "lines": [
+          "Sigmoid · bias-corrected Top-K",
+          "8 routed / 256 experts + shared"
+        ]
+      },
+      "learning_detail": {
+        "title": "Routing and expert mathematics",
+        "lines": [
+          "Selection uses corrected scores. Weights use original sigmoid scores.",
+          "Normalize selected scores: p_j = scale × s_j / (Σ selected s + 1e-20).",
+          "Shared SwiGLU expert is always active; its output is added directly.",
+          "Routed: E(x) = W_down[SiLU(min(W_gate x,10)) × clamp(W_up x,−10,10)]. Shared and dense experts use ordinary SwiGLU."
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "HYV4VLTopkRouter.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/hy_v4_vl/modeling_hy_v4_vl.py",
+          "start": 548,
+          "end": 573,
+          "sha256": "420085fc0a53a8b3b1174fc8864a81ed2728a9285e4071f229b3e9247ee57928"
+        },
+        {
+          "ref": "HYV4VLExperts._apply_gate",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/hy_v4_vl/modeling_hy_v4_vl.py",
+          "start": 611,
+          "end": 616,
+          "sha256": "420085fc0a53a8b3b1174fc8864a81ed2728a9285e4071f229b3e9247ee57928"
+        },
+        {
+          "ref": "HYV4VLMoE.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/hy_v4_vl/modeling_hy_v4_vl.py",
+          "start": 633,
+          "end": 640,
+          "sha256": "420085fc0a53a8b3b1174fc8864a81ed2728a9285e4071f229b3e9247ee57928"
+        }
+      ]
+    },
+    {
+      "id": "dense",
+      "title": "Dense SwiGLU FFN",
+      "kind": "dense",
+      "count": "1 layers",
+      "expand": false,
+      "graph": {
+        "nodes": [
+          {
+            "id": "x",
+            "label": "x  [B, T, 6,144]",
+            "rank": 0,
+            "lane": 0.5,
+            "width": 0.65,
+            "role": "normal",
+            "shape": "text"
+          },
+          {
+            "id": "gate",
+            "label": "Gate projection",
+            "rank": 1,
+            "lane": 0.25,
+            "width": 0.4,
+            "role": "key",
+            "shape": "box",
+            "sub": "6,144 → 18,432"
+          },
+          {
+            "id": "up",
+            "label": "Up projection",
+            "rank": 1,
+            "lane": 0.75,
+            "width": 0.4,
+            "role": "key",
+            "shape": "box",
+            "sub": "6,144 → 18,432"
+          },
+          {
+            "id": "silu",
+            "label": "SiLU(gate)",
+            "rank": 2,
+            "lane": 0.25,
+            "width": 0.4,
+            "role": "normal",
+            "shape": "box"
+          },
+          {
+            "id": "multiply",
+            "label": "×",
+            "rank": 3,
+            "lane": 0.5,
+            "width": 0.65,
+            "role": "normal",
+            "shape": "op"
+          },
+          {
+            "id": "down",
+            "label": "Down projection",
+            "rank": 4,
+            "lane": 0.5,
+            "width": 0.7,
+            "role": "key",
+            "shape": "box",
+            "sub": "18,432 → 6,144"
+          },
+          {
+            "id": "out",
+            "label": "Output  [6,144]",
             "rank": 5,
-            "lane": 0.54,
-            "width": 0.6,
+            "lane": 0.5,
+            "width": 0.65,
             "role": "normal",
             "shape": "text"
           }
@@ -440,72 +2492,137 @@
         "edges": [
           {
             "from": "x",
-            "to": "router",
-            "from_frac": 0.2
+            "to": "gate",
+            "from_frac": 0.1,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  6144
+                ]
+              }
+            ]
           },
           {
             "from": "x",
-            "to": "routed",
-            "from_frac": 0.55
+            "to": "up",
+            "from_frac": 0.9,
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  6144
+                ]
+              }
+            ]
           },
           {
-            "from": "router",
-            "to": "routed",
-            "kind": "control",
+            "from": "gate",
+            "to": "silu",
+            "tensors": [
+              {
+                "name": "intermediate",
+                "shape": [
+                  "B",
+                  "T",
+                  18432
+                ]
+              }
+            ]
+          },
+          {
+            "from": "silu",
+            "to": "multiply",
             "to_port": "left",
-            "from_port": "top"
+            "tensors": [
+              {
+                "name": "intermediate",
+                "shape": [
+                  "B",
+                  "T",
+                  18432
+                ]
+              }
+            ]
           },
           {
-            "from": "routed",
-            "to": "merge"
+            "from": "up",
+            "to": "multiply",
+            "to_port": "right",
+            "route": "auto",
+            "tensors": [
+              {
+                "name": "intermediate",
+                "shape": [
+                  "B",
+                  "T",
+                  18432
+                ]
+              }
+            ]
           },
           {
-            "from": "router",
-            "to": "merge",
-            "label": "weights",
-            "route": "left",
-            "from_port": "left",
-            "to_port": "left"
+            "from": "multiply",
+            "to": "down",
+            "tensors": [
+              {
+                "name": "intermediate",
+                "shape": [
+                  "B",
+                  "T",
+                  18432
+                ]
+              }
+            ]
           },
           {
-            "from": "x",
-            "to": "shared",
-            "from_frac": 0.9
-          },
-          {
-            "from": "merge",
-            "to": "add"
-          },
-          {
-            "from": "shared",
-            "to": "add",
-            "route": "right",
-            "to_port": "right"
-          },
-          {
-            "from": "add",
-            "to": "out"
+            "from": "down",
+            "to": "out",
+            "tensors": [
+              {
+                "name": "hidden",
+                "shape": [
+                  "B",
+                  "T",
+                  6144
+                ]
+              }
+            ]
           }
         ]
       },
-      "overview_level": 2,
-      "overview": false,
+      "cost": {
+        "kind": "ffn",
+        "layers": 1,
+        "hidden": 6144,
+        "width": 18432,
+        "projections": 3
+      },
+      "detail": {
+        "title": "FFN parameter count",
+        "expand": false,
+        "metrics": [
+          {
+            "label": "Linear weights / FFN",
+            "value": "339.74M"
+          }
+        ],
+        "notes": [
+          "3 × 6,144 × 18,432 linear weights (bias excluded).",
+          "Gate and up project independently to 18,432; down returns to 6,144."
+        ]
+      },
       "evidence": [
         {
-          "ref": "Model overview",
-          "url": "https://huggingface.co/tencent/Hy4/blob/d5189e504c89ca3bcf58a2d1b58e5a9f2ecdbe3d/README.md"
-        },
-        {
-          "ref": "HYV4VLDecoderLayer.forward",
+          "ref": "HYV4VLMLP.forward",
           "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/hy_v4_vl/modeling_hy_v4_vl.py",
-          "start": 723,
-          "end": 760
-        },
-        {
-          "ref": "HYV4VLTextModel.forward",
-          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/hy_v4_vl/modeling_hy_v4_vl.py",
-          "start": 1237,
-          "end": 1301
+          "start": 530,
+          "end": 532,
+          "sha256": "420085fc0a53a8b3b1174fc8864a81ed2728a9285e4071f229b3e9247ee57928"
         }
       ]
     }
@@ -513,8 +2630,12 @@
   "sources": [
     {
       "label": "Model config",
-      "url": "https://huggingface.co/tencent/Hy4/blob/d5189e504c89ca3bcf58a2d1b58e5a9f2ecdbe3d/config.json",
-      "sha256": "dab00b0f4c9265f650eabccc1033bd6aa29080cf1459856a9f2a06ae074d7714"
+      "url": "https://huggingface.co/tencent/Hy4/blob/d5189e504c89ca3bcf58a2d1b58e5a9f2ecdbe3d/config.json"
+    },
+    {
+      "label": "Pinned reference forward",
+      "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/hy_v4_vl/modeling_hy_v4_vl.py",
+      "sha256": "420085fc0a53a8b3b1174fc8864a81ed2728a9285e4071f229b3e9247ee57928"
     },
     {
       "label": "Model overview",
@@ -522,10 +2643,15 @@
       "sha256": "e9a9ecee3a12b3b0d52f91a2438f116857e2f9bc646d6cfc436f89eed791383d"
     },
     {
-      "label": "Reference forward",
-      "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/hy_v4_vl/modeling_hy_v4_vl.py",
-      "sha256": "420085fc0a53a8b3b1174fc8864a81ed2728a9285e4071f229b3e9247ee57928"
+      "label": "Pinned configuration class",
+      "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/hy_v4_vl/configuration_hy_v4_vl.py",
+      "sha256": "8d1ba17f80c1d2f53769e361c6152abeb200c46d81ffe37b5625bc279bfce405"
+    },
+    {
+      "label": "Pinned configuration remapping",
+      "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/configuration_utils.py",
+      "sha256": "f476c8945b9bfdd7b0cc33fa85c3ad86073fec0f1d673e3cbe926271add0117f"
     }
   ],
-  "footnote": "Architecture overview · operator and execution contracts are pending"
+  "footnote": "Reviewed text-only reference backbone; multimodal encoders, auxiliary prediction heads and hardware kernels are outside this scope."
 }

@@ -134,7 +134,7 @@ def llama(c,source):
     return main,[a,m,f]
 
 
-def relu_moe(d,l,experts,k,width,shared,scale,source,prefix,*,latent=None,expert_norm=False):
+def relu_moe(d,l,experts,k,width,shared,scale,source,prefix,*,latent=None,expert_norm=False,expert_symbol=None):
     m=routed_moe(d,l,experts,k,width,shared,'sigmoid_bias',scale=scale,normalizer_eps=1e-20)
     ns,es=m['graph']['nodes'],m['graph']['edges']
     routed_dim=latent or d
@@ -177,9 +177,10 @@ def relu_moe(d,l,experts,k,width,shared,scale,source,prefix,*,latent=None,expert
     if expert_norm:
         m['learning_detail']['lines'].append('Normalize each expert output before weighting; normalize the shared expert output before addition.')
     m['figure_detail']={'lines':[f'Sigmoid routing · unbiased weights × {scale:.4g}',f'ReLU² FFN · width {fmt(width)}'+(f' · latent {fmt(latent)}' if latent else '')]}
-    return attach(m,source,[prefix+'TopkRouter.forward',prefix+'Experts.forward',prefix+'MoE.forward'],[
+    expert_symbol = expert_symbol or prefix+'Experts.forward'
+    return attach(m,source,[prefix+'TopkRouter.forward',expert_symbol,prefix+'MoE.forward'],[
         (['logits','scores','select','weights'],'Bias affects selection; gather original sigmoid probabilities, normalize and scale.',prefix+'TopkRouter.forward'),
-        (['up','act','down'],'Two linear projections with squared ReLU.',prefix+'Experts.forward'),
+        (['up','act','down'],'Two linear projections with squared ReLU.',expert_symbol),
         (['shared','sum']+(['latent_in','latent_out'] if latent else []),'Add the full-width shared expert to the routed result; latent projections surround routed experts when configured.',prefix+'MoE.forward')])
 
 
@@ -239,7 +240,7 @@ def ergo(c,source):
     return main,[a,m,f,gate]
 
 
-def nemotron(config,source):
+def nemotron(config,source,*,expert_symbol=None):
     c=deepcopy(config)
     types=c['layers_block_type']
     aliases={'mamba':'M','linear_attention':'M','moe':'E','attention':'*','full_attention':'*'}
@@ -253,7 +254,7 @@ def nemotron(config,source):
     main=base['main']; b,a,_=base['modules']
     m=relu_moe(c['hidden_size'],types.count('moe'),c['n_routed_experts'],c['num_experts_per_tok'],
         c['moe_intermediate_size'],c['moe_shared_expert_intermediate_size'],c['routed_scaling_factor'],
-        source,'NemotronH',latent=latent)
+        source,'NemotronH',latent=latent,expert_symbol=expert_symbol)
     m['count']=f"{types.count('moe')} blocks"
     if latent:
         for stage in main['graph']['nodes']:

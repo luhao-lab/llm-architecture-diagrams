@@ -184,8 +184,8 @@ def dsa_attention(c,d,layers,index_layers):
     return a,index
 
 
-def _fused_phi(d,q,kv,hd,inter,layers):
-    a=gqa(d,q,kv,hd,layers)
+def _fused_phi(d,q,kv,hd,inter,layers,*,rope_dim=None):
+    a=gqa(d,q,kv,hd,layers,rope_dim=rope_dim)
     ns=a['graph']['nodes'];es=a['graph']['edges'];proj={'qproj','kproj','vproj'}
     for node in ns:
         if node['rank']>=1: node['rank']+=1

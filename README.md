@@ -12,7 +12,7 @@ Understand large language models through source-backed architecture diagrams, fr
 - **Mechanisms** — progressively detailed dataflows with mathematical operators, state and cache contracts, and source references.
 - **Execution** — training, prefill and decode, logical state capacity, modeled arithmetic and comparisons with a related model.
 
-Each model has original SVG diagrams, a uniform-page-size vector PDF and a machine-readable canonical IR. The bilingual website includes model search, mechanism navigation and comparison. The atlas covers **76 models across 27 families**, with 58 full source-backed atlases and 18 architecture overviews. Overviews have explicitly limited mechanism detail and execution evidence.
+Each model has original SVG diagrams, a uniform-page-size vector PDF and a machine-readable canonical IR. The bilingual website includes model search, mechanism navigation and comparison. The atlas covers **76 models across 27 families**, with 63 full source-backed atlases and 13 architecture overviews. Overviews have explicitly limited mechanism detail and execution evidence. See the [full-atlas coverage contract](docs/coverage.md#what-a-full-source-backed-atlas-covers).
 
 | Representative families | Mechanisms |
 | --- | --- |
@@ -71,7 +71,7 @@ tests/                          Semantic, geometry and publication regressions
 docs/                           Developer documentation
 ```
 
-All 58 full atlases carry version-bound architecture contracts, including 54 adapter replays and four explicit source specifications, with 974 matched configuration facts (860 exact-config and 114 adapted-snapshot facts). Reduced benchmark status is published only for matching model and runner identities. The engine validates reviewed configuration and source links, compiles a canonical dataflow graph, contracts connected subgraphs into readable modules, renders vector diagrams and checks geometry before publication. [Engine design](docs/architecture.md) · [Data format](docs/data-format.md)
+All 63 full atlases carry version-bound architecture contracts, including 59 adapter replays and four explicit source specifications, with 1,082 matched configuration facts (968 exact-config and 114 adapted-snapshot facts). Reduced benchmark status is published only for matching model and runner identities. The engine validates reviewed configuration and source links, compiles a canonical dataflow graph, contracts connected subgraphs into readable modules, renders vector diagrams and checks geometry before publication. [Engine design](docs/architecture.md) · [Data format](docs/data-format.md)
 
 | Evidence | Recorded result |
 | --- | --- |
@@ -83,6 +83,7 @@ All 58 full atlases carry version-bound architecture contracts, including 54 ada
 | Five advanced mechanisms, independent image-to-code | [16/16 reduced cases](benchmarks/diagram_to_code/advanced/results_round2.json) |
 | Cross-layer KV, PLE and sparse-index image-to-code | [18/18 reduced cases](benchmarks/diagram_to_code/sharing/results_round2.json) |
 | Loop Transformer, AttnRes, KDA, mHC and compressed DSA image-to-code | [18/18 reduced cases](benchmarks/diagram_to_code/recurrent/results_round2.json) |
+| iHC, head-gated MLA, grouped clipping MoE, heterogeneous latent MoE and LongRoPE image-to-code | [15/15 reduced cases](benchmarks/diagram_to_code/variants/results_round2.json) |
 | New mechanism source parity | [9/9 checks](benchmarks/expanded/report.json) |
 | Miniature Transformers execution | [11 passed, 1 unavailable](benchmarks/runtime/report.json) |
 

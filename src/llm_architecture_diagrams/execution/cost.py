@@ -78,6 +78,7 @@ def module_compute(module,batch,tokens,past,phase):
         raise SpecError("Cost dimensions must be positive")
     projection=core=conv=extra_params=0
     weight_params=active_params=None
+    weight_extra=None
     notes=[]
     if kind in {"gqa","indexed_attention"}:
         h,k,dim=cost["heads"],cost["kv_heads"],cost["head_dim"]
@@ -134,10 +135,16 @@ def module_compute(module,batch,tokens,past,phase):
     elif kind=="kda":
         h,hd,kernel=cost["heads"],cost["head_dim"],cost["kernel"]
         width=h*hd
-        weight_params=4*d*width+2*(d*hd+hd*width)+d*h
+        weight_params=4*d*width+(2*d*width if cost.get("direct_gates") else 2*(d*hd+hd*width))+d*h
         conv=2*batch*tokens*layers*3*width*kernel
         core=batch*tokens*layers*h*(7*hd*hd+2*hd)
         notes.append("Vector log-decay per key coordinate; recurrent-equivalent FLOPs and fixed FP32 state. Chunked implementation and gate/norm operations differ.")
+    elif kind=="ihc":
+        streams=cost["streams"]
+        weight_params=2*streams*streams*d
+        extra_params=streams*streams*d  # learned final head
+        core=2*batch*tokens*d*streams*(layers+1)
+        notes.append("Independent pre/post projection and final learned collapse; elementwise gated add excluded.")
     elif kind=="mhc":
         streams=cost["streams"]
         weight_params=(2+streams)*streams*(streams*d)
@@ -196,6 +203,18 @@ def module_compute(module,batch,tokens,past,phase):
         router=d*cost["experts"]+(d if cost.get("shared_gate") else 0)
         weight_params=expert*cost["experts"]+shared+router+latent
         active_params=expert*cost["topk"]+shared+router+latent
+        if cost.get("layer_groups"):
+            groups=cost["layer_groups"]
+            if sum(group["layers"] for group in groups)!=layers or parameter_layers!=layers:
+                raise SpecError("Heterogeneous MoE groups must account for every independent layer")
+            weight_extra=extra_params=0
+            for group in groups:
+                n,k,w=(group[key] for key in ("experts","topk","width"))
+                routed=cost["projections"]*(latent_dim or d)*w
+                base=shared+d*n+(d if cost.get("shared_gate") else 0)+latent
+                weight_extra+=group["layers"]*(routed*n+base-weight_params)
+                extra_params+=group["layers"]*(routed*k+base-active_params)
+            notes.append("Exact per-layer expert counts and widths are summed across heterogeneous groups.")
         notes.append("Per-token active expert and router linear arithmetic; dispatch, activation and communication excluded.")
         if latent_dim:
             notes.append("Shared down/up latent projections counted once per token around routed experts.")
@@ -205,7 +224,7 @@ def module_compute(module,batch,tokens,past,phase):
         vd=cost["value_dim"]
         q=d*qr+qr*h*qdim if qr else d*h*qdim
         def weights(nope,rope,produce):
-            return q+(d*(kr+rope) if produce else 0)+kr*h*(nope+vd)+d*h*vd
+            return q+(d*(kr+rope) if produce else 0)+kr*h*(nope+vd)+d*h*vd+d*cost.get("gate_width",0)
         weight_params=weights(cost["nope"],cost["rope"],True)
         groups=cost.get("layer_groups",[{"layers":layers}])
         if sum(group["layers"] for group in groups)!=layers:
@@ -249,7 +268,7 @@ def module_compute(module,batch,tokens,past,phase):
     total=projection+conv+(core or 0)
     return {"known":True,"kind":kind,"layers":layers,
             "execution_variant":cost.get('decode_mode' if phase=='decode' else 'sequence_mode'),
-            "linear_weight_parameters":parameter_layers*weight_params+extra_params,
+            "linear_weight_parameters":parameter_layers*weight_params+(extra_params if weight_extra is None else weight_extra),
             **({"parameter_layers":parameter_layers} if parameter_layers!=layers else {}),
             "active_linear_weights_per_token":layers*active_params+extra_params,
             "linear_flops":projection,"conv_flops":conv,"core_flops":core,
@@ -354,6 +373,9 @@ def phase_report(spec,phase,prompt_tokens=4096,batch=1,activation_bytes=2):
             if phase=="decode" and variant.get("chunk_size"):
                 context_length=(context_length-1)%variant["chunk_size"]+1
             values={"B":batch,"T":tokens,"S":context_length}
+            for symbol,key in (("E","experts"),("W","width")):
+                if key in variant:
+                    values[symbol]=variant[key]
             if module.get('cost',{}).get('group_size'):
                 size=module['cost']['group_size']
                 values['G']=(context_length+size-1)//size if module['cost'].get('group_rounding')=='ceil' else context_length//size

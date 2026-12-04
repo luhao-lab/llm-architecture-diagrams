@@ -392,6 +392,8 @@ def glm_kda(c,source,layers):
         {'id':'fdecay','members':['f','decay'],'label':'Vector forget gate','sub':f'D → {hd} → {width:,}','lane':.45,'width':.26,'role':'key'},
         {'id':'zgate','members':['z','gate'],'label':'Output gate','sub':f'D → {hd} → {width:,} · sigmoid','lane':.89,'width':.20},
         {'id':'readout','members':['readout','mul'],'label':'RMSNorm × sigmoid gate','lane':.40,'width':.60}]}
+    if source is None:
+        return m
     return attach(m,source,[p+'LinearAttention.forward',p+'ForgetGate.forward',p+'RMSNormGated.forward','recurrent_kimi_delta_attention','chunk_kimi_delta_attention','l2norm'],[
         (['qkv','conv','norm','beta','state','out'],'QKV causal convolution, normalized KDA, and output projection.',p+'LinearAttention.forward'),
         (['f','decay'],'Safe log decay is a vector, lower-bounded by the configured negative constant.',p+'ForgetGate.forward'),

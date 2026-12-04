@@ -3,22 +3,25 @@
   "family": "Microsoft",
   "name": "Phi-4-multimodal-instruct",
   "parameters": "5.6B",
-  "architecture": "Phi-4-Mini language backbone + vision/audio adapters",
-  "architecture_zh": "Phi-4-Mini 文本主干与图像/音频适配器",
+  "architecture": "Fused GQA + partial LongRoPE + SwiGLU",
+  "architecture_zh": "融合投影 GQA + 部分 LongRoPE + SwiGLU",
   "mechanisms": [
-    "Fused QKV attention",
-    "Multimodal input adapter"
+    "GQA",
+    "RoPE",
+    "SwiGLU"
   ],
   "model_id": "microsoft/Phi-4-multimodal-instruct",
   "config_revision": "93f923e1a7727d1c4f446756212d9d3e8fcc5d81",
-  "status": "overview-reviewed",
-  "scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
-  "notes": "Text backbone and multimodal adapter entry points are linked to the public reference implementation. Training-specific dropout and adapter details are outside the current diagram.",
-  "notes_zh": "图中标明文本主干和多模态适配器的公开源码入口，训练 Dropout 与适配器底层细节待补。",
+  "status": "source-reviewed",
+  "scope": "Reviewed text-backbone forward with exact checkpoint config and fixed source snapshots. Multimodal encoders, auxiliary training heads and serving kernels are outside this scope.",
   "repository_created": "2025-02-24",
   "repository_date_source": "https://huggingface.co/api/models/microsoft/Phi-4-multimodal-instruct",
   "model_repository": "microsoft/Phi-4-multimodal-instruct",
-  "coverage": "overview",
+  "coverage": "full",
   "source_file": "data/upstream/sources/e2b44eb7a66d6cc5/modeling_phi4mm.py",
-  "source_sha256": "e2b44eb7a66d6cc54524cee1ff9ba92d0658d435ea8900329ea0dbdb85c6439d"
+  "source_sha256": "e2b44eb7a66d6cc54524cee1ff9ba92d0658d435ea8900329ea0dbdb85c6439d",
+  "reference": "phi_4",
+  "config_origin": "public checkpoint snapshot",
+  "config_url": "https://huggingface.co/microsoft/Phi-4-multimodal-instruct/blob/93f923e1a7727d1c4f446756212d9d3e8fcc5d81/config.json",
+  "source_url": "https://huggingface.co/microsoft/Phi-4-multimodal-instruct/blob/93f923e1a7727d1c4f446756212d9d3e8fcc5d81/modeling_phi4mm.py"
 }

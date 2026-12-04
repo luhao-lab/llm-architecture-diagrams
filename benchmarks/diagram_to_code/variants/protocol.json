@@ -1,0 +1,341 @@
+{
+  "scope": "Independent writers receive frozen mechanism image and tensor interfaces only. CPU pinned-source outputs, state and applicable gradients. Rotary/core callbacks supplied where described.",
+  "oracle_sha256": "7c15bc343f647df7d5a1b45a7f4fc325d33ff8ed985db5aa704e5f476d8ab3c7",
+  "cases": {
+    "ihc": {
+      "model": "hy4",
+      "mechanism": "ihc",
+      "image": "ihc.png",
+      "image_sha256": "1e24cb02d6adcba0be81810643d3db33bfcfff9b0d31dd2fbcea61715b115ba1",
+      "binding": {
+        "normalized_config_sha256": "320893c4cb6a35362d3202547bd458d75f0e8ff16c362588b9a2c740347a44af",
+        "architecture_sha256": "a691eeecdfa46a383951f2241d2fec8aa20cb000f73aee5bd8f547032af7b538",
+        "configuration_sha256": "dab00b0f4c9265f650eabccc1033bd6aa29080cf1459856a9f2a06ae074d7714",
+        "source_sha256": "420085fc0a53a8b3b1174fc8864a81ed2728a9285e4071f229b3e9247ee57928"
+      },
+      "interface": "forward(x,w,base,scale,head_w,head_base,head_scale,eps,norm_eps,magnitude,core)->(collapsed,post,updated,final). x [B,T,N,D]; w [2N,ND], base [2N], scale [2]; head_w [N,ND], head_base [N], head_scale [1]; eps and norm_eps scalars; magnitude float. Supplied core takes collapsed [B,T,D] and includes core norm. Return collapsed [B,T,D], post [B,T,N], updated [B,T,N,D], final independent hyper-head collapse [B,T,D] before final RMSNorm.",
+      "tests": [
+        {
+          "label": "four_streams",
+          "dims": [
+            2,
+            4,
+            4,
+            5
+          ],
+          "scale": 1.0,
+          "magnitude": 2.0,
+          "seed": 1001
+        },
+        {
+          "label": "near_zero",
+          "dims": [
+            1,
+            3,
+            3,
+            7
+          ],
+          "scale": 1e-07,
+          "magnitude": 2.0,
+          "seed": 1002
+        },
+        {
+          "label": "saturation",
+          "dims": [
+            1,
+            1,
+            5,
+            8
+          ],
+          "scale": 9.0,
+          "magnitude": 1.5,
+          "seed": 1003
+        }
+      ]
+    },
+    "ling_moe": {
+      "model": "ling_3_1_flash",
+      "mechanism": "moe",
+      "image": "ling_moe.png",
+      "image_sha256": "529346f085f1816e2bf2eaf216fb2430d77b5dd7195d545b234e108da9e6774f",
+      "binding": {
+        "normalized_config_sha256": "eb4343c84a20a7c2024a38669f718a4099e28f061b27fadb671bc44ef3e24839",
+        "architecture_sha256": "05ef392f36aeb94123a44a3872d538062625b634ffceba8d1d57199d29d3a403",
+        "configuration_sha256": "7b1732fd23b932c203bf77ded8f3af00e16895fa126e8b34d6bdffe1258de256",
+        "source_sha256": "0825ff7b97b41a70410fcbcd100f23b85df830eea209ffe46d11586ca6970bfd"
+      },
+      "interface": "forward(x,router_w,bias,gw,uw,dw,sg,su,sd,groups,topgroups,k,scale,expert_cap,shared_cap)->(y,ids,weights). x [B,T,D]; router_w [E,D], bias [E]; gw/uw [E,W,D], dw [E,D,W]; shared sg/su [Ws,D], sd [D,Ws]. groups,topgroups,k ints; scale float; expert_cap/shared_cap float or None. Return y [B,T,D] and ids/weights [B,T,k] in descending selected corrected-score order. Use no per-projection biases.",
+      "tests": [
+        {
+          "label": "group_routing",
+          "dims": [
+            2,
+            3,
+            5,
+            12,
+            7,
+            4,
+            3,
+            2,
+            3
+          ],
+          "caps": [
+            null,
+            null
+          ],
+          "scale": 1.0,
+          "seed": 1011
+        },
+        {
+          "label": "different_clips",
+          "model": "ling_3_2_air",
+          "dims": [
+            1,
+            4,
+            6,
+            8,
+            5,
+            6,
+            2,
+            1,
+            3
+          ],
+          "caps": [
+            0.5,
+            1.2
+          ],
+          "scale": 6.0,
+          "seed": 1012,
+          "binding": {
+            "normalized_config_sha256": "71ccb3628a29c216ca903f83bc74e7dfa518fe66649533c38b24ef6c03336332",
+            "architecture_sha256": "f6382aa62f9ce680e3f22641a1a025fcc4e60a2fbdac0a27e65b9affe74a9852",
+            "configuration_sha256": "4ec6b169201d9c543cb03fc9645dbbfad391eb34b7b3e189cc058ae80c2ec7c1",
+            "source_sha256": "5d86ace917478cba64eec013e7328d5d4b8168df8da5290639379ca35d6f7864"
+          }
+        },
+        {
+          "label": "top1",
+          "model": "ling_3_2_air",
+          "dims": [
+            2,
+            2,
+            5,
+            12,
+            4,
+            3,
+            3,
+            1,
+            1
+          ],
+          "caps": [
+            0.8,
+            null
+          ],
+          "scale": 3.0,
+          "seed": 1013,
+          "binding": {
+            "normalized_config_sha256": "71ccb3628a29c216ca903f83bc74e7dfa518fe66649533c38b24ef6c03336332",
+            "architecture_sha256": "f6382aa62f9ce680e3f22641a1a025fcc4e60a2fbdac0a27e65b9affe74a9852",
+            "configuration_sha256": "4ec6b169201d9c543cb03fc9645dbbfad391eb34b7b3e189cc058ae80c2ec7c1",
+            "source_sha256": "5d86ace917478cba64eec013e7328d5d4b8168df8da5290639379ca35d6f7864"
+          }
+        }
+      ]
+    },
+    "ling_mla": {
+      "model": "ling_3_1_flash",
+      "mechanism": "mla",
+      "image": "ling_mla.png",
+      "image_sha256": "8b6e329f43332409796e9c4d7136bcc6fdd95d086ee46a4c872ea8eccac991cc",
+      "binding": {
+        "normalized_config_sha256": "eb4343c84a20a7c2024a38669f718a4099e28f061b27fadb671bc44ef3e24839",
+        "architecture_sha256": "05ef392f36aeb94123a44a3872d538062625b634ffceba8d1d57199d29d3a403",
+        "configuration_sha256": "7b1732fd23b932c203bf77ded8f3af00e16895fa126e8b34d6bdffe1258de256",
+        "source_sha256": "0825ff7b97b41a70410fcbcd100f23b85df830eea209ffe46d11586ca6970bfd"
+      },
+      "interface": "forward(x,q,q_up,q_gain,kv,kv_up,kv_gain,gate,out,h,nope,rope,vd,eps,rope_fn,mask,prev_k,prev_v)->(y,k_cache,v_cache). x [B,T,D]; q [R_q,D] and q_up [H*(nope+rope),R_q], q_gain [R_q] or direct q [H*(nope+rope),D] with q_up/q_gain=None. kv [R_kv+rope,D], kv_up [H*(nope+vd),R_kv], kv_gain [R_kv], gate [H,D], out [D,H*vd]; h,nope,rope,vd ints; eps float. Supplied rope_fn(q_rot,k_rot) takes [B,H,T,rope] and [B,1,T,rope], returns source-specific rotary transforms in same shapes. Additive mask [B,1,T,past+T]. prev_k/prev_v None or [B,H,past,nope+rope]/[B,H,past,vd]. Return y [B,T,D] plus updated K and V in source cache layout; test eager attention, no dropout or projection biases.",
+      "tests": [
+        {
+          "label": "flash_lowrank",
+          "dims": [
+            2,
+            4,
+            7,
+            3,
+            4,
+            4,
+            5,
+            3,
+            4,
+            0
+          ],
+          "seed": 1021
+        },
+        {
+          "label": "air_direct",
+          "model": "ling_3_2_air",
+          "dims": [
+            1,
+            4,
+            6,
+            2,
+            3,
+            4,
+            3,
+            3,
+            0,
+            0
+          ],
+          "seed": 1022,
+          "binding": {
+            "normalized_config_sha256": "71ccb3628a29c216ca903f83bc74e7dfa518fe66649533c38b24ef6c03336332",
+            "architecture_sha256": "f6382aa62f9ce680e3f22641a1a025fcc4e60a2fbdac0a27e65b9affe74a9852",
+            "configuration_sha256": "4ec6b169201d9c543cb03fc9645dbbfad391eb34b7b3e189cc058ae80c2ec7c1",
+            "source_sha256": "5d86ace917478cba64eec013e7328d5d4b8168df8da5290639379ca35d6f7864"
+          }
+        },
+        {
+          "label": "cached_decode",
+          "model": "ling_3_2_air",
+          "dims": [
+            2,
+            1,
+            5,
+            4,
+            2,
+            4,
+            3,
+            5,
+            0,
+            3
+          ],
+          "seed": 1023,
+          "binding": {
+            "normalized_config_sha256": "71ccb3628a29c216ca903f83bc74e7dfa518fe66649533c38b24ef6c03336332",
+            "architecture_sha256": "f6382aa62f9ce680e3f22641a1a025fcc4e60a2fbdac0a27e65b9affe74a9852",
+            "configuration_sha256": "4ec6b169201d9c543cb03fc9645dbbfad391eb34b7b3e189cc058ae80c2ec7c1",
+            "source_sha256": "5d86ace917478cba64eec013e7328d5d4b8168df8da5290639379ca35d6f7864"
+          }
+        }
+      ]
+    },
+    "bolt_moe": {
+      "model": "nemotron_3_5_bolt",
+      "mechanism": "moe",
+      "image": "bolt_moe.png",
+      "image_sha256": "3e1a4173ede4680ac08b0886ccb802740e78c7e39e0a71a3998f8390043bc86b",
+      "binding": {
+        "normalized_config_sha256": "cef2bfa9399081c1f1c9c3c9a7c44be4f491174f31416daecba854f467b3385c",
+        "architecture_sha256": "62b796f0a743edc7cb5bdaeea1dc6281dbd7ce782cf349e2d95a0476272babe2",
+        "configuration_sha256": "cf4e46f4d6d241e67a91ed949681531d3f378ca0a7e04e3f8af66324098d9587",
+        "source_sha256": "e1cb5fc02e887983f0a445bf4c1a2604453b2cb2db4624c7004dcf663bbb1b6e"
+      },
+      "interface": "forward(x,router_w,bias,latent_in,latent_out,up,down,shared_up,shared_down,k,scale)->y. x [B,T,D]; router_w [E,D], bias [E], latent_in [R,D], latent_out [D,R], up [E,W,R], down [E,R,W], shared_up [Ws,D], shared_down [D,Ws]; k int, scale float. E and W vary with layer; every weight is bias-free. Return [B,T,D].",
+      "tests": [
+        {
+          "label": "small_layer",
+          "dims": [
+            2,
+            3,
+            8,
+            5,
+            4,
+            6,
+            2,
+            3
+          ],
+          "seed": 1031
+        },
+        {
+          "label": "larger_layer",
+          "dims": [
+            1,
+            5,
+            7,
+            9,
+            8,
+            5,
+            3,
+            4
+          ],
+          "seed": 1032
+        },
+        {
+          "label": "single_token",
+          "dims": [
+            1,
+            1,
+            9,
+            12,
+            6,
+            7,
+            4,
+            5
+          ],
+          "seed": 1033
+        }
+      ]
+    },
+    "longrope": {
+      "model": "phi_4_multimodal",
+      "mechanism": "gqa",
+      "image": "longrope.png",
+      "image_sha256": "9b9971078930b49c3c121c410f787a1ff8ecf037f742cba36e1002a85cb8900a",
+      "binding": {
+        "normalized_config_sha256": "2830cc7a707bc56074658adf572fb031cfbb920a24f1113da3e104d80a1c0cdf",
+        "architecture_sha256": "f31bb97d8de97b10e316ce9247d8639a613c7fb1f6bbd9183adce568872893fd",
+        "configuration_sha256": "49e1c05f93d43d7f17715b779a2576235b019f587285d7d914e5b05156253f62",
+        "source_sha256": "e2b44eb7a66d6cc54524cee1ff9ba92d0658d435ea8900329ea0dbdb85c6439d"
+      },
+      "interface": "forward(q,k,positions,short,long,original,target,theta,seq_len)->(q1,k1,cos,sin). q [B,Hq,T,D], k [B,Hkv,T,D], positions [B,T] integer; short/long Python lists length rotary_dim/2; original,target ints, theta float; seq_len None or int. Return transformed Q/K in same shapes and cos/sin [B,T,rotary_dim]. Only the source rotary transform, before attention or cache write.",
+      "tests": [
+        {
+          "label": "at_short_boundary",
+          "dims": [
+            2,
+            3,
+            3,
+            1,
+            8,
+            6
+          ],
+          "original": 8,
+          "target": 64,
+          "offset": 5,
+          "seed": 1041
+        },
+        {
+          "label": "past_boundary",
+          "dims": [
+            1,
+            3,
+            4,
+            2,
+            10,
+            6
+          ],
+          "original": 8,
+          "target": 64,
+          "offset": 6,
+          "seed": 1042
+        },
+        {
+          "label": "explicit_length",
+          "dims": [
+            1,
+            1,
+            2,
+            1,
+            12,
+            8
+          ],
+          "original": 8,
+          "target": 8,
+          "offset": 0,
+          "seq_len": 10,
+          "seed": 1043
+        }
+      ]
+    }
+  }
+}

@@ -5,6 +5,10 @@ import re
 
 
 ZH = {
+    'iHC + sparse gated MLA + MoE': 'iHC + 门控稀疏 MLA + MoE',
+    'KDA + head-gated MLA + MoE': 'KDA + 按头门控 MLA + MoE',
+    'Mamba-2 + GQA + heterogeneous latent MoE': 'Mamba-2 + GQA + 异构潜在 MoE',
+    'Fused GQA + partial LongRoPE + SwiGLU': '融合投影 GQA + 部分 LongRoPE + SwiGLU',
     'Gated local/global GQA + sparse MoE': '门控局部 / 全局 GQA 与稀疏 MoE',
     'Gated local/global GQA + sandwich norm': '门控局部 / 全局 GQA 与前后归一化',
     'Gated short convolution + gated GQA': '门控短卷积与门控 GQA',

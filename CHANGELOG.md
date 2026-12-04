@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.8.0 — 2026-12-04
+
+- Promote Hy4, Ling-3.1-flash, Ling-3.2-air, Nemotron-3.5-Bolt and Phi-4-multimodal-instruct text backbones. Coverage reaches 63 full atlases and 13 overviews with 1,082 matched configuration facts.
+- Distinguish latent versus expanded K/V cache placement, head-wise and elementwise attention gating, shared DSA selection versus independent index banks, direct KDA gate projections and independent Hyper-Connection stream reads and writes.
+- Represent grouped routed/shared SwiGLU clipping, exact heterogeneous latent expert geometry and source-specific SSM cache precision. Derive aggregate parameters and active per-token linear arithmetic from every block configuration.
+- Correct fused QKV slice labels and partial LongRoPE frequency selection; specify fused gate/up tensor geometry.
+- Freeze five new mechanism images and independently reconstruct 15 reduced CPU cases. Two iterations retain 15/15 passing cases while clarifying router grouping and projection labels.
+
 ## 0.7.0 — 2026-12-04
 
 - Promote Inkling 2 Mini, Inkling 2 Small and GLM-5.3-Flash with exact checkpoint configuration, pinned model, configuration and cache source. Coverage reaches 58 full atlases and 18 overviews.

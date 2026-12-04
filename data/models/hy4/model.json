@@ -3,21 +3,26 @@
   "family": "Tencent",
   "name": "Hy4",
   "parameters": "770B / 49B active",
-  "architecture": "Gated DSA + Hyper-connections + MoE",
-  "architecture_zh": "门控 DSA 与 Hyper-connections、MoE",
+  "architecture": "iHC + sparse gated MLA + MoE",
+  "architecture_zh": "iHC + 门控稀疏 MLA + MoE",
   "mechanisms": [
+    "MLA",
     "DSA",
+    "Hyper-Connection",
     "MoE"
   ],
   "model_id": "tencent/Hy4",
   "config_revision": "d5189e504c89ca3bcf58a2d1b58e5a9f2ecdbe3d",
-  "status": "overview-reviewed",
-  "scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
-  "notes": "",
+  "status": "source-reviewed",
+  "scope": "Reviewed text-backbone forward with exact checkpoint config and fixed source snapshots. Multimodal encoders, auxiliary training heads and serving kernels are outside this scope.",
   "repository_created": "2026-10-29",
   "repository_date_source": "https://huggingface.co/api/models/tencent/Hy4",
   "model_repository": "tencent/Hy4",
-  "coverage": "overview",
+  "coverage": "full",
   "source_file": "data/upstream/sources/420085fc0a53a8b3/modeling_hy_v4_vl.py",
-  "source_sha256": "420085fc0a53a8b3b1174fc8864a81ed2728a9285e4071f229b3e9247ee57928"
+  "source_sha256": "420085fc0a53a8b3b1174fc8864a81ed2728a9285e4071f229b3e9247ee57928",
+  "reference": "deepseek_v3_2",
+  "config_origin": "public checkpoint snapshot",
+  "config_url": "https://huggingface.co/tencent/Hy4/blob/d5189e504c89ca3bcf58a2d1b58e5a9f2ecdbe3d/config.json",
+  "source_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/hy_v4_vl/modeling_hy_v4_vl.py"
 }

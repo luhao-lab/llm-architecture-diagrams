@@ -1,6 +1,6 @@
 # Roadmap
 
-The current release supports 76 models across 27 families, including 58 full source-backed atlases and 18 architecture overviews. The [coverage audit](docs/coverage.md) documents the 25 upgraded backbones and remaining source readiness. Version 0.7 adds Inkling 2 and GLM-5.3-Flash, separates parameter layers, execution visits and cache slots, adds 18 independent reconstruction fixtures, and verifies 974 configuration facts. Five remaining overviews have exact configurations and checked-in forward snapshots. Upcoming work prioritizes their detailed forward reviews, source identity and sustainable model onboarding.
+The current release supports 76 models across 27 families, including 63 full source-backed atlases and 13 architecture overviews. The [coverage audit](docs/coverage.md) documents the 30 upgraded backbones and remaining source readiness. Version 0.8 completes the five remaining exact-config models with checked-in forward snapshots, representing expanded versus compact MLA caches, independent Hyper-Connections, heterogeneous MoE geometry and partial LongRoPE. The release verifies 1,082 configuration facts and adds 15 independent reconstruction fixtures. Next work prioritizes evidence acquisition for the remaining reference-only models and a sustainable source admission workflow.
 
 | Priority | Work | Acceptance |
 | --- | --- | --- |

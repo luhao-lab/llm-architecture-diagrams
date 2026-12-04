@@ -3,22 +3,25 @@
   "family": "Ant / inclusionAI",
   "name": "Ling-3.2-air",
   "parameters": "124B / 5.5B active",
-  "architecture": "KDA + gated MLA + MoE",
-  "architecture_zh": "KDA、门控 MLA 与 MoE",
+  "architecture": "KDA + head-gated MLA + MoE",
+  "architecture_zh": "KDA + 按头门控 MLA + MoE",
   "mechanisms": [
+    "KDA",
     "MLA",
-    "MoE",
-    "KDA"
+    "MoE"
   ],
   "model_id": "inclusionAI/Ling-3.2-air",
   "config_revision": "ff099487f6f57165e6fa9386ad61fddfafc78b76",
-  "status": "overview-reviewed",
-  "scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
-  "notes": "",
+  "status": "source-reviewed",
+  "scope": "Reviewed text-backbone forward with exact checkpoint config and fixed source snapshots. Multimodal encoders, auxiliary training heads and serving kernels are outside this scope.",
   "repository_created": "2026-11-23",
   "repository_date_source": "https://huggingface.co/api/models/inclusionAI/Ling-3.2-air",
   "model_repository": "inclusionAI/Ling-3.2-air",
-  "coverage": "overview",
+  "coverage": "full",
   "source_file": "data/upstream/sources/5d86ace917478cba/modeling_bailing_moe_v3_vl.py",
-  "source_sha256": "5d86ace917478cba64eec013e7328d5d4b8168df8da5290639379ca35d6f7864"
+  "source_sha256": "5d86ace917478cba64eec013e7328d5d4b8168df8da5290639379ca35d6f7864",
+  "reference": "ling_3_1_flash",
+  "config_origin": "public checkpoint snapshot",
+  "config_url": "https://huggingface.co/inclusionAI/Ling-3.2-air/blob/ff099487f6f57165e6fa9386ad61fddfafc78b76/config.json",
+  "source_url": "https://huggingface.co/inclusionAI/Ling-3.2-air/blob/ff099487f6f57165e6fa9386ad61fddfafc78b76/modeling_bailing_moe_v3_vl.py"
 }

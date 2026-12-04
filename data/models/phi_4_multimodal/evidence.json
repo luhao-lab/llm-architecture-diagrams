@@ -7,12 +7,86 @@
     "status": "exact"
   },
   "module_scope": {
-    "gqa": "context",
-    "vision_audio": "context"
+    "gqa": "module",
+    "dense": "module"
   },
   "source_snapshot": {
     "path": "data/upstream/sources/e2b44eb7a66d6cc5/modeling_phi4mm.py",
     "sha256": "e2b44eb7a66d6cc54524cee1ff9ba92d0658d435ea8900329ea0dbdb85c6439d",
     "url": "https://huggingface.co/microsoft/Phi-4-multimodal-instruct/blob/93f923e1a7727d1c4f446756212d9d3e8fcc5d81/modeling_phi4mm.py"
+  },
+  "supplemental_snapshots": [
+    {
+      "path": "data/upstream/sources/bd9609bd47ba0c87/configuration_phi4mm.py",
+      "sha256": "bd9609bd47ba0c87788011e5158a8bd3e1e93165a82a9b764eb7cb048006c949",
+      "url": "https://huggingface.co/microsoft/Phi-4-multimodal-instruct/blob/93f923e1a7727d1c4f446756212d9d3e8fcc5d81/configuration_phi4mm.py"
+    }
+  ],
+  "external_references": [],
+  "claims": {
+    "gqa": [
+      {
+        "targets": [
+          "qkv",
+          "qproj",
+          "kproj",
+          "vproj",
+          "cache",
+          "attn",
+          "out"
+        ],
+        "statement": "Fused QKV slices, partial rotary and KV cache.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Phi4MMAttention.forward",
+          "url": "https://huggingface.co/microsoft/Phi-4-multimodal-instruct/blob/93f923e1a7727d1c4f446756212d9d3e8fcc5d81/modeling_phi4mm.py",
+          "start": 1105,
+          "end": 1176,
+          "sha256": "e2b44eb7a66d6cc54524cee1ff9ba92d0658d435ea8900329ea0dbdb85c6439d"
+        }
+      },
+      {
+        "targets": [
+          "rope"
+        ],
+        "statement": "Per-frequency short/long factors and amplitude.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Phi4MMLongRoPEScaledRotaryEmbedding.forward",
+          "url": "https://huggingface.co/microsoft/Phi-4-multimodal-instruct/blob/93f923e1a7727d1c4f446756212d9d3e8fcc5d81/modeling_phi4mm.py",
+          "start": 949,
+          "end": 978,
+          "sha256": "e2b44eb7a66d6cc54524cee1ff9ba92d0658d435ea8900329ea0dbdb85c6439d"
+        }
+      }
+    ],
+    "dense": [
+      {
+        "targets": [
+          "gate_up",
+          "gate",
+          "up",
+          "mul",
+          "down"
+        ],
+        "statement": "Fused gate/up projection, slice then SiLU multiply.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Phi4MMMLP.forward",
+          "url": "https://huggingface.co/microsoft/Phi-4-multimodal-instruct/blob/93f923e1a7727d1c4f446756212d9d3e8fcc5d81/modeling_phi4mm.py",
+          "start": 1031,
+          "end": 1037,
+          "sha256": "e2b44eb7a66d6cc54524cee1ff9ba92d0658d435ea8900329ea0dbdb85c6439d"
+        }
+      }
+    ]
+  },
+  "architecture_review": {
+    "version": 1,
+    "mode": "adapter-replay",
+    "normalized_config_sha256": "2830cc7a707bc56074658adf572fb031cfbb920a24f1113da3e104d80a1c0cdf",
+    "architecture_sha256": "f31bb97d8de97b10e316ce9247d8639a613c7fb1f6bbd9183adce568872893fd",
+    "configuration_sha256": "49e1c05f93d43d7f17715b779a2576235b019f587285d7d914e5b05156253f62",
+    "source_sha256": "e2b44eb7a66d6cc54524cee1ff9ba92d0658d435ea8900329ea0dbdb85c6439d"
   }
 }

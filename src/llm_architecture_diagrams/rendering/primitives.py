@@ -243,18 +243,19 @@ def _gqa(c,r,obj):
 
 
 def _mla(c,r,obj):
-    heading(c,r,"Compressed KV representation",f"{obj['heads']} query heads · latent rank {obj['kvrank']}"+(" · RoPE producer shown" if obj.get("layer_groups") else ""))
+    expanded=obj.get("cache_layout")=="expanded"
+    heading(c,r,"Expanded KV cache" if expanded else "Compressed KV representation",f"{obj['heads']} query heads · latent rank {obj['kvrank']}"+(" · RoPE producer shown" if obj.get("layer_groups") else ""))
     x,y,w=r.x,r.y+87,r.w
-    tensor_strip(c,Box(x,y,w,36),[(f"latent c_KV · {obj['kvrank']}","#D8E4F2")]+([(f"rotary key · {obj['rope']}","#F0D49D")] if obj["rope"] else []),caption="Logical cached vector per token")
+    tensor_strip(c,Box(x,y,w,36),[(f"latent c_KV · {obj['kvrank']}","#D8E4F2")]+([(f"rotary key · {obj['rope']}","#F0D49D")] if obj["rope"] else []),caption="KV projection before expansion" if expanded else "Logical cached vector per token")
     arrow(c,(x+w/2,y+34),(x+w/2,y+83))
-    box_label(c,Box(x+60,y+84,w-120,46),"Expanded K/V reference", "Backend may keep compressed representation")
+    box_label(c,Box(x+60,y+84,w-120,46),"Expanded K/V reference", "Cache written after expansion" if expanded else "Backend may keep compressed representation")
     arrow(c,(x+w/2,y+130),(x+w/2,y+172))
-    tensor_strip(c,Box(x,y+174,w,36),[(f"K (NoPE) {obj['nope']}","#D8E4F2")]+([(f"K (RoPE) {obj['rope']}","#F0D49D")] if obj["rope"] else [])+[(f"V {obj['value_dim']}","#CDE7DB")],caption="Per-head logical attention vectors")
+    tensor_strip(c,Box(x,y+174,w,36),[(f"K (NoPE) {obj['nope']}","#D8E4F2")]+([(f"K (RoPE) {obj['rope']}","#F0D49D")] if obj["rope"] else [])+[(f"V {obj['value_dim']}","#CDE7DB")],caption="Cached per-head vectors" if expanded else "Per-head logical attention vectors")
     y+=256
     c.text(x,y,"Dimensions per token",15,700,TEAL,"start")
     c.text(x,y+26,f"Compressed: {obj['kvrank']+obj['rope']:,} scalars",14,600,INK,"start")
     c.text(x,y+49,f"Expanded K/V reference: {obj['heads']*(obj['nope']+obj['rope']+obj['value_dim']):,} scalars",14,500,MUTED,"start")
-    c.text(x,y+77,"Expanded shape is a mathematical reference, not physical cache allocation.",11,400,MUTED,"start")
+    c.text(x,y+77,"Reference forward stores expanded K and V." if expanded else "Expanded shape is a mathematical reference, not physical cache allocation.",11,400,MUTED,"start")
 
 
 def _gdn(c,r,obj):
@@ -295,7 +296,7 @@ def _mamba(c,r,obj):
 
 
 def _moe(c,r,obj):
-    heading(c,r,"Token-choice routing",f"{obj['topk']} / {obj['experts']} routed experts · expert width {obj['width']:,}")
+    heading(c,r,"Token-choice routing",f"{obj['topk']} / {obj['experts']} routed experts · expert width {obj['width']:,}"+(" · example block" if obj.get("example_geometry") else ""))
     x,y,w=r.x,r.y+86,r.w
     if obj.get("router")=="softmax_topk":
         c.text(x,y-8,"One token · toy probabilities after Softmax",14,600,TEAL,"start")
