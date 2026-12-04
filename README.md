@@ -57,7 +57,7 @@ Open http://localhost:8000 to browse the local atlas. Rendering works offline on
 
 The default website output is `dist/`. Use `--repo /path/to/checkout` before a subcommand to select another dataset checkout. Partial builds require existing valid artifacts for other models.
 
-The model execution section includes a live logical state calculator. [Coverage and verification details](docs/coverage.md) · [Visual review](benchmarks/visual/expanded_review/README.md).
+The model execution section includes a live logical state calculator. [Coverage and verification details](docs/coverage.md) · [Visual review](benchmarks/visual/expanded_review/README.md) · [v0.4 layout evaluation](benchmarks/visual/v04/README.md).
 
 ## Architecture and evidence
 
@@ -71,7 +71,7 @@ tests/                          Semantic, geometry and publication regressions
 docs/                           Developer documentation
 ```
 
-The engine validates reviewed configuration and source links, compiles a canonical dataflow graph, contracts connected subgraphs into readable modules, renders vector diagrams and checks geometry before publication. [Engine design](docs/architecture.md) · [Data format](docs/data-format.md)
+All 42 full atlases carry version-bound architecture contracts, including 38 adapter replays and four explicit source specifications, with 599 matched configuration facts (485 exact-config and 114 adapted-snapshot facts). Reduced benchmark status is published only for matching model and runner identities. The engine validates reviewed configuration and source links, compiles a canonical dataflow graph, contracts connected subgraphs into readable modules, renders vector diagrams and checks geometry before publication. [Engine design](docs/architecture.md) · [Data format](docs/data-format.md)
 
 | Evidence | Recorded result |
 | --- | --- |
@@ -79,6 +79,7 @@ The engine validates reviewed configuration and source links, compiles a canonic
 | Cross-family mechanism reconstruction | [16/16 reduced cases](benchmarks/diagram_to_code/cross_family/results_round2.json) |
 | GPT-OSS and Nemotron backbone reconstruction | [6/6 checks](benchmarks/diagram_to_code/cross_family/backbone.json) |
 | New mechanism image-only reconstruction | [9/9 reduced cases](benchmarks/diagram_to_code/expanded/results_round1.json) |
+| Version-bound frozen-image residual and router reconstruction | [6/6 reduced cases](benchmarks/diagram_to_code/contracts/results_round1.json) |
 | New mechanism source parity | [9/9 checks](benchmarks/expanded/report.json) |
 | Miniature Transformers execution | [11 passed, 1 unavailable](benchmarks/runtime/report.json) |
 
@@ -89,7 +90,7 @@ python -m pip install -e '.[numerical]'
 llm-diagrams benchmark --suite all
 ```
 
-Optional installed-model execution requires `python -m pip install -e '.[runtime]'` and `llm-diagrams benchmark --suite runtime`. The reduced tests use synthetic weights and mathematical references. Evidence scopes distinguish exact, adapted and unavailable configurations, module-level references and reviewed node-level claims. Runtime results identify the installed implementation version. Logical cost estimates are bounded by modeled operations and declared state. Refer to the model's scope before interpreting any result.
+Optional installed-model execution requires `python -m pip install -e '.[runtime]'` and `llm-diagrams benchmark --suite runtime`. The reduced tests use synthetic weights and mathematical references. Evidence scopes distinguish exact, adapted and unavailable configurations, module-level references and reviewed node-level claims. Runtime results identify the installed implementation version. Earlier image-only results remain historical evidence for their frozen diagrams. Logical cost estimates are bounded by modeled operations and declared state. Refer to the model's scope before interpreting any result.
 
 ## Contributing
 

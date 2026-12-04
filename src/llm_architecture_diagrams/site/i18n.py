@@ -154,7 +154,7 @@ ZH = {
     'Training · Prefill · Decode': '训练 · Prefill · Decode',
     'Vision encoder and multimodal input': '视觉编码器与多模态输入',
     'Window / full GQA with attention sinks': '滑动窗口/全局 GQA 与 Attention Sink',
-    '5 mechanisms blind-tested': '5 个机制通过盲测',
+    '5 mechanisms historically blind-tested': '5 个机制曾通过盲测',
     'Miniature runtime checked': '已验证缩小版运行',
     'Related family miniature checked': '同家族缩小版已验证',
     'Source reviewed': '已审核源码',

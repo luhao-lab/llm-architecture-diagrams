@@ -223,7 +223,7 @@ def review_metrics(page, geometry):
              - 12*(defects["wire_node_intrusions"]+defects["ambiguous_shared_rails"]) - 18*(1-coverage)
              - 5*(1-balance) - 26*core_tiny
              - 4*max(0, 10-core_p10) - 6*abs(math.log(aspect/1.2))
-             - 38*max(0,.43-main_coverage)-18*max(0,stretch-1.40)
+             - 38*max(0,.43-main_coverage)-28*max(0,stretch-1.40)
              - 6*raster["module_largest_blank_band"]
              - (18*max(0,.72-main_span)+24*max(0,reading_target-reading_share)+64*max(0,width_target-main_width_share) if module_nodes else 0))
     return {

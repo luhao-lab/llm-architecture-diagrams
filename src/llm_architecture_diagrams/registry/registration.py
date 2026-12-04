@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from copy import deepcopy
 import hashlib
 import json
 import re
@@ -11,9 +12,10 @@ from pathlib import Path
 from urllib.request import urlopen
 
 from llm_architecture_diagrams.adapters.builders import from_config
+from llm_architecture_diagrams.adapters.compatibility import validate_variant
+from llm_architecture_diagrams.evidence.architecture import make_review, architecture_digest
 from llm_architecture_diagrams.core.schema import SpecError
-from llm_architecture_diagrams.evidence.contract import annotate_evidence
-from llm_architecture_diagrams.paths import ROOT, config_path, model_directory
+from llm_architecture_diagrams.paths import ROOT, model_directory
 from llm_architecture_diagrams.registry.catalog import read_catalog, read_json, write_json, load_model_spec
 
 
@@ -33,15 +35,16 @@ def register_variant(args, root=ROOT):
     if not template:
         raise ValueError(f'Unknown reviewed full-atlas template: {args.template}')
     reference=load_model_spec(template,root)
-    template_config=read_json(config_path(template['id'],root))
-    snapshot=read_json(model_directory(template['id'],root)/'evidence.json')['source_snapshot']
+    template_record=read_json(model_directory(template['id'],root)/'evidence.json')
+    if template_record['architecture_review']['mode']!='adapter-replay':
+        raise SpecError('This template requires a new source-derived specification')
+    snapshot=template_record['source_snapshot']
+    template_raw=read_json(root/template_record['configuration']['path'])
     url=f'https://huggingface.co/{args.hf}/blob/{args.revision}/config.json'
     with urlopen(url.replace('/blob/','/raw/'),timeout=30) as response:
         raw=response.read()
     config=json.loads(raw)
-    model_type=lambda data:data.get('text_config',data).get('model_type')
-    if model_type(config)!=model_type(template_config):
-        raise SpecError('Model type differs from reviewed adapter')
+    changed=validate_variant(template_raw,config)
     config.pop('quantization_config',None)
     config['_diagram']={
         'name':args.title,'subtitle':'Text backbone · '+template['architecture'],
@@ -50,6 +53,22 @@ def register_variant(args, root=ROOT):
         'source_url':reference['sources'][1]['url'],'source_sha256':snapshot['sha256'],
     }
     spec=from_config(config)
+    for field in changed:
+        # A changed dimension must be consumed by the adapter. Test it in the
+        # new configuration so a second changed field cannot hide an ignored one.
+        probe=deepcopy(config)
+        target=probe.get('text_config',probe)
+        old=template_raw.get('text_config',template_raw)
+        if field in old:
+            target[field]=old[field]
+        else:
+            target.pop(field,None)
+        try:
+            reverted=from_config(probe)
+        except (SpecError,KeyError,ValueError):
+            continue
+        if architecture_digest(spec)==architecture_digest(reverted):
+            raise SpecError(f'Changed structural field {field} produced the same architecture; review the adapter')
     spec['sources'][1].update(reference['sources'][1])
     row={'id':args.id,'name':args.title,'family':template['family'],'architecture':template['architecture'],
          'mechanisms':template['mechanisms'],'parameters':args.parameters,'source_file':snapshot['path'],
@@ -64,6 +83,10 @@ def register_variant(args, root=ROOT):
                              'label':config['_diagram']['config_label'],
                              'sha256':hashlib.sha256(raw).hexdigest()},
             'source_snapshot':snapshot}
+    claims={module['id']:module.pop('claims') for module in spec['modules'] if module.get('claims')}
+    if claims:
+        record['claims']=claims
+    record['architecture_review']=make_review(config,spec,record,'adapter-replay')
     from llm_architecture_diagrams.site.build import publish_model,render_environment
     with tempfile.TemporaryDirectory(prefix='.register-',dir=root/'data') as directory:
         staging=Path(directory)
@@ -75,7 +98,7 @@ def register_variant(args, root=ROOT):
         write_json(model/'evidence.json',record)
         target=staging/snapshot['path'];target.parent.mkdir(parents=True,exist_ok=True)
         shutil.copy2(root/snapshot['path'],target)
-        enriched=annotate_evidence(spec,row,staging,record)
+        enriched=load_model_spec(row,staging)
         manifest=publish_model(enriched,row,reference,staging/'rendered',render_environment())
         if not args.dry_run:
             if catalog_path.read_bytes()!=original or model_directory(args.id,root).exists():

@@ -585,6 +585,8 @@ def from_config(config:dict,name=None):
     meta=config.get("_diagram",{})
     c=config.get("text_config",config)
     kind=c.get("model_type",config.get("model_type"))
+    from llm_architecture_diagrams.adapters.compatibility import validate_activation
+    validate_activation(c)
     if kind=="qwen3_5_moe":
         kind="qwen3_5_moe_text"
     if kind not in SOURCES:

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.0 — 2026-12-04
+
+- Bind all 42 full atlases to exact normalized configuration, source and architecture identities. Rebuild 38 adapter-backed architecture specifications and pin four explicitly reviewed source specifications.
+- Verify 599 matching configuration facts (485 exact-config, 114 adapted-snapshot), including direct operator dimensions and derived hybrid layer counts; fail publication on mismatches.
+- Reject unsupported activation and structural variant changes before registration.
+- Bind reduced source-parity and runtime reports to the tested model contract and runner. Label older reconstruction evidence as historical.
+- Add six independently reconstructed CPU cases for scaled residual blocks and biased MoE routing, including output and gradient parity. Check all miniature runtime fixtures in CI.
+- Select centered single-module and higher-density module-grid compositions using rendered geometry.
+
 ## 0.3.0 — 2026-12-04
 
 - Promote nine source-reviewed text backbones, with exact configurations, fixed forward snapshots and operator-level claims.

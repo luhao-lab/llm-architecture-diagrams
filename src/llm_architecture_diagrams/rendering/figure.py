@@ -78,6 +78,7 @@ class LayoutProfile:
     margin: int
     panel_gap: int
     compact_decoder: bool = False
+    center_single: bool = False
 
 
 # Decoder geometry is fixed because its callouts and residual rails have
@@ -92,6 +93,8 @@ LAYOUT_PROFILES = {
     "module-grid": LayoutProfile(430, 51, 470, 47, 47, 58, 32, 22),
     "module-grid-wide": LayoutProfile(465, 53, 515, 49, 52, 54, 36, 24),
     "module-grid-main": LayoutProfile(570, 56, 430, 49, 52, 54, 36, 24),
+    "single-centered": LayoutProfile(505, 53, 480, 68, 75, 44, 34, 21, False, True),
+    "module-grid-readable": LayoutProfile(530, 52, 445, 52, 52, 40, 28, 20),
 }
 
 
@@ -107,13 +110,15 @@ def composition_kind(spec, modules=None):
 def available_profiles(spec, modules=None):
     modules = module_order(spec) if modules is None else modules
     main = spec["main"]
-    profiles = [name for name in LAYOUT_PROFILES if name not in ("single-compact","module-grid","module-grid-wide","module-grid-main")]
+    profiles = [name for name in LAYOUT_PROFILES if name not in ("single-compact","single-centered","module-grid","module-grid-wide","module-grid-main","module-grid-readable")]
     if len(modules)>=3:
-        profiles.extend(("module-grid","module-grid-wide"))
+        profiles.extend(("module-grid","module-grid-wide","module-grid-readable"))
         if main["kind"]=="graph":
             profiles.append("module-grid-main")
     if main["kind"] == "decoder" and not main.get("layer_pattern") and len(modules) <= 1:
         profiles.append("single-compact")
+    if main["kind"] == "graph" and len(modules) == 1:
+        profiles.append("single-centered")
     return profiles
 
 
@@ -694,7 +699,7 @@ def render_figure(spec, *, profile="auto", expanded_modules=(), audit=None, leve
     card=main.get("schedule_card",{}) if not decoder else {}
     card_h=schedule_card_height(card)
     base_main_h+=card_h
-    grid=profile in ("module-grid","module-grid-wide","module-grid-main")
+    grid=profile in ("module-grid","module-grid-wide","module-grid-main","module-grid-readable")
     parents=[main["attention"],main["ffn"]] if decoder else main["graph"]["nodes"]
     expanded_ids=set(graphs)
     shared_anchors=[set(parent.get("refs",[])) & expanded_ids for parent in parents]
@@ -714,7 +719,7 @@ def render_figure(spec, *, profile="auto", expanded_modules=(), audit=None, leve
             for module in column:
                 mid=module["id"]
                 extra=min(round(spare*heights[mid]/max(1,column_heights[i])),
-                          round(natural_graph_heights[mid]*.72))
+                          round(natural_graph_heights[mid]*(.45 if len(column)==1 else .72)))
                 graph_heights[mid]+=extra
                 heights[mid]+=extra
                 module_scales[mid]=min(1.20,max(1.08,graph_heights[mid]/natural_graph_heights[mid]))
@@ -759,7 +764,7 @@ def render_figure(spec, *, profile="auto", expanded_modules=(), audit=None, leve
     positions={}
     main_y=top
     y=top+(body-right_h)/2
-    if len(modules)==1:
+    if len(modules)==1 and not layout.center_single:
         ref=modules[0]["id"]
         linked_y=None
         if decoder:
@@ -780,7 +785,7 @@ def render_figure(spec, *, profile="auto", expanded_modules=(), audit=None, leve
             y=min(top+body-module_h,max(top,linked_y-(module_h+28)/2))
     for i,column in enumerate(columns):
         x=column_xs[i]
-        cy=y if len(columns)==1 else top
+        cy=y if len(columns)==1 else top+(body-column_heights[i])/2 if len(column)==1 else top
         for module in column:
             mh=heights[module["id"]]
             positions[module["id"]]=Box(x,cy+28,column_widths[i],mh-28)

@@ -1,0 +1,97 @@
+{
+  "scope": "Frozen-image independent reconstruction. Pinned CPU source outputs, selection IDs and input gradients.",
+  "torch": "2.6.0.dev20241112",
+  "oracle_sha256": "8fd9c8141d5b03f9c2565220622e4421f4c9488a74fe5bbdb5d4e37aac22f5a9",
+  "protocol_sha256": "11aedb996793165ba3bba648a11f15faa63cd6daaa6e1a42b5142fab1229d950",
+  "bindings": {
+    "granite_block": {
+      "normalized_config_sha256": "5337609a3f1a649cc83b07335f99bbcf80dd0c97200dcb3b2b61e13d35b5ef80",
+      "architecture_sha256": "feeee2e25a2d1a4513ba671e48277c8301fa0d69f7454a4d0b9e30254ceebd4b",
+      "configuration_sha256": "55d371a447a90537b838c5ff1f2845808fff000cb0d3e1412d9a1b3a38eb8fa0",
+      "source_sha256": "a3a2cf9347e9e73b132309eda39dc03f6819a5f9699b59b8983702ac1f01baf5"
+    },
+    "trinity_router": {
+      "normalized_config_sha256": "17cd615d7f9aa64a783160099a0c66ffeb41acc2d2d95eaebd3e64fc2ebdccf8",
+      "architecture_sha256": "a0cd925fee6488056a5165b6b63726b6c121577241f567811e9a99627fc2bab9",
+      "configuration_sha256": "ab43bca1fa33c926a71c0156e3f673b84bc7928f0975450bdac7b8dc6e163c3a",
+      "source_sha256": "866315c526f7ba366086e7405ef3fe31f011dce4c4939fa4e1cf46fe488d9cd0"
+    }
+  },
+  "candidate_sha256": {
+    "granite_block": "1d031efff12d2c605afe07db7f3fff9e5b289ec89252e71624daafc052bdc8df",
+    "trinity_router": "2bbdca1f381c7e9eacf30cd1fa211381bbabfecc6b30c92085ef4a0957248bc6"
+  },
+  "cases": [
+    {
+      "mechanism": "granite_block",
+      "case": "sequence",
+      "passed": true,
+      "output_shape": [
+        2,
+        5,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "gradient_max_abs_error": 0.0
+    },
+    {
+      "mechanism": "granite_block",
+      "case": "single_token",
+      "passed": true,
+      "output_shape": [
+        1,
+        1,
+        6
+      ],
+      "max_abs_error": 0.0,
+      "gradient_max_abs_error": 0.0
+    },
+    {
+      "mechanism": "granite_block",
+      "case": "zero_branch_scale",
+      "passed": true,
+      "output_shape": [
+        1,
+        4,
+        9
+      ],
+      "max_abs_error": 0.0,
+      "gradient_max_abs_error": 0.0
+    },
+    {
+      "mechanism": "trinity_router",
+      "case": "biased_route",
+      "passed": true,
+      "output_shape": [
+        8,
+        3
+      ],
+      "max_abs_error": 5.960464477539063e-08,
+      "gradient_max_abs_error": 2.2118911147117615e-09
+    },
+    {
+      "mechanism": "trinity_router",
+      "case": "top_one",
+      "passed": true,
+      "output_shape": [
+        1,
+        1
+      ],
+      "max_abs_error": 0.0,
+      "gradient_max_abs_error": 0.0
+    },
+    {
+      "mechanism": "trinity_router",
+      "case": "many_experts",
+      "passed": true,
+      "output_shape": [
+        12,
+        5
+      ],
+      "max_abs_error": 1.4901161193847656e-08,
+      "gradient_max_abs_error": 1.4551915228366852e-10
+    }
+  ],
+  "passed": 6,
+  "total": 6
+}

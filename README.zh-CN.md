@@ -46,11 +46,11 @@ python -m http.server 8000 --directory dist
 | `llm-diagrams benchmark --suite all` | 运行数值参考测试 |
 | `llm-diagrams review --models MODEL` | 审阅构图候选 |
 
-完整图册的执行章节提供可调 Prompt 长度、Batch 和激活精度的逻辑状态容量计算器。[本轮覆盖与验证](docs/coverage.md) · [独立视觉复审](benchmarks/visual/expanded_review/README.md)。
+完整图册的执行章节提供可调 Prompt 长度、Batch 和激活精度的逻辑状态容量计算器。[本轮覆盖与验证](docs/coverage.md) · [独立视觉复审](benchmarks/visual/expanded_review/README.md) · [v0.4 构图对比](benchmarks/visual/v04/README.md)。
 
 ## 实现与验证
 
-[绘图引擎](src/llm_architecture_diagrams/) 分为架构语义、模型适配、源码分析、证据、渲染、执行分析和网站生成。每个模型的数据集中放在 [data/models](data/models/)，共用的固定源码存于 [data/upstream](data/upstream/)。
+[绘图引擎](src/llm_architecture_diagrams/) 分为架构语义、模型适配、源码分析、证据、渲染、执行分析和网站生成。42 个完整图册均绑定架构、配置与源码版本，其中 38 个通过适配器重建，4 个固定人工审阅的源码规范，共核对 599 项配置事实（485 项来自精确配置，114 项来自适配快照）。小规模测试的版本与当前架构一致时才展示对应验证状态，早期看图写代码结果保留为历史证据。每个模型的数据集中放在 [data/models](data/models/)，共用的固定源码存于 [data/upstream](data/upstream/)。
 
 | 核验 | 已记录结果 |
 | --- | --- |
@@ -58,6 +58,7 @@ python -m http.server 8000 --directory dist
 | 跨家族机制重建 | [16/16 个精简场景](benchmarks/diagram_to_code/cross_family/results_round2.json) |
 | GPT-OSS、Nemotron 主干重建 | [6/6 项检查](benchmarks/diagram_to_code/cross_family/backbone.json) |
 | 新机制独立看图写代码 | [9/9 个精简场景](benchmarks/diagram_to_code/expanded/results_round1.json) |
+| 版本绑定的残差与 Router 独立看图重建 | [6/6 个精简场景](benchmarks/diagram_to_code/contracts/results_round1.json) |
 | 新机制源码数值对照 | [9/9 项检查](benchmarks/expanded/report.json) |
 | 随机权重小规模 Transformers 执行 | [11 个通过，1 个不可用](benchmarks/runtime/report.json) |
 

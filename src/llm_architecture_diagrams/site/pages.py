@@ -52,8 +52,8 @@ def runtime_label(item, runtime):
     if own and own['status']=='unavailable':return 'Source reviewed; runtime unavailable'
     family=item.get('runtime_fixture')
     other=runtime.get('models',{}).get(family)
-    if other and other['status']=='passed':return 'Related family miniature checked'
-    if item['id']=='qwen4_35b_a3b':return '5 mechanisms blind-tested'
+    if other and other['status']=='passed' and other.get('binding',{}).get('source_sha256')==item.get('source_sha256'):return 'Related family miniature checked'
+    if item['id']=='qwen4_35b_a3b':return '5 mechanisms historically blind-tested'
     return 'Source reviewed'
 
 
@@ -118,17 +118,24 @@ def model_preview(item,figure_count):
     provenance=[]
     if item.get('repository_created'):
         provenance.append(f'<a href="{h(item["repository_date_source"])}">{translated("Repository created")} {h(item["repository_created"])}</a>')
+    if item.get('architecture_review'):
+        label,localized=('Adapter replay verified','适配器重建校验通过') if item['architecture_review']=='adapter-replay' else ('Version-bound source specification','已固定版本的源码架构规范')
+        provenance.append(translated(label,localized))
+        provenance.append(translated(f'{item["config_fact_count"]} config facts matched',f'{item["config_fact_count"]} 项配置事实吻合'))
     if item.get('claim_count'):
         provenance.append(translated(f'{item["claim_count"]} node-level claims',f'{item["claim_count"]} 项节点级证据'))
     if item.get('source_parity'):
         provenance.append(f'<a href="{REPO}/blob/main/benchmarks/expanded/report.json">{translated("Reduced source-parity check passed","精简源码数值对照通过")}</a>')
     if item.get('blind_cases'):
         if item.get('frozen_blind_image'):
-            provenance.append(f'<a href="{REPO}/blob/main/benchmarks/diagram_to_code/expanded/results_round1.json">{translated(item["blind_cases"]+" frozen-image reconstruction cases",item["blind_cases"]+" 个冻结图片重建案例")}</a>')
+            report=item.get('blind_report','benchmarks/diagram_to_code/expanded/results_round1.json')
+            scope=' version-bound frozen-image cases' if item.get('bound_blind_image') else ' historical frozen-image cases'
+            scope_zh=' 个版本绑定的冻结图重建案例' if item.get('bound_blind_image') else ' 个历史冻结图重建案例'
+            provenance.append(f'<a href="{REPO}/blob/main/{h(report)}">{translated(item["blind_cases"]+scope,item["blind_cases"]+scope_zh)}</a>')
         else:
-            provenance.append(translated(f'{item["blind_cases"]} reduced image-to-code cases',f'{item["blind_cases"]} 个图到代码精简案例'))
+            provenance.append(translated(f'{item["blind_cases"]} historical image-to-code cases',f'{item["blind_cases"]} 个历史图到代码案例'))
     if item.get('backbone_checks'):
-        provenance.append(translated(f'{item["backbone_checks"]} backbone control-flow checks',f'{item["backbone_checks"]} 个主干控制流检查'))
+        provenance.append(translated(f'{item["backbone_checks"]} historical backbone control-flow checks',f'{item["backbone_checks"]} 个历史主干控制流检查'))
     provenance_html=f'<p class="preview-scope">{" · ".join(provenance)}</p>' if provenance else ''
     return f'''<section class="model-preview" id="model-preview" aria-labelledby="model-preview-heading"><div class="preview-topline"><h2 id="model-preview-heading">{translated('Model Preview')}</h2><span class="preview-family">{translated(item['family'],item['family_zh'])}</span></div>
 <div class="model-title"><div><h1>{h(item['name'])}</h1><p class="lede">{translated(item['architecture'],item['architecture_zh'])}</p></div>

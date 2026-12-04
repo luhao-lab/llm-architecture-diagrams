@@ -6,6 +6,7 @@ identify the installed implementation version and do not claim production parity
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
@@ -125,12 +126,14 @@ def check_fixture(slug):
 def run(output, selected=None):
     import torch, transformers
     torch.set_num_threads(1)
+    from llm_architecture_diagrams.evidence.architecture import benchmark_binding
     results={}
     for slug in selected or FIXTURES:
         try:results[slug]=check_fixture(slug)
         except Exception as e:results[slug]={'status':'failed','family':FIXTURES[slug],'error':f'{type(e).__name__}: {e}'}
+        results[slug]['binding']=benchmark_binding(slug,ROOT)
         print(slug,results[slug]['status'],results[slug].get('error',''),flush=True)
-    report={'scope':'Random-weight miniature official Transformers classes; installed implementation version. Projection shapes, full vs cached decode logits, training input gradient, exported projection. No production latency, full checkpoint, kernel, or pinned-source equivalence claim.',
+    report={'benchmark_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'scope':'Random-weight miniature official Transformers classes; installed implementation version. Projection shapes, full vs cached decode logits, training input gradient, exported projection. No production latency, full checkpoint, kernel, or pinned-source equivalence claim.',
             'torch':torch.__version__,'transformers':transformers.__version__,'models':results,
             'passed':sum(r['status']=='passed' for r in results.values()),'total':len(results)}
     output.parent.mkdir(parents=True,exist_ok=True);output.write_text(json.dumps(report,indent=2)+'\n');return report

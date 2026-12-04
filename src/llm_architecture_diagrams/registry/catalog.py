@@ -7,6 +7,7 @@ from pathlib import Path
 
 from llm_architecture_diagrams.core.schema import validate_spec
 from llm_architecture_diagrams.evidence.contract import annotate_evidence
+from llm_architecture_diagrams.evidence.architecture import verify_review
 from llm_architecture_diagrams.paths import ROOT, model_directory
 
 
@@ -42,7 +43,11 @@ def load_model_spec(row, root=ROOT):
     folder=model_directory(row['id'],root)
     spec=validate_spec(read_json(folder/'architecture.json'))
     evidence=read_json(folder/'evidence.json')
-    return validate_spec(annotate_evidence(spec,row,root,evidence))
+    review=verify_review(spec,row,root,evidence)
+    enriched=annotate_evidence(spec,row,root,evidence)
+    if review:
+        enriched["evidence_contract"]["architecture_review"]=review
+    return validate_spec(enriched)
 
 
 def load_catalog_specs(root=ROOT):

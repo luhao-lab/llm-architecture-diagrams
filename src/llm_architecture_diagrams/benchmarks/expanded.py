@@ -7,6 +7,7 @@ source-parity checks; the existing independent image-only benchmark is separate.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 from types import SimpleNamespace
@@ -199,6 +200,7 @@ CHECKS={
 
 def run(output):
     torch.set_num_threads(1)
+    from llm_architecture_diagrams.evidence.architecture import benchmark_binding
     results={}
     for slug,check in CHECKS.items():
         torch.manual_seed(39)
@@ -208,8 +210,9 @@ def run(output):
             results[slug]={'passed':True,'source_sha256':snapshot['sha256'],**result}
         except Exception as error:
             results[slug]={'passed':False,'source_sha256':snapshot['sha256'],'error':f'{type(error).__name__}: {error}'}
+        results[slug]['binding']=benchmark_binding(slug,ROOT)
         print(slug,results[slug]['passed'],results[slug].get('error',''),flush=True)
-    report={'scope':'Reduced mathematical source-parity, input gradients and selected cached state checks. Source was read; no independent image-only or hardware-kernel claim.',
+    report={'benchmark_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'scope':'Reduced mathematical source-parity, input gradients and selected cached state checks. Source was read; no independent image-only or hardware-kernel claim.',
             'torch':torch.__version__,'models':results,'passed':sum(item['passed'] for item in results.values()),'total':len(results)}
     output.parent.mkdir(parents=True,exist_ok=True)
     output.write_text(json.dumps(report,indent=2)+'\n')

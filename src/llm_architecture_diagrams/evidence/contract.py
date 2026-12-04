@@ -17,6 +17,75 @@ CONFIG_FIELDS = {'hidden': 'hidden_size', 'layers': 'num_hidden_layers',
                  'vocab': 'vocab_size', 'context': 'max_position_embeddings'}
 
 
+# Directly configured operator dimensions. Derived dimensions (such as the
+# total shared-expert width or number of recurrent layers) are reviewed via
+# adapter replay or the explicit specification rather than guessed aliases.
+COST_FIELDS = {
+    'gqa': {'heads': ('num_attention_heads',), 'kv_heads': ('num_key_value_heads',),
+            'head_dim': ('head_dim',)},
+    'grouped_index_attention': {'heads': ('num_attention_heads',), 'kv_heads': ('num_key_value_heads',),
+                                'head_dim': ('head_dim',), 'index_heads': ('indexer_n_heads',),
+                                'index_head_dim': ('indexer_head_dim',), 'group_size': ('indexer_compress_ratio',)},
+    'gdn': {'key_heads': ('linear_num_key_heads',), 'value_heads': ('linear_num_value_heads',),
+            'key_dim': ('linear_key_head_dim',), 'value_dim': ('linear_value_head_dim',), 'kernel': ('linear_conv_kernel_dim',)},
+    'ffn': {'width': ('intermediate_size',)},
+    'moe': {'experts': ('num_experts', 'n_routed_experts', 'num_local_experts'),
+            'topk': ('num_experts_per_tok',), 'width': ('moe_intermediate_size', 'expert_intermediate_size')},
+    'residual_streams': {'streams': ('hc_count',), 'bottleneck': ('hc_lowrank',)},
+    'ngram_embedding': {'embedding_dim': ('ple_embed_dim',), 'kernel': ('ple_conv_kernel_size',)},
+    'mamba': {'heads': ('mamba_num_heads',), 'head_dim': ('mamba_head_dim',),
+              'groups': ('n_groups',), 'state_size': ('ssm_state_size',), 'kernel': ('conv_kernel',)},
+    'mla': {'heads': ('num_attention_heads',), 'qrank': ('q_lora_rank',), 'kvrank': ('kv_lora_rank',),
+            'nope': ('qk_nope_head_dim',), 'rope': ('qk_rope_head_dim',), 'value_dim': ('v_head_dim',)},
+    'dsa_indexer': {'index_heads': ('index_n_heads',), 'index_head_dim': ('index_head_dim',)},
+}
+
+
+def operator_facts(spec, raw, status):
+    config = raw.get('text_config', raw)
+    prefix = 'text_config.' if 'text_config' in raw else ''
+    facts = []
+    for module in spec['modules']:
+        cost = module.get('cost', {})
+        fields = dict(COST_FIELDS.get(cost.get('kind'), {}))
+        fields['hidden'] = ('hidden_size',)
+        if cost.get('kind') == 'moe':
+            fields['shared_width'] = ('shared_expert_intermediate_size', 'moe_shared_expert_intermediate_size')
+        if module['id'] == 'global_gqa':
+            fields['kv_heads'] = ('num_global_key_value_heads',)
+            fields['head_dim'] = ('global_head_dim',)
+        for key, aliases in fields.items():
+            if key not in cost:
+                continue
+            configured = [(field, config[field]) for field in aliases if field in config]
+            if not configured:
+                continue
+            matches = [field for field, value in configured if value == cost[key]]
+            facts.append({'path': f'modules.{module["id"]}.cost.{key}', 'value': cost[key],
+                          'status': ('config-verified' if status == 'exact' else 'snapshot-matched') if matches else 'unresolved',
+                          'config_path': prefix + matches[0] if matches else None})
+        derived = []
+        layer_types = config.get('layer_types', [])
+        if layer_types and set(layer_types) <= {'linear_attention', 'full_attention'}:
+            kind = cost.get('kind')
+            layer_type = 'linear_attention' if kind == 'gdn' else 'full_attention' if kind in {'gqa', 'grouped_index_attention'} else None
+            if layer_type:
+                derived.append(('layers', layer_types.count(layer_type), 'layer_types', f'count({layer_type})'))
+        if cost.get('kind') == 'grouped_index_attention' and all(field in config for field in ('indexer_budget', 'indexer_compress_ratio')):
+            derived.append(('topk_groups', config['indexer_budget']//config['indexer_compress_ratio'],
+                            'indexer_budget', 'indexer_budget / indexer_compress_ratio'))
+        if cost.get('kind') == 'ngram_embedding' and 'ple_layer_ids' in config:
+            derived.append(('layers', len(config['ple_layer_ids']), 'ple_layer_ids', 'len(ple_layer_ids)'))
+        if cost.get('kind') == 'residual_streams' and 'hc_count' in config:
+            derived.append(('layers', 2*config['num_hidden_layers'], 'num_hidden_layers', '2 sublayers per decoder layer'))
+        for key, expected, field, derivation in derived:
+            if key in cost:
+                facts.append({'path': f'modules.{module["id"]}.cost.{key}', 'value': cost[key],
+                              'status': ('config-verified' if status == 'exact' else 'snapshot-matched') if expected == cost[key] else 'unresolved',
+                              'config_path': prefix + field, 'derivation': derivation})
+    return facts
+
+
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -77,6 +146,11 @@ def config_facts(spec, row, root, configuration):
         facts.append({'path':f'main.{key}','value':value,
                       'status':('config-verified' if status=='exact' else 'snapshot-matched') if location else 'unresolved',
                       'config_path':location})
+    if row['coverage']=='full':
+        facts.extend(operator_facts(spec,config,status))
+        unresolved = [fact['path'] for fact in facts if fact['status']=='unresolved']
+        if unresolved:
+            raise ValueError(f'{row["id"]}: config facts disagree: {", ".join(unresolved)}')
     return {'status':status,'path':configuration['path'],'sha256':configuration['sha256'],
             'source_url':configuration['url'],'facts':facts}
 

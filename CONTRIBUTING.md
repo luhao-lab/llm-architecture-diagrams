@@ -12,7 +12,7 @@ llm-diagrams register --id NEW_MODEL_ID --title "Model name" \
   --template EXISTING_MODEL_ID --parameters "Parameters" --dry-run
 ```
 
-Replace the placeholders and inspect the result. Repeat without `--dry-run` to register the validated variant. The raw configuration bytes are retained separately from the normalized adapter input. This command supports compatible reviewed adapters. For new mechanisms, add a source-reviewed architecture or adapter.
+Replace the placeholders and inspect the result. Repeat without `--dry-run` to register the validated variant. The raw configuration bytes are retained separately from the normalized adapter input. This command supports compatible reviewed adapters. It rejects changes to unreviewed structural fields and requires changed dimensions to affect the generated architecture. For new mechanisms, add a source-reviewed architecture or adapter.
 
 ## Add a new architecture
 
