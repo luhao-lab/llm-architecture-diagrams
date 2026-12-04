@@ -200,8 +200,9 @@ def gemma3_text(config,name=None):
     q,kv,hd=c['num_attention_heads'],c['num_key_value_heads'],c['head_dim'];inter=c['intermediate_size'];window=c['sliding_window'];interval=c.get('sliding_window_pattern',6)
     if c.get('hidden_activation')!='gelu_pytorch_tanh' or c.get('attn_logit_softcapping') or c.get('final_logit_softcapping') or c.get('use_bidirectional_attention'):
         raise SpecError('Only causal, unclipped Gemma 3 text forward has been reviewed')
-    types=c.get('layer_types') or ['sliding_attention' if (i+1)%interval else 'full_attention' for i in range(layers)]
-    if len(types)!=layers or set(types)-{'sliding_attention','full_attention'}:raise SpecError('Unreviewed Gemma 3 attention schedule')
+    expected_types=['sliding_attention' if (i+1)%interval else 'full_attention' for i in range(layers)]
+    types=c.get('layer_types') or expected_types
+    if types!=expected_types:raise SpecError('Unreviewed Gemma 3 attention schedule')
     local=types.count('sliding_attention');full=types.count('full_attention')
     a=gqa(d,q,kv,hd,layers,qk_norm=True);a['title']='Local and global grouped-query attention'
     a['cost']['layer_groups']=[{'layers':local,'window':window},{'layers':full}]
@@ -223,8 +224,8 @@ def gemma3_text(config,name=None):
     for x,y in [('scale','sum1'),('sum1','sum2')]:es.append(e(x,y,residual=True,route='right',to_port='right',tensors=[tensor('residual','B','T',d)]))
     pattern=f'{layers//interval} × ({interval-1} local + global)' + (f' + {layers%interval} local' if layers%interval else '')
     main={'kind':'graph','hidden':d,'layers':layers,'vocab':vocab,'context':c['max_position_embeddings'],'graph':graph(ns,es,groups=[{'label':f'{layers} independent layers','label_right':pattern,'nodes':[item[0] for item in labels[3:11]]}])}
-    url=meta['source_url'];source={'label':meta['source_label'],'url':url,'sha256':meta['source_sha256']}
-    spec={'schema_version':1,'title':name or meta['name'],'subtitle':meta['subtitle'],'parameter_summary':meta.get('parameters',''),'summary':f'{layers} layers · hidden size {fmt(d)}','main':main,'modules':[a,f],'sources':[{'label':meta['config_label'],'url':meta['config_url']},source],'footnote':'Causal language backbone only; vision encoder and image-token processing excluded.'}
+    url=meta.get('source_url','https://github.com/huggingface/transformers/blob/main/src/transformers/models/gemma3/modeling_gemma3.py');source={'label':meta.get('source_label','Transformers Gemma 3 forward'),'url':url,**({'sha256':meta['source_sha256']} if 'source_sha256' in meta else {})}
+    spec={'schema_version':1,'title':name or meta.get('name','Gemma 3 text'),'subtitle':meta.get('subtitle','Text backbone · Gemma 3'),'parameter_summary':meta.get('parameters',''),'summary':f'{layers} layers · hidden size {fmt(d)}','main':main,'modules':[a,f],'sources':[{'label':meta.get('config_label','Supplied config.json'),'url':meta.get('config_url','')},source],'footnote':'Causal language backbone only; vision encoder and image-token processing excluded.'}
     _evidence(spec,a,['Gemma3Attention.forward','Gemma3Attention.__init__','Gemma3RMSNorm.forward']);_evidence(spec,f,['Gemma3MLP.forward']);main['evidence']=[{'ref':'Gemma3DecoderLayer.forward','url':url}]
     return validate_spec(spec)
 

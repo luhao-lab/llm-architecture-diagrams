@@ -33,6 +33,7 @@ python learning_views.py --spec examples/specs/qwen4_35b_a3b.json \
   --reference-spec examples/specs/qwen3_8_flash_next.json \
   --output output/qwen4 --pdf
 python build_site.py --output docs
+python verify_site.py
 python -m http.server 8000 --directory docs
 ```
 
@@ -72,7 +73,7 @@ Analytical cost estimates count declared logical buffers and modeled arithmetic;
 
 ## Contributing a model
 
-Add the public checkpoint config and reference source, a validated spec or reusable family adapter, and a catalog record. Include source links, exact layer pattern, tensor and state contracts, and any unknown scope. Run the tests and site generation before submitting. Variants of an existing architecture should reuse the adapter with their actual configuration. Please include a small reproduction for novel mechanisms.
+For a compatible new checkpoint variant, `python add_model.py --help` shows the reproducible registration command. Supply an immutable Hugging Face revision and a reviewed template; use `--dry-run` to validate the resulting atlas before registering it. For a new architecture, add its public checkpoint config and reference source, a validated spec or reusable family adapter, and a catalog record. Include source links, exact layer pattern, tensor and state contracts, and any unknown scope. Run the tests and site generation before submitting. Variants of an existing architecture should reuse the adapter with their actual configuration. Please include a small reproduction for novel mechanisms.
 
 See [the roadmap](ROADMAP.md) for further work, including held-out architecture families, stronger execution coverage, and interactive numeric learning.
 
