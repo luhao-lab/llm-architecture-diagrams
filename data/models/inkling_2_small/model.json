@@ -3,21 +3,25 @@
   "family": "Thinking Machines",
   "name": "Inkling 2 Small",
   "parameters": "594B / 17B active",
-  "architecture": "AttnRes + local/global attention + MoE",
-  "architecture_zh": "Attention Residual、局部/全局注意力与 MoE",
+  "architecture": "Block AttnRes + relative-position GQA + MoE",
+  "architecture_zh": "Block AttnRes + 相对位置 GQA + MoE",
   "mechanisms": [
-    "MoE",
-    "Attention Residual"
+    "Attention Residual",
+    "GQA",
+    "MoE"
   ],
   "model_id": "thinkingmachines/Inkling-2-Small",
   "config_revision": "885d78bfca61a7e9a498e33cfa7ad35850533b8c",
-  "status": "overview-reviewed",
-  "scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
-  "notes": "",
+  "status": "source-reviewed",
+  "scope": "Reviewed text-backbone forward with exact checkpoint config and fixed source snapshots. Multimodal encoders, auxiliary training heads and serving kernels are outside this scope.",
   "repository_created": "2026-11-04",
   "repository_date_source": "https://huggingface.co/api/models/thinkingmachines/Inkling-2-Small",
   "model_repository": "thinkingmachines/Inkling-2-Small",
-  "coverage": "overview",
+  "coverage": "full",
   "source_file": "data/upstream/sources/51293e5fbaf310df/modeling_inkling2.py",
-  "source_sha256": "51293e5fbaf310dfeeda7b83681934e304458b8d141a330b0b2d45cc1bedb202"
+  "source_sha256": "51293e5fbaf310dfeeda7b83681934e304458b8d141a330b0b2d45cc1bedb202",
+  "reference": "inkling_2_mini",
+  "config_origin": "public checkpoint snapshot",
+  "config_url": "https://huggingface.co/thinkingmachines/Inkling-2-Small/blob/885d78bfca61a7e9a498e33cfa7ad35850533b8c/config.json",
+  "source_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/inkling2/modeling_inkling2.py"
 }

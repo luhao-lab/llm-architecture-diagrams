@@ -3,7 +3,7 @@ function logicalStateRows(scenario, prompt, batch, activationBytes) {
     const length = state.mode === 'read' ? prompt : prompt + 1;
     const visible = state.capacity === 'window' ? Math.min(length, state.window) : length;
     const shape = state.shape.map(dim => dim === 'B' ? batch : dim === 'S' ? visible :
-      dim === 'G' ? Math.floor(visible / state.group_size) : dim);
+      dim === 'G' ? (state.group_rounding === 'ceil' ? Math.ceil : Math.floor)(visible / state.group_size) : dim);
     const bytesPerElement = state.dtype === 'fp32_reference' ? 4 : state.dtype === 'int64' ? 8 : activationBytes;
     const count = state.count ?? 1;
     const bytes = state.mode === 'unknown' ? null : state.mode === 'off' ? 0 :

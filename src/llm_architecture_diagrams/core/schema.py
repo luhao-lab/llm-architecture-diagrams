@@ -111,6 +111,20 @@ def validate_spec(spec: dict):
                 raise SpecError(f"main node {n['id']} has an unknown module reference")
     else:
         raise SpecError("main.kind must be 'decoder' or 'graph'")
+    schedule=main.get("execution",{})
+    if "execution_order" in schedule:
+        order=schedule["execution_order"]
+        count=schedule.get("independent_parameter_layers")
+        if (type(count) is not int or count<1 or not isinstance(order,list)
+                or len(order)!=schedule.get("executed_layers")
+                or any(type(i) is not int or not 0<=i<count for i in order)
+                or set(order)!=set(range(count))):
+            raise SpecError("Execution order must visit every independent parameter layer and match execution depth")
+        if "cache_slots" in schedule:
+            slots=schedule["cache_slots"]
+            if (not isinstance(slots,list) or len(slots)!=len(order)
+                    or any(type(i) is not int for i in slots) or set(slots)!=set(range(len(order)))):
+                raise SpecError("Independent execution cache slots must cover every visit exactly once")
     from llm_architecture_diagrams.core.semantic_graph import main_graph, module_graph, validate_tensors
     main_graph(main)
     if main.get("abstraction"):
@@ -162,6 +176,8 @@ def validate_spec(spec: dict):
                 raise SpecError(f"{m['id']}: invalid state window")
             if "G" in state["shape"] and (type(state.get("group_size")) is not int or state["group_size"]<1):
                 raise SpecError(f"{m['id']}: grouped state requires a positive group size")
+            if state.get("group_rounding","floor") not in {"floor","ceil"}:
+                raise SpecError(f"{m['id']}: invalid group rounding")
             if "access" in state and (set(state["access"])!={"train","prefill","decode"}
                     or any(mode not in {"off","write","read","read_update","unknown"} for mode in state["access"].values())):
                 raise SpecError(f"{m['id']}: invalid execution-stage state access")

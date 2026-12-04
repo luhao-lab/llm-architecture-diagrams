@@ -45,7 +45,17 @@ config aliases. The reviewed cache implementation is linked with its observed di
 
 The [frozen-image reconstruction](../benchmarks/diagram_to_code/sharing/README.md) improved from 15/18 to 18/18 after making the PLE GELU approximation explicit. Pinned forward methods are evaluated on reduced tensors, with input gradients where differentiable. The MiMo router in the pinned implementation rejects training mode, so its training page describes logical forward estimates. The scope excludes multimodal encoders, auxiliary prediction heads and hardware kernels.
 
-The remaining 21 overview models retain their declared coverage. Eight have both an exact configuration and a checked-in source snapshot, one has a snapshot but lacks the exact configuration, eleven have an exact configuration without a checked-in source, and one lacks both. A downloaded file establishes source identity; an upgrade requires review of the architecture and operator contracts.
+## Fourth coverage cohort · v0.7
+
+| Model | Reviewed architecture distinction |
+| --- | --- |
+| Inkling 2 Mini | 6 Prelude + 12 shared core × 3 passes + 6 Coda; reset each pass, four learned depth messages per core layer, 48 independent KV/short-convolution slots |
+| Inkling 2 Small | 48 independent decoder layers; six-layer Attention Residual blocks, learned relative position profiles and input-projected sinks, dynamic K/V convolution in global layers |
+| GLM-5.3-Flash | 34 KDA layers, 11 compressed DSA NoPE MLA layers; 90 independent mHC wrappers, per-coordinate forgetting, 4-token learned index groups with unfinished-tail selection |
+
+The [frozen reconstruction](../benchmarks/diagram_to_code/recurrent/README.md) evaluates source-extracted mechanisms on reduced CPU tensors with independent writers. Model execution schedules now distinguish the parameter layer order and actual visits; separate execution slots handle the loop's persistent cache and convolution state. Pinned configuration and cache classes establish the legacy layer type mapping, fixed convolution storage and incomplete compressed index candidates. The GLM indexer is explicitly no-grad in the reviewed forward. The source scope is the text backbone and excludes multimodal encoders and auxiliary training heads.
+
+The remaining 18 overview models retain their declared coverage. Five have both an exact configuration and a checked-in source snapshot, one has a snapshot but lacks the exact configuration, eleven have an exact configuration without a checked-in source, and one lacks both. A downloaded file establishes source identity; an upgrade requires review of the architecture and operator contracts.
 
 ## Visual review
 

@@ -3,23 +3,27 @@
   "family": "Z.ai",
   "name": "GLM-5.3-Flash",
   "parameters": "320B / 18B active",
-  "architecture": "KDA + DSA + mHC + MoE",
-  "architecture_zh": "KDA/DSA、mHC 与 MoE",
+  "architecture": "KDA + compressed DSA + mHC + MoE",
+  "architecture_zh": "KDA + 压缩 DSA + mHC + MoE",
   "mechanisms": [
-    "DSA",
-    "MoE",
     "KDA",
-    "mHC"
+    "MLA",
+    "DSA",
+    "mHC",
+    "MoE"
   ],
   "model_id": "zai-org/GLM-5.3-Flash",
   "config_revision": "46a050bec13002ad29ee795c16e61cf4fa3c4a9c",
-  "status": "overview-reviewed",
-  "scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
-  "notes": "",
+  "status": "source-reviewed",
+  "scope": "Reviewed text-backbone forward with exact checkpoint config and fixed source snapshots. Multimodal encoders, auxiliary training heads and serving kernels are outside this scope.",
   "repository_created": "2026-08-25",
   "repository_date_source": "https://huggingface.co/api/models/zai-org/GLM-5.3-Flash",
   "model_repository": "zai-org/GLM-5.3-Flash",
-  "coverage": "overview",
+  "coverage": "full",
   "source_file": "data/upstream/sources/ae1346cc65049a5e/modeling_glm5_next.py",
-  "source_sha256": "ae1346cc65049a5e10707e3a4a8db6cc2a04f47c4d73d2ab4c56cdf9a29a7044"
+  "source_sha256": "ae1346cc65049a5e10707e3a4a8db6cc2a04f47c4d73d2ab4c56cdf9a29a7044",
+  "reference": "glm_5",
+  "config_origin": "public checkpoint snapshot",
+  "config_url": "https://huggingface.co/zai-org/GLM-5.3-Flash/blob/46a050bec13002ad29ee795c16e61cf4fa3c4a9c/config.json",
+  "source_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/glm5_next/modeling_glm5_next.py"
 }

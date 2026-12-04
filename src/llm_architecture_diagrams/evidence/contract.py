@@ -21,6 +21,11 @@ CONFIG_FIELDS = {'hidden': 'hidden_size', 'layers': 'num_hidden_layers',
 # total shared-expert width or number of recurrent layers) are reviewed via
 # adapter replay or the explicit specification rather than guessed aliases.
 COST_FIELDS = {
+    'mhc': {'streams': ('hc_mult',), 'sinkhorn_steps': ('hc_sinkhorn_iters',)},
+    'compressed_dsa_indexer': {'qrank': ('q_lora_rank',), 'index_heads': ('index_n_heads',), 'index_head_dim': ('index_head_dim',), 'group_size': ('index_kpool',)},
+    'inkling_attention': {'heads': ('num_attention_heads',), 'kv_heads': ('num_key_value_heads',), 'head_dim': ('head_dim',), 'rel_dim': ('d_rel',), 'kernel': ('sconv_kernel_size',)},
+    'inkling_postconv': {'kernel': ('sconv_kernel_size',)},
+    'inkling_attnres': {'block_size': ('n_layers_per_attn_res_block',)},
     'gqa': {'heads': ('num_attention_heads',), 'kv_heads': ('num_key_value_heads',),
             'head_dim': ('head_dim',)},
     'grouped_index_attention': {'heads': ('num_attention_heads',), 'kv_heads': ('num_key_value_heads',),
@@ -66,6 +71,12 @@ def operator_facts(spec, raw, status):
             fields['width']=('intermediate_size_mlp',)
         if cost.get('kind')=='ffn' and config.get('model_type')=='ergo':
             fields['width']=('first_dense_intermediate_size',)
+        if model_kind in {'inkling2','inkling2_text','inkling2_loop_text'}:
+            if cost.get('kind')=='moe':fields['width']=('intermediate_size',)
+            if cost.get('kind')=='inkling_attention' and module['id']=='local_gqa':
+                fields.update(heads=('swa_num_attention_heads',),kv_heads=('swa_num_key_value_heads',),head_dim=('swa_head_dim',))
+        if model_kind=='glm5_next_text' and cost.get('kind')=='moe':
+            fields['width']=('moe_intermediate_size',)
         if model_kind=='minimax_m3_vl':
             if cost.get('kind')=='ffn':fields['width']=('dense_intermediate_size',)
             if cost.get('kind')=='moe':
@@ -99,6 +110,27 @@ def operator_facts(spec, raw, status):
         if layer_types and module['id'] in {'local_gqa','global_gqa'}:
             layer_type='sliding_attention' if module['id']=='local_gqa' else 'full_attention'
             derived.append(('layers',layer_types.count(layer_type),'layer_types',f'count({layer_type})'))
+        if model_kind in {'inkling2','inkling2_text','inkling2_loop_text'}:
+            l=config['num_hidden_layers']; loop=config.get('loop_config',{}); start=loop.get('core_start',0); end=loop.get('core_end',l); passes=loop.get('num_passes',1)
+            order=list(range(start))+list(range(start,end))*passes+list(range(end,l))
+            if cost.get('kind')=='inkling_attention':
+                local=set(config['local_layer_ids']); owned=sum((i in local)==(module['id']=='local_gqa') for i in range(l)); visits=sum((i in local)==(module['id']=='local_gqa') for i in order)
+                derived.extend([('parameter_layers',owned,'local_layer_ids','count unique layers'),('layers',visits,'local_layer_ids','count executed visits')])
+            if cost.get('kind') in {'inkling_postconv','inkling_attnres','moe'}:
+                derived.extend([('parameter_layers',l,'num_hidden_layers','unique layers'),('layers',len(order),'num_hidden_layers','executed layer order')])
+            if cost.get('kind')=='inkling_loop_message':
+                derived.extend([('parameter_layers',end-start,'loop_config','core_end − core_start'),('layers',(end-start)*(passes-1),'loop_config','core layers × extra passes'),('rank',loop['gate_rank'],'loop_config.gate_rank','gate rank')])
+        if model_kind=='glm5_next_text':
+            kda_count=config['layer_types'].count('linear_attention'); full=config['num_hidden_layers']-kda_count
+            if cost.get('kind')=='kda':
+                nested=config['linear_attn_config']
+                derived.extend([('layers',kda_count,'layer_types','count(linear_attention)'),('heads',nested['num_heads'],'linear_attn_config.num_heads','configuration alias'),('head_dim',nested['head_dim'],'linear_attn_config.head_dim','configuration alias'),('kernel',nested['short_conv_kernel_size'],'linear_attn_config.short_conv_kernel_size','configuration alias')])
+            if cost.get('kind') in {'compressed_dsa_indexer','mla'}:
+                derived.extend([('layers',full,'layer_types','count(indexed layers)'),('topk_groups',config['index_topk']//config['index_kpool'],'index_topk','index_topk / index_kpool')])
+            if cost.get('kind')=='mhc':derived.append(('layers',2*config['num_hidden_layers'],'num_hidden_layers','two wrappers per decoder layer'))
+            if cost.get('kind') in {'moe','ffn'}:
+                expected=config['mlp_layer_types'].count('sparse' if cost['kind']=='moe' else 'dense')
+                derived.append(('layers',expected,'mlp_layer_types','count matching feedforward'))
         if model_kind=='mimo_v2' and module['id'] in {'local_gqa','global_gqa'}:
             flag=1 if module['id']=='local_gqa' else 0
             derived.append(('layers',config['hybrid_layer_pattern'].count(flag),'hybrid_layer_pattern',f'count({flag})'))
@@ -191,6 +223,8 @@ def config_facts(spec, row, root, configuration):
             location=f'{text_key}.{field}'
         elif field in config and config[field]==value:
             location=field
+        elif key=='context' and (text or config).get('model_max_length')==value:
+            location=(text_key+'.' if text_key else '')+'model_max_length'
         elif key=='layers' and len((text or config).get('layers_block_type',[]))==value:
             location=(text_key+'.' if text_key else '')+'layers_block_type'
         else:
@@ -199,6 +233,9 @@ def config_facts(spec, row, root, configuration):
                       'status':('config-verified' if status=='exact' else 'snapshot-matched') if location else 'unresolved',
                       'config_path':location})
     if row['coverage']=='full':
+        if 'logits_vocab' in spec['main']:
+            value=spec['main']['logits_vocab']; location=(text_key+'.' if text_key else '')+'unpadded_vocab_size'
+            facts.append({'path':'main.logits_vocab','value':value,'status':('config-verified' if status=='exact' else 'snapshot-matched') if (text or config).get('unpadded_vocab_size')==value else 'unresolved','config_path':location})
         facts.extend(operator_facts(spec,config,status))
         unresolved = [fact['path'] for fact in facts if fact['status']=='unresolved']
         if unresolved:

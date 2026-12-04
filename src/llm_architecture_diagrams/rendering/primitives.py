@@ -117,7 +117,7 @@ def validate_illustration(obj):
     kind=obj.get("kind")
     fields={
         "gqa":("heads","kv_heads","head_dim"), "indexed_attention":("heads","kv_heads","head_dim","topk"),
-        "mla":("heads","kvrank","nope","rope","value_dim"),
+        "mla":("heads","kvrank","nope","value_dim"),
         "gdn":("key_heads","value_heads","key_dim","value_dim"),
         "mamba":("heads","head_dim","groups","state_size"),
         "moe":("experts","topk","width"), "ffn":("hidden","width","projections"),
@@ -131,6 +131,8 @@ def validate_illustration(obj):
     _positive(obj,fields[kind])
     if kind in {"gqa","indexed_attention"} and obj["heads"] % obj["kv_heads"]:
         raise SpecError("Q heads must divide into KV groups")
+    if kind=="mla" and (type(obj.get("rope")) is not int or obj["rope"]<0):
+        raise SpecError("MLA rotary dimension must be nonnegative")
     if kind=="gdn" and obj["value_heads"] % obj["key_heads"]:
         raise SpecError("GDN value heads must divide into key groups")
     if kind=="moe" and obj["topk"]>obj["experts"]:
@@ -243,11 +245,11 @@ def _gqa(c,r,obj):
 def _mla(c,r,obj):
     heading(c,r,"Compressed KV representation",f"{obj['heads']} query heads · latent rank {obj['kvrank']}"+(" · RoPE producer shown" if obj.get("layer_groups") else ""))
     x,y,w=r.x,r.y+87,r.w
-    tensor_strip(c,Box(x,y,w,36),[(f"latent c_KV · {obj['kvrank']}","#D8E4F2"),(f"rotary key · {obj['rope']}","#F0D49D")],caption="Logical cached vector per token")
+    tensor_strip(c,Box(x,y,w,36),[(f"latent c_KV · {obj['kvrank']}","#D8E4F2")]+([(f"rotary key · {obj['rope']}","#F0D49D")] if obj["rope"] else []),caption="Logical cached vector per token")
     arrow(c,(x+w/2,y+34),(x+w/2,y+83))
     box_label(c,Box(x+60,y+84,w-120,46),"Expanded K/V reference", "Backend may keep compressed representation")
     arrow(c,(x+w/2,y+130),(x+w/2,y+172))
-    tensor_strip(c,Box(x,y+174,w,36),[(f"K (NoPE) {obj['nope']}","#D8E4F2"),(f"K (RoPE) {obj['rope']}","#F0D49D"),(f"V {obj['value_dim']}","#CDE7DB")],caption="Per-head logical attention vectors")
+    tensor_strip(c,Box(x,y+174,w,36),[(f"K (NoPE) {obj['nope']}","#D8E4F2")]+([(f"K (RoPE) {obj['rope']}","#F0D49D")] if obj["rope"] else [])+[(f"V {obj['value_dim']}","#CDE7DB")],caption="Per-head logical attention vectors")
     y+=256
     c.text(x,y,"Dimensions per token",15,700,TEAL,"start")
     c.text(x,y+26,f"Compressed: {obj['kvrank']+obj['rope']:,} scalars",14,600,INK,"start")

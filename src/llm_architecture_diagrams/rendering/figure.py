@@ -315,7 +315,7 @@ def main_presentation_graph(main, modules, level=2):
         if wrapper:
             ref=wrapper["ref"]
             linked=lookup[ref]
-            wrapper.update(title=linked["title"],kind=linked.get("kind","other"))
+            wrapper.update(title=linked.get("short_title",linked["title"]),kind=linked.get("kind","other"))
             node["expansion_refs"]=[r for r in node.get("refs",[]) if r!=ref or ref not in claimed_wrappers]
             claimed_wrappers.add(ref)
         if node.get("kind"):

@@ -7,14 +7,283 @@
     "status": "exact"
   },
   "module_scope": {
-    "linear": "context",
-    "dsa": "context",
-    "moe": "context",
-    "mhc": "context"
+    "kda": "module",
+    "mhc": "module",
+    "indexer": "module",
+    "mla": "module",
+    "moe": "module",
+    "dense": "module"
   },
   "source_snapshot": {
     "path": "data/upstream/sources/ae1346cc65049a5e/modeling_glm5_next.py",
     "sha256": "ae1346cc65049a5e10707e3a4a8db6cc2a04f47c4d73d2ab4c56cdf9a29a7044",
     "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/glm5_next/modeling_glm5_next.py"
+  },
+  "supplemental_snapshots": [
+    {
+      "path": "data/upstream/sources/29d681986a7c7993/configuration_glm5_next.py",
+      "sha256": "29d681986a7c799381d64348c50d42ccee1f437cd2a97c9649d01ed28aa57f0e",
+      "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/glm5_next/configuration_glm5_next.py"
+    },
+    {
+      "path": "data/upstream/sources/ecba41a19b244632/cache_utils.py",
+      "sha256": "ecba41a19b244632e40e74569747deaa3128ea3ac16c1271dd07da6e0dfb6a2f",
+      "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/cache_utils.py"
+    },
+    {
+      "path": "data/upstream/sources/f476c8945b9bfdd7/configuration_utils.py",
+      "sha256": "f476c8945b9bfdd7b0cc33fa85c3ad86073fec0f1d673e3cbe926271add0117f",
+      "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/configuration_utils.py"
+    }
+  ],
+  "claims": {
+    "kda": [
+      {
+        "targets": [
+          "qkv",
+          "conv",
+          "norm",
+          "beta",
+          "state",
+          "out"
+        ],
+        "statement": "QKV causal convolution, normalized KDA, and output projection.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Glm5NextTextLinearAttention.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/glm5_next/modeling_glm5_next.py",
+          "start": 723,
+          "end": 859,
+          "sha256": "ae1346cc65049a5e10707e3a4a8db6cc2a04f47c4d73d2ab4c56cdf9a29a7044"
+        }
+      },
+      {
+        "targets": [
+          "f",
+          "decay"
+        ],
+        "statement": "Safe log decay is a vector, lower-bounded by the configured negative constant.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Glm5NextTextForgetGate.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/glm5_next/modeling_glm5_next.py",
+          "start": 348,
+          "end": 364,
+          "sha256": "ae1346cc65049a5e10707e3a4a8db6cc2a04f47c4d73d2ab4c56cdf9a29a7044"
+        }
+      },
+      {
+        "targets": [
+          "state"
+        ],
+        "statement": "Decay each row of S before reading the old memory, write the delta and read with scaled Q.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "recurrent_kimi_delta_attention",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/glm5_next/modeling_glm5_next.py",
+          "start": 514,
+          "end": 564,
+          "sha256": "ae1346cc65049a5e10707e3a4a8db6cc2a04f47c4d73d2ab4c56cdf9a29a7044"
+        }
+      },
+      {
+        "targets": [
+          "z",
+          "gate",
+          "readout",
+          "mul"
+        ],
+        "statement": "RMSNorm per head, learned gain and sigmoid gating.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Glm5NextTextRMSNormGated.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/glm5_next/modeling_glm5_next.py",
+          "start": 376,
+          "end": 388,
+          "sha256": "ae1346cc65049a5e10707e3a4a8db6cc2a04f47c4d73d2ab4c56cdf9a29a7044"
+        }
+      }
+    ],
+    "mhc": [
+      {
+        "targets": [
+          "weights",
+          "pre",
+          "post",
+          "comb",
+          "collapse"
+        ],
+        "statement": "Project normalized streams; pre/post gates and Sinkhorn residual matrix.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Glm5NextTextHyperConnection.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/glm5_next/modeling_glm5_next.py",
+          "start": 292,
+          "end": 324,
+          "sha256": "ae1346cc65049a5e10707e3a4a8db6cc2a04f47c4d73d2ab4c56cdf9a29a7044"
+        }
+      },
+      {
+        "targets": [
+          "block",
+          "expand",
+          "mix",
+          "sum",
+          "out"
+        ],
+        "statement": "Expand core output with post and add comb-transposed residual.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Glm5NextTextDecoderLayer.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/glm5_next/modeling_glm5_next.py",
+          "start": 1307,
+          "end": 1356,
+          "sha256": "ae1346cc65049a5e10707e3a4a8db6cc2a04f47c4d73d2ab4c56cdf9a29a7044"
+        }
+      }
+    ],
+    "indexer": [
+      {
+        "targets": [
+          "q",
+          "k",
+          "gate",
+          "w",
+          "pool",
+          "compress",
+          "cache",
+          "score",
+          "sum"
+        ],
+        "statement": "Learned featurewise compression and head-weighted score.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Glm5NextTextIndexer.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/glm5_next/modeling_glm5_next.py",
+          "start": 1033,
+          "end": 1103,
+          "sha256": "ae1346cc65049a5e10707e3a4a8db6cc2a04f47c4d73d2ab4c56cdf9a29a7044"
+        }
+      },
+      {
+        "targets": [
+          "select",
+          "expand",
+          "out"
+        ],
+        "statement": "Select complete valid groups, expand ranks and append unfinished group, map to physical positions.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "select_compression_indices",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/glm5_next/modeling_glm5_next.py",
+          "start": 940,
+          "end": 1002,
+          "sha256": "ae1346cc65049a5e10707e3a4a8db6cc2a04f47c4d73d2ab4c56cdf9a29a7044"
+        }
+      }
+    ],
+    "mla": [
+      {
+        "targets": [
+          "q",
+          "kv",
+          "qnorm",
+          "cache",
+          "qexpand",
+          "expand",
+          "ids",
+          "attn",
+          "out"
+        ],
+        "statement": "NoPE query and compressed KV projections, selected-token attention and output.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Glm5NextTextAttention.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/glm5_next/modeling_glm5_next.py",
+          "start": 1218,
+          "end": 1282,
+          "sha256": "ae1346cc65049a5e10707e3a4a8db6cc2a04f47c4d73d2ab4c56cdf9a29a7044"
+        }
+      }
+    ],
+    "moe": [
+      {
+        "targets": [
+          "logits",
+          "scores",
+          "select",
+          "weights"
+        ],
+        "statement": "Sigmoid scores, bias correction for selection and normalized original scores.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Glm5NextTextTopkRouter.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/glm5_next/modeling_glm5_next.py",
+          "start": 164,
+          "end": 189,
+          "sha256": "ae1346cc65049a5e10707e3a4a8db6cc2a04f47c4d73d2ab4c56cdf9a29a7044"
+        }
+      },
+      {
+        "targets": [
+          "up",
+          "act",
+          "down",
+          "merge"
+        ],
+        "statement": "Clipped SwiGLU routed experts.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Glm5NextTextExperts._apply_gate",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/glm5_next/modeling_glm5_next.py",
+          "start": 143,
+          "end": 148,
+          "sha256": "ae1346cc65049a5e10707e3a4a8db6cc2a04f47c4d73d2ab4c56cdf9a29a7044"
+        }
+      },
+      {
+        "targets": [
+          "shared",
+          "sum"
+        ],
+        "statement": "Add shared expert.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Glm5NextTextMoE.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/glm5_next/modeling_glm5_next.py",
+          "start": 206,
+          "end": 213,
+          "sha256": "ae1346cc65049a5e10707e3a4a8db6cc2a04f47c4d73d2ab4c56cdf9a29a7044"
+        }
+      }
+    ],
+    "dense": [
+      {
+        "targets": [
+          "gate",
+          "up",
+          "silu",
+          "multiply",
+          "down"
+        ],
+        "statement": "Clamp gate above limit and up symmetrically before SwiGLU.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Glm5NextTextMLP.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/glm5_next/modeling_glm5_next.py",
+          "start": 99,
+          "end": 105,
+          "sha256": "ae1346cc65049a5e10707e3a4a8db6cc2a04f47c4d73d2ab4c56cdf9a29a7044"
+        }
+      }
+    ]
+  },
+  "architecture_review": {
+    "version": 1,
+    "mode": "adapter-replay",
+    "normalized_config_sha256": "4e18ca7c4592db44c352f437940f38c1903c952b6fbe198be0a3ea777a980dc8",
+    "architecture_sha256": "62663411be45c4196d356a66ece832c68e88397b0d3f668938c08aced687ab87",
+    "configuration_sha256": "bb8f01c42cb92a52ca72e65afb4d5bd8d11aef083cd210e8de25dfb904f23e9f",
+    "source_sha256": "ae1346cc65049a5e10707e3a4a8db6cc2a04f47c4d73d2ab4c56cdf9a29a7044"
   }
 }

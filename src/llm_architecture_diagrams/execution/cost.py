@@ -71,6 +71,9 @@ def module_compute(module,batch,tokens,past,phase):
         return {"known":False,"reason":"No source-backed cost declaration"}
     kind=cost["kind"]
     d,layers=cost["hidden"],cost["layers"]
+    parameter_layers=cost.get("parameter_layers",layers)
+    if not 0<parameter_layers<=layers:
+        raise SpecError("Parameter layer count must be positive and at most the execution count")
     if min(d,layers,batch,tokens)<=0:
         raise SpecError("Cost dimensions must be positive")
     projection=core=conv=extra_params=0
@@ -128,6 +131,48 @@ def module_compute(module,batch,tokens,past,phase):
         conv=2*batch*tokens*layers*wide*cost["kernel"]
         core=2*batch*tokens*layers*wide
         notes.append("K/V projections, per-stream gate dot products and depthwise convolution; lexical table is accessed by row, not a dense matmul.")
+    elif kind=="kda":
+        h,hd,kernel=cost["heads"],cost["head_dim"],cost["kernel"]
+        width=h*hd
+        weight_params=4*d*width+2*(d*hd+hd*width)+d*h
+        conv=2*batch*tokens*layers*3*width*kernel
+        core=batch*tokens*layers*h*(7*hd*hd+2*hd)
+        notes.append("Vector log-decay per key coordinate; recurrent-equivalent FLOPs and fixed FP32 state. Chunked implementation and gate/norm operations differ.")
+    elif kind=="mhc":
+        streams=cost["streams"]
+        weight_params=(2+streams)*streams*(streams*d)
+        core=2*batch*tokens*layers*d*(streams+streams*streams)
+        notes.append("Pre-collapse and residual matrix mixing. Post gates, Sinkhorn normalization, activation and communication excluded.")
+    elif kind=="compressed_dsa_indexer":
+        h,hd,qr,g=(cost[key] for key in ("index_heads","index_head_dim","qrank","group_size"))
+        weight_params=qr*h*hd+2*d*hd+d*h
+        groups,_=grouped_attention_pairs(tokens,past,g,cost["topk_groups"])
+        core=2*batch*layers*h*(hd+1)*groups
+        notes.append("Logical complete-group scores; featurewise softmax pooling, masking, selection and gathering excluded.")
+    elif kind=="inkling_attention":
+        h,k,hd,dr,extent,kernel=(cost[key] for key in ("heads","kv_heads","head_dim","rel_dim","rel_extent","kernel"))
+        weight_params=d*(3*h*hd+2*k*hd+h*(dr+1)+(2*k*kernel if cost["dynamic"] else 0))+dr*extent
+        # Both local/global forms use one input-projected sink and relative-bias bank.
+        # The distance-profile matrix is applied independently to every query head.
+        core=4*batch*layers*h*hd*causal_pairs(tokens,past,cost.get("window"))
+        core+=2*batch*tokens*layers*(h-1)*dr*extent
+        conv=2*batch*tokens*layers*2*k*hd*kernel
+        notes.append("Relative-bias profiles, Q/K/V and feature gate projections, KV convolution and logical AV/QK arithmetic. Softmax, clip and elementwise operations excluded.")
+    elif kind=="inkling_postconv":
+        weight_params=0
+        conv=4*batch*tokens*layers*d*cost["kernel"]
+        notes.append("Two residual depthwise short convolutions per layer visit. Attention, AttnRes and MoE counted in their own modules.")
+    elif kind=="inkling_attnres":
+        weight_params=0
+        core=4*batch*tokens*d*cost["score_entries"]
+        notes.append(f"Depth-wise read across block states; {cost['query_vectors']} learned query vectors. No persistent sequence cache.")
+    elif kind=="inkling_loop_message":
+        weight_params=16*d*cost["rank"]
+        core=4*batch*tokens*layers*d*4*cost["bank_size"]
+        notes.append("Four independent bottleneck gates per core layer, applied only after the first pass; four learned retrieval queries per core layer.")
+    elif kind=="structural":
+        weight_params=0
+        notes.append("A detail view of arithmetic already included in another module.")
     elif kind=="gdn":
         kh,vh,k,v=cost["key_heads"],cost["value_heads"],cost["key_dim"],cost["value_dim"]
         qkv=2*kh*k+vh*v
@@ -168,7 +213,8 @@ def module_compute(module,batch,tokens,past,phase):
         for group in groups:
             group_weights=weights(group.get("nope",cost["nope"]),group.get("rope",cost["rope"]),group.get("kv_down_projection",True))
             extra_params+=group["layers"]*(group_weights-weight_params)
-        core=2*batch*layers*h*(qdim+vd)*causal_pairs(tokens,past,cost.get("topk"))
+        pairs=grouped_attention_pairs(tokens,past,cost["group_size"],cost["topk_groups"])[1] if cost.get("group_size") else causal_pairs(tokens,past,cost.get("topk"))
+        core=2*batch*layers*h*(qdim+vd)*pairs
         notes.append("Expanded-K/V logical reference; latent-cache kernel and history expansion costs depend on implementation.")
         if any(not group.get("kv_down_projection",True) for group in groups):
             notes.append("Latent K/V reuse removes only the down-projection; each layer retains its own expansion and output projection.")
@@ -203,7 +249,8 @@ def module_compute(module,batch,tokens,past,phase):
     total=projection+conv+(core or 0)
     return {"known":True,"kind":kind,"layers":layers,
             "execution_variant":cost.get('decode_mode' if phase=='decode' else 'sequence_mode'),
-            "linear_weight_parameters":layers*weight_params+extra_params,
+            "linear_weight_parameters":parameter_layers*weight_params+extra_params,
+            **({"parameter_layers":parameter_layers} if parameter_layers!=layers else {}),
             "active_linear_weights_per_token":layers*active_params+extra_params,
             "linear_flops":projection,"conv_flops":conv,"core_flops":core,
             "known_forward_flops":total,"complete_forward":False,
@@ -214,7 +261,10 @@ def module_compute(module,batch,tokens,past,phase):
 def resolved_shape(state,batch,length):
     cap=state["capacity"]
     visible=min(length,state["window"]) if cap=="window" else length
-    return [batch if dim=="B" else visible if dim=="S" else visible//state["group_size"] if dim=="G" else dim for dim in state["shape"]]
+    def groups():
+        size=state["group_size"]
+        return (visible+size-1)//size if state.get("group_rounding")=="ceil" else visible//size
+    return [batch if dim=="B" else visible if dim=="S" else groups() if dim=="G" else dim for dim in state["shape"]]
 
 
 def state_storage(module,phase,batch,tokens,past,activation_bytes):
@@ -305,7 +355,8 @@ def phase_report(spec,phase,prompt_tokens=4096,batch=1,activation_bytes=2):
                 context_length=(context_length-1)%variant["chunk_size"]+1
             values={"B":batch,"T":tokens,"S":context_length}
             if module.get('cost',{}).get('group_size'):
-                values['G']=context_length//module['cost']['group_size']
+                size=module['cost']['group_size']
+                values['G']=(context_length+size-1)//size if module['cost'].get('group_rounding')=='ceil' else context_length//size
             if module.get('cost',{}).get('block_size'):
                 block_size=module['cost']['block_size']
                 values['NB']=(context_length+block_size-1)//block_size
@@ -326,7 +377,7 @@ def phase_report(spec,phase,prompt_tokens=4096,batch=1,activation_bytes=2):
                                   "tensor_contracts":contracts,"tensor_coverage":tensor_coverage(graph)})
     result["known_module_flops"]=sum(m["compute"].get("known_forward_flops",0) for m in result["modules"])
     main=spec["main"]
-    result["lm_head_flops"]=2*batch*tokens*main["hidden"]*main["vocab"] if main.get("hidden") and main.get("vocab") else None
+    result["lm_head_flops"]=2*batch*tokens*main["hidden"]*main.get("logits_vocab",main["vocab"]) if main.get("hidden") and main.get("vocab") else None
     result["logits_policy"]="All current tokens; serving may compute only selected logits"
     result["known_forward_flops"]=result["known_module_flops"]+(result["lm_head_flops"] or 0)
     unknown_states=[{"module":m["id"],"reason":m["state_coverage"]["reason"]}

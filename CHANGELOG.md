@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.7.0 — 2026-12-04
+
+- Promote Inkling 2 Mini, Inkling 2 Small and GLM-5.3-Flash with exact checkpoint configuration, pinned model, configuration and cache source. Coverage reaches 58 full atlases and 18 overviews.
+- Describe the 24-weight-layer / 48-visit Inkling Mini, including Prelude reset, depth-wise message retrieval, four independent message gates per core layer and independent cache slots for every execution visit.
+- Model block Attention Residual with normalized keys and values, input-dependent relative bias and sink logits, static/dynamic short convolutions, softcapped SwiGLU and unpadded output vocabulary.
+- Model GLM-5.3-Flash's vector-decay KDA, mHC stream mixing, NoPE MLA and learned featurewise compressed DSA. Account for incomplete pooled slots and raw tails in both Python and browser state calculations.
+- Distinguish independent weight sets, actual execution depth and persistent cache slots in the canonical schedule and cost model. Add 18 frozen-image reconstruction fixtures with outputs, state, gradients and discrete indices.
+
 ## 0.6.0 — 2026-12-04
 
 - Promote Gemma 4 E4B, MiMo V2.6 Pro and Flash, Mistral Large 4, MiniMax M3 and M3.1 Flash. Coverage reaches 55 full atlases and 21 overviews; 862 configuration facts match.

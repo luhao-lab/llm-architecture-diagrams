@@ -211,6 +211,7 @@ def build_staged(output, previous, only, web_only, incremental):
     blind_by_model.update(bound_reconstructions(BENCHMARKS/'diagram_to_code/contracts',specs))
     blind_by_model.update(bound_reconstructions(BENCHMARKS/'diagram_to_code/advanced',specs,'heldout_advanced','results_round2.json'))
     blind_by_model.update(bound_reconstructions(BENCHMARKS/'diagram_to_code/sharing',specs,'heldout_sharing','results_round2.json'))
+    blind_by_model.update(bound_reconstructions(BENCHMARKS/'diagram_to_code/recurrent',specs,'heldout_recurrent','results_round2.json'))
     backbone=read(cross_family/'backbone.json').get('models',{}) if (cross_family/'backbone.json').is_file() else {}
     output.mkdir(parents=True,exist_ok=True)
     for asset in ['style.css','app.js']:shutil.copy2(STATIC/asset,output/asset)

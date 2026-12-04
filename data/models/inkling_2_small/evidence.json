@@ -7,13 +7,297 @@
     "status": "exact"
   },
   "module_scope": {
-    "attn": "context",
-    "moe": "context",
-    "attnres": "context"
+    "local_gqa": "module",
+    "attnres": "module",
+    "decoder": "module",
+    "global_gqa": "module",
+    "moe": "module"
   },
   "source_snapshot": {
     "path": "data/upstream/sources/51293e5fbaf310df/modeling_inkling2.py",
     "sha256": "51293e5fbaf310dfeeda7b83681934e304458b8d141a330b0b2d45cc1bedb202",
     "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/inkling2/modeling_inkling2.py"
+  },
+  "supplemental_snapshots": [
+    {
+      "path": "data/upstream/sources/fad88f56bead6f97/configuration_inkling2.py",
+      "sha256": "fad88f56bead6f97fd4415a5701826b12ceb7cf3194352937018b966f7433cee",
+      "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/inkling2/configuration_inkling2.py"
+    },
+    {
+      "path": "data/upstream/sources/ecba41a19b244632/cache_utils.py",
+      "sha256": "ecba41a19b244632e40e74569747deaa3128ea3ac16c1271dd07da6e0dfb6a2f",
+      "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/cache_utils.py"
+    }
+  ],
+  "claims": {
+    "local_gqa": [
+      {
+        "targets": [
+          "q",
+          "qnorm"
+        ],
+        "statement": "Learned scale and L2 clip; global Q receives position log scale.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Inkling2QueryProjection.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/inkling2/modeling_inkling2.py",
+          "start": 475,
+          "end": 478,
+          "sha256": "51293e5fbaf310dfeeda7b83681934e304458b8d141a330b0b2d45cc1bedb202"
+        }
+      },
+      {
+        "targets": [
+          "k",
+          "v",
+          "kconv",
+          "vconv",
+          "knorm",
+          "vnorm"
+        ],
+        "statement": "K/V are projected, short-convolved and normalized separately.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Inkling2KeyValueProjection.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/inkling2/modeling_inkling2.py",
+          "start": 518,
+          "end": 531,
+          "sha256": "51293e5fbaf310dfeeda7b83681934e304458b8d141a330b0b2d45cc1bedb202"
+        }
+      },
+      {
+        "targets": [
+          "bias"
+        ],
+        "statement": "Input-dependent distance profile and input-projected sink.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Inkling2SlidingAttention.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/inkling2/modeling_inkling2.py",
+          "start": 624,
+          "end": 685,
+          "sha256": "51293e5fbaf310dfeeda7b83681934e304458b8d141a330b0b2d45cc1bedb202"
+        }
+      },
+      {
+        "targets": [
+          "cache",
+          "attention"
+        ],
+        "statement": "Cache update and sink-aware causal attention.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Inkling2SlidingAttention.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/inkling2/modeling_inkling2.py",
+          "start": 624,
+          "end": 685,
+          "sha256": "51293e5fbaf310dfeeda7b83681934e304458b8d141a330b0b2d45cc1bedb202"
+        }
+      },
+      {
+        "targets": [
+          "out"
+        ],
+        "statement": "Sigmoid gate on AV precedes the output projection.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Inkling2GatedOutputProjection.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/inkling2/modeling_inkling2.py",
+          "start": 543,
+          "end": 546,
+          "sha256": "51293e5fbaf310dfeeda7b83681934e304458b8d141a330b0b2d45cc1bedb202"
+        }
+      }
+    ],
+    "attnres": [
+      {
+        "targets": [
+          "bank",
+          "partial",
+          "stack",
+          "norm",
+          "query",
+          "score",
+          "softmax",
+          "read",
+          "out"
+        ],
+        "statement": "Learned query attention over normalized completed and partial block states.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Inkling2BlockAttentionResidual.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/inkling2/modeling_inkling2.py",
+          "start": 889,
+          "end": 904,
+          "sha256": "51293e5fbaf310dfeeda7b83681934e304458b8d141a330b0b2d45cc1bedb202"
+        }
+      }
+    ],
+    "decoder": [
+      {
+        "targets": [
+          "read1",
+          "norm1",
+          "attention",
+          "conv1",
+          "boundary",
+          "read2",
+          "norm2",
+          "moe",
+          "conv2",
+          "add"
+        ],
+        "statement": "Block boundary saves incoming partial, otherwise add attention residual; FFN always adds its residual.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Inkling2SlidingDecoderLayer.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/inkling2/modeling_inkling2.py",
+          "start": 927,
+          "end": 961,
+          "sha256": "51293e5fbaf310dfeeda7b83681934e304458b8d141a330b0b2d45cc1bedb202"
+        }
+      },
+      {
+        "targets": [
+          "bank",
+          "x",
+          "y"
+        ],
+        "statement": "The caller propagates the completed bank separately from the current partial.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Inkling2TextModel.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/inkling2/modeling_inkling2.py",
+          "start": 1422,
+          "end": 1486,
+          "sha256": "51293e5fbaf310dfeeda7b83681934e304458b8d141a330b0b2d45cc1bedb202"
+        }
+      }
+    ],
+    "global_gqa": [
+      {
+        "targets": [
+          "q",
+          "qnorm",
+          "logscale"
+        ],
+        "statement": "Learned scale and L2 clip; global Q receives position log scale.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Inkling2QueryProjection.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/inkling2/modeling_inkling2.py",
+          "start": 475,
+          "end": 478,
+          "sha256": "51293e5fbaf310dfeeda7b83681934e304458b8d141a330b0b2d45cc1bedb202"
+        }
+      },
+      {
+        "targets": [
+          "k",
+          "v",
+          "kconv",
+          "vconv",
+          "knorm",
+          "vnorm"
+        ],
+        "statement": "K/V are projected, short-convolved and normalized separately.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Inkling2KeyValueProjection.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/inkling2/modeling_inkling2.py",
+          "start": 518,
+          "end": 531,
+          "sha256": "51293e5fbaf310dfeeda7b83681934e304458b8d141a330b0b2d45cc1bedb202"
+        }
+      },
+      {
+        "targets": [
+          "bias"
+        ],
+        "statement": "Input-dependent distance profile and input-projected sink.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Inkling2FullAttention.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/inkling2/modeling_inkling2.py",
+          "start": 717,
+          "end": 776,
+          "sha256": "51293e5fbaf310dfeeda7b83681934e304458b8d141a330b0b2d45cc1bedb202"
+        }
+      },
+      {
+        "targets": [
+          "cache",
+          "attention"
+        ],
+        "statement": "Cache update and sink-aware causal attention.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Inkling2FullAttention.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/inkling2/modeling_inkling2.py",
+          "start": 717,
+          "end": 776,
+          "sha256": "51293e5fbaf310dfeeda7b83681934e304458b8d141a330b0b2d45cc1bedb202"
+        }
+      },
+      {
+        "targets": [
+          "out"
+        ],
+        "statement": "Sigmoid gate on AV precedes the output projection.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Inkling2GatedOutputProjection.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/inkling2/modeling_inkling2.py",
+          "start": 543,
+          "end": 546,
+          "sha256": "51293e5fbaf310dfeeda7b83681934e304458b8d141a330b0b2d45cc1bedb202"
+        }
+      }
+    ],
+    "moe": [
+      {
+        "targets": [
+          "logits",
+          "scores",
+          "select",
+          "weights"
+        ],
+        "statement": "Sigmoid scores and selection-only correction bias; original normalized scores times route scale.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Inkling2TopKRouter.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/inkling2/modeling_inkling2.py",
+          "start": 853,
+          "end": 862,
+          "sha256": "51293e5fbaf310dfeeda7b83681934e304458b8d141a330b0b2d45cc1bedb202"
+        }
+      },
+      {
+        "targets": [
+          "up",
+          "act",
+          "down",
+          "merge"
+        ],
+        "statement": "Softcapped gate and up; raw sigmoid gate; FP32 weighted expert accumulation.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Inkling2Experts.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/inkling2/modeling_inkling2.py",
+          "start": 815,
+          "end": 835,
+          "sha256": "51293e5fbaf310dfeeda7b83681934e304458b8d141a330b0b2d45cc1bedb202"
+        }
+      }
+    ]
+  },
+  "architecture_review": {
+    "version": 1,
+    "mode": "adapter-replay",
+    "normalized_config_sha256": "43526fab9de40ca96334c6e334ff2bbf45441768156d32599ec5779011cb6ac6",
+    "architecture_sha256": "9a822727e8492440521fa94232727e9c954e08832f9444898f826dcb601f6284",
+    "configuration_sha256": "58211cb34baf5e71ef4cc12c2f17466775a0bfb2c23d5abae9ecc3bd44f770fb",
+    "source_sha256": "51293e5fbaf310dfeeda7b83681934e304458b8d141a330b0b2d45cc1bedb202"
   }
 }

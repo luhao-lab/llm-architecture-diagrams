@@ -1,0 +1,197 @@
+{
+  "scope": "Frozen-image CPU reconstructions against pinned source methods; outputs, discrete IDs, states and applicable gradients.",
+  "torch": "2.6.0.dev20241112",
+  "oracle_sha256": "7d7434a475349de50f11da9ed9d93c75fdef80bd645b5894770e97095c5e01fb",
+  "protocol_sha256": "fb3f1f75558f077e65d3ffb2a21e81e7f243fe3d7762f8d6e3af2f673c06610a",
+  "bindings": {
+    "message_gate": {
+      "normalized_config_sha256": "346fed193b49cc38eb95bf99a2e75fdbb9edab1175b84842b20b66b600fc14c5",
+      "architecture_sha256": "df1992ea0524627132946ded7e7dde376d2da431d73f10ca731fc86e0b1f7ea3",
+      "configuration_sha256": "a7a349601f0984c4abf999c480ef775d8567d21f5f84b4e8a3e035b44f288dc2",
+      "source_sha256": "ce9e8398b96e2fd0a4afb4eab5dd182dc4eda810f9e849a3ba7fb3cc29fd387d"
+    },
+    "attnres": {
+      "normalized_config_sha256": "346fed193b49cc38eb95bf99a2e75fdbb9edab1175b84842b20b66b600fc14c5",
+      "architecture_sha256": "df1992ea0524627132946ded7e7dde376d2da431d73f10ca731fc86e0b1f7ea3",
+      "configuration_sha256": "a7a349601f0984c4abf999c480ef775d8567d21f5f84b4e8a3e035b44f288dc2",
+      "source_sha256": "ce9e8398b96e2fd0a4afb4eab5dd182dc4eda810f9e849a3ba7fb3cc29fd387d"
+    },
+    "loop": {
+      "normalized_config_sha256": "346fed193b49cc38eb95bf99a2e75fdbb9edab1175b84842b20b66b600fc14c5",
+      "architecture_sha256": "df1992ea0524627132946ded7e7dde376d2da431d73f10ca731fc86e0b1f7ea3",
+      "configuration_sha256": "a7a349601f0984c4abf999c480ef775d8567d21f5f84b4e8a3e035b44f288dc2",
+      "source_sha256": "ce9e8398b96e2fd0a4afb4eab5dd182dc4eda810f9e849a3ba7fb3cc29fd387d"
+    },
+    "kda": {
+      "normalized_config_sha256": "4e18ca7c4592db44c352f437940f38c1903c952b6fbe198be0a3ea777a980dc8",
+      "architecture_sha256": "88f0c4b07d027a724ef2db7071b9c574dc9950196df8434c9ed3a7eac63e35b2",
+      "configuration_sha256": "bb8f01c42cb92a52ca72e65afb4d5bd8d11aef083cd210e8de25dfb904f23e9f",
+      "source_sha256": "ae1346cc65049a5e10707e3a4a8db6cc2a04f47c4d73d2ab4c56cdf9a29a7044"
+    },
+    "mhc": {
+      "normalized_config_sha256": "4e18ca7c4592db44c352f437940f38c1903c952b6fbe198be0a3ea777a980dc8",
+      "architecture_sha256": "88f0c4b07d027a724ef2db7071b9c574dc9950196df8434c9ed3a7eac63e35b2",
+      "configuration_sha256": "bb8f01c42cb92a52ca72e65afb4d5bd8d11aef083cd210e8de25dfb904f23e9f",
+      "source_sha256": "ae1346cc65049a5e10707e3a4a8db6cc2a04f47c4d73d2ab4c56cdf9a29a7044"
+    },
+    "compressed_indexer": {
+      "normalized_config_sha256": "4e18ca7c4592db44c352f437940f38c1903c952b6fbe198be0a3ea777a980dc8",
+      "architecture_sha256": "88f0c4b07d027a724ef2db7071b9c574dc9950196df8434c9ed3a7eac63e35b2",
+      "configuration_sha256": "bb8f01c42cb92a52ca72e65afb4d5bd8d11aef083cd210e8de25dfb904f23e9f",
+      "source_sha256": "ae1346cc65049a5e10707e3a4a8db6cc2a04f47c4d73d2ab4c56cdf9a29a7044"
+    }
+  },
+  "candidate_sha256": {
+    "message_gate": "1738f280a489fceaaa4f5fe7ec916f12a996c75d71f5dee272f8545b66ad1e7d",
+    "attnres": "a08b0156c111c9046914898616870beaec0a60714004cd080ecd6d47a0eef0dc",
+    "loop": "22c4fd8460423202559685395b80a6eae0b9d320f60f0ea270c0fb33ccf23030",
+    "kda": "4272b5b75c37c4d89bb04e3da33ce03267e5e7ab1a72271182156bb3c5c0af92",
+    "mhc": "a28d81d8853d0a4c2b9cbcb66fde2beee903284d333a64224dd307dc9fb0f0b8",
+    "compressed_indexer": "0b9afc1dff211496e3db949f26cd9fe32f50db43c72f6b04adc73bd99fbebc33"
+  },
+  "cases": [
+    {
+      "mechanism": "message_gate",
+      "case": "base",
+      "model": "inkling_2_mini",
+      "passed": true,
+      "max_abs_error": 0.0,
+      "gradient_max_abs_error": 0.0
+    },
+    {
+      "mechanism": "message_gate",
+      "case": "near_zero",
+      "model": "inkling_2_mini",
+      "passed": true,
+      "max_abs_error": 0.0,
+      "gradient_max_abs_error": 0.0
+    },
+    {
+      "mechanism": "message_gate",
+      "case": "saturated",
+      "model": "inkling_2_mini",
+      "passed": true,
+      "max_abs_error": 0.0,
+      "gradient_max_abs_error": 0.0
+    },
+    {
+      "mechanism": "attnres",
+      "case": "empty_bank",
+      "model": "inkling_2_mini",
+      "passed": true,
+      "max_abs_error": 0.0,
+      "gradient_max_abs_error": 0.0
+    },
+    {
+      "mechanism": "attnres",
+      "case": "local_read",
+      "model": "inkling_2_small",
+      "passed": true,
+      "max_abs_error": 1.1920928955078125e-07,
+      "gradient_max_abs_error": 1.4901161193847656e-08
+    },
+    {
+      "mechanism": "attnres",
+      "case": "global_three_reads",
+      "model": "inkling_2_small",
+      "passed": true,
+      "max_abs_error": 1.1920928955078125e-07,
+      "gradient_max_abs_error": 1.862645149230957e-09
+    },
+    {
+      "mechanism": "loop",
+      "case": "three_passes",
+      "model": "inkling_2_mini",
+      "passed": true,
+      "max_abs_error": 0.0,
+      "gradient_max_abs_error": 0.0
+    },
+    {
+      "mechanism": "loop",
+      "case": "two_passes",
+      "model": "inkling_2_mini",
+      "passed": true,
+      "max_abs_error": 0.0,
+      "gradient_max_abs_error": 0.0
+    },
+    {
+      "mechanism": "loop",
+      "case": "four_passes",
+      "model": "inkling_2_mini",
+      "passed": true,
+      "max_abs_error": 0.0,
+      "gradient_max_abs_error": 0.0
+    },
+    {
+      "mechanism": "kda",
+      "case": "prefill",
+      "model": "glm_5_3_flash",
+      "passed": true,
+      "max_abs_error": 5.960464477539063e-08,
+      "gradient_max_abs_error": 3.725290298461914e-09
+    },
+    {
+      "mechanism": "kda",
+      "case": "cached_decode",
+      "model": "glm_5_3_flash",
+      "passed": true,
+      "max_abs_error": 2.9802322387695312e-08,
+      "gradient_max_abs_error": 3.725290298461914e-09
+    },
+    {
+      "mechanism": "kda",
+      "case": "near_zero_qk",
+      "model": "glm_5_3_flash",
+      "passed": true,
+      "max_abs_error": 1.4551915228366852e-11,
+      "gradient_max_abs_error": 1.4901161193847656e-08
+    },
+    {
+      "mechanism": "mhc",
+      "case": "four_streams",
+      "model": "glm_5_3_flash",
+      "passed": true,
+      "max_abs_error": 0.0,
+      "gradient_max_abs_error": 0.0
+    },
+    {
+      "mechanism": "mhc",
+      "case": "one_iteration",
+      "model": "glm_5_3_flash",
+      "passed": true,
+      "max_abs_error": 0.0,
+      "gradient_max_abs_error": 0.0
+    },
+    {
+      "mechanism": "mhc",
+      "case": "five_streams",
+      "model": "glm_5_3_flash",
+      "passed": true,
+      "max_abs_error": 0.0,
+      "gradient_max_abs_error": 0.0
+    },
+    {
+      "mechanism": "compressed_indexer",
+      "case": "padded_prefill",
+      "model": "glm_5_3_flash",
+      "passed": false,
+      "error": "AssertionError: Tensor-likes are not close!\n\nMismatched elements: 4 / 50 (8.0%)\nGreatest absolute difference: 3 at index (0, 3, 1) (up to 5e-06 allowed)\nGreatest relative difference: 3.0 at index (0, 3, 1) (up to 5e-05 allowed)"
+    },
+    {
+      "mechanism": "compressed_indexer",
+      "case": "packed_prefill",
+      "model": "glm_5_3_flash",
+      "passed": false,
+      "error": "AssertionError: Tensor-likes are not close!\n\nMismatched elements: 11 / 25 (44.0%)\nGreatest absolute difference: 4 at index (0, 2, 1) (up to 5e-06 allowed)\nGreatest relative difference: inf at index (0, 0, 4) (up to 5e-05 allowed)"
+    },
+    {
+      "mechanism": "compressed_indexer",
+      "case": "continued_prefill",
+      "model": "glm_5_3_flash",
+      "passed": true,
+      "max_abs_error": 0.0
+    }
+  ],
+  "passed": 16,
+  "total": 18
+}
