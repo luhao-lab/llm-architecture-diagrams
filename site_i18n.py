@@ -7,6 +7,7 @@ import re
 ZH = {
     'LLM Architecture Diagrams': '大模型架构图谱',
     'Model gallery': '模型图库',
+    'Model Preview': '模型预览',
     'Models': '模型',
     'Families': '模型家族',
     'Diagrams': '学习图',

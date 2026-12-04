@@ -49,5 +49,48 @@ class SiteI18nTests(unittest.TestCase):
                 self.assertGreater(len(parser.translated),10)
                 self.assertIn('模型对比',parser.translated)
 
+    def test_model_preview_and_collapsed_source_references(self):
+        class ModelMarkup(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.preview=0
+                self.inside_source=False
+                self.links=[]
+                self.groups=0
+            def handle_starttag(self,tag,attrs):
+                attrs=dict(attrs)
+                if tag=='section' and attrs.get('id')=='model-preview':
+                    self.preview+=1
+                if tag=='details' and attrs.get('class')=='source-references':
+                    self.assert_collapsed(attrs)
+                    self.inside_source=True
+                    self.groups+=1
+                if self.inside_source and tag=='a':
+                    self.links.append((attrs['title'],attrs['href']))
+            def handle_endtag(self,tag):
+                if tag=='details':self.inside_source=False
+            @staticmethod
+            def assert_collapsed(attrs):
+                assert 'open' not in attrs
+        for path in (ROOT/'docs/models').glob('*/index.html'):
+            with self.subTest(model=path.parent.name):
+                parser=ModelMarkup();parser.feed(path.read_text())
+                self.assertEqual(parser.preview,1)
+                spec=json.loads((path.parent/'spec.json').read_text())
+                expected=[];groups=0
+                for module in spec['modules']+spec.get('learning_scopes',[]):
+                    links=[]
+                    for item in module.get('evidence',[]):
+                        url=item.get('url','')
+                        if not url.startswith('https://'):continue
+                        if item.get('start') and '#L' not in url:
+                            url+=f"#L{item['start']}-L{item.get('end') or item['start']}"
+                        pair=(item.get('ref','Source implementation'),url)
+                        if pair not in links:links.append(pair)
+                    expected.extend(links)
+                    groups+=bool(links)
+                self.assertCountEqual(parser.links,expected)
+                self.assertEqual(parser.groups,groups)
+
 
 if __name__=='__main__':unittest.main()

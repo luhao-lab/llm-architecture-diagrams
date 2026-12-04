@@ -9,6 +9,7 @@ import shutil
 import tempfile
 import re
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from learning_views import publish_learning
 from execution import phase_report
@@ -63,13 +64,50 @@ def runtime_label(item, runtime):
 
 
 def source_evidence(module):
-    links=[];seen=set()
+    """Keep each source link available in compact, initially collapsed groups."""
+    groups={};seen=set()
     for evidence in module.get('evidence',[]):
-        ref=evidence.get('ref','Source implementation');url=evidence.get('url','')
-        if not url.startswith('https://'):continue
-        if evidence.get('start') and '#L' not in url:url+=f"#L{evidence['start']}-L{evidence.get('end',evidence['start'])}"
-        if (ref,url) not in seen:seen.add((ref,url));links.append(f'<li><a href="{h(url)}">{h(ref)}</a></li>')
-    return '<ul>'+''.join(links)+'</ul>' if links else ''
+        ref=evidence.get('ref','Source implementation')
+        url=evidence.get('url','')
+        if not url.startswith('https://'):
+            continue
+        start,end=evidence.get('start'),evidence.get('end')
+        if start and '#L' not in url:
+            url+=f'#L{start}-L{end or start}'
+        if (ref,url) in seen:
+            continue
+        seen.add((ref,url))
+        symbol=ref.split(':',1)[-1]
+        owner,separator,method=symbol.rpartition('.')
+        filename=Path(urlsplit(url).path).name
+        group=(filename,owner if separator else filename)
+        if start:
+            lines=f'L{start}' + (f'–{end}' if end and end!=start else '')
+        else:
+            lines=urlsplit(url).fragment.replace('-L','–')
+        line_label=f'<small>{h(lines)}</small>' if lines else ''
+        groups.setdefault(group,[]).append(f'<a class="source-method" href="{h(url)}" title="{h(ref)}" target="_blank" rel="noopener"><code>{h(method if separator else symbol)}</code>{line_label}</a>')
+    if not seen:
+        return ''
+    rendered=[]
+    for (filename,owner),links in groups.items():
+        rendered.append(f'<div class="source-group"><div class="source-owner" title="{h(filename)}">{h(owner)}</div><div class="source-methods">{"".join(links)}</div></div>')
+    return f'''<details class="source-references"><summary><span class="source-summary-label">{translated('Source references')}<span class="source-count">{len(seen)}</span></span></summary><div class="source-groups">{''.join(rendered)}</div></details>'''
+
+
+def model_preview(item,figure_count):
+    """Shared model overview component at the top of every model atlas."""
+    scope=item['scope'].rstrip('.')
+    scope_zh=item['scope_zh'].rstrip('。')
+    parameters=(item['parameters'] or '—').split(' · ')
+    parameters_zh=(item['parameters_zh'] or '—').split(' · ')
+    parameter_details=f'<span class="fact-detail">{translated(" · ".join(parameters[1:])," · ".join(parameters_zh[1:]))}</span>' if len(parameters)>1 else ''
+    facts=''.join(f'<div class="fact"><span class="fact-label">{translated(label)}</span><b>{h(value)}</b></div>' for label,value in [('Layers / blocks',item['layers']),('Hidden size',f"{item['hidden']:,}" if isinstance(item['hidden'],int) else item['hidden']),('Configured context',item['context'])])
+    facts+=f'<div class="fact parameter-fact"><span class="fact-label">{translated("Parameters")}</span><b>{translated(parameters[0],parameters_zh[0])}</b>{parameter_details}</div>'
+    return f'''<section class="model-preview" id="model-preview" aria-labelledby="model-preview-heading"><div class="preview-topline"><h2 id="model-preview-heading">{translated('Model Preview')}</h2><span class="preview-family">{translated(item['family'],item['family_zh'])}</span></div>
+<div class="model-title"><div><h1>{h(item['name'])}</h1><p class="lede">{translated(item['architecture'],item['architecture_zh'])}</p></div>
+<div class="actions"><a class="action primary" href="learning_atlas.pdf">{translated('Download atlas PDF')}</a><a class="action" data-page-link href="../../compare.html?a={h(item['id'])}">{translated('Compare')}</a><a class="action" href="spec.json">{translated('JSON spec')}</a></div></div>
+<div class="facts">{facts}</div><div class="preview-evidence"><p class="badge">{translated(item['runtime_label'],item['runtime_label_zh'])} · {translated(f'{figure_count} learning diagrams',f'{figure_count} 张学习图')}</p><p class="preview-scope">{translated(scope+'.',scope_zh+'。')} {translated('Analytical estimates use logical tensor contracts; no measured latency or checkpoint-weight inference.')}</p></div></section>'''
 
 
 def model_page(item,spec,manifest):
@@ -78,7 +116,7 @@ def model_page(item,spec,manifest):
         for v in views:
             file=Path(v['file']).with_suffix('.svg').as_posix();anchor=file.removesuffix('.svg').replace('/','-');label=v['label'];module=lookup.get(Path(file).stem)
             links=source_evidence(module) if module and section in {'mechanisms','additional scopes'} else ''
-            caption=f'<div class="diagram-caption"><strong>{translated("Source references")}</strong>{links}</div>' if links else ''
+            caption=links
             nav.append(f'<a href="#{h(anchor)}">{translated(label)}</a>')
             alt=translation_attr('alt',spec['title']+' — '+label,spec['title']+' — '+zh(label))
             cards.append(f'<section class="diagram-card" id="{h(anchor)}"><div class="diagram-head"><h3>{translated(label)}</h3><a class="action" href="{h(file)}" target="_blank" rel="noopener">{translated("Full-size SVG")}</a></div><a class="diagram-image" href="{h(file)}" target="_blank" rel="noopener"><img loading="{"eager" if section=="architecture" else "lazy"}" src="{h(file)}" {alt}></a>{caption}</section>')
@@ -89,13 +127,9 @@ def model_page(item,spec,manifest):
         sources.append('<li>'+link+digest+'</li>')
     snapshot=item.get('source_file')
     if snapshot:sources.append(f'<li><a href="{REPO}/blob/main/{h(snapshot)}">{translated("Included reference source snapshot")}</a></li>')
-    scope=item['scope'].rstrip('.');scope_zh=item['scope_zh'].rstrip('。')
-    extras=f'<p class="badge">{translated(item["runtime_label"],item["runtime_label_zh"])} · {translated(f"{len(cards)} learning diagrams",f"{len(cards)} 张学习图")}</p><div class="note">{translated(scope+".",scope_zh+"。")} {translated("Analytical estimates use logical tensor contracts; no measured latency or checkpoint-weight inference.")}</div>'
-    facts=''.join(f'<div class="fact"><span>{translated(k)}</span><b>{v}</b></div>' for k,v in [('Layers / blocks',h(item['layers'])),('Hidden size',h(item['hidden'])),('Configured context',h(item['context'])),('Parameters',translated(item['parameters'] or '—',item['parameters_zh'] or '—'))])
+    preview=model_preview(item,len(cards))
     return page(item['name'],f'''<div class="model-nav"><a data-page-link href="../../index.html">{translated('← All models')}</a></div>
-<div class="model-title"><div><p class="eyebrow">{translated(item['family'],item['family_zh'])}</p><h1>{h(item['name'])}</h1><p class="lede">{translated(item['architecture'],item['architecture_zh'])}</p></div>
-<div class="actions"><a class="action primary" href="learning_atlas.pdf">{translated('Download atlas PDF')}</a><a class="action" data-page-link href="../../compare.html?a={h(item['id'])}">{translated('Compare')}</a><a class="action" href="spec.json">{translated('JSON spec')}</a></div></div>
-<div class="facts">{facts}</div>{extras}<div class="model-layout"><aside class="contents" {translation_attr('aria-label','Atlas contents')}><strong>{translated('Contents')}</strong>{''.join(nav)}<a href="#sources">{translated('Sources & scope')}</a></aside>
+{preview}<div class="model-layout"><aside class="contents" {translation_attr('aria-label','Atlas contents')}><strong>{translated('Contents')}</strong><a href="#model-preview">{translated('Model Preview')}</a>{''.join(nav)}<a href="#sources">{translated('Sources & scope')}</a></aside>
 <div>{''.join(cards)}<section class="sources" id="sources"><h3>{translated('Sources & scope')}</h3><ul>{''.join(sources)}</ul><p><a href="canonical_ir.json">{translated('Canonical architecture IR')}</a> · <a href="execution.json">{translated('Execution contracts')}</a> · <a href="comparison.json">{translated('Analytical comparison data')}</a></p><p>{translated(item['scope'],item['scope_zh'])}</p></section></div></div>''','../../')
 
 
