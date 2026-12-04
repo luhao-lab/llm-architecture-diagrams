@@ -27,7 +27,14 @@
     "mechanism_text": "QSA · Gated DeltaNet · Gated residual · N-gram embedding · MoE",
     "state_mib": 144.55,
     "decode_gflops": 7.102,
-    "state_coverage": "partial"
+    "state_coverage": "partial",
+    "family_zh": "Qwen（通义千问）",
+    "architecture_zh": "QSA/GDN 混合注意力、门控残差、PLE 与 MoE",
+    "runtime_label_zh": "5 个机制通过盲测",
+    "scope_zh": "文本模型主干，仅覆盖公开证据支持的 Forward 与逻辑成本/状态。另包含有源码证据的视觉输入路径，当前快照中缺少 MTP Forward。",
+    "state_coverage_zh": "部分覆盖",
+    "parameters_zh": "35B / 3B 激活 · +20B N-gram · +2B MTP",
+    "mechanism_text_zh": "QSA（Qwen 稀疏注意力） · Gated DeltaNet · 门控残差 · N-gram 嵌入 · MoE（混合专家）"
   },
   {
     "id": "qwen3_14b",
@@ -63,7 +70,14 @@
     "mechanism_text": "GQA · QK norm · SwiGLU",
     "state_mib": 640.16,
     "decode_gflops": 31.336,
-    "state_coverage": "declared"
+    "state_coverage": "declared",
+    "family_zh": "Qwen（通义千问）",
+    "architecture_zh": "Dense GQA + QK RMSNorm",
+    "runtime_label_zh": "同家族缩小版已验证",
+    "scope_zh": "文本模型主干。未加载权重，也未覆盖 MTP 训练路径",
+    "state_coverage_zh": "已声明",
+    "parameters_zh": "14B",
+    "mechanism_text_zh": "GQA（分组查询注意力） · QK 归一化 · SwiGLU"
   },
   {
     "id": "qwen3_235b_a22b",
@@ -98,7 +112,14 @@
     "mechanism_text": "GQA · MoE",
     "state_mib": 752.18,
     "decode_gflops": 55.755,
-    "state_coverage": "declared"
+    "state_coverage": "declared",
+    "family_zh": "Qwen（通义千问）",
+    "architecture_zh": "GQA + 稀疏 MoE",
+    "runtime_label_zh": "同家族缩小版已验证",
+    "scope_zh": "文本模型主干。未加载权重，也未覆盖 MTP 训练路径",
+    "state_coverage_zh": "已声明",
+    "parameters_zh": "235B / 22B 激活",
+    "mechanism_text_zh": "GQA（分组查询注意力） · MoE（混合专家）"
   },
   {
     "id": "qwen3_30b_a3b",
@@ -133,7 +154,14 @@
     "mechanism_text": "GQA · MoE",
     "state_mib": 384.09,
     "decode_gflops": 9.305,
-    "state_coverage": "declared"
+    "state_coverage": "declared",
+    "family_zh": "Qwen（通义千问）",
+    "architecture_zh": "GQA + 稀疏 MoE",
+    "runtime_label_zh": "已验证缩小版运行",
+    "scope_zh": "文本模型主干。未加载权重，也未覆盖 MTP 训练路径",
+    "state_coverage_zh": "已声明",
+    "parameters_zh": "30B / 3B 激活",
+    "mechanism_text_zh": "GQA（分组查询注意力） · MoE（混合专家）"
   },
   {
     "id": "qwen3_4b",
@@ -169,7 +197,14 @@
     "mechanism_text": "GQA · QK norm · SwiGLU",
     "state_mib": 576.14,
     "decode_gflops": 10.461,
-    "state_coverage": "declared"
+    "state_coverage": "declared",
+    "family_zh": "Qwen（通义千问）",
+    "architecture_zh": "Dense GQA + QK RMSNorm",
+    "runtime_label_zh": "已验证缩小版运行",
+    "scope_zh": "文本模型主干。未加载权重，也未覆盖 MTP 训练路径",
+    "state_coverage_zh": "已声明",
+    "parameters_zh": "4B",
+    "mechanism_text_zh": "GQA（分组查询注意力） · QK 归一化 · SwiGLU"
   },
   {
     "id": "qwen3_8_flash_next",
@@ -199,7 +234,14 @@
     "mechanism_text": "QSA · Gated DeltaNet · Gated residual · N-gram embedding · MoE",
     "state_mib": 210.04,
     "decode_gflops": 14.156,
-    "state_coverage": "partial"
+    "state_coverage": "partial",
+    "family_zh": "Qwen（通义千问）",
+    "architecture_zh": "QSA/GDN 混合注意力、门控残差、PLE 与 MoE",
+    "runtime_label_zh": "已审核源码",
+    "scope_zh": "文本模型主干，仅覆盖公开证据支持的 Forward 与逻辑成本/状态。另包含有源码证据的视觉输入路径，当前快照中缺少 MTP Forward。",
+    "state_coverage_zh": "部分覆盖",
+    "parameters_zh": "125B / 6B 激活 · +51B N-gram · +4B MTP",
+    "mechanism_text_zh": "QSA（Qwen 稀疏注意力） · Gated DeltaNet · 门控残差 · N-gram 嵌入 · MoE（混合专家）"
   },
   {
     "id": "qwen3_8_max",
@@ -227,7 +269,14 @@
     "mechanism_text": "GQA · Gated DeltaNet · MoE",
     "state_mib": 930.87,
     "decode_gflops": 193.695,
-    "state_coverage": "declared"
+    "state_coverage": "declared",
+    "family_zh": "Qwen（通义千问）",
+    "architecture_zh": "门控 GQA + Gated DeltaNet + MoE",
+    "runtime_label_zh": "已审核源码",
+    "scope_zh": "文本模型主干，仅覆盖公开证据支持的 Forward 与逻辑成本/状态。辅助训练及服务端实现暂不覆盖。",
+    "state_coverage_zh": "已声明",
+    "parameters_zh": "2.4T 总计 / 95B 激活",
+    "mechanism_text_zh": "GQA（分组查询注意力） · Gated DeltaNet · MoE（混合专家）"
   },
   {
     "id": "qwen3_8b",
@@ -255,7 +304,14 @@
     "mechanism_text": "GQA · SwiGLU · QK norm",
     "state_mib": 576.14,
     "decode_gflops": 17.553,
-    "state_coverage": "declared"
+    "state_coverage": "declared",
+    "family_zh": "Qwen（通义千问）",
+    "architecture_zh": "Dense GQA + QK 归一化",
+    "runtime_label_zh": "已审核源码",
+    "scope_zh": "文本模型主干，仅覆盖公开证据支持的 Forward 与逻辑成本/状态。辅助训练及服务端实现暂不覆盖。",
+    "state_coverage_zh": "已声明",
+    "parameters_zh": "8B 级",
+    "mechanism_text_zh": "GQA（分组查询注意力） · SwiGLU · QK 归一化"
   },
   {
     "id": "deepseek_v3_2",
@@ -291,7 +347,14 @@
     "mechanism_text": "MLA · DSA · MoE",
     "state_mib": 335.58,
     "decode_gflops": 89.313,
-    "state_coverage": "declared"
+    "state_coverage": "declared",
+    "family_zh": "DeepSeek（深度求索）",
+    "architecture_zh": "MLA + DSA + 稀疏 MoE",
+    "runtime_label_zh": "已审核源码，暂无运行验证",
+    "scope_zh": "文本模型主干。未加载权重，也未覆盖 MTP 训练路径",
+    "state_coverage_zh": "已声明",
+    "parameters_zh": "",
+    "mechanism_text_zh": "MLA（多头潜在注意力） · DSA（稀疏注意力） · MoE（混合专家）"
   },
   {
     "id": "deepseek_v3",
@@ -318,7 +381,14 @@
     "mechanism_text": "MLA · MoE",
     "state_mib": 274.57,
     "decode_gflops": 93.722,
-    "state_coverage": "declared"
+    "state_coverage": "declared",
+    "family_zh": "DeepSeek（深度求索）",
+    "architecture_zh": "MLA + 分组专家路由",
+    "runtime_label_zh": "已审核源码",
+    "scope_zh": "文本模型主干，仅覆盖公开证据支持的 Forward 与逻辑成本/状态。辅助训练及服务端实现暂不覆盖。",
+    "state_coverage_zh": "已声明",
+    "parameters_zh": "671B 总计 / 37B 激活",
+    "mechanism_text_zh": "MLA（多头潜在注意力） · MoE（混合专家）"
   },
   {
     "id": "deepseek_v3_1",
@@ -353,7 +423,14 @@
     "mechanism_text": "MLA · MoE",
     "state_mib": 274.57,
     "decode_gflops": 93.722,
-    "state_coverage": "declared"
+    "state_coverage": "declared",
+    "family_zh": "DeepSeek（深度求索）",
+    "architecture_zh": "MLA + 稀疏 MoE",
+    "runtime_label_zh": "已审核源码",
+    "scope_zh": "文本模型主干。未加载权重，也未覆盖 MTP 训练路径",
+    "state_coverage_zh": "已声明",
+    "parameters_zh": "",
+    "mechanism_text_zh": "MLA（多头潜在注意力） · MoE（混合专家）"
   },
   {
     "id": "gpt_oss_120b",
@@ -390,7 +467,14 @@
     "mechanism_text": "GQA · MoE · Sliding-window · Attention sink",
     "state_mib": 148.54,
     "decode_gflops": 11.508,
-    "state_coverage": "declared"
+    "state_coverage": "declared",
+    "family_zh": "OpenAI",
+    "architecture_zh": "滑动窗口与全局 GQA 交替 + Attention Sink + MoE",
+    "runtime_label_zh": "同家族缩小版已验证",
+    "scope_zh": "文本模型主干。未加载权重，也未覆盖 MTP 训练路径",
+    "state_coverage_zh": "已声明",
+    "parameters_zh": "120B 级",
+    "mechanism_text_zh": "GQA（分组查询注意力） · MoE（混合专家） · 滑动窗口 · Attention Sink（注意力汇聚）"
   },
   {
     "id": "gpt_oss_20b",
@@ -427,7 +511,14 @@
     "mechanism_text": "GQA · MoE · Sliding-window · Attention sink",
     "state_mib": 99.02,
     "decode_gflops": 8.045,
-    "state_coverage": "declared"
+    "state_coverage": "declared",
+    "family_zh": "OpenAI",
+    "architecture_zh": "滑动窗口与全局 GQA 交替 + Attention Sink + MoE",
+    "runtime_label_zh": "已验证缩小版运行",
+    "scope_zh": "文本模型主干。未加载权重，也未覆盖 MTP 训练路径",
+    "state_coverage_zh": "已声明",
+    "parameters_zh": "20B 级",
+    "mechanism_text_zh": "GQA（分组查询注意力） · MoE（混合专家） · 滑动窗口 · Attention Sink（注意力汇聚）"
   },
   {
     "id": "glm_5",
@@ -463,7 +554,14 @@
     "mechanism_text": "MLA · DSA · MoE",
     "state_mib": 429.1,
     "decode_gflops": 94.771,
-    "state_coverage": "declared"
+    "state_coverage": "declared",
+    "family_zh": "Z.ai（智谱）",
+    "architecture_zh": "MLA + DSA + 稀疏 MoE",
+    "runtime_label_zh": "已验证缩小版运行",
+    "scope_zh": "文本模型主干。未加载权重，也未覆盖 MTP 训练路径",
+    "state_coverage_zh": "已声明",
+    "parameters_zh": "",
+    "mechanism_text_zh": "MLA（多头潜在注意力） · DSA（稀疏注意力） · MoE（混合专家）"
   },
   {
     "id": "glm_4_5",
@@ -498,7 +596,14 @@
     "mechanism_text": "GQA · MoE",
     "state_mib": 1472.36,
     "decode_gflops": 84.235,
-    "state_coverage": "declared"
+    "state_coverage": "declared",
+    "family_zh": "Z.ai（智谱）",
+    "architecture_zh": "Partial RoPE GQA + Sigmoid 路由 MoE",
+    "runtime_label_zh": "已验证缩小版运行",
+    "scope_zh": "文本模型主干。未加载权重，也未覆盖 MTP 训练路径",
+    "state_coverage_zh": "已声明",
+    "parameters_zh": "",
+    "mechanism_text_zh": "GQA（分组查询注意力） · MoE（混合专家）"
   },
   {
     "id": "glm_4_5_air",
@@ -533,7 +638,14 @@
     "mechanism_text": "GQA · MoE",
     "state_mib": 736.18,
     "decode_gflops": 34.868,
-    "state_coverage": "declared"
+    "state_coverage": "declared",
+    "family_zh": "Z.ai（智谱）",
+    "architecture_zh": "Partial RoPE GQA + Sigmoid 路由 MoE",
+    "runtime_label_zh": "同家族缩小版已验证",
+    "scope_zh": "文本模型主干。未加载权重，也未覆盖 MTP 训练路径",
+    "state_coverage_zh": "已声明",
+    "parameters_zh": "",
+    "mechanism_text_zh": "GQA（分组查询注意力） · MoE（混合专家）"
   },
   {
     "id": "glm_4_7",
@@ -568,7 +680,14 @@
     "mechanism_text": "GQA · MoE",
     "state_mib": 1472.36,
     "decode_gflops": 84.235,
-    "state_coverage": "declared"
+    "state_coverage": "declared",
+    "family_zh": "Z.ai（智谱）",
+    "architecture_zh": "Partial RoPE GQA + Sigmoid 路由 MoE",
+    "runtime_label_zh": "同家族缩小版已验证",
+    "scope_zh": "文本模型主干。未加载权重，也未覆盖 MTP 训练路径",
+    "state_coverage_zh": "已声明",
+    "parameters_zh": "",
+    "mechanism_text_zh": "GQA（分组查询注意力） · MoE（混合专家）"
   },
   {
     "id": "minimax_m2_5",
@@ -603,7 +722,14 @@
     "mechanism_text": "MoE · QK norm",
     "state_mib": 992.24,
     "decode_gflops": 27.073,
-    "state_coverage": "declared"
+    "state_coverage": "declared",
+    "family_zh": "MiniMax",
+    "architecture_zh": "层级 QK RMSNorm + 稀疏 MoE",
+    "runtime_label_zh": "已验证缩小版运行",
+    "scope_zh": "文本模型主干。未加载权重，也未覆盖 MTP 训练路径",
+    "state_coverage_zh": "已声明",
+    "parameters_zh": "",
+    "mechanism_text_zh": "MoE（混合专家） · QK 归一化"
   },
   {
     "id": "minimax_m2",
@@ -638,7 +764,14 @@
     "mechanism_text": "MoE · QK norm",
     "state_mib": 992.24,
     "decode_gflops": 27.073,
-    "state_coverage": "declared"
+    "state_coverage": "declared",
+    "family_zh": "MiniMax",
+    "architecture_zh": "层级 QK RMSNorm + 稀疏 MoE",
+    "runtime_label_zh": "同家族缩小版已验证",
+    "scope_zh": "文本模型主干。未加载权重，也未覆盖 MTP 训练路径",
+    "state_coverage_zh": "已声明",
+    "parameters_zh": "",
+    "mechanism_text_zh": "MoE（混合专家） · QK 归一化"
   },
   {
     "id": "nemotron_3_nano",
@@ -666,7 +799,14 @@
     "mechanism_text": "GQA · Mamba-2 · MoE",
     "state_mib": 48.08,
     "decode_gflops": 6.857,
-    "state_coverage": "declared"
+    "state_coverage": "declared",
+    "family_zh": "NVIDIA（英伟达）",
+    "architecture_zh": "Mamba-2、GQA 与 MoE 混合架构",
+    "runtime_label_zh": "已审核源码",
+    "scope_zh": "文本模型主干，仅覆盖公开证据支持的 Forward 与逻辑成本/状态。辅助训练及服务端实现暂不覆盖。",
+    "state_coverage_zh": "已声明",
+    "parameters_zh": "30B 总计 / 3B 激活",
+    "mechanism_text_zh": "GQA（分组查询注意力） · Mamba-2 · MoE（混合专家）"
   },
   {
     "id": "llama_3_1_8b",
@@ -701,7 +841,14 @@
     "mechanism_text": "GQA · SwiGLU",
     "state_mib": 512.12,
     "decode_gflops": 17.157,
-    "state_coverage": "declared"
+    "state_coverage": "declared",
+    "family_zh": "Meta",
+    "architecture_zh": "Dense GQA",
+    "runtime_label_zh": "已审核源码",
+    "scope_zh": "文本模型主干。未加载权重，也未覆盖 MTP 训练路径；配置来自公开镜像，仅审核文本 Forward",
+    "state_coverage_zh": "已声明",
+    "parameters_zh": "8B",
+    "mechanism_text_zh": "GQA（分组查询注意力） · SwiGLU"
   },
   {
     "id": "llama_3_2_3b",
@@ -728,7 +875,14 @@
     "mechanism_text": "GQA · SwiGLU",
     "state_mib": 448.11,
     "decode_gflops": 7.835,
-    "state_coverage": "declared"
+    "state_coverage": "declared",
+    "family_zh": "Meta",
+    "architecture_zh": "Dense 分组查询注意力（GQA）",
+    "runtime_label_zh": "已审核源码",
+    "scope_zh": "文本模型主干，仅覆盖公开证据支持的 Forward 与逻辑成本/状态。配置来自公开镜像。",
+    "state_coverage_zh": "已声明",
+    "parameters_zh": "3B 级",
+    "mechanism_text_zh": "GQA（分组查询注意力） · SwiGLU"
   },
   {
     "id": "gemma3_4b",
@@ -764,7 +918,14 @@
     "mechanism_text": "GQA · Sliding-window · GeGLU",
     "state_mib": 196.02,
     "decode_gflops": 8.171,
-    "state_coverage": "declared"
+    "state_coverage": "declared",
+    "family_zh": "Google（谷歌）",
+    "architecture_zh": "局部/全局 GQA + GeGLU",
+    "runtime_label_zh": "已审核源码",
+    "scope_zh": "文本模型主干。未加载权重，也未覆盖 MTP 训练路径；配置来自公开镜像，仅审核文本 Forward",
+    "state_coverage_zh": "已声明",
+    "parameters_zh": "4B 级",
+    "mechanism_text_zh": "GQA（分组查询注意力） · 滑动窗口 · GeGLU"
   },
   {
     "id": "gemma2_9b_it",
@@ -792,7 +953,14 @@
     "mechanism_text": "GQA · Sliding-window · GeGLU",
     "state_mib": 1344.16,
     "decode_gflops": 21.301,
-    "state_coverage": "declared"
+    "state_coverage": "declared",
+    "family_zh": "Google（谷歌）",
+    "architecture_zh": "局部与全局注意力交替 + GeGLU",
+    "runtime_label_zh": "已审核源码",
+    "scope_zh": "文本模型主干，仅覆盖公开证据支持的 Forward 与逻辑成本/状态。配置来自公开镜像。",
+    "state_coverage_zh": "已声明",
+    "parameters_zh": "",
+    "mechanism_text_zh": "GQA（分组查询注意力） · 滑动窗口 · GeGLU"
   },
   {
     "id": "mistral_7b_v03",
@@ -827,7 +995,14 @@
     "mechanism_text": "GQA · SwiGLU",
     "state_mib": 512.12,
     "decode_gflops": 16.375,
-    "state_coverage": "declared"
+    "state_coverage": "declared",
+    "family_zh": "Mistral",
+    "architecture_zh": "Dense GQA",
+    "runtime_label_zh": "已验证缩小版运行",
+    "scope_zh": "文本模型主干。未加载权重，也未覆盖 MTP 训练路径",
+    "state_coverage_zh": "已声明",
+    "parameters_zh": "7B",
+    "mechanism_text_zh": "GQA（分组查询注意力） · SwiGLU"
   },
   {
     "id": "mixtral_8x22b",
@@ -862,7 +1037,14 @@
     "mechanism_text": "GQA · MoE",
     "state_mib": 896.22,
     "decode_gflops": 83.557,
-    "state_coverage": "declared"
+    "state_coverage": "declared",
+    "family_zh": "Mistral",
+    "architecture_zh": "GQA + 稀疏 MoE",
+    "runtime_label_zh": "同家族缩小版已验证",
+    "scope_zh": "文本模型主干。未加载权重，也未覆盖 MTP 训练路径",
+    "state_coverage_zh": "已声明",
+    "parameters_zh": "8 × 22B 级",
+    "mechanism_text_zh": "GQA（分组查询注意力） · MoE（混合专家）"
   },
   {
     "id": "mixtral_8x7b",
@@ -897,7 +1079,14 @@
     "mechanism_text": "GQA · MoE",
     "state_mib": 512.12,
     "decode_gflops": 27.645,
-    "state_coverage": "declared"
+    "state_coverage": "declared",
+    "family_zh": "Mistral",
+    "architecture_zh": "GQA + 稀疏 MoE",
+    "runtime_label_zh": "已验证缩小版运行",
+    "scope_zh": "文本模型主干。未加载权重，也未覆盖 MTP 训练路径",
+    "state_coverage_zh": "已声明",
+    "parameters_zh": "8 × 7B 级",
+    "mechanism_text_zh": "GQA（分组查询注意力） · MoE（混合专家）"
   },
   {
     "id": "phi_4",
@@ -933,6 +1122,13 @@
     "mechanism_text": "Fused projection · SwiGLU · GQA",
     "state_mib": 800.2,
     "decode_gflops": 31.647,
-    "state_coverage": "declared"
+    "state_coverage": "declared",
+    "family_zh": "Microsoft（微软）",
+    "architecture_zh": "融合 QKV 投影 + 融合 SwiGLU",
+    "runtime_label_zh": "已验证缩小版运行",
+    "scope_zh": "文本模型主干。未加载权重，也未覆盖 MTP 训练路径",
+    "state_coverage_zh": "已声明",
+    "parameters_zh": "14B 级",
+    "mechanism_text_zh": "融合投影 · SwiGLU · GQA（分组查询注意力）"
   }
 ]

@@ -1,6 +1,6 @@
 # LLM Architecture Diagrams
 
-[打开在线模型图册](https://luhao-lab.github.io/llm-architecture-diagrams/)
+[打开在线模型图册（中文）](https://luhao-lab.github.io/llm-architecture-diagrams/?lang=zh) · [English](https://luhao-lab.github.io/llm-architecture-diagrams/?lang=en)
 
 面向大语言模型架构学习的开源绘图引擎。由公开配置、源码及官方架构说明构建统一架构语义 IR，将模型压缩成可以顺着读完的总图，并提供机制详情、训练/Prefill/Decode、状态和成本比较。每个模型均提供 SVG、统一页幅 PDF、JSON spec 和源码证据。
 

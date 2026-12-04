@@ -1,6 +1,6 @@
 # LLM Architecture Diagrams
 
-**[Browse the public model atlas](https://luhao-lab.github.io/llm-architecture-diagrams/)** · [中文说明](README.zh-CN.md) · [Roadmap](ROADMAP.md)
+**[Browse the public model atlas](https://luhao-lab.github.io/llm-architecture-diagrams/)** · [中文网站](https://luhao-lab.github.io/llm-architecture-diagrams/?lang=zh) · [中文说明](README.zh-CN.md) · [Roadmap](ROADMAP.md)
 
 An open-source, source-backed architecture learning tool. Start with a single diagram of the model from input tokens to vocabulary logits. Explore a mechanism's mathematical computation, state and cache contracts, and the differences between training, prefill, and decode. Download the complete vector PDF or compare two models online.
 

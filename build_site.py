@@ -12,6 +12,7 @@ from pathlib import Path
 from learning_views import publish_learning
 from execution import phase_report
 from archdiag import validate_spec
+from site_i18n import zh, source_zh, parameter_zh, localize_model
 
 ROOT=Path(__file__).resolve().parent
 REPO='https://github.com/luhao-lab/llm-architecture-diagrams'
@@ -22,8 +23,30 @@ def h(value):return html.escape(str(value),quote=True)
 def read(p):return json.loads(p.read_text())
 def write(p,value):p.parent.mkdir(parents=True,exist_ok=True);p.write_text(value,encoding='utf-8')
 
+def translated(text, chinese=None):
+    """Wrap a leaf label in language metadata; English is the static default."""
+    chinese=zh(text) if chinese is None else chinese
+    return f'<span data-zh="{h(chinese)}">{h(text)}</span>'
+
+
+def translation_attr(attribute, text, chinese=None):
+    chinese=zh(text) if chinese is None else chinese
+    return f'{attribute}="{h(text)}" data-zh-{attribute}="{h(chinese)}"'
+
+
 def page(title,body,relative=''):
-    return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'+f'<title>{h(title)} | LLM Architecture Diagrams</title><meta name="description" content="Source-backed LLM architecture diagrams, mechanism breakdowns, and execution costs."><link rel="stylesheet" href="{relative}style.css"><script defer src="{relative}app.js"></script></head><body><header><nav><a class="brand" href="{relative}index.html">LLM Architecture Diagrams</a><div class="navlinks"><a href="{relative}index.html">Models</a><a href="{relative}compare.html">Compare</a><a href="{REPO}">GitHub</a></div></nav></header><main>{body}</main><footer class="footer"><span>Source-backed learning atlas · open source</span><a href="{REPO}/blob/main/README.md">Methodology &amp; reproducibility</a></footer></body></html>'
+    project='LLM Architecture Diagrams'
+    description='Source-backed LLM architecture diagrams, mechanism breakdowns, and execution costs.'
+    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-zh="{h(zh(title)+' | '+zh(project))}">{h(title)} | {project}</title>
+<meta name="description" {translation_attr('content',description)}>
+<link rel="stylesheet" href="{relative}style.css"><script defer src="{relative}app.js"></script></head>
+<body><header><nav><a class="brand" data-page-link href="{relative}index.html">{translated(project)}</a>
+<div class="navlinks"><a data-page-link href="{relative}index.html">{translated('Models')}</a>
+<a data-page-link href="{relative}compare.html">{translated('Compare')}</a><a href="{REPO}">GitHub</a>
+<div class="language-switch" role="group" aria-label="Language / 语言"><button type="button" data-language="en" aria-pressed="true" lang="en" aria-label="English">EN</button><button type="button" data-language="zh" aria-pressed="false" lang="zh-CN" aria-label="简体中文">中文</button></div></div></nav></header>
+<main>{body}</main><footer class="footer">{translated('Source-backed learning atlas · open source')}<a href="{REPO}/blob/main/README.md" data-readme-link>{translated('Methodology & reproducibility')}</a></footer></body></html>'''
 
 
 def runtime_label(item, runtime):
@@ -52,42 +75,52 @@ def model_page(item,spec,manifest):
     for section,views in manifest['views'].items():
         for v in views:
             file=Path(v['file']).with_suffix('.svg').as_posix();anchor=file.removesuffix('.svg').replace('/','-');label=v['label'];module=lookup.get(Path(file).stem)
-            # Only indexed mechanism/scope pages carry per-operator source links.
             links=source_evidence(module) if module and section in {'mechanisms','additional scopes'} else ''
-            caption=f'<div class="diagram-caption"><strong>Source references</strong>{links}</div>' if links else ''
-            nav.append(f'<a href="#{h(anchor)}">{h(label)}</a>')
-            cards.append(f'<section class="diagram-card" id="{h(anchor)}"><div class="diagram-head"><h3>{h(label)}</h3><a class="action" href="{h(file)}" target="_blank" rel="noopener">Full-size SVG</a></div><a class="diagram-image" href="{h(file)}" target="_blank" rel="noopener"><img loading="{"eager" if section=="architecture" else "lazy"}" src="{h(file)}" alt="{h(spec["title"]+" — "+label)}"></a>{caption}</section>')
+            caption=f'<div class="diagram-caption"><strong>{translated("Source references")}</strong>{links}</div>' if links else ''
+            nav.append(f'<a href="#{h(anchor)}">{translated(label)}</a>')
+            alt=translation_attr('alt',spec['title']+' — '+label,spec['title']+' — '+zh(label))
+            cards.append(f'<section class="diagram-card" id="{h(anchor)}"><div class="diagram-head"><h3>{translated(label)}</h3><a class="action" href="{h(file)}" target="_blank" rel="noopener">{translated("Full-size SVG")}</a></div><a class="diagram-image" href="{h(file)}" target="_blank" rel="noopener"><img loading="{"eager" if section=="architecture" else "lazy"}" src="{h(file)}" {alt}></a>{caption}</section>')
     sources=[]
     for s in spec['sources']:
-        label=s['label'];url=s.get('url','');link=f'<a href="{h(url)}">{h(label)}</a>' if url.startswith('https://') else h(label)
+        label=translated(s['label'],source_zh(s['label']));url=s.get('url','');link=f'<a href="{h(url)}">{label}</a>' if url.startswith('https://') else label
         digest=f'<small> · sha256 {h(s["sha256"][:16])}…</small>' if s.get('sha256') else ''
         sources.append('<li>'+link+digest+'</li>')
     snapshot=item.get('source_file')
-    if snapshot:sources.append(f'<li><a href="{REPO}/blob/main/{h(snapshot)}">Included reference source snapshot</a></li>')
-    extras=f'<p class="badge">{h(item["runtime_label"])} · {len(cards)} learning diagrams</p><div class="note">{h(item["scope"])}. Analytical estimates use logical tensor contracts; no measured latency or checkpoint-weight inference.</div>'
-    facts=''.join(f'<div class="fact"><span>{h(k)}</span><b>{h(v)}</b></div>' for k,v in [('Layers / blocks',item['layers']),('Hidden size',item['hidden']),('Configured context',item['context']),('Parameters',item['parameters'] or '—')])
-    return page(item['name'],f'<div class="model-nav"><a href="../../index.html">← All models</a></div><div class="model-title"><div><p class="eyebrow">{h(item["family"])}</p><h1>{h(item["name"])}</h1><p class="lede">{h(item["architecture"])}</p></div><div class="actions"><a class="action primary" href="learning_atlas.pdf">Download atlas PDF</a><a class="action" href="../../compare.html?a={h(item["id"])}">Compare</a><a class="action" href="spec.json">JSON spec</a></div></div><div class="facts">{facts}</div>{extras}<div class="model-layout"><aside class="contents" aria-label="Atlas contents"><strong>Contents</strong>{"".join(nav)}<a href="#sources">Sources &amp; scope</a></aside><div>{"".join(cards)}<section class="sources" id="sources"><h3>Sources &amp; scope</h3><ul>{"".join(sources)}</ul><p><a href="canonical_ir.json">Canonical architecture IR</a> · <a href="execution.json">Execution contracts</a> · <a href="comparison.json">Analytical comparison data</a></p><p>{h(item["scope"])}</p></section></div></div>','../../')
+    if snapshot:sources.append(f'<li><a href="{REPO}/blob/main/{h(snapshot)}">{translated("Included reference source snapshot")}</a></li>')
+    scope=item['scope'].rstrip('.');scope_zh=item['scope_zh'].rstrip('。')
+    extras=f'<p class="badge">{translated(item["runtime_label"],item["runtime_label_zh"])} · {translated(f"{len(cards)} learning diagrams",f"{len(cards)} 张学习图")}</p><div class="note">{translated(scope+".",scope_zh+"。")} {translated("Analytical estimates use logical tensor contracts; no measured latency or checkpoint-weight inference.")}</div>'
+    facts=''.join(f'<div class="fact"><span>{translated(k)}</span><b>{v}</b></div>' for k,v in [('Layers / blocks',h(item['layers'])),('Hidden size',h(item['hidden'])),('Configured context',h(item['context'])),('Parameters',translated(item['parameters'] or '—',item['parameters_zh'] or '—'))])
+    return page(item['name'],f'''<div class="model-nav"><a data-page-link href="../../index.html">{translated('← All models')}</a></div>
+<div class="model-title"><div><p class="eyebrow">{translated(item['family'],item['family_zh'])}</p><h1>{h(item['name'])}</h1><p class="lede">{translated(item['architecture'],item['architecture_zh'])}</p></div>
+<div class="actions"><a class="action primary" href="learning_atlas.pdf">{translated('Download atlas PDF')}</a><a class="action" data-page-link href="../../compare.html?a={h(item['id'])}">{translated('Compare')}</a><a class="action" href="spec.json">{translated('JSON spec')}</a></div></div>
+<div class="facts">{facts}</div>{extras}<div class="model-layout"><aside class="contents" {translation_attr('aria-label','Atlas contents')}><strong>{translated('Contents')}</strong>{''.join(nav)}<a href="#sources">{translated('Sources & scope')}</a></aside>
+<div>{''.join(cards)}<section class="sources" id="sources"><h3>{translated('Sources & scope')}</h3><ul>{''.join(sources)}</ul><p><a href="canonical_ir.json">{translated('Canonical architecture IR')}</a> · <a href="execution.json">{translated('Execution contracts')}</a> · <a href="comparison.json">{translated('Analytical comparison data')}</a></p><p>{translated(item['scope'],item['scope_zh'])}</p></section></div></div>''','../../')
 
 
 def home(models):
     families=sorted({m['family'] for m in models});mechanisms=sorted({k for m in models for k in m['mechanisms']})
-    foptions=''.join(f'<option>{h(f)}</option>' for f in families);moptions=''.join(f'<option>{h(m)}</option>' for m in mechanisms)
+    def options(values):
+        return ''.join(f'<option value="{h(value)}" data-zh="{h(zh(value))}">{h(value)}</option>' for value in values)
     cards=[]
     for m in models:
-        search=' '.join([m['name'],m['family'],m['architecture'],m['mechanism_text']]).lower()
+        search=' '.join(m[key] for key in ('name','family','family_zh','architecture','architecture_zh','mechanism_text','mechanism_text_zh')).lower()
         url=f'models/{m["id"]}/'
-        cards.append(f'<a class="card" href="{h(url)}" data-family="{h(m["family"])}" data-mechanisms="{h("|".join(m["mechanisms"]))}" data-search="{h(search)}"><div class="thumb"><img loading="lazy" src="{h(url)}architecture.svg" alt="{h(m["name"])} architecture"></div><div class="card-body"><span class="family">{h(m["family"])}</span><h3>{h(m["name"])}</h3><p>{h(m["architecture"])}</p><div class="facts-mini"><span>{h(m["layers"])} layers/blocks</span><span>hidden {h(m["hidden"])}</span><span class="status">{h(m["runtime_label"])}</span></div></div></a>')
+        alt=translation_attr('alt',m['name']+' architecture',m['name']+' 架构图')
+        cards.append(f'''<a class="card" data-page-link href="{h(url)}" data-family="{h(m['family'])}" data-mechanisms="{h('|'.join(m['mechanisms']))}" data-search="{h(search)}"><div class="thumb"><img loading="lazy" src="{h(url)}architecture.svg" {alt}></div><div class="card-body"><span class="family">{translated(m['family'],m['family_zh'])}</span><h3>{h(m['name'])}</h3><p>{translated(m['architecture'],m['architecture_zh'])}</p><div class="facts-mini">{translated(f"{m['layers']} layers/blocks",f"{m['layers']} 层/Block")}{translated(f"hidden {m['hidden']}",f"隐藏维度 {m['hidden']}")}<span class="status">{translated(m['runtime_label'],m['runtime_label_zh'])}</span></div></div></a>''')
     views=sum(m['views'] for m in models)
-    return page('Model gallery',f'<section class="hero"><div><h1>Explore LLM architectures.</h1><p class="lede">Follow the model from tokens to logits. Expand the important mechanisms, inspect state and cache contracts, and compare how modern language models work.</p></div><div class="stats"><div><strong>{len(models)}</strong><small>Models</small></div><div><strong>{len(families)}</strong><small>Families</small></div><div><strong>{views}</strong><small>Diagrams</small></div></div></section><div class="toolbar"><input type="search" id="search" placeholder="Search models, mechanisms…" aria-label="Search models"><select id="family" aria-label="Filter by model family"><option value="">All families</option>{foptions}</select><select id="mechanism" aria-label="Filter by mechanism"><option value="">All mechanisms</option>{moptions}</select><a class="action" href="compare.html">Compare two models</a></div><div id="count" class="results-count">{len(models)} models</div><div class="grid">{"".join(cards)}</div><p class="empty" id="empty">No models match these filters.</p>')
+    return page('Model gallery',f'''<section class="hero"><div><h1>{translated('Explore LLM architectures.')}</h1><p class="lede">{translated('Follow the model from tokens to logits. Expand the important mechanisms, inspect state and cache contracts, and compare how modern language models work.')}</p></div><div class="stats"><div><strong>{len(models)}</strong><small>{translated('Models')}</small></div><div><strong>{len(families)}</strong><small>{translated('Families')}</small></div><div><strong>{views}</strong><small>{translated('Diagrams')}</small></div></div></section>
+<div class="toolbar"><input type="search" id="search" {translation_attr('placeholder','Search models, mechanisms…')} {translation_attr('aria-label','Search models')}><select id="family" {translation_attr('aria-label','Filter by model family')}><option value="" data-zh="{h(zh('All families'))}">All families</option>{options(families)}</select><select id="mechanism" {translation_attr('aria-label','Filter by mechanism')}><option value="" data-zh="{h(zh('All mechanisms'))}">All mechanisms</option>{options(mechanisms)}</select><a class="action" data-page-link href="compare.html">{translated('Compare two models')}</a></div><div id="count" class="results-count">{len(models)} models</div><div class="grid">{''.join(cards)}</div><p class="empty" id="empty">{translated('No models match these filters.')}</p>''')
 
 
 def compare_page(models):
     options=lambda default: ''.join(f'<option value="{h(m["id"])}"{" selected" if m["id"]==default else ""}>{h(m["name"])}</option>' for m in models)
     data=json.dumps(models,ensure_ascii=False).replace('<','\\u003c')
-    return page('Compare models',f'<h1>Compare models</h1><p class="lede">Compare architecture, state and modeled decode arithmetic with consistent assumptions.</p><div class="compare-controls"><label>Model A<select id="model-a">{options("qwen4_35b_a3b")}</select></label><label>Model B<select id="model-b">{options("qwen3_8_flash_next")}</select></label></div><div class="note">Same scenario: batch 1, 4,096 prompt tokens, one decode token, two bytes per activation. Only declared state and modeled arithmetic are counted; unavailable or partial coverage is indicated. These are analytical estimates.</div><div id="compare-thumbs" class="compare-thumbs"></div><div class="table-wrap"><table class="compare-table"><thead><tr><th>Property</th><th id="head-a">Model A</th><th id="head-b">Model B</th></tr></thead><tbody id="compare-body"></tbody></table></div><script type="application/json" id="compare-data">{data}</script>')
+    return page('Compare models',f'''<h1>{translated('Compare models')}</h1><p class="lede">{translated('Compare architecture, state and modeled decode arithmetic with consistent assumptions.')}</p>
+<div class="compare-controls"><label>{translated('Model A')}<select id="model-a">{options('qwen4_35b_a3b')}</select></label><label>{translated('Model B')}<select id="model-b">{options('qwen3_8_flash_next')}</select></label></div>
+<div class="note">{translated('Same scenario: batch 1, 4,096 prompt tokens, one decode token, two bytes per activation. Only declared state and modeled arithmetic are counted; unavailable or partial coverage is indicated. These are analytical estimates.')}</div><div id="compare-thumbs" class="compare-thumbs"></div><div class="table-wrap"><table class="compare-table"><thead><tr><th>{translated('Property')}</th><th id="head-a">Model A</th><th id="head-b">Model B</th></tr></thead><tbody id="compare-body"></tbody></table></div><script type="application/json" id="compare-data">{data}</script>''')
 
 
-def build(output, only=None):
+def build(output, only=None, web_only=False):
     catalog=read(ROOT/'examples/catalog.json');runtime=read(ROOT/'validation/runtime_report.json') if (ROOT/'validation/runtime_report.json').exists() else {}
     output.mkdir(parents=True,exist_ok=True)
     for asset in ['style.css','app.js']:shutil.copy2(ROOT/'website'/asset,output/asset)
@@ -98,26 +131,35 @@ def build(output, only=None):
         slug=item['id'];spec=specs[slug];main=spec['main'];context=main.get('context');tokens=min(4096,context-1) if context else 4096
         if only and slug not in only:continue
         destination=output/'models'/slug;destination.mkdir(parents=True,exist_ok=True)
-        with tempfile.TemporaryDirectory(prefix='atlas-') as directory:
-            temp=Path(directory);ref=specs.get(item.get('reference',''))
-            manifest=publish_learning(spec,temp,prompt_tokens=tokens,reference=ref,pdf=True)
-            defects={k:v for k,v in manifest['reviews'].items() if v['quality']!='passed'}
-            if defects:raise RuntimeError(f'{slug}: diagram review failed: {list(defects)}')
-            for name in ('canonical_ir.json','execution.json','comparison.json','learning_atlas.pdf'):
-                shutil.copy2(temp/name,destination/name)
-            for file in manifest['reviews']:
-                target=destination/file;target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(temp/file,target)
-        for views in manifest['views'].values():
-            for view in views:view['file']=Path(view['file']).with_suffix('.svg').as_posix()
-        for review in manifest['reviews'].values():review.pop('png',None)
-        write(destination/'manifest.json',json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
-        write(destination/'spec.json',json.dumps(spec,ensure_ascii=False,indent=2)+'\n')
+        if web_only:
+            if read(destination/'spec.json')!=spec:
+                raise ValueError(f'{slug}: existing spec differs; run the full build')
+            manifest=read(destination/'manifest.json')
+            required=list(manifest['reviews'])+['canonical_ir.json','execution.json','comparison.json','learning_atlas.pdf']
+            if not all((destination/file).is_file() for file in required):
+                raise ValueError(f'{slug}: existing atlas incomplete; run the full build')
+        else:
+            with tempfile.TemporaryDirectory(prefix='atlas-') as directory:
+                temp=Path(directory);ref=specs.get(item.get('reference',''))
+                manifest=publish_learning(spec,temp,prompt_tokens=tokens,reference=ref,pdf=True)
+                defects={k:v for k,v in manifest['reviews'].items() if v['quality']!='passed'}
+                if defects:raise RuntimeError(f'{slug}: diagram review failed: {list(defects)}')
+                for name in ('canonical_ir.json','execution.json','comparison.json','learning_atlas.pdf'):
+                    shutil.copy2(temp/name,destination/name)
+                for file in manifest['reviews']:
+                    target=destination/file;target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(temp/file,target)
+            for views in manifest['views'].values():
+                for view in views:view['file']=Path(view['file']).with_suffix('.svg').as_posix()
+            for review in manifest['reviews'].values():review.pop('png',None)
+            write(destination/'manifest.json',json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
+            write(destination/'spec.json',json.dumps(spec,ensure_ascii=False,indent=2)+'\n')
         report=phase_report(spec,'decode',prompt_tokens=tokens)
         row={**item,'name':spec['title'],'layers':main.get('layers','—'),'hidden':main.get('hidden','—'),'context':f'{context:,}' if context else '—',
              'parameters':item.get('parameters') or spec.get('parameter_summary') or '', 'runtime_label':runtime_label(item,runtime),
              'views':len(manifest['reviews']),'mechanism_text':' · '.join(item['mechanisms']),
              'state_mib':round(report['known_persistent_state_bytes_after']/2**20,2),'decode_gflops':round(report['known_forward_flops']/1e9,3),
              'state_coverage':report['coverage']['persistent_state']['status']}
+        row=localize_model(row)
         write(destination/'index.html',model_page(row,spec,manifest));models.append(row)
         checks.append({'id':slug,'views':len(manifest['reviews']),'reviews':{k:v['quality'] for k,v in manifest['reviews'].items()}})
         print(f'{slug}: {row["views"]} reviewed views',flush=True)
@@ -128,4 +170,4 @@ def build(output, only=None):
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,default=ROOT/'docs');p.add_argument('--only',nargs='+');a=p.parse_args();build(a.output,a.only)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,default=ROOT/'docs');p.add_argument('--only',nargs='+');p.add_argument('--web-only',action='store_true',help='Regenerate UI from existing verified atlas files');a=p.parse_args();build(a.output,a.only,a.web_only)

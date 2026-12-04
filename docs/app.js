@@ -1,10 +1,38 @@
 (() => {
+  const languageKey = 'llm-atlas-language';
+  const params = new URLSearchParams(location.search);
+  const validLanguage = value => value === 'en' || value === 'zh';
+  let storedLanguage;
+  try { storedLanguage = localStorage.getItem(languageKey); } catch (_) { /* Storage can be disabled. */ }
+  let language = validLanguage(params.get('lang')) ? params.get('lang') : validLanguage(storedLanguage) ? storedLanguage : 'en';
+  const isChinese = () => language === 'zh';
+  const text = (en, zh) => isChinese() ? zh : en;
+  const translatedElements = Array.from(document.querySelectorAll('[data-zh]'), element => ({
+    element, en: element.textContent, zh: element.dataset.zh,
+  }));
+  const translatedAttributes = ['aria-label', 'placeholder', 'alt', 'content'].flatMap(attribute =>
+    Array.from(document.querySelectorAll(`[data-zh-${attribute}]`), element => ({
+      element, attribute, en: element.getAttribute(attribute), zh: element.getAttribute(`data-zh-${attribute}`),
+    }))
+  );
+
+  function pageURL(href) {
+    const url = new URL(href, location.href);
+    url.searchParams.set('lang', language);
+    return url.href;
+  }
+
+  function rememberLanguage() {
+    try { localStorage.setItem(languageKey, language); } catch (_) { /* The URL still preserves the choice. */ }
+  }
+
   const search = document.querySelector('#search');
+  let filter = () => {};
   if (search) {
     const cards = Array.from(document.querySelectorAll('.card[data-family]'));
     const family = document.querySelector('#family'), mechanism = document.querySelector('#mechanism');
     const count = document.querySelector('#count'), empty = document.querySelector('#empty');
-    function filter() {
+    filter = () => {
       const terms = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
       let shown = 0;
       for (const card of cards) {
@@ -14,46 +42,84 @@
         card.hidden = !ok;
         if (ok) shown++;
       }
-      count.textContent = `${shown} of ${cards.length} models`;
+      count.textContent = text(`${shown} of ${cards.length} models`, `${shown} / ${cards.length} 个模型`);
       empty.style.display = shown === 0 ? 'block' : 'none';
-    }
-    [search, family, mechanism].forEach(element => element.addEventListener('input', filter));
-    filter();
+    };
+    search.addEventListener('input', filter);
+    [family, mechanism].forEach(element => element.addEventListener('change', filter));
   }
+
   const compare = document.querySelector('#compare-data');
+  let renderComparison = () => {};
   if (compare) {
     const models = JSON.parse(compare.textContent);
     const map = new Map(models.map(model => [model.id, model]));
     const left = document.querySelector('#model-a'), right = document.querySelector('#model-b');
     const body = document.querySelector('#compare-body');
     const previews = document.querySelector('#compare-thumbs');
-    const params = new URLSearchParams(location.search);
     for (const [control, name] of [[left,'a'],[right,'b']]) {
       if (map.has(params.get(name))) control.value=params.get(name);
     }
     const rows = [
-      ['Model','name'],['Family','family'],['Architecture','architecture'],['Configured layers','layers'],
-      ['Hidden size','hidden'],['Configured context','context'],['Parameters (published class)','parameters'],
-      ['Mechanisms','mechanism_text'],['Logical cache / state (MiB)','state_mib'],
-      ['Modeled decode (GFLOPs/token)','decode_gflops'],['State coverage','state_coverage'],
-      ['Runtime evidence','runtime_label'],['Scope','scope']
+      ['Model','模型','name'],['Family','模型家族','family'],['Architecture','架构','architecture'],
+      ['Configured layers','配置层数','layers'],['Hidden size','隐藏维度','hidden'],
+      ['Configured context','配置上下文长度','context'],['Parameters (published class)','参数规模（公开信息）','parameters'],
+      ['Mechanisms','架构机制','mechanism_text'],['Logical cache / state (MiB)','逻辑缓存 / 状态（MiB）','state_mib'],
+      ['Modeled decode (GFLOPs/token)','Decode 计算量估算（GFLOPs/Token）','decode_gflops'],
+      ['State coverage','状态统计覆盖范围','state_coverage'],['Runtime evidence','运行验证证据','runtime_label'],['Scope','分析范围','scope']
     ];
-    function render() {
-      const a=map.get(left.value),b=map.get(right.value);
-      document.querySelector('#head-a').textContent=a.name;document.querySelector('#head-b').textContent=b.name;
-      body.replaceChildren();previews.replaceChildren();
-      for (const [label,key] of rows) {
+    const displayValue = (model, key) => isChinese() ? (model[`${key}_zh`] ?? model[key]) : model[key];
+    renderComparison = () => {
+      const a=map.get(left.value), b=map.get(right.value);
+      document.querySelector('#head-a').textContent=a.name;
+      document.querySelector('#head-b').textContent=b.name;
+      body.replaceChildren(); previews.replaceChildren();
+      for (const [label, labelZh, key] of rows) {
         const tr=document.createElement('tr');
-        for (const val of [label,a[key],b[key]]) {const td=document.createElement('td');td.textContent=val===undefined||val===''?'—':val;tr.appendChild(td);}
+        for (const value of [text(label,labelZh),displayValue(a,key),displayValue(b,key)]) {
+          const td=document.createElement('td');
+          td.textContent=value===undefined||value===''?'—':value;
+          tr.appendChild(td);
+        }
         body.appendChild(tr);
       }
       for (const model of [a,b]) {
-        const link=document.createElement('a');link.href=`models/${model.id}/`;
-        const img=document.createElement('img');img.src=`models/${model.id}/architecture.svg`;img.alt=`${model.name} model architecture`;
-        const title=document.createElement('b');title.textContent=model.name;link.append(img,title);previews.appendChild(link);
+        const link=document.createElement('a'); link.href=pageURL(`models/${model.id}/`);
+        const img=document.createElement('img'); img.src=`models/${model.id}/architecture.svg`;
+        img.alt=text(`${model.name} model architecture`,`${model.name} 模型架构图`);
+        const title=document.createElement('b'); title.textContent=model.name;
+        link.append(img,title); previews.appendChild(link);
       }
-      const url=new URL(location.href);url.searchParams.set('a',a.id);url.searchParams.set('b',b.id);history.replaceState(null,'',url);
-    }
-    left.addEventListener('change',render);right.addEventListener('change',render);render();
+      const url=new URL(location.href);
+      url.searchParams.set('a',a.id); url.searchParams.set('b',b.id);
+      history.replaceState(null,'',url);
+    };
+    left.addEventListener('change',renderComparison);
+    right.addEventListener('change',renderComparison);
   }
+
+  const languageButtons = Array.from(document.querySelectorAll('[data-language]'));
+  const pageLinks = Array.from(document.querySelectorAll('[data-page-link]'), element => ({element, href:element.getAttribute('href')}));
+  const readmeLink = document.querySelector('[data-readme-link]');
+  function applyLanguage() {
+    document.documentElement.lang = text('en','zh-CN');
+    for (const item of translatedElements) item.element.textContent=text(item.en,item.zh);
+    for (const item of translatedAttributes) item.element.setAttribute(item.attribute,text(item.en,item.zh));
+    for (const {element,href} of pageLinks) element.href=pageURL(href);
+    if (readmeLink) readmeLink.href=readmeLink.href.replace(/README(?:\.zh-CN)?\.md$/,text('README.md','README.zh-CN.md'));
+    for (const button of languageButtons) button.setAttribute('aria-pressed',String(button.dataset.language===language));
+    filter(); renderComparison();
+  }
+  for (const button of languageButtons) {
+    button.addEventListener('click', () => {
+      language=button.dataset.language;
+      rememberLanguage();
+      const url=new URL(location.href);
+      url.searchParams.set('lang',language);
+      history.replaceState(null,'',url);
+      applyLanguage();
+    });
+  }
+  if (validLanguage(params.get('lang'))) rememberLanguage();
+  applyLanguage();
 })();
