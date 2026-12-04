@@ -128,7 +128,9 @@
           "start": 507,
           "end": 536
         }
-      ]
+      ],
+      "evidence_scope": "context",
+      "available_level": 2
     },
     {
       "id": "moe",
@@ -267,7 +269,9 @@
           "start": 507,
           "end": 536
         }
-      ]
+      ],
+      "evidence_scope": "context",
+      "available_level": 2
     }
   ],
   "sources": [
@@ -287,5 +291,59 @@
       "sha256": "96da6d980a63dba1882921f5a725c70df52538e60fb6113e9adf2ae5a69e03d1"
     }
   ],
-  "footnote": "Architecture overview · operator and execution contracts are pending"
+  "footnote": "Architecture overview · operator and execution contracts are pending",
+  "evidence_contract": {
+    "version": 1,
+    "configuration": {
+      "status": "exact",
+      "path": "examples/configs/mistral_small_4.json",
+      "sha256": "113ea221dcf0dc7adc2af52ad84933a5830b663b679a4753a78a98f757de8737",
+      "source_url": "https://huggingface.co/mistralai/Mistral-Small-4-119B-2603/blob/7ecb947bde3885a67436a956c76681660eb32456/config.json",
+      "facts": [
+        {
+          "path": "main.hidden",
+          "value": 4096,
+          "status": "config-verified",
+          "config_path": "text_config.hidden_size"
+        },
+        {
+          "path": "main.layers",
+          "value": 36,
+          "status": "config-verified",
+          "config_path": "text_config.num_hidden_layers"
+        },
+        {
+          "path": "main.vocab",
+          "value": 131072,
+          "status": "config-verified",
+          "config_path": "text_config.vocab_size"
+        },
+        {
+          "path": "main.context",
+          "value": 1048576,
+          "status": "config-verified",
+          "config_path": "text_config.max_position_embeddings"
+        }
+      ]
+    },
+    "source_revisions": [
+      {
+        "url": "https://huggingface.co/mistralai/Mistral-Small-4-119B-2603/blob/7ecb947bde3885a67436a956c76681660eb32456/config.json",
+        "status": "pinned"
+      },
+      {
+        "url": "https://huggingface.co/mistralai/Mistral-Small-4-119B-2603/blob/7ecb947bde3885a67436a956c76681660eb32456/README.md",
+        "status": "pinned"
+      },
+      {
+        "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/mistral4/modeling_mistral4.py",
+        "status": "pinned"
+      }
+    ],
+    "module_scope": {
+      "mla": "context",
+      "moe": "context"
+    },
+    "scope": "Configuration matches and source navigation; module citations do not establish numerical equivalence."
+  }
 }

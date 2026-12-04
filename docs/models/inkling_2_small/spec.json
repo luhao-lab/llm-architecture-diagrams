@@ -312,7 +312,9 @@
         "lines": [
           "Local layers use the sliding context. Global layers use full causal history."
         ]
-      }
+      },
+      "evidence_scope": "context",
+      "available_level": 2
     },
     {
       "id": "moe",
@@ -429,7 +431,9 @@
           "start": 1422,
           "end": 1486
         }
-      ]
+      ],
+      "evidence_scope": "context",
+      "available_level": 2
     },
     {
       "id": "attnres",
@@ -526,7 +530,9 @@
           "start": 1422,
           "end": 1486
         }
-      ]
+      ],
+      "evidence_scope": "context",
+      "available_level": 2
     }
   ],
   "sources": [
@@ -546,5 +552,60 @@
       "sha256": "51293e5fbaf310dfeeda7b83681934e304458b8d141a330b0b2d45cc1bedb202"
     }
   ],
-  "footnote": "Architecture overview · operator and execution contracts are pending"
+  "footnote": "Architecture overview · operator and execution contracts are pending",
+  "evidence_contract": {
+    "version": 1,
+    "configuration": {
+      "status": "exact",
+      "path": "examples/configs/inkling_2_small.json",
+      "sha256": "58211cb34baf5e71ef4cc12c2f17466775a0bfb2c23d5abae9ecc3bd44f770fb",
+      "source_url": "https://huggingface.co/thinkingmachines/Inkling-2-Small/blob/885d78bfca61a7e9a498e33cfa7ad35850533b8c/config.json",
+      "facts": [
+        {
+          "path": "main.hidden",
+          "value": 4608,
+          "status": "config-verified",
+          "config_path": "text_config.hidden_size"
+        },
+        {
+          "path": "main.layers",
+          "value": 48,
+          "status": "config-verified",
+          "config_path": "text_config.num_hidden_layers"
+        },
+        {
+          "path": "main.vocab",
+          "value": 201024,
+          "status": "config-verified",
+          "config_path": "text_config.vocab_size"
+        },
+        {
+          "path": "main.context",
+          "value": 1048576,
+          "status": "unresolved",
+          "config_path": null
+        }
+      ]
+    },
+    "source_revisions": [
+      {
+        "url": "https://huggingface.co/thinkingmachines/Inkling-2-Small/blob/885d78bfca61a7e9a498e33cfa7ad35850533b8c/config.json",
+        "status": "pinned"
+      },
+      {
+        "url": "https://huggingface.co/thinkingmachines/Inkling-2-Small/blob/885d78bfca61a7e9a498e33cfa7ad35850533b8c/README.md",
+        "status": "pinned"
+      },
+      {
+        "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/inkling2/modeling_inkling2.py",
+        "status": "pinned"
+      }
+    ],
+    "module_scope": {
+      "attn": "context",
+      "moe": "context",
+      "attnres": "context"
+    },
+    "scope": "Configuration matches and source navigation; module citations do not establish numerical equivalence."
+  }
 }

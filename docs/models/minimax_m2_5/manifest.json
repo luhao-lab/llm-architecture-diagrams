@@ -72,7 +72,7 @@
         "module_active_row_fraction": 0.263,
         "module_largest_blank_band": 0.072,
         "font_p10_at_1200": 9.64,
-        "tiny_text_fraction": 0.026,
+        "tiny_text_fraction": 0.0257,
         "core_font_p10_at_1200": 11.02,
         "core_tiny_text_fraction": 0.0358,
         "defects": {
@@ -159,5 +159,41 @@
         "ambiguous_shared_rails": []
       }
     }
+  },
+  "build_fingerprint": "34197a6e17a8378056297fbaedecf9cf15e86bf6e83bb5172fc3de63692b11a9",
+  "build_environment": {
+    "format": 2,
+    "python": "3.12.9",
+    "platform": "darwin",
+    "pymupdf": "1.27.2.3",
+    "renderer": {
+      "archdiag.py": "6be029bd27b57edd0ae1fffe68d0563bbb63915facf36a66e1f9e1161913cd8f",
+      "semantic_graph.py": "d0765cd0190dcba1d8ba17a44584d190ea633f76276a6b1472baefd3cbd53b66",
+      "figure.py": "4721766059ba9a10eac13db63dd38b73818c7ebbafd4cab145db570eaffce0c8",
+      "learning_views.py": "8427aa0dbe4e465271d4e9feb662f1c8b4fc335b4d2f755a36bc1429f58c9fc3",
+      "execution.py": "abd59e28b49f3d85f5d2148ab26d52e081bc3851f7bbf5cf1bd41665a72e9fd3",
+      "visual_review.py": "e1a861400290a52cb98a352af4a0951633a67174d7bf976d016508f363ef5e2d",
+      "visual_primitives.py": "402ef620082432e739c9127c8fa1b8dd3a104ccc76b0b376580cd89e46a1dec8",
+      "overview_atlas.py": "529e7abee2da558c341c3f96c35618d237801e27091fee37e7e7fcc64c94fbee",
+      "schedule_views.py": "1e3272df3721a454bbb5d20cbb0bb5b1dcc638f9003be1bb6c2948c60ee428b3",
+      "adapters.py": "cb74bd96552cf6f37b3eb68826db1b69d53abc6dcb86c5daf77735f93a67cf1f",
+      "catalog_adapters.py": "94968458943ed87055359a87a1159c007032c7dc3f18fb3285be29aa18a8eaec",
+      "evidence.py": "8e609e02d7ac74079e627a953c68818654d586256e461d828cba59ab3981d3e3"
+    }
+  },
+  "artifact_sha256": {
+    "architecture.svg": "1f0edfc622ea3420fba9f1f06ec6a87ce07b4017011b8b366f8d1e5a07467217",
+    "canonical_ir.json": "3c17b42cf8af070d45b54e1c48a8af7dd29931366a699ad622e287e90798c98e",
+    "comparison.json": "999c911c339dad1d1f8b22d0ad009abe3fc80eb02eb928ad81b08bda040e66c5",
+    "comparison.svg": "97e68d0bdf084d5892ebbdedd0457ab425aaabd404c72be748ad8cf86cebb0b3",
+    "execution.json": "e9edea7cc8d653b2ec84ee5fd50274d0dd05f669865192f9d2f93dca9cec2261",
+    "execution.svg": "1a5fd7d74582e5b384c0200f4e74c819498b146855fa20ae2c96d91726bc275a",
+    "learning_atlas.pdf": "3016cf8bc73128e5d9cdef09510868f6eb15dd0bf311203a65c5b0948814e841",
+    "mechanisms/gqa.svg": "ad31db9561fe8f60b716c22f53006a55460419f8e3f6247fad6fd46d01f8c0b5",
+    "mechanisms/moe.svg": "86f86cfc9c0d9d35589108ea395db54c5878e153f994d8ecbe4846d6638b6496",
+    "spec.json": "ebdcf3d043f8310d7c7cedb1693b9e0b2760f46df4535c53eb832d0625fec775",
+    "stages/decode.svg": "9a91137548f6e46adecb3c45d5851d78a946018e94fee5287001f15e3bc7d505",
+    "stages/prefill.svg": "36fe0adb811aa1caab2ac5f0fa82207422e6c69705eda34b7ac3e126fa0f4d20",
+    "stages/train.svg": "9a2499b25d5363ee08f3ee2e5ac1c6c5fb629dbd48117c9e9972cae222fe12e1"
   }
 }

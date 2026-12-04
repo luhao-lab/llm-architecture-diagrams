@@ -32,6 +32,7 @@
     const cards = Array.from(document.querySelectorAll('.card[data-family]'));
     const family = document.querySelector('#family'), mechanism = document.querySelector('#mechanism'), coverage = document.querySelector('#coverage');
     const count = document.querySelector('#count'), empty = document.querySelector('#empty');
+    const sort = document.querySelector('#sort'), grid = document.querySelector('.grid');
     filter = () => {
       const terms = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
       let shown = 0;
@@ -48,6 +49,13 @@
     };
     search.addEventListener('input', filter);
     [family, mechanism, coverage].filter(Boolean).forEach(element => element.addEventListener('change', filter));
+    if (sort) sort.addEventListener('change', () => {
+      const ordered = [...cards];
+      if (sort.value === 'newest') ordered.sort((a,b) => b.dataset.date.localeCompare(a.dataset.date));
+      if (sort.value === 'family') ordered.sort((a,b) => a.dataset.family.localeCompare(b.dataset.family) || a.dataset.name.localeCompare(b.dataset.name));
+      grid.append(...ordered);
+      filter();
+    });
   }
 
   const compare = document.querySelector('#compare-data');
@@ -63,11 +71,14 @@
     }
     const rows = [
       ['Model','模型','name'],['Family','模型家族','family'],['Architecture','架构','architecture'],
-      ['Configured layers','配置层数','layers'],['Hidden size','隐藏维度','hidden'],
+      ['Configured layers','配置层数','layers'],['Independent parameter layers','独立参数层数','parameter_layers'],
+      ['Executed layers','实际执行层数','executed_layers'],['Hidden size','隐藏维度','hidden'],
       ['Configured context','配置上下文长度','context'],['Parameters (published class)','参数规模（公开信息）','parameters'],
-      ['Mechanisms','架构机制','mechanism_text'],['Logical cache / state (MiB)','逻辑缓存 / 状态（MiB）','state_mib'],
-      ['Modeled decode (GFLOPs/token)','Decode 计算量估算（GFLOPs/Token）','decode_gflops'],
-      ['State coverage','状态统计覆盖范围','state_coverage'],['Runtime evidence','运行验证证据','runtime_label'],['Scope','分析范围','scope']
+      ['Mechanisms','架构机制','mechanism_text'],['Prompt tokens used in estimate','估算时的 Prompt Token 数','comparison_prompt_tokens'],
+      ['Modeled logical cache / state (MiB)','已建模逻辑缓存 / 状态（MiB）','state_mib'],
+      ['State coverage','状态统计覆盖范围','state_coverage'],
+      ['Modeled decode arithmetic (GFLOPs/token)','已建模 Decode 计算项（GFLOPs/Token）','decode_gflops'],
+      ['Compute coverage','计算量覆盖范围','compute_coverage'],['Runtime evidence','运行验证证据','runtime_label'],['Scope','分析范围','scope']
     ];
     const displayValue = (model, key) => isChinese() ? (model[`${key}_zh`] ?? model[key]) : model[key];
     renderComparison = () => {
@@ -97,6 +108,34 @@
     };
     left.addEventListener('change',renderComparison);
     right.addEventListener('change',renderComparison);
+  }
+
+  const viewer = document.querySelector('#diagram-viewer');
+  if (viewer && typeof viewer.showModal === 'function') {
+    const image = document.querySelector('#viewer-image');
+    const scroller = viewer.querySelector('.viewer-scroll');
+    const value = document.querySelector('#zoom-value');
+    let scale = 1;
+    function zoom(next) {
+      scale = Math.max(1, Math.min(4, next));
+      image.style.width = `${scale*100}%`;
+      value.textContent = `${Math.round(scale*100)}%`;
+    }
+    for (const link of document.querySelectorAll('.diagram-image')) {
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        image.src = link.href;
+        image.alt = link.querySelector('img').alt;
+        viewer.showModal();
+        zoom(scroller.clientWidth < 700 ? 2 : 1);
+        scroller.scrollTo(0,0);
+      });
+    }
+    for (const button of viewer.querySelectorAll('[data-zoom]')) {
+      button.addEventListener('click', () => zoom(button.dataset.zoom === 'fit' ? 1 : scale + (button.dataset.zoom === 'in' ? .5 : -.5)));
+    }
+    viewer.querySelector('[data-viewer-close]').addEventListener('click', () => viewer.close());
   }
 
   const contents = document.querySelector('.contents');

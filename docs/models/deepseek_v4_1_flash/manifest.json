@@ -26,29 +26,29 @@
     "architecture.svg": {
       "quality": "passed",
       "metrics": {
-        "score": 97.594,
-        "width": 1167.0,
+        "score": 98.01,
+        "width": 1157.0,
         "height": 807.0,
-        "aspect_ratio": 1.446,
+        "aspect_ratio": 1.434,
         "column_balance": 1.0,
-        "main_content_span_ratio": 0.68,
-        "main_node_area_share": 0.696,
-        "reading_column_node_area_share": 0.696,
+        "main_content_span_ratio": 0.702,
+        "main_node_area_share": 0.68,
+        "reading_column_node_area_share": 0.68,
         "backbone_height": 587,
-        "backbone_node_height_coverage": 0.518,
-        "backbone_stretch": 1.14,
+        "backbone_node_height_coverage": 0.53,
+        "backbone_stretch": 1.037,
         "backbone_full_height_ratio": 1.0,
         "module_columns": 1,
         "inset_module": null,
-        "main_width_share": 0.518,
+        "main_width_share": 0.513,
         "panel_coverage": 1.0,
         "composition": "multi-focus",
-        "body_dark_pixel_fraction": 0.1112,
-        "module_active_row_fraction": 0.3469,
-        "module_largest_blank_band": 0.0952,
-        "font_p10_at_1200": 11.31,
+        "body_dark_pixel_fraction": 0.1093,
+        "module_active_row_fraction": 0.3231,
+        "module_largest_blank_band": 0.0986,
+        "font_p10_at_1200": 11.41,
         "tiny_text_fraction": 0.0,
-        "core_font_p10_at_1200": 12.34,
+        "core_font_p10_at_1200": 12.45,
         "core_tiny_text_fraction": 0.0,
         "defects": {
           "text_outside_canvas": 0,
@@ -93,5 +93,35 @@
       }
     }
   },
-  "coverage": "overview"
+  "coverage": "overview",
+  "build_fingerprint": "14e01ec11e369fb9da654a25725316560000aa5d5bb820267f27dd28d411d980",
+  "build_environment": {
+    "format": 2,
+    "python": "3.12.9",
+    "platform": "darwin",
+    "pymupdf": "1.27.2.3",
+    "renderer": {
+      "archdiag.py": "6be029bd27b57edd0ae1fffe68d0563bbb63915facf36a66e1f9e1161913cd8f",
+      "semantic_graph.py": "d0765cd0190dcba1d8ba17a44584d190ea633f76276a6b1472baefd3cbd53b66",
+      "figure.py": "4721766059ba9a10eac13db63dd38b73818c7ebbafd4cab145db570eaffce0c8",
+      "learning_views.py": "8427aa0dbe4e465271d4e9feb662f1c8b4fc335b4d2f755a36bc1429f58c9fc3",
+      "execution.py": "abd59e28b49f3d85f5d2148ab26d52e081bc3851f7bbf5cf1bd41665a72e9fd3",
+      "visual_review.py": "e1a861400290a52cb98a352af4a0951633a67174d7bf976d016508f363ef5e2d",
+      "visual_primitives.py": "402ef620082432e739c9127c8fa1b8dd3a104ccc76b0b376580cd89e46a1dec8",
+      "overview_atlas.py": "529e7abee2da558c341c3f96c35618d237801e27091fee37e7e7fcc64c94fbee",
+      "schedule_views.py": "1e3272df3721a454bbb5d20cbb0bb5b1dcc638f9003be1bb6c2948c60ee428b3",
+      "adapters.py": "cb74bd96552cf6f37b3eb68826db1b69d53abc6dcb86c5daf77735f93a67cf1f",
+      "catalog_adapters.py": "94968458943ed87055359a87a1159c007032c7dc3f18fb3285be29aa18a8eaec",
+      "evidence.py": "8e609e02d7ac74079e627a953c68818654d586256e461d828cba59ab3981d3e3"
+    }
+  },
+  "artifact_sha256": {
+    "architecture.svg": "ec9d7ffeb37b619508c13bcd65773a0a783d8399737ba6c3286526cd3db52659",
+    "canonical_ir.json": "cf7e525ee753610b364189015ba4697859232a50a09b726010f5d393e27f0a88",
+    "learning_atlas.pdf": "a9d461ce07f23aeebe12828bb7f6c279b959f0f5e016e80b9420a85cdcfa4bf6",
+    "mechanisms/ced.svg": "283e72f6decdef91cbc1d80f0d3dd946ac75ec858a957f0ee856161da2bced8e",
+    "mechanisms/engram.svg": "dcbd087c260ad83b04add7379557ad5df94eec0c762b161633dd1559ba79a06b",
+    "mechanisms/moe.svg": "7c0b4ed2768b2844984febbba9e664ae9b31134842467826f5e791a0c29d8102",
+    "spec.json": "892ef8063c5766edbeb7474e19867ae1c31a531e72beb72858098c91867c69c5"
+  }
 }

@@ -369,7 +369,9 @@
         "lines": [
           "Compression and selection operate separately from the local window."
         ]
-      }
+      },
+      "evidence_scope": "context",
+      "available_level": 2
     },
     {
       "id": "hca",
@@ -479,7 +481,9 @@
         "lines": [
           "HCA attends over all heavily compressed causal entries and a local window."
         ]
-      }
+      },
+      "evidence_scope": "context",
+      "available_level": 2
     },
     {
       "id": "moe",
@@ -630,7 +634,9 @@
         "lines": [
           "First three configured layers use hash routing."
         ]
-      }
+      },
+      "evidence_scope": "context",
+      "available_level": 2
     },
     {
       "id": "mhc",
@@ -722,7 +728,9 @@
           "start": 802,
           "end": 809
         }
-      ]
+      ],
+      "evidence_scope": "context",
+      "available_level": 2
     }
   ],
   "sources": [
@@ -742,5 +750,61 @@
       "sha256": "ce962f1face79d4f633d36436576214057a7e11443c9789935e1deb5c6cd1d71"
     }
   ],
-  "footnote": "Architecture overview · operator and execution contracts are pending"
+  "footnote": "Architecture overview · operator and execution contracts are pending",
+  "evidence_contract": {
+    "version": 1,
+    "configuration": {
+      "status": "exact",
+      "path": "examples/configs/deepseek_v4_pro.json",
+      "sha256": "5fe4568daee51c208cb8a79538eaeda090ae011ade1dee2c386aa95f569c810e",
+      "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/b5968e9190ef611bbf34a7229255be88a0e937c1/config.json",
+      "facts": [
+        {
+          "path": "main.hidden",
+          "value": 7168,
+          "status": "config-verified",
+          "config_path": "hidden_size"
+        },
+        {
+          "path": "main.layers",
+          "value": 61,
+          "status": "config-verified",
+          "config_path": "num_hidden_layers"
+        },
+        {
+          "path": "main.vocab",
+          "value": 129280,
+          "status": "config-verified",
+          "config_path": "vocab_size"
+        },
+        {
+          "path": "main.context",
+          "value": 1048576,
+          "status": "config-verified",
+          "config_path": "max_position_embeddings"
+        }
+      ]
+    },
+    "source_revisions": [
+      {
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/b5968e9190ef611bbf34a7229255be88a0e937c1/config.json",
+        "status": "pinned"
+      },
+      {
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/b5968e9190ef611bbf34a7229255be88a0e937c1/README.md",
+        "status": "pinned"
+      },
+      {
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/b5968e9190ef611bbf34a7229255be88a0e937c1/inference/model.py",
+        "status": "pinned"
+      }
+    ],
+    "module_scope": {
+      "csa": "context",
+      "hca": "context",
+      "moe": "context",
+      "mhc": "context"
+    },
+    "scope": "Configuration matches and source navigation; module citations do not establish numerical equivalence."
+  }
 }

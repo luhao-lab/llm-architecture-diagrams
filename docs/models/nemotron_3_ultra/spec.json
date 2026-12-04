@@ -624,7 +624,9 @@
           "ref": "Model overview",
           "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4/blob/02462641f13d3af838b904f48195b9bb8a1e4ebc/README.md"
         }
-      ]
+      ],
+      "evidence_scope": "context",
+      "available_level": 2
     },
     {
       "id": "gqa",
@@ -716,7 +718,9 @@
           "ref": "Model overview",
           "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4/blob/02462641f13d3af838b904f48195b9bb8a1e4ebc/README.md"
         }
-      ]
+      ],
+      "evidence_scope": "context",
+      "available_level": 2
     },
     {
       "id": "moe",
@@ -886,7 +890,9 @@
           "Routed expert latent width: 2048.",
           "The routed output is reduced in latent space before a shared up-projection. The shared expert runs directly in the original hidden space."
         ]
-      }
+      },
+      "evidence_scope": "context",
+      "available_level": 2
     }
   ],
   "sources": [
@@ -906,5 +912,60 @@
       "sha256": "a49ac88809f5935d2a25224e0f38c808dfb82a7d5129a8f5e41e6866b3d0a133"
     }
   ],
-  "footnote": "Architecture overview · operator and execution contracts are pending"
+  "footnote": "Architecture overview · operator and execution contracts are pending",
+  "evidence_contract": {
+    "version": 1,
+    "configuration": {
+      "status": "exact",
+      "path": "examples/configs/nemotron_3_ultra.json",
+      "sha256": "0c939f324c8910f5ebdafbe2a56d7e4e074c50042a3b4f26326bf71a3fe33929",
+      "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4/blob/02462641f13d3af838b904f48195b9bb8a1e4ebc/config.json",
+      "facts": [
+        {
+          "path": "main.hidden",
+          "value": 8192,
+          "status": "config-verified",
+          "config_path": "hidden_size"
+        },
+        {
+          "path": "main.layers",
+          "value": 108,
+          "status": "unresolved",
+          "config_path": null
+        },
+        {
+          "path": "main.vocab",
+          "value": 131072,
+          "status": "config-verified",
+          "config_path": "vocab_size"
+        },
+        {
+          "path": "main.context",
+          "value": 262144,
+          "status": "config-verified",
+          "config_path": "max_position_embeddings"
+        }
+      ]
+    },
+    "source_revisions": [
+      {
+        "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4/blob/02462641f13d3af838b904f48195b9bb8a1e4ebc/config.json",
+        "status": "pinned"
+      },
+      {
+        "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4/blob/02462641f13d3af838b904f48195b9bb8a1e4ebc/README.md",
+        "status": "pinned"
+      },
+      {
+        "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/nemotron_h/modeling_nemotron_h.py",
+        "status": "pinned"
+      }
+    ],
+    "module_scope": {
+      "mamba": "context",
+      "gqa": "context",
+      "moe": "context"
+    },
+    "scope": "Configuration matches and source navigation; module citations do not establish numerical equivalence."
+  }
 }

@@ -154,6 +154,21 @@ def main_graph_for(row, modules):
     spine=[nd['id'] for nd in nodes]
     grouping=[node['id'] for node in nodes if node['id'] not in {'tokens','embedding','embnorm','stream','final','head','logits'}]
     grouping=[id for id in grouping if next(node for node in nodes if node['id']==id)['label'] not in {'Expand residual streams','Collapse residual streams'}]
+    # Insert documented auxiliary inputs in their own rank. The hidden-state
+    # spine remains uninterrupted and the side path has separate semantics.
+    for path in row.get('main_side_paths',[]):
+        target=next(node for node in nodes if node['id']==path['target'])
+        rank=target['rank']
+        for node in nodes:
+            if node['rank']>=rank:
+                node['rank']+=1
+        side=n(path['id'],path['label'],rank,.17,.28,path.get('sub'),shape='box')
+        side['kind']='attention'
+        nodes.append(side)
+        grouping.append(side['id'])
+        if path.get('source'):
+            edges.append(e(path['source'],side['id'],from_port='top',from_frac=.07,to_port='bottom'))
+        edges.append(e(side['id'],path['target'],from_port='top',to_port='bottom',to_frac=.07))
     label=row.get('block_label',f'{layers} layers')
     groups=[{'nodes':grouping,'label':label,'label_right':row['schedule'][1]}] if grouping else []
     main.update(kind='graph',graph=graph(nodes,edges,spine=spine,groups=groups))

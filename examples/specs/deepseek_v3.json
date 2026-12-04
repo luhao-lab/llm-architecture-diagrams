@@ -485,7 +485,8 @@
         "notes": [
           "8 groups, Top-4 groups · Top-8 experts",
           "Normalized routed scores × 2.5",
-          "Shared expert output is added directly."
+          "Shared expert output is added directly.",
+          "Normalize selected scores with denominator Σ selected s + 1e-20."
         ]
       },
       "cost": {

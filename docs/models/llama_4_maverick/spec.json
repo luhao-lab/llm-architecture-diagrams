@@ -134,7 +134,9 @@
           "start": 509,
           "end": 572
         }
-      ]
+      ],
+      "evidence_scope": "context",
+      "available_level": 2
     },
     {
       "id": "moe",
@@ -285,7 +287,9 @@
         "lines": [
           "MoE layers alternate with dense layers."
         ]
-      }
+      },
+      "evidence_scope": "context",
+      "available_level": 2
     }
   ],
   "sources": [
@@ -304,5 +308,59 @@
       "sha256": "92d16ea4cd206e33401239e6ebd9704d9e810d8449176f3e98fc9ec8c12aa46d"
     }
   ],
-  "footnote": "Architecture overview · operator and execution contracts are pending"
+  "footnote": "Architecture overview · operator and execution contracts are pending",
+  "evidence_contract": {
+    "version": 1,
+    "configuration": {
+      "status": "exact",
+      "path": "examples/configs/llama_4_maverick.json",
+      "sha256": "cdc4f783d20b7188ce66dd11f9b31d1cd59403c7cd4ee187183d068d85f92ee7",
+      "source_url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct/blob/86c5ecb6f2fbddf604c60120125fb202e09f2556/config.json",
+      "facts": [
+        {
+          "path": "main.hidden",
+          "value": 5120,
+          "status": "config-verified",
+          "config_path": "text_config.hidden_size"
+        },
+        {
+          "path": "main.layers",
+          "value": 48,
+          "status": "config-verified",
+          "config_path": "text_config.num_hidden_layers"
+        },
+        {
+          "path": "main.vocab",
+          "value": 202048,
+          "status": "config-verified",
+          "config_path": "text_config.vocab_size"
+        },
+        {
+          "path": "main.context",
+          "value": 1048576,
+          "status": "config-verified",
+          "config_path": "text_config.max_position_embeddings"
+        }
+      ]
+    },
+    "source_revisions": [
+      {
+        "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct/blob/86c5ecb6f2fbddf604c60120125fb202e09f2556/config.json",
+        "status": "pinned"
+      },
+      {
+        "url": "https://huggingface.co/meta-llama/Llama-4-Maverick-17B-128E",
+        "status": "reference-link"
+      },
+      {
+        "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/llama4/modeling_llama4.py",
+        "status": "pinned"
+      }
+    ],
+    "module_scope": {
+      "gqa": "context",
+      "moe": "context"
+    },
+    "scope": "Configuration matches and source navigation; module citations do not establish numerical equivalence."
+  }
 }

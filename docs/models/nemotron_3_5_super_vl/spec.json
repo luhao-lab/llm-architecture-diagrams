@@ -589,7 +589,9 @@
           "ref": "Model overview",
           "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16/blob/fb0ee0bc6b3f70342afd8d84cb80dbadbaa8a1fe/README.md"
         }
-      ]
+      ],
+      "evidence_scope": "context",
+      "available_level": 2
     },
     {
       "id": "gqa",
@@ -681,7 +683,9 @@
           "ref": "Model overview",
           "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16/blob/fb0ee0bc6b3f70342afd8d84cb80dbadbaa8a1fe/README.md"
         }
-      ]
+      ],
+      "evidence_scope": "context",
+      "available_level": 2
     },
     {
       "id": "moe",
@@ -850,7 +854,9 @@
         "lines": [
           "The routed output is reduced in latent space before a shared up-projection. The shared expert runs directly in the original hidden space."
         ]
-      }
+      },
+      "evidence_scope": "context",
+      "available_level": 2
     }
   ],
   "sources": [
@@ -870,5 +876,60 @@
       "sha256": "a49ac88809f5935d2a25224e0f38c808dfb82a7d5129a8f5e41e6866b3d0a133"
     }
   ],
-  "footnote": "Architecture overview · operator and execution contracts are pending"
+  "footnote": "Architecture overview · operator and execution contracts are pending",
+  "evidence_contract": {
+    "version": 1,
+    "configuration": {
+      "status": "exact",
+      "path": "examples/configs/nemotron_3_5_super_vl.json",
+      "sha256": "be121eafe4c174c8bc7204da2cd063baa0392c0adfd41dd82fc9e0bba5b0f9a0",
+      "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16/blob/fb0ee0bc6b3f70342afd8d84cb80dbadbaa8a1fe/config.json",
+      "facts": [
+        {
+          "path": "main.hidden",
+          "value": 4096,
+          "status": "unresolved",
+          "config_path": null
+        },
+        {
+          "path": "main.layers",
+          "value": 88,
+          "status": "unresolved",
+          "config_path": null
+        },
+        {
+          "path": "main.vocab",
+          "value": 131072,
+          "status": "unresolved",
+          "config_path": null
+        },
+        {
+          "path": "main.context",
+          "value": 1048576,
+          "status": "unresolved",
+          "config_path": null
+        }
+      ]
+    },
+    "source_revisions": [
+      {
+        "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16/blob/fb0ee0bc6b3f70342afd8d84cb80dbadbaa8a1fe/config.json",
+        "status": "pinned"
+      },
+      {
+        "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16/blob/fb0ee0bc6b3f70342afd8d84cb80dbadbaa8a1fe/README.md",
+        "status": "pinned"
+      },
+      {
+        "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/nemotron_h/modeling_nemotron_h.py",
+        "status": "pinned"
+      }
+    ],
+    "module_scope": {
+      "mamba": "context",
+      "gqa": "context",
+      "moe": "context"
+    },
+    "scope": "Configuration matches and source navigation; module citations do not establish numerical equivalence."
+  }
 }

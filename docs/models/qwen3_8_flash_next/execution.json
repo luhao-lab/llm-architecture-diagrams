@@ -67,17 +67,19 @@
             "evidence": [
               {
                 "ref": "qwen_modeling:Qwen4ExpTextPLELayer.__init__",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 1410,
                 "end": 1433,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               },
               {
                 "ref": "qwen_modeling:Qwen4ExpTextPLELayer._short_conv",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 1435,
                 "end": 1454,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               }
             ]
           },
@@ -101,17 +103,19 @@
             "evidence": [
               {
                 "ref": "qwen_modeling:Qwen4ExpTextNGramEmbedding.__init__",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 1288,
                 "end": 1319,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               },
               {
                 "ref": "qwen_modeling:Qwen4ExpTextNGramEmbedding.forward",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 1346,
                 "end": 1399,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               }
             ]
           }
@@ -471,10 +475,11 @@
             "evidence": [
               {
                 "ref": "qwen_modeling:Qwen4ExpTextAttention.forward",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 1048,
                 "end": 1108,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               }
             ]
           },
@@ -498,52 +503,59 @@
             "evidence": [
               {
                 "ref": "qwen_modeling:Qwen4ExpTextAttention.__init__",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 1022,
                 "end": 1045,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               },
               {
                 "ref": "qwen_modeling:Qwen4ExpTextAttention.forward",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 1048,
                 "end": 1108,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               },
               {
                 "ref": "qwen_modeling:Qwen4ExpTextQSAIndexer.forward",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 932,
                 "end": 979,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               },
               {
                 "ref": "qwen_modeling:select_compression_indices",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 802,
                 "end": 864,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               },
               {
                 "ref": "qwen_modeling:eager_attention_forward",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 994,
                 "end": 1016,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               },
               {
                 "ref": "qwen_modeling:prepare_compression_groups",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 736,
                 "end": 799,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               },
               {
                 "ref": "qwen_modeling:Qwen4ExpTextQSAIndexer.__init__",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 915,
                 "end": 929,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               }
             ]
           },
@@ -567,52 +579,59 @@
             "evidence": [
               {
                 "ref": "qwen_modeling:Qwen4ExpTextAttention.__init__",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 1022,
                 "end": 1045,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               },
               {
                 "ref": "qwen_modeling:Qwen4ExpTextAttention.forward",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 1048,
                 "end": 1108,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               },
               {
                 "ref": "qwen_modeling:Qwen4ExpTextQSAIndexer.forward",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 932,
                 "end": 979,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               },
               {
                 "ref": "qwen_modeling:select_compression_indices",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 802,
                 "end": 864,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               },
               {
                 "ref": "qwen_modeling:eager_attention_forward",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 994,
                 "end": 1016,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               },
               {
                 "ref": "qwen_modeling:prepare_compression_groups",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 736,
                 "end": 799,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               },
               {
                 "ref": "qwen_modeling:Qwen4ExpTextQSAIndexer.__init__",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 915,
                 "end": 929,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               }
             ]
           }
@@ -1270,24 +1289,27 @@
             "evidence": [
               {
                 "ref": "qwen_modeling:torch_recurrent_gated_delta_rule",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 461,
                 "end": 525,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               },
               {
                 "ref": "qwen_modeling:torch_chunk_gated_delta_rule",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 319,
                 "end": 457,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               },
               {
                 "ref": "qwen_modeling:Qwen4ExpTextGatedDeltaNet.forward",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 585,
                 "end": 721,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               }
             ]
           },
@@ -1311,38 +1333,43 @@
             "evidence": [
               {
                 "ref": "qwen_modeling:Qwen4ExpTextGatedDeltaNet.__init__",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 538,
                 "end": 581,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               },
               {
                 "ref": "qwen_modeling:Qwen4ExpTextGatedDeltaNet.forward",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 585,
                 "end": 721,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               },
               {
                 "ref": "qwen_modeling:Qwen4ExpTextRMSNormGated.forward",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 189,
                 "end": 198,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               },
               {
                 "ref": "qwen_modeling:torch_recurrent_gated_delta_rule",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 461,
                 "end": 525,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               },
               {
                 "ref": "qwen_modeling:causal_conv1d_forward",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 257,
                 "end": 307,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               }
             ]
           }
@@ -2019,10 +2046,11 @@
       "evidence": [
         {
           "ref": "qwen_modeling:Qwen4ExpForCausalLM.forward",
-          "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+          "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
           "start": 1806,
           "end": 1880,
-          "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+          "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+          "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
         }
       ],
       "auxiliary_coefficient": 0.001
@@ -3946,17 +3974,19 @@
             "evidence": [
               {
                 "ref": "qwen_modeling:Qwen4ExpTextPLELayer.__init__",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 1410,
                 "end": 1433,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               },
               {
                 "ref": "qwen_modeling:Qwen4ExpTextPLELayer._short_conv",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 1435,
                 "end": 1454,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               }
             ]
           },
@@ -3983,17 +4013,19 @@
             "evidence": [
               {
                 "ref": "qwen_modeling:Qwen4ExpTextNGramEmbedding.__init__",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 1288,
                 "end": 1319,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               },
               {
                 "ref": "qwen_modeling:Qwen4ExpTextNGramEmbedding.forward",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 1346,
                 "end": 1399,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               }
             ]
           }
@@ -4380,10 +4412,11 @@
             "evidence": [
               {
                 "ref": "qwen_modeling:Qwen4ExpTextAttention.forward",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 1048,
                 "end": 1108,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               }
             ]
           },
@@ -4411,52 +4444,59 @@
             "evidence": [
               {
                 "ref": "qwen_modeling:Qwen4ExpTextAttention.__init__",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 1022,
                 "end": 1045,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               },
               {
                 "ref": "qwen_modeling:Qwen4ExpTextAttention.forward",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 1048,
                 "end": 1108,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               },
               {
                 "ref": "qwen_modeling:Qwen4ExpTextQSAIndexer.forward",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 932,
                 "end": 979,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               },
               {
                 "ref": "qwen_modeling:select_compression_indices",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 802,
                 "end": 864,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               },
               {
                 "ref": "qwen_modeling:eager_attention_forward",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 994,
                 "end": 1016,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               },
               {
                 "ref": "qwen_modeling:prepare_compression_groups",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 736,
                 "end": 799,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               },
               {
                 "ref": "qwen_modeling:Qwen4ExpTextQSAIndexer.__init__",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 915,
                 "end": 929,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               }
             ]
           },
@@ -4484,52 +4524,59 @@
             "evidence": [
               {
                 "ref": "qwen_modeling:Qwen4ExpTextAttention.__init__",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 1022,
                 "end": 1045,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               },
               {
                 "ref": "qwen_modeling:Qwen4ExpTextAttention.forward",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 1048,
                 "end": 1108,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               },
               {
                 "ref": "qwen_modeling:Qwen4ExpTextQSAIndexer.forward",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 932,
                 "end": 979,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               },
               {
                 "ref": "qwen_modeling:select_compression_indices",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 802,
                 "end": 864,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               },
               {
                 "ref": "qwen_modeling:eager_attention_forward",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 994,
                 "end": 1016,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               },
               {
                 "ref": "qwen_modeling:prepare_compression_groups",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 736,
                 "end": 799,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               },
               {
                 "ref": "qwen_modeling:Qwen4ExpTextQSAIndexer.__init__",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 915,
                 "end": 929,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               }
             ]
           }
@@ -5227,24 +5274,27 @@
             "evidence": [
               {
                 "ref": "qwen_modeling:torch_recurrent_gated_delta_rule",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 461,
                 "end": 525,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               },
               {
                 "ref": "qwen_modeling:torch_chunk_gated_delta_rule",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 319,
                 "end": 457,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               },
               {
                 "ref": "qwen_modeling:Qwen4ExpTextGatedDeltaNet.forward",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 585,
                 "end": 721,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               }
             ]
           },
@@ -5272,38 +5322,43 @@
             "evidence": [
               {
                 "ref": "qwen_modeling:Qwen4ExpTextGatedDeltaNet.__init__",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 538,
                 "end": 581,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               },
               {
                 "ref": "qwen_modeling:Qwen4ExpTextGatedDeltaNet.forward",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 585,
                 "end": 721,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               },
               {
                 "ref": "qwen_modeling:Qwen4ExpTextRMSNormGated.forward",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 189,
                 "end": 198,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               },
               {
                 "ref": "qwen_modeling:torch_recurrent_gated_delta_rule",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 461,
                 "end": 525,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               },
               {
                 "ref": "qwen_modeling:causal_conv1d_forward",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 257,
                 "end": 307,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               }
             ]
           }
@@ -6075,17 +6130,19 @@
             "evidence": [
               {
                 "ref": "qwen_modeling:Qwen4ExpTextPLELayer.__init__",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 1410,
                 "end": 1433,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               },
               {
                 "ref": "qwen_modeling:Qwen4ExpTextPLELayer._short_conv",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 1435,
                 "end": 1454,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               }
             ]
           },
@@ -6115,17 +6172,19 @@
             "evidence": [
               {
                 "ref": "qwen_modeling:Qwen4ExpTextNGramEmbedding.__init__",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 1288,
                 "end": 1319,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               },
               {
                 "ref": "qwen_modeling:Qwen4ExpTextNGramEmbedding.forward",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 1346,
                 "end": 1399,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               }
             ]
           }
@@ -6538,10 +6597,11 @@
             "evidence": [
               {
                 "ref": "qwen_modeling:Qwen4ExpTextAttention.forward",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 1048,
                 "end": 1108,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               }
             ]
           },
@@ -6573,52 +6633,59 @@
             "evidence": [
               {
                 "ref": "qwen_modeling:Qwen4ExpTextAttention.__init__",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 1022,
                 "end": 1045,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               },
               {
                 "ref": "qwen_modeling:Qwen4ExpTextAttention.forward",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 1048,
                 "end": 1108,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               },
               {
                 "ref": "qwen_modeling:Qwen4ExpTextQSAIndexer.forward",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 932,
                 "end": 979,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               },
               {
                 "ref": "qwen_modeling:select_compression_indices",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 802,
                 "end": 864,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               },
               {
                 "ref": "qwen_modeling:eager_attention_forward",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 994,
                 "end": 1016,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               },
               {
                 "ref": "qwen_modeling:prepare_compression_groups",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 736,
                 "end": 799,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               },
               {
                 "ref": "qwen_modeling:Qwen4ExpTextQSAIndexer.__init__",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 915,
                 "end": 929,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               }
             ]
           },
@@ -6650,52 +6717,59 @@
             "evidence": [
               {
                 "ref": "qwen_modeling:Qwen4ExpTextAttention.__init__",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 1022,
                 "end": 1045,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               },
               {
                 "ref": "qwen_modeling:Qwen4ExpTextAttention.forward",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 1048,
                 "end": 1108,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               },
               {
                 "ref": "qwen_modeling:Qwen4ExpTextQSAIndexer.forward",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 932,
                 "end": 979,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               },
               {
                 "ref": "qwen_modeling:select_compression_indices",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 802,
                 "end": 864,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               },
               {
                 "ref": "qwen_modeling:eager_attention_forward",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 994,
                 "end": 1016,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               },
               {
                 "ref": "qwen_modeling:prepare_compression_groups",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 736,
                 "end": 799,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               },
               {
                 "ref": "qwen_modeling:Qwen4ExpTextQSAIndexer.__init__",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 915,
                 "end": 929,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               }
             ]
           }
@@ -7432,24 +7506,27 @@
             "evidence": [
               {
                 "ref": "qwen_modeling:torch_recurrent_gated_delta_rule",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 461,
                 "end": 525,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               },
               {
                 "ref": "qwen_modeling:torch_chunk_gated_delta_rule",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 319,
                 "end": 457,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               },
               {
                 "ref": "qwen_modeling:Qwen4ExpTextGatedDeltaNet.forward",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 585,
                 "end": 721,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               }
             ]
           },
@@ -7481,38 +7558,43 @@
             "evidence": [
               {
                 "ref": "qwen_modeling:Qwen4ExpTextGatedDeltaNet.__init__",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 538,
                 "end": 581,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               },
               {
                 "ref": "qwen_modeling:Qwen4ExpTextGatedDeltaNet.forward",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 585,
                 "end": 721,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               },
               {
                 "ref": "qwen_modeling:Qwen4ExpTextRMSNormGated.forward",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 189,
                 "end": 198,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               },
               {
                 "ref": "qwen_modeling:torch_recurrent_gated_delta_rule",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 461,
                 "end": 525,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               },
               {
                 "ref": "qwen_modeling:causal_conv1d_forward",
-                "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+                "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
                 "start": 257,
                 "end": 307,
-                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+                "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+                "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
               }
             ]
           }

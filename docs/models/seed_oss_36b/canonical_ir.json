@@ -380,7 +380,18 @@
             "lane": 0.5,
             "width": 0.65,
             "role": "normal",
-            "shape": "text"
+            "shape": "text",
+            "canonical_nodes": [
+              "x"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [],
+            "boundary_outputs": [
+              "x->b0_0",
+              "x->b1_0"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "b0_0",
@@ -390,7 +401,19 @@
             "width": 0.44,
             "role": "normal",
             "shape": "box",
-            "sub": "80 Q heads"
+            "sub": "80 Q heads",
+            "canonical_nodes": [
+              "b0_0"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "x->b0_0"
+            ],
+            "boundary_outputs": [
+              "b0_0->merge"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "b1_0",
@@ -400,7 +423,19 @@
             "width": 0.44,
             "role": "normal",
             "shape": "box",
-            "sub": "8 KV heads"
+            "sub": "8 KV heads",
+            "canonical_nodes": [
+              "b1_0"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "x->b1_0"
+            ],
+            "boundary_outputs": [
+              "b1_0->merge"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "merge",
@@ -410,7 +445,20 @@
             "width": 0.78,
             "role": "key",
             "shape": "box",
-            "sub": "Causal visibility"
+            "sub": "Causal visibility",
+            "canonical_nodes": [
+              "merge"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "b0_0->merge",
+              "b1_0->merge"
+            ],
+            "boundary_outputs": [
+              "merge->out"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "out",
@@ -420,7 +468,17 @@
             "width": 0.72,
             "role": "normal",
             "shape": "box",
-            "sub": "Back to hidden size"
+            "sub": "Back to hidden size",
+            "canonical_nodes": [
+              "out"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "merge->out"
+            ],
+            "boundary_outputs": [],
+            "input_tensors": [],
+            "output_tensors": []
           }
         ],
         "edges": [
@@ -429,34 +487,59 @@
             "to": "b0_0",
             "from_frac": 0.25,
             "id": "x->b0_0",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "x->b0_0"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "b0_0",
             "to": "merge",
             "to_frac": 0.25,
             "id": "b0_0->merge",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "b0_0->merge"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "x",
             "to": "b1_0",
             "from_frac": 0.75,
             "id": "x->b1_0",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "x->b1_0"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "b1_0",
             "to": "merge",
             "to_frac": 0.75,
             "id": "b1_0->merge",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "b1_0->merge"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "merge",
             "to": "out",
             "id": "merge->out",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "merge->out"
+            ],
+            "tensors": [],
+            "evidence": []
           }
         ],
         "inputs": [
@@ -465,8 +548,30 @@
         "outputs": [
           "out"
         ],
+        "canonical_partition": {
+          "x": "x",
+          "b0_0": "b0_0",
+          "b1_0": "b1_0",
+          "merge": "merge",
+          "out": "out"
+        },
         "state_ports": []
       },
+      "available_level": 2,
+      "evidence_scope": "context",
+      "evidence": [
+        {
+          "ref": "Model overview",
+          "url": "https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct/blob/497f1dca95ebdec98e41d517b9f060ee753c902f/README.md"
+        },
+        {
+          "ref": "SeedOssDecoderLayer.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/seed_oss/modeling_seed_oss.py",
+          "start": 241,
+          "end": 270
+        }
+      ],
+      "claims": [],
       "abstraction": {},
       "views": {
         "L1": {
@@ -790,5 +895,58 @@
       "learning_illustration": null
     }
   ],
-  "coverage": "overview"
+  "coverage": "overview",
+  "evidence_contract": {
+    "version": 1,
+    "configuration": {
+      "status": "exact",
+      "path": "examples/configs/seed_oss_36b.json",
+      "sha256": "09f91799169531b687cbd15e6338aee6105fcbb058193c04faa7ae0344506132",
+      "source_url": "https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct/blob/497f1dca95ebdec98e41d517b9f060ee753c902f/config.json",
+      "facts": [
+        {
+          "path": "main.hidden",
+          "value": 5120,
+          "status": "config-verified",
+          "config_path": "hidden_size"
+        },
+        {
+          "path": "main.layers",
+          "value": 64,
+          "status": "config-verified",
+          "config_path": "num_hidden_layers"
+        },
+        {
+          "path": "main.vocab",
+          "value": 155136,
+          "status": "config-verified",
+          "config_path": "vocab_size"
+        },
+        {
+          "path": "main.context",
+          "value": 524288,
+          "status": "config-verified",
+          "config_path": "max_position_embeddings"
+        }
+      ]
+    },
+    "source_revisions": [
+      {
+        "url": "https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct/blob/497f1dca95ebdec98e41d517b9f060ee753c902f/config.json",
+        "status": "pinned"
+      },
+      {
+        "url": "https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct/blob/497f1dca95ebdec98e41d517b9f060ee753c902f/README.md",
+        "status": "pinned"
+      },
+      {
+        "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/seed_oss/modeling_seed_oss.py",
+        "status": "pinned"
+      }
+    ],
+    "module_scope": {
+      "gqa": "context"
+    },
+    "scope": "Configuration matches and source navigation; module citations do not establish numerical equivalence."
+  }
 }

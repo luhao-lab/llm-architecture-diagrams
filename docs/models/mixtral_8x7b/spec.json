@@ -660,7 +660,9 @@
           "start": 289,
           "end": 328
         }
-      ]
+      ],
+      "evidence_scope": "module",
+      "available_level": 3
     },
     {
       "id": "moe",
@@ -1570,13 +1572,17 @@
           "start": 69,
           "end": 93
         }
-      ]
+      ],
+      "evidence_scope": "module",
+      "available_level": 3
     }
   ],
   "sources": [
     {
       "label": "mistralai/Mixtral-8x7B-Instruct-v0.1 config (602298b3)",
-      "url": "https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1/blob/602298b38fe326f77cfaa480a57cd0494aaf3bfb/config.json"
+      "url": "https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1/blob/602298b38fe326f77cfaa480a57cd0494aaf3bfb/config.json",
+      "sha256": "9d56d04b36d0fd12ff54ae4c5bac769cc176e254e64ff71144614b6318b40793",
+      "snapshot_path": "examples/configs/raw/mixtral_8x7b.json"
     },
     {
       "label": "Transformers mixtral (c7dbc44b)",
@@ -1584,5 +1590,55 @@
       "sha256": "fd6f8d14ccbf491387ebc04a850821a7fbc069c3f5edd30a8e4a6da6be9429b9"
     }
   ],
-  "footnote": "Text backbone; forward arithmetic and declared logical cache. Auxiliary MTP and physical implementation are outside this scope."
+  "footnote": "Text backbone; forward arithmetic and declared logical cache. Auxiliary MTP and physical implementation are outside this scope.",
+  "evidence_contract": {
+    "version": 1,
+    "configuration": {
+      "status": "exact",
+      "path": "examples/configs/raw/mixtral_8x7b.json",
+      "sha256": "9d56d04b36d0fd12ff54ae4c5bac769cc176e254e64ff71144614b6318b40793",
+      "source_url": "https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1/blob/602298b38fe326f77cfaa480a57cd0494aaf3bfb/config.json",
+      "facts": [
+        {
+          "path": "main.hidden",
+          "value": 4096,
+          "status": "config-verified",
+          "config_path": "hidden_size"
+        },
+        {
+          "path": "main.layers",
+          "value": 32,
+          "status": "config-verified",
+          "config_path": "num_hidden_layers"
+        },
+        {
+          "path": "main.vocab",
+          "value": 32000,
+          "status": "config-verified",
+          "config_path": "vocab_size"
+        },
+        {
+          "path": "main.context",
+          "value": 32768,
+          "status": "config-verified",
+          "config_path": "max_position_embeddings"
+        }
+      ]
+    },
+    "source_revisions": [
+      {
+        "url": "https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1/blob/602298b38fe326f77cfaa480a57cd0494aaf3bfb/config.json",
+        "status": "pinned"
+      },
+      {
+        "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/mixtral/modeling_mixtral.py",
+        "status": "pinned"
+      }
+    ],
+    "module_scope": {
+      "gqa": "module",
+      "moe": "module"
+    },
+    "scope": "Configuration matches and source navigation; module citations do not establish numerical equivalence."
+  }
 }

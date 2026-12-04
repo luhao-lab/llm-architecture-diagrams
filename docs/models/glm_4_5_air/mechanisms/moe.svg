@@ -116,10 +116,10 @@
 <text x="777" y="630" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="600" fill="#235A5F" text-anchor="start">Shared expert width 1,408 · present for every token</text>
 <polyline points="774,738 1320,738" fill="none" stroke="#BBC8C8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="777" y="756" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="start">Selection uses corrected scores. Weights use original sigmoid scores.</text>
-<text x="777" y="774" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="start">Normalize selected scores by their sum, then multiply by router scaling.</text>
+<text x="777" y="774" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="start">Normalize selected scores: p_j = scale × s_j / (Σ selected s + 1e-20).</text>
 <text x="777" y="792" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="start">Shared SwiGLU expert is always active; its output is added directly.</text>
 <text x="777" y="810" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="start">E(x) = W_down[SiLU(W_gate x) × W_up x].</text>
 <polyline points="42,870 1337,870" fill="none" stroke="#BBC8C8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="42" y="890" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="400" fill="#51666D" text-anchor="start">Sources: zai-org/GLM-4.5-Air config (a24ceef6) · Transformers glm4_moe (c7dbc44b) [sha:84e05b3]</text>
+<text x="42" y="890" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="400" fill="#51666D" text-anchor="start">Sources: zai-org/GLM-4.5-Air config (a24ceef6) [sha:e59f21d] · Transformers glm4_moe (c7dbc44b) [sha:84e05b3]</text>
 <text x="42" y="907" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="400" fill="#51666D" text-anchor="start">Right-panel examples use schematic inputs or reduced shapes. Model dimensions are from the source specification.</text>
 </svg>

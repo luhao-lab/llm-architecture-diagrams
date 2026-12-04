@@ -362,7 +362,9 @@
           "start": 1237,
           "end": 1301
         }
-      ]
+      ],
+      "evidence_scope": "context",
+      "available_level": 2
     },
     {
       "id": "moe",
@@ -507,7 +509,9 @@
           "start": 1237,
           "end": 1301
         }
-      ]
+      ],
+      "evidence_scope": "context",
+      "available_level": 2
     }
   ],
   "sources": [
@@ -527,5 +531,59 @@
       "sha256": "420085fc0a53a8b3b1174fc8864a81ed2728a9285e4071f229b3e9247ee57928"
     }
   ],
-  "footnote": "Architecture overview · operator and execution contracts are pending"
+  "footnote": "Architecture overview · operator and execution contracts are pending",
+  "evidence_contract": {
+    "version": 1,
+    "configuration": {
+      "status": "exact",
+      "path": "examples/configs/hy4.json",
+      "sha256": "dab00b0f4c9265f650eabccc1033bd6aa29080cf1459856a9f2a06ae074d7714",
+      "source_url": "https://huggingface.co/tencent/Hy4/blob/d5189e504c89ca3bcf58a2d1b58e5a9f2ecdbe3d/config.json",
+      "facts": [
+        {
+          "path": "main.hidden",
+          "value": 6144,
+          "status": "config-verified",
+          "config_path": "text_config.hidden_size"
+        },
+        {
+          "path": "main.layers",
+          "value": 78,
+          "status": "config-verified",
+          "config_path": "text_config.num_hidden_layers"
+        },
+        {
+          "path": "main.vocab",
+          "value": 120832,
+          "status": "config-verified",
+          "config_path": "text_config.vocab_size"
+        },
+        {
+          "path": "main.context",
+          "value": 1048576,
+          "status": "config-verified",
+          "config_path": "text_config.max_position_embeddings"
+        }
+      ]
+    },
+    "source_revisions": [
+      {
+        "url": "https://huggingface.co/tencent/Hy4/blob/d5189e504c89ca3bcf58a2d1b58e5a9f2ecdbe3d/config.json",
+        "status": "pinned"
+      },
+      {
+        "url": "https://huggingface.co/tencent/Hy4/blob/d5189e504c89ca3bcf58a2d1b58e5a9f2ecdbe3d/README.md",
+        "status": "pinned"
+      },
+      {
+        "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/hy_v4_vl/modeling_hy_v4_vl.py",
+        "status": "pinned"
+      }
+    ],
+    "module_scope": {
+      "dsa": "context",
+      "moe": "context"
+    },
+    "scope": "Configuration matches and source navigation; module citations do not establish numerical equivalence."
+  }
 }

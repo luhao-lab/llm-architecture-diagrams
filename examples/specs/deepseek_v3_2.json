@@ -2445,7 +2445,7 @@
         "lines": [
           "Selection uses corrected scores. Weights use original sigmoid scores.",
           "Group score: sum of the two largest corrected scores; select groups before experts.",
-          "Normalize selected scores by their sum, then multiply by router scaling.",
+          "Normalize selected scores: p_j = scale × s_j / (Σ selected s + 1e-20).",
           "Shared SwiGLU expert is always active; its output is added directly.",
           "E(x) = W_down[SiLU(W_gate x) × W_up x]."
         ]

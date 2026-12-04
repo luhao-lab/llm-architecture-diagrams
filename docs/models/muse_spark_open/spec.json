@@ -347,7 +347,9 @@
         "lines": [
           "Attention includes output gating and normalization."
         ]
-      }
+      },
+      "evidence_scope": "context",
+      "available_level": 2
     },
     {
       "id": "moe",
@@ -458,7 +460,9 @@
           "start": 603,
           "end": 659
         }
-      ]
+      ],
+      "evidence_scope": "context",
+      "available_level": 2
     }
   ],
   "sources": [
@@ -472,5 +476,27 @@
       "sha256": "ddaa24bdf430072dc59ec42b788ec786fa4705ce78b50b41152239e36cf808fa"
     }
   ],
-  "footnote": "Architecture overview · operator and execution contracts are pending"
+  "footnote": "Architecture overview · operator and execution contracts are pending",
+  "evidence_contract": {
+    "version": 1,
+    "configuration": {
+      "status": "unavailable",
+      "facts": []
+    },
+    "source_revisions": [
+      {
+        "url": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B",
+        "status": "reference-link"
+      },
+      {
+        "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/muse_spark/modeling_muse_spark.py",
+        "status": "pinned"
+      }
+    ],
+    "module_scope": {
+      "gqa": "context",
+      "moe": "context"
+    },
+    "scope": "Configuration matches and source navigation; module citations do not establish numerical equivalence."
+  }
 }

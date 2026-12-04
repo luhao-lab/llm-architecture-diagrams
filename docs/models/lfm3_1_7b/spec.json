@@ -323,7 +323,9 @@
           "start": 462,
           "end": 498
         }
-      ]
+      ],
+      "evidence_scope": "context",
+      "available_level": 2
     },
     {
       "id": "gqa",
@@ -421,7 +423,9 @@
           "start": 462,
           "end": 498
         }
-      ]
+      ],
+      "evidence_scope": "context",
+      "available_level": 2
     }
   ],
   "sources": [
@@ -441,5 +445,59 @@
       "sha256": "e8cd5254ea99ce6bd731b57b10908c2e8b5010ce8315341f895a38484885eeab"
     }
   ],
-  "footnote": "Architecture overview · operator and execution contracts are pending"
+  "footnote": "Architecture overview · operator and execution contracts are pending",
+  "evidence_contract": {
+    "version": 1,
+    "configuration": {
+      "status": "exact",
+      "path": "examples/configs/lfm3_1_7b.json",
+      "sha256": "8c6ae8b8f6d88c87cfb98cf4b5e34e943d0ee07e24215c4121b3159a46e1399d",
+      "source_url": "https://huggingface.co/LiquidAI/LFM3-1.7B/blob/f382538cba9c99c6706a608e91c567c7b530b751/config.json",
+      "facts": [
+        {
+          "path": "main.hidden",
+          "value": 2048,
+          "status": "config-verified",
+          "config_path": "hidden_size"
+        },
+        {
+          "path": "main.layers",
+          "value": 24,
+          "status": "config-verified",
+          "config_path": "num_hidden_layers"
+        },
+        {
+          "path": "main.vocab",
+          "value": 128000,
+          "status": "config-verified",
+          "config_path": "vocab_size"
+        },
+        {
+          "path": "main.context",
+          "value": 262144,
+          "status": "config-verified",
+          "config_path": "max_position_embeddings"
+        }
+      ]
+    },
+    "source_revisions": [
+      {
+        "url": "https://huggingface.co/LiquidAI/LFM3-1.7B/blob/f382538cba9c99c6706a608e91c567c7b530b751/config.json",
+        "status": "pinned"
+      },
+      {
+        "url": "https://huggingface.co/LiquidAI/LFM3-1.7B/blob/f382538cba9c99c6706a608e91c567c7b530b751/README.md",
+        "status": "pinned"
+      },
+      {
+        "url": "https://huggingface.co/LiquidAI/LFM3-1.7B/blob/f382538cba9c99c6706a608e91c567c7b530b751/modeling_lfm3.py",
+        "status": "pinned"
+      }
+    ],
+    "module_scope": {
+      "conv": "context",
+      "gqa": "context"
+    },
+    "scope": "Configuration matches and source navigation; module citations do not establish numerical equivalence."
+  }
 }

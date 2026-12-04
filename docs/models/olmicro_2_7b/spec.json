@@ -432,7 +432,9 @@
           "For each head: first S̄ = exp(g) S_prev, then δ = β(v − kᵀS̄), S = S̄ + k δᵀ, and y = qᵀS.",
           "The configured negative-eigenvalue option doubles β into [0,2]. The Q/K/V convolutions maintain separate short states."
         ]
-      }
+      },
+      "evidence_scope": "context",
+      "available_level": 2
     },
     {
       "id": "gqa",
@@ -636,7 +638,9 @@
           "Q/K are normalized per head before causal attention. Positional embedding is disabled.",
           "The independent gate projection is applied elementwise after attention, before O projection."
         ]
-      }
+      },
+      "evidence_scope": "context",
+      "available_level": 2
     }
   ],
   "sources": [
@@ -656,5 +660,59 @@
       "sha256": "52ca5783cbb2e2d0889dc0b09ab3629d83df81fb70b0f0da3d207f28112a06b1"
     }
   ],
-  "footnote": "Architecture overview · operator and execution contracts are pending"
+  "footnote": "Architecture overview · operator and execution contracts are pending",
+  "evidence_contract": {
+    "version": 1,
+    "configuration": {
+      "status": "exact",
+      "path": "examples/configs/olmicro_2_7b.json",
+      "sha256": "5945b9c4e4ce239790f21ca05e4479ad1407caf9383274c501fa1a40ced47d67",
+      "source_url": "https://huggingface.co/allenai/olmicro-2.7b-base/blob/7a7826f1f95306b8e8f11da69a4ae6905dceab89/config.json",
+      "facts": [
+        {
+          "path": "main.hidden",
+          "value": 1536,
+          "status": "config-verified",
+          "config_path": "hidden_size"
+        },
+        {
+          "path": "main.layers",
+          "value": 30,
+          "status": "config-verified",
+          "config_path": "num_hidden_layers"
+        },
+        {
+          "path": "main.vocab",
+          "value": 100352,
+          "status": "config-verified",
+          "config_path": "vocab_size"
+        },
+        {
+          "path": "main.context",
+          "value": 65536,
+          "status": "config-verified",
+          "config_path": "max_position_embeddings"
+        }
+      ]
+    },
+    "source_revisions": [
+      {
+        "url": "https://huggingface.co/allenai/olmicro-2.7b-base/blob/7a7826f1f95306b8e8f11da69a4ae6905dceab89/config.json",
+        "status": "pinned"
+      },
+      {
+        "url": "https://huggingface.co/allenai/olmicro-2.7b-base/blob/7a7826f1f95306b8e8f11da69a4ae6905dceab89/README.md",
+        "status": "pinned"
+      },
+      {
+        "url": "https://huggingface.co/allenai/olmicro-2.7b-base/blob/7a7826f1f95306b8e8f11da69a4ae6905dceab89/modeling_olmicro.py",
+        "status": "pinned"
+      }
+    ],
+    "module_scope": {
+      "linear": "context",
+      "gqa": "context"
+    },
+    "scope": "Configuration matches and source navigation; module citations do not establish numerical equivalence."
+  }
 }

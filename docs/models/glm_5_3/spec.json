@@ -691,7 +691,9 @@
           "start": 458,
           "end": 531
         }
-      ]
+      ],
+      "evidence_scope": "module",
+      "available_level": 3
     },
     {
       "id": "indexer",
@@ -1339,7 +1341,9 @@
           "start": 284,
           "end": 345
         }
-      ]
+      ],
+      "evidence_scope": "module",
+      "available_level": 3
     },
     {
       "id": "moe",
@@ -2446,7 +2450,7 @@
         "title": "Routing and expert mathematics",
         "lines": [
           "Selection uses corrected scores. Weights use original sigmoid scores.",
-          "Normalize selected scores by their sum, then multiply by router scaling.",
+          "Normalize selected scores: p_j = scale × s_j / (Σ selected s + 1e-20).",
           "Shared SwiGLU expert is always active; its output is added directly.",
           "E(x) = W_down[SiLU(W_gate x) × W_up x]."
         ]
@@ -2473,7 +2477,9 @@
           "start": 604,
           "end": 628
         }
-      ]
+      ],
+      "evidence_scope": "module",
+      "available_level": 3
     },
     {
       "id": "dense",
@@ -2811,13 +2817,17 @@
           "start": 545,
           "end": 547
         }
-      ]
+      ],
+      "evidence_scope": "module",
+      "available_level": 3
     }
   ],
   "sources": [
     {
       "label": "zai-org/GLM-5.3 config (ba32f8c1)",
-      "url": "https://huggingface.co/zai-org/GLM-5.3/blob/ba32f8c19c8738e2c57c71798c601d477a7bf844/config.json"
+      "url": "https://huggingface.co/zai-org/GLM-5.3/blob/ba32f8c19c8738e2c57c71798c601d477a7bf844/config.json",
+      "sha256": "3ac72612095574542f7fff847ada8e59d9199dd8af44bdf625d7e02615572e69",
+      "snapshot_path": "examples/configs/raw/glm_5_3.json"
     },
     {
       "label": "Reviewed Transformers forward",
@@ -2829,5 +2839,61 @@
       "url": "https://huggingface.co/zai-org/GLM-5.3/blob/ba32f8c19c8738e2c57c71798c601d477a7bf844/README.md"
     }
   ],
-  "footnote": "Text backbone; forward arithmetic and declared logical cache. Auxiliary MTP and physical implementation are outside this scope."
+  "footnote": "Text backbone; forward arithmetic and declared logical cache. Auxiliary MTP and physical implementation are outside this scope.",
+  "evidence_contract": {
+    "version": 1,
+    "configuration": {
+      "status": "exact",
+      "path": "examples/configs/raw/glm_5_3.json",
+      "sha256": "3ac72612095574542f7fff847ada8e59d9199dd8af44bdf625d7e02615572e69",
+      "source_url": "https://huggingface.co/zai-org/GLM-5.3/blob/ba32f8c19c8738e2c57c71798c601d477a7bf844/config.json",
+      "facts": [
+        {
+          "path": "main.hidden",
+          "value": 6144,
+          "status": "config-verified",
+          "config_path": "hidden_size"
+        },
+        {
+          "path": "main.layers",
+          "value": 78,
+          "status": "config-verified",
+          "config_path": "num_hidden_layers"
+        },
+        {
+          "path": "main.vocab",
+          "value": 154880,
+          "status": "config-verified",
+          "config_path": "vocab_size"
+        },
+        {
+          "path": "main.context",
+          "value": 1048576,
+          "status": "config-verified",
+          "config_path": "max_position_embeddings"
+        }
+      ]
+    },
+    "source_revisions": [
+      {
+        "url": "https://huggingface.co/zai-org/GLM-5.3/blob/ba32f8c19c8738e2c57c71798c601d477a7bf844/config.json",
+        "status": "pinned"
+      },
+      {
+        "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/glm_moe_dsa/modeling_glm_moe_dsa.py",
+        "status": "pinned"
+      },
+      {
+        "url": "https://huggingface.co/zai-org/GLM-5.3/blob/ba32f8c19c8738e2c57c71798c601d477a7bf844/README.md",
+        "status": "pinned"
+      }
+    ],
+    "module_scope": {
+      "mla": "module",
+      "indexer": "module",
+      "moe": "module",
+      "dense": "module"
+    },
+    "scope": "Configuration matches and source navigation; module citations do not establish numerical equivalence."
+  }
 }

@@ -135,7 +135,9 @@
         "lines": [
           "KDA uses a learned per-dimension decay gate and delta-state update."
         ]
-      }
+      },
+      "evidence_scope": "context",
+      "available_level": 2
     },
     {
       "id": "mla",
@@ -233,7 +235,9 @@
           "start": 738,
           "end": 797
         }
-      ]
+      ],
+      "evidence_scope": "context",
+      "available_level": 2
     },
     {
       "id": "moe",
@@ -372,7 +376,9 @@
           "start": 738,
           "end": 797
         }
-      ]
+      ],
+      "evidence_scope": "context",
+      "available_level": 2
     }
   ],
   "sources": [
@@ -392,5 +398,60 @@
       "sha256": "de8607248bb5fdcf1bc46bd5a7afc810bdb4bdadd3fa0198dcbb8598a1c5f9f5"
     }
   ],
-  "footnote": "Architecture overview · operator and execution contracts are pending"
+  "footnote": "Architecture overview · operator and execution contracts are pending",
+  "evidence_contract": {
+    "version": 1,
+    "configuration": {
+      "status": "exact",
+      "path": "examples/configs/kimi_linear.json",
+      "sha256": "732c453928a14df15ad7b7bf8c626a02236d10eee80ce63a36aa05df73bc17eb",
+      "source_url": "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Base/blob/3b171c17bfc4ee348599b6781a2ca8715c21c8dc/config.json",
+      "facts": [
+        {
+          "path": "main.hidden",
+          "value": 2304,
+          "status": "config-verified",
+          "config_path": "hidden_size"
+        },
+        {
+          "path": "main.layers",
+          "value": 27,
+          "status": "config-verified",
+          "config_path": "num_hidden_layers"
+        },
+        {
+          "path": "main.vocab",
+          "value": 163840,
+          "status": "config-verified",
+          "config_path": "vocab_size"
+        },
+        {
+          "path": "main.context",
+          "value": 1048576,
+          "status": "unresolved",
+          "config_path": null
+        }
+      ]
+    },
+    "source_revisions": [
+      {
+        "url": "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Base/blob/3b171c17bfc4ee348599b6781a2ca8715c21c8dc/config.json",
+        "status": "pinned"
+      },
+      {
+        "url": "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Base/blob/3b171c17bfc4ee348599b6781a2ca8715c21c8dc/README.md",
+        "status": "pinned"
+      },
+      {
+        "url": "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Base/blob/3b171c17bfc4ee348599b6781a2ca8715c21c8dc/modeling_kimi.py",
+        "status": "pinned"
+      }
+    ],
+    "module_scope": {
+      "linear": "context",
+      "mla": "context",
+      "moe": "context"
+    },
+    "scope": "Configuration matches and source navigation; module citations do not establish numerical equivalence."
+  }
 }

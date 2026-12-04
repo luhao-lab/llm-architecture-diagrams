@@ -347,7 +347,9 @@
         "lines": [
           "Layer type controls sliding visibility and global KV head configuration."
         ]
-      }
+      },
+      "evidence_scope": "context",
+      "available_level": 2
     }
   ],
   "sources": [
@@ -367,5 +369,58 @@
       "sha256": "9485fcd93164ece7ec077e39c608459ad7cd02227922459f4c0516dca426f53f"
     }
   ],
-  "footnote": "Architecture overview · operator and execution contracts are pending"
+  "footnote": "Architecture overview · operator and execution contracts are pending",
+  "evidence_contract": {
+    "version": 1,
+    "configuration": {
+      "status": "exact",
+      "path": "examples/configs/gemma4_31b.json",
+      "sha256": "6a81841cad2b6ba06841e23c6afb5f0a27827bc12c64328ffa6338831a21267e",
+      "source_url": "https://huggingface.co/google/gemma-4-31B/blob/5bbc2fb1c1b2c611d06e3d9f23c170ba21659d89/config.json",
+      "facts": [
+        {
+          "path": "main.hidden",
+          "value": 5376,
+          "status": "config-verified",
+          "config_path": "text_config.hidden_size"
+        },
+        {
+          "path": "main.layers",
+          "value": 60,
+          "status": "config-verified",
+          "config_path": "text_config.num_hidden_layers"
+        },
+        {
+          "path": "main.vocab",
+          "value": 262144,
+          "status": "config-verified",
+          "config_path": "text_config.vocab_size"
+        },
+        {
+          "path": "main.context",
+          "value": 262144,
+          "status": "config-verified",
+          "config_path": "text_config.max_position_embeddings"
+        }
+      ]
+    },
+    "source_revisions": [
+      {
+        "url": "https://huggingface.co/google/gemma-4-31B/blob/5bbc2fb1c1b2c611d06e3d9f23c170ba21659d89/config.json",
+        "status": "pinned"
+      },
+      {
+        "url": "https://huggingface.co/google/gemma-4-31B/blob/5bbc2fb1c1b2c611d06e3d9f23c170ba21659d89/README.md",
+        "status": "pinned"
+      },
+      {
+        "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/gemma4/modeling_gemma4.py",
+        "status": "pinned"
+      }
+    ],
+    "module_scope": {
+      "gqa": "context"
+    },
+    "scope": "Configuration matches and source navigation; module citations do not establish numerical equivalence."
+  }
 }

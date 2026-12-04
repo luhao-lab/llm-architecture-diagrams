@@ -326,14 +326,17 @@
   },
   "reference_sources": [
     {
-      "label": "Model config",
-      "url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next/blob/812d96e10a0dd82b69d749e68693698cf6c36daa/config.json",
-      "sha256": "1c9f263b44653d8093f05e1e957efd9b49663785e33e5ec1ac0121f605eb5f79"
+      "label": "Reviewed config snapshot",
+      "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/configs/qwen3_8_flash_next.json",
+      "sha256": "889658f2508e8c61d409b02e70e0d78d8d4452ec65aaafbe129805d213d2e74b",
+      "upstream_sha256": "1c9f263b44653d8093f05e1e957efd9b49663785e33e5ec1ac0121f605eb5f79",
+      "upstream_url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next/blob/812d96e10a0dd82b69d749e68693698cf6c36daa/config.json"
     },
     {
       "label": "qwen_modeling",
-      "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
-      "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+      "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
+      "sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+      "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py"
     },
     {
       "label": "Model overview",

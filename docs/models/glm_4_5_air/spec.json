@@ -661,7 +661,9 @@
           "start": 204,
           "end": 250
         }
-      ]
+      ],
+      "evidence_scope": "module",
+      "available_level": 3
     },
     {
       "id": "moe",
@@ -1768,7 +1770,7 @@
         "title": "Routing and expert mathematics",
         "lines": [
           "Selection uses corrected scores. Weights use original sigmoid scores.",
-          "Normalize selected scores by their sum, then multiply by router scaling.",
+          "Normalize selected scores: p_j = scale × s_j / (Σ selected s + 1e-20).",
           "Shared SwiGLU expert is always active; its output is added directly.",
           "E(x) = W_down[SiLU(W_gate x) × W_up x]."
         ]
@@ -1795,7 +1797,9 @@
           "start": 344,
           "end": 368
         }
-      ]
+      ],
+      "evidence_scope": "module",
+      "available_level": 3
     },
     {
       "id": "dense",
@@ -2133,13 +2137,17 @@
           "start": 264,
           "end": 266
         }
-      ]
+      ],
+      "evidence_scope": "module",
+      "available_level": 3
     }
   ],
   "sources": [
     {
       "label": "zai-org/GLM-4.5-Air config (a24ceef6)",
-      "url": "https://huggingface.co/zai-org/GLM-4.5-Air/blob/a24ceef6ce4f3536971efe9b778bdaa1bab18daa/config.json"
+      "url": "https://huggingface.co/zai-org/GLM-4.5-Air/blob/a24ceef6ce4f3536971efe9b778bdaa1bab18daa/config.json",
+      "sha256": "e59f21d7be4b4b917d80bb3a2d1211356d29cf3aeff93372523daf7d0ffb839d",
+      "snapshot_path": "examples/configs/raw/glm_4_5_air.json"
     },
     {
       "label": "Transformers glm4_moe (c7dbc44b)",
@@ -2147,5 +2155,56 @@
       "sha256": "84e05b3778f689a36f0e3af61fb4f29a9c6ca709b2788ef386b3afe992cfe413"
     }
   ],
-  "footnote": "Text backbone; forward arithmetic and declared logical cache. Auxiliary MTP and physical implementation are outside this scope."
+  "footnote": "Text backbone; forward arithmetic and declared logical cache. Auxiliary MTP and physical implementation are outside this scope.",
+  "evidence_contract": {
+    "version": 1,
+    "configuration": {
+      "status": "exact",
+      "path": "examples/configs/raw/glm_4_5_air.json",
+      "sha256": "e59f21d7be4b4b917d80bb3a2d1211356d29cf3aeff93372523daf7d0ffb839d",
+      "source_url": "https://huggingface.co/zai-org/GLM-4.5-Air/blob/a24ceef6ce4f3536971efe9b778bdaa1bab18daa/config.json",
+      "facts": [
+        {
+          "path": "main.hidden",
+          "value": 4096,
+          "status": "config-verified",
+          "config_path": "hidden_size"
+        },
+        {
+          "path": "main.layers",
+          "value": 46,
+          "status": "config-verified",
+          "config_path": "num_hidden_layers"
+        },
+        {
+          "path": "main.vocab",
+          "value": 151552,
+          "status": "config-verified",
+          "config_path": "vocab_size"
+        },
+        {
+          "path": "main.context",
+          "value": 131072,
+          "status": "config-verified",
+          "config_path": "max_position_embeddings"
+        }
+      ]
+    },
+    "source_revisions": [
+      {
+        "url": "https://huggingface.co/zai-org/GLM-4.5-Air/blob/a24ceef6ce4f3536971efe9b778bdaa1bab18daa/config.json",
+        "status": "pinned"
+      },
+      {
+        "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/glm4_moe/modeling_glm4_moe.py",
+        "status": "pinned"
+      }
+    ],
+    "module_scope": {
+      "gqa": "module",
+      "moe": "module",
+      "dense": "module"
+    },
+    "scope": "Configuration matches and source navigation; module citations do not establish numerical equivalence."
+  }
 }

@@ -210,7 +210,7 @@ def review_metrics(page, geometry):
     main_coverage=occupied/max(1,main_height)
     stretch=main_height/max(1,geometry.get("natural_backbone_height",main_height))
     column_count=geometry.get("module_columns",1)
-    width_target=.48 if column_count<=1 else .96/(column_count+1)
+    width_target=.48 if column_count<=1 else .40
     reading_target=.40 if column_count<=1 else .96/(column_count+1)
     raster = raster_composition(page,geometry)
     defects = {
@@ -225,7 +225,7 @@ def review_metrics(page, geometry):
              - 4*max(0, 10-core_p10) - 6*abs(math.log(aspect/1.2))
              - 38*max(0,.43-main_coverage)-18*max(0,stretch-1.40)
              - 6*raster["module_largest_blank_band"]
-             - (18*max(0,.72-main_span)+24*max(0,reading_target-reading_share)+12*max(0,width_target-main_width_share) if module_nodes else 0))
+             - (18*max(0,.72-main_span)+24*max(0,reading_target-reading_share)+64*max(0,width_target-main_width_share) if module_nodes else 0))
     return {
         "score": round(score, 3),
         "width": page.rect.width, "height": page.rect.height,
@@ -385,7 +385,11 @@ def review_overview(spec, directory, output, *, png=True, command=None, decision
                 "eligible":False,"rejected_reasons":[str(exc)],
             })
             return
-        baseline=next((rendered for rendered in candidates if "metrics" in rendered),candidate)
+        # Compare text density with a candidate of the same composition. A
+        # narrow, very tall one-column canvas is not a useful comparator for a
+        # three-column view scaled into the same reading space.
+        baseline=next((rendered for rendered in candidates if "metrics" in rendered
+                       and rendered["metrics"]["module_columns"]==candidate["metrics"]["module_columns"]),candidate)
         compare_to_baseline(candidate, baseline)
         candidates.append(candidate)
 

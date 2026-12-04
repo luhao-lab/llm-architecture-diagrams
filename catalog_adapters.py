@@ -40,7 +40,7 @@ def _evidence(spec, module, symbols):
         edge.setdefault('evidence', evidence)
 
 
-def routed_moe(d, count, experts, topk, width, shared, router, *, normalize=True, scale=1., groups=1, top_groups=1, clamp=None, alpha=1.702):
+def routed_moe(d, count, experts, topk, width, shared, router, *, normalize=True, scale=1., groups=1, top_groups=1, clamp=None, alpha=1.702, normalizer_eps=None):
     """One canonical mathematical graph; a compact projection is used on the overview."""
     if not (0 < topk <= experts and experts % groups == 0 and 0 < top_groups <= groups):
         raise SpecError('Invalid MoE selection dimensions')
@@ -69,7 +69,8 @@ def routed_moe(d, count, experts, topk, width, shared, router, *, normalize=True
         router_sub='Sigmoid · bias-corrected Top-K'
         notes=['Selection uses corrected scores. Weights use original sigmoid scores.']
         if groups > 1: notes.append('Group score: sum of the two largest corrected scores; select groups before experts.')
-        if normalize: notes.append('Normalize selected scores by their sum, then multiply by router scaling.')
+        if normalize:
+            notes.append(f'Normalize selected scores: p_j = scale × s_j / (Σ selected s + {normalizer_eps:g}).' if normalizer_eps is not None else 'Normalize selected scores by their sum, then multiply by router scaling.')
     else:
         ns += [n('scores','Softmax all experts',2,.20,.27,'float32'),n('select',f'Top-{topk} probabilities',3,.20,.27),
                n('weights','Normalize selected' if normalize else 'Selected probabilities',4,.20,.27)]
@@ -252,7 +253,7 @@ def build(config,name=None):
             if len(modes)!=layers or modes[0]!='full' or set(modes)-{'full','shared'}:raise SpecError('Invalid DSA indexer schedule')
             index_layers=modes.count('full')
         a,index=dsa_attention(c,d,layers,index_layers); mods=[a,index];dense=c['first_k_dense_replace']
-        m=routed_moe(d,layers-dense,c['n_routed_experts'],c['num_experts_per_tok'],c['moe_intermediate_size'],c['n_shared_experts']*c['moe_intermediate_size'],'sigmoid_bias',normalize=c.get('norm_topk_prob',True),scale=c['routed_scaling_factor'],groups=c['n_group'],top_groups=c['topk_group'])
+        m=routed_moe(d,layers-dense,c['n_routed_experts'],c['num_experts_per_tok'],c['moe_intermediate_size'],c['n_shared_experts']*c['moe_intermediate_size'],'sigmoid_bias',normalize=c.get('norm_topk_prob',True),scale=c['routed_scaling_factor'],groups=c['n_group'],top_groups=c['topk_group'],normalizer_eps=1e-20)
         prefix='DeepseekV32' if kind=='deepseek_v32' else 'GlmMoeDsa';attn_sym=prefix+'Attention';ffn_sym=prefix+'MoE'; mods.append(m)
         if index_layers != layers:main['schedule']=['Layer pattern',f'{index_layers} index · {layers-index_layers} reuse',f'{dense} dense → {layers-dense} MoE']
     elif kind=='phi3':
@@ -266,7 +267,7 @@ def build(config,name=None):
         elif kind=='mixtral':
             a=gqa(d,q,kv,hd,layers);m=routed_moe(d,layers,c['num_local_experts'],c['num_experts_per_tok'],c['intermediate_size'],0,'softmax');attn_sym='MixtralAttention';ffn_sym='MixtralSparseMoeBlock'
         elif kind=='glm4_moe':
-            dense=c['first_k_dense_replace'];a=gqa(d,q,kv,hd,layers,qk_norm=c['use_qk_norm'],rope_dim=int(hd*c['partial_rotary_factor']));m=routed_moe(d,layers-dense,c['n_routed_experts'],c['num_experts_per_tok'],c['moe_intermediate_size'],c['n_shared_experts']*c['moe_intermediate_size'],'sigmoid_bias',normalize=c['norm_topk_prob'],scale=c['routed_scaling_factor'],groups=c['n_group'],top_groups=c['topk_group']);attn_sym='Glm4MoeAttention';ffn_sym='Glm4MoeMoE'
+            dense=c['first_k_dense_replace'];a=gqa(d,q,kv,hd,layers,qk_norm=c['use_qk_norm'],rope_dim=int(hd*c['partial_rotary_factor']));m=routed_moe(d,layers-dense,c['n_routed_experts'],c['num_experts_per_tok'],c['moe_intermediate_size'],c['n_shared_experts']*c['moe_intermediate_size'],'sigmoid_bias',normalize=c['norm_topk_prob'],scale=c['routed_scaling_factor'],groups=c['n_group'],top_groups=c['topk_group'],normalizer_eps=1e-20);attn_sym='Glm4MoeAttention';ffn_sym='Glm4MoeMoE'
         else:
             if c.get('qk_norm_type')!='per_layer' or c.get('scoring_func')!='sigmoid' or c.get('shared_intermediate_size',0):raise SpecError('Unreviewed MiniMax routing / norm variant')
             a=gqa(d,q,kv,hd,layers,qk_norm=True,rope_dim=c['rotary_dim'])

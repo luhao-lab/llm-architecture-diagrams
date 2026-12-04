@@ -15,6 +15,16 @@
 5. **Interactive exploration.** Leverage reliable tensor examples and runtime evidence for step-through calculations, parameter changes and state inspection. Preserve offline vector publication and the stable source contract.
 6. **Coverage expansion.** Follow open model releases that have reviewable source and configuration. More recent family variants, multimodal encoders and MTP need source-specific evidence before claiming coverage.
 
+## Quality review implementation (2026-12-04)
+
+- Staged full-site publication, content fingerprints, artifact digests, catalog/directory consistency gates and automated CI checks.
+- Immutable raw configuration snapshots for the admitted public configs where the reviewed digest or revision could be reconciled. Adapted snapshots and unavailable configs remain explicit. Canonical IR records configuration field matches, module evidence scope and reviewed node-level claims.
+- Main-focused composition candidates and explicit MiniMax M4 lookahead and DeepSeek V4.1 encoder-derived shared K/V paths, preserving separate mechanism pages.
+- An independent four-family image-to-code benchmark with a second round of GLM MoE numerical correction. See `validation/blind_multifamily*.json` for the reduced contracts and actual scores.
+- Mechanism index, repository-date ordering, in-page SVG zoom and separate modeled-cost coverage labels.
+
+Remaining work includes source-specific operator contracts for the 43 overview entries, broader node-level evidence, independently reconstructed full backbones, pinned-runtime equivalence and independent visual-model review across held-out architectures.
+
 ## Model coverage backlog (2026-12-04)
 
 **Implementation update:** All 47 P0/P1/P2 candidates have been admitted as full atlases or explicitly scoped architecture overviews, plus a report-grounded MiniMax M4 overview. The site now contains 76 models across 27 families (33 full atlases, 43 overviews). GLM-5.4 and Qwen4-Max remain on release watch. Further work is to complete source-specific operator and execution contracts for the overview cohort.

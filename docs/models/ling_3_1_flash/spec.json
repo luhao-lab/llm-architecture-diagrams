@@ -129,7 +129,9 @@
           "start": 1045,
           "end": 1142
         }
-      ]
+      ],
+      "evidence_scope": "context",
+      "available_level": 2
     },
     {
       "id": "mla",
@@ -227,7 +229,9 @@
           "start": 1045,
           "end": 1142
         }
-      ]
+      ],
+      "evidence_scope": "context",
+      "available_level": 2
     },
     {
       "id": "moe",
@@ -366,7 +370,9 @@
           "start": 1045,
           "end": 1142
         }
-      ]
+      ],
+      "evidence_scope": "context",
+      "available_level": 2
     }
   ],
   "sources": [
@@ -386,5 +392,60 @@
       "sha256": "0825ff7b97b41a70410fcbcd100f23b85df830eea209ffe46d11586ca6970bfd"
     }
   ],
-  "footnote": "Architecture overview · operator and execution contracts are pending"
+  "footnote": "Architecture overview · operator and execution contracts are pending",
+  "evidence_contract": {
+    "version": 1,
+    "configuration": {
+      "status": "exact",
+      "path": "examples/configs/ling_3_1_flash.json",
+      "sha256": "7b1732fd23b932c203bf77ded8f3af00e16895fa126e8b34d6bdffe1258de256",
+      "source_url": "https://huggingface.co/inclusionAI/Ling-3.1-flash/blob/c252f7838ab7192c982ec503f3a32b32bad0bd1f/config.json",
+      "facts": [
+        {
+          "path": "main.hidden",
+          "value": 4096,
+          "status": "config-verified",
+          "config_path": "hidden_size"
+        },
+        {
+          "path": "main.layers",
+          "value": 72,
+          "status": "config-verified",
+          "config_path": "num_hidden_layers"
+        },
+        {
+          "path": "main.vocab",
+          "value": 157184,
+          "status": "config-verified",
+          "config_path": "vocab_size"
+        },
+        {
+          "path": "main.context",
+          "value": 262144,
+          "status": "config-verified",
+          "config_path": "max_position_embeddings"
+        }
+      ]
+    },
+    "source_revisions": [
+      {
+        "url": "https://huggingface.co/inclusionAI/Ling-3.1-flash/blob/c252f7838ab7192c982ec503f3a32b32bad0bd1f/config.json",
+        "status": "pinned"
+      },
+      {
+        "url": "https://huggingface.co/inclusionAI/Ling-3.1-flash/blob/c252f7838ab7192c982ec503f3a32b32bad0bd1f/README.md",
+        "status": "pinned"
+      },
+      {
+        "url": "https://huggingface.co/inclusionAI/Ling-3.1-flash/blob/c252f7838ab7192c982ec503f3a32b32bad0bd1f/modeling_bailing_moe_v3.py",
+        "status": "pinned"
+      }
+    ],
+    "module_scope": {
+      "linear": "context",
+      "mla": "context",
+      "moe": "context"
+    },
+    "scope": "Configuration matches and source navigation; module citations do not establish numerical equivalence."
+  }
 }

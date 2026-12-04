@@ -91,6 +91,7 @@ LAYOUT_PROFILES = {
     "single-compact": LayoutProfile(530, 53, 480, 68, 68, 39, 34, 21, True),
     "module-grid": LayoutProfile(430, 51, 470, 47, 47, 58, 32, 22),
     "module-grid-wide": LayoutProfile(465, 53, 515, 49, 52, 54, 36, 24),
+    "module-grid-main": LayoutProfile(570, 56, 430, 49, 52, 54, 36, 24),
 }
 
 
@@ -106,9 +107,11 @@ def composition_kind(spec, modules=None):
 def available_profiles(spec, modules=None):
     modules = module_order(spec) if modules is None else modules
     main = spec["main"]
-    profiles = [name for name in LAYOUT_PROFILES if name not in ("single-compact","module-grid","module-grid-wide")]
+    profiles = [name for name in LAYOUT_PROFILES if name not in ("single-compact","module-grid","module-grid-wide","module-grid-main")]
     if len(modules)>=3:
         profiles.extend(("module-grid","module-grid-wide"))
+        if main["kind"]=="graph":
+            profiles.append("module-grid-main")
     if main["kind"] == "decoder" and not main.get("layer_pattern") and len(modules) <= 1:
         profiles.append("single-compact")
     return profiles
@@ -638,6 +641,11 @@ def render_figure(spec, *, profile="auto", expanded_modules=(), audit=None, leve
     if not expanded <= visible:
         raise ValueError("Expanded modules must be present in the overview")
     details={m["id"]:compact_detail(m,3 if m["id"] in expanded else None) for m in modules}
+    if profile=="module-grid-main":
+        # Use reviewed compact wording when available. The full mechanism
+        # view retains the original notes and math.
+        details={mid:{**detail,"lines":detail.get("compact_lines",detail.get("lines",[]))}
+                 for mid,detail in details.items()}
     graphs={m["id"]:module_graph(m,3 if m["id"] in expanded else m.get("overview_level",2)) for m in modules}
     layout=adaptive_layout(main,graphs,details) if profile=="adaptive" else LAYOUT_PROFILES[profile]
     margin=layout.margin
@@ -661,7 +669,7 @@ def render_figure(spec, *, profile="auto", expanded_modules=(), audit=None, leve
     card=main.get("schedule_card",{}) if not decoder else {}
     card_h=schedule_card_height(card)
     base_main_h+=card_h
-    grid=profile in ("module-grid","module-grid-wide")
+    grid=profile in ("module-grid","module-grid-wide","module-grid-main")
     parents=[main["attention"],main["ffn"]] if decoder else main["graph"]["nodes"]
     expanded_ids=set(graphs)
     shared_anchors=[set(parent.get("refs",[])) & expanded_ids for parent in parents]

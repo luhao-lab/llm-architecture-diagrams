@@ -4,12 +4,15 @@
   "sources": [
     {
       "label": "NVIDIA Nemotron 3 Nano Base BF16 config (9cd006e)",
-      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-Base-BF16/blob/9cd006ec038eff4313b6dfb2cbb355584cdf51eb/config.json"
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-Base-BF16/blob/9cd006ec038eff4313b6dfb2cbb355584cdf51eb/config.json",
+      "sha256": "c78db134b3aecd82042b9a573bd0d71acabfee3f1b4d082fe78d1c1d317cebfb",
+      "snapshot_path": "examples/configs/raw/nemotron_3_nano.json"
     },
     {
       "label": "Nemotron-H source (74b3ff8)",
-      "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/nemotron_h/modeling_nemotron_h.py",
-      "sha256": "e469efaf59df2a3a3d2b373fac5fb09cc3e9298a523c793bf650c54bedb05894"
+      "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_nemotron_h.py",
+      "sha256": "e469efaf59df2a3a3d2b373fac5fb09cc3e9298a523c793bf650c54bedb05894",
+      "upstream_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/nemotron_h/modeling_nemotron_h.py"
     }
   ],
   "main": {
@@ -480,6 +483,25 @@
           }
         ]
       },
+      "available_level": 3,
+      "evidence_scope": "module",
+      "evidence": [
+        {
+          "ref": "NemotronHMamba2Mixer.__init__",
+          "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_nemotron_h.py",
+          "start": 586,
+          "end": 644,
+          "sha256": "e469efaf59df2a3a3d2b373fac5fb09cc3e9298a523c793bf650c54bedb05894"
+        },
+        {
+          "ref": "NemotronHMamba2Mixer.forward",
+          "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_nemotron_h.py",
+          "start": 655,
+          "end": 723,
+          "sha256": "e469efaf59df2a3a3d2b373fac5fb09cc3e9298a523c793bf650c54bedb05894"
+        }
+      ],
+      "claims": [],
       "abstraction": {},
       "views": {
         "L1": {
@@ -1371,6 +1393,25 @@
           }
         ]
       },
+      "available_level": 3,
+      "evidence_scope": "module",
+      "evidence": [
+        {
+          "ref": "NemotronHAttention.__init__",
+          "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_nemotron_h.py",
+          "start": 969,
+          "end": 981,
+          "sha256": "e469efaf59df2a3a3d2b373fac5fb09cc3e9298a523c793bf650c54bedb05894"
+        },
+        {
+          "ref": "NemotronHAttention.forward",
+          "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_nemotron_h.py",
+          "start": 984,
+          "end": 1018,
+          "sha256": "e469efaf59df2a3a3d2b373fac5fb09cc3e9298a523c793bf650c54bedb05894"
+        }
+      ],
+      "claims": [],
       "abstraction": {
         "groups": [
           {
@@ -2454,6 +2495,25 @@
         ],
         "state_ports": []
       },
+      "available_level": 3,
+      "evidence_scope": "module",
+      "evidence": [
+        {
+          "ref": "NemotronHMoE.__init__",
+          "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_nemotron_h.py",
+          "start": 819,
+          "end": 836,
+          "sha256": "e469efaf59df2a3a3d2b373fac5fb09cc3e9298a523c793bf650c54bedb05894"
+        },
+        {
+          "ref": "NemotronHMoE.forward",
+          "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_nemotron_h.py",
+          "start": 838,
+          "end": 851,
+          "sha256": "e469efaf59df2a3a3d2b373fac5fb09cc3e9298a523c793bf650c54bedb05894"
+        }
+      ],
+      "claims": [],
       "abstraction": {},
       "views": {
         "L1": {
@@ -3220,5 +3280,56 @@
       "detail_anchor": "router",
       "learning_illustration": null
     }
-  ]
+  ],
+  "evidence_contract": {
+    "version": 1,
+    "configuration": {
+      "status": "exact",
+      "path": "examples/configs/raw/nemotron_3_nano.json",
+      "sha256": "c78db134b3aecd82042b9a573bd0d71acabfee3f1b4d082fe78d1c1d317cebfb",
+      "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-Base-BF16/blob/9cd006ec038eff4313b6dfb2cbb355584cdf51eb/config.json",
+      "facts": [
+        {
+          "path": "main.hidden",
+          "value": 2688,
+          "status": "config-verified",
+          "config_path": "hidden_size"
+        },
+        {
+          "path": "main.layers",
+          "value": 52,
+          "status": "config-verified",
+          "config_path": "num_hidden_layers"
+        },
+        {
+          "path": "main.vocab",
+          "value": 131072,
+          "status": "config-verified",
+          "config_path": "vocab_size"
+        },
+        {
+          "path": "main.context",
+          "value": 262144,
+          "status": "config-verified",
+          "config_path": "max_position_embeddings"
+        }
+      ]
+    },
+    "source_revisions": [
+      {
+        "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-Base-BF16/blob/9cd006ec038eff4313b6dfb2cbb355584cdf51eb/config.json",
+        "status": "pinned"
+      },
+      {
+        "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_nemotron_h.py",
+        "status": "pinned"
+      }
+    ],
+    "module_scope": {
+      "mamba": "module",
+      "gqa": "module",
+      "moe": "module"
+    },
+    "scope": "Configuration matches and source navigation; module citations do not establish numerical equivalence."
+  }
 }

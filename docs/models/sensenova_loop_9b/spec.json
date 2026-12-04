@@ -239,7 +239,9 @@
         "lines": [
           "Each execution visit maintains its own cache state."
         ]
-      }
+      },
+      "evidence_scope": "context",
+      "available_level": 2
     },
     {
       "id": "linear",
@@ -343,7 +345,9 @@
           "start": 333,
           "end": 351
         }
-      ]
+      ],
+      "evidence_scope": "context",
+      "available_level": 2
     },
     {
       "id": "gqa",
@@ -447,7 +451,9 @@
           "start": 333,
           "end": 351
         }
-      ]
+      ],
+      "evidence_scope": "context",
+      "available_level": 2
     }
   ],
   "sources": [
@@ -467,5 +473,60 @@
       "sha256": "26e11d3522aa730c0ba031340ce42632bc2834da8cc0b6804006bb207d979a5b"
     }
   ],
-  "footnote": "Architecture overview · operator and execution contracts are pending"
+  "footnote": "Architecture overview · operator and execution contracts are pending",
+  "evidence_contract": {
+    "version": 1,
+    "configuration": {
+      "status": "exact",
+      "path": "examples/configs/sensenova_loop_9b.json",
+      "sha256": "614dbd44b3a7fba8cd3adf5118b91ee40d51765b874de9dfadf67ea4e16ba68e",
+      "source_url": "https://huggingface.co/sensenova/SenseNova-Loop-9B/blob/ca05fa026b14e19a897afaa0c38d07809e84aabb/config.json",
+      "facts": [
+        {
+          "path": "main.hidden",
+          "value": 4096,
+          "status": "config-verified",
+          "config_path": "text_config.hidden_size"
+        },
+        {
+          "path": "main.layers",
+          "value": 32,
+          "status": "config-verified",
+          "config_path": "text_config.num_hidden_layers"
+        },
+        {
+          "path": "main.vocab",
+          "value": 248320,
+          "status": "config-verified",
+          "config_path": "text_config.vocab_size"
+        },
+        {
+          "path": "main.context",
+          "value": 524288,
+          "status": "config-verified",
+          "config_path": "text_config.max_position_embeddings"
+        }
+      ]
+    },
+    "source_revisions": [
+      {
+        "url": "https://huggingface.co/sensenova/SenseNova-Loop-9B/blob/ca05fa026b14e19a897afaa0c38d07809e84aabb/config.json",
+        "status": "pinned"
+      },
+      {
+        "url": "https://huggingface.co/sensenova/SenseNova-Loop-9B/blob/ca05fa026b14e19a897afaa0c38d07809e84aabb/README.md",
+        "status": "pinned"
+      },
+      {
+        "url": "https://huggingface.co/sensenova/SenseNova-Loop-9B/blob/ca05fa026b14e19a897afaa0c38d07809e84aabb/modeling_sensenova_loop.py",
+        "status": "pinned"
+      }
+    ],
+    "module_scope": {
+      "loop": "context",
+      "linear": "context",
+      "gqa": "context"
+    },
+    "scope": "Configuration matches and source navigation; module citations do not establish numerical equivalence."
+  }
 }

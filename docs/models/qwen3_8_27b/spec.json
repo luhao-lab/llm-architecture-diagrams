@@ -266,7 +266,9 @@
           "end": 913,
           "sha256": "80ae053db19ba6e1e7e0a2a77de13e59e0f2617e10ea3b8908ec743eaba4b17b"
         }
-      ]
+      ],
+      "evidence_scope": "module",
+      "available_level": 3
     },
     {
       "id": "gqa",
@@ -845,7 +847,9 @@
           "end": 897,
           "sha256": "80ae053db19ba6e1e7e0a2a77de13e59e0f2617e10ea3b8908ec743eaba4b17b"
         }
-      ]
+      ],
+      "evidence_scope": "module",
+      "available_level": 3
     },
     {
       "id": "gdn",
@@ -1497,13 +1501,17 @@
           "end": 738,
           "sha256": "80ae053db19ba6e1e7e0a2a77de13e59e0f2617e10ea3b8908ec743eaba4b17b"
         }
-      ]
+      ],
+      "evidence_scope": "module",
+      "available_level": 3
     }
   ],
   "sources": [
     {
       "label": "Qwen/Qwen3.8-27B config (37561816)",
-      "url": "https://huggingface.co/Qwen/Qwen3.8-27B/blob/37561816e66b5b9153b1b64c10968c18c1e6f4a0/config.json"
+      "url": "https://huggingface.co/Qwen/Qwen3.8-27B/blob/37561816e66b5b9153b1b64c10968c18c1e6f4a0/config.json",
+      "sha256": "191e0af232104ed8b65258cf3fb2b842e288008baca7633c11b82a1ac7203aab",
+      "snapshot_path": "examples/configs/raw/qwen3_8_27b.json"
     },
     {
       "label": "Reviewed Transformers forward",
@@ -1515,5 +1523,60 @@
       "url": "https://huggingface.co/Qwen/Qwen3.8-27B/blob/37561816e66b5b9153b1b64c10968c18c1e6f4a0/README.md"
     }
   ],
-  "footnote": "16 growing KV caches + 48 fixed-size recurrent states · 64 independent layers"
+  "footnote": "16 growing KV caches + 48 fixed-size recurrent states · 64 independent layers",
+  "evidence_contract": {
+    "version": 1,
+    "configuration": {
+      "status": "exact",
+      "path": "examples/configs/raw/qwen3_8_27b.json",
+      "sha256": "191e0af232104ed8b65258cf3fb2b842e288008baca7633c11b82a1ac7203aab",
+      "source_url": "https://huggingface.co/Qwen/Qwen3.8-27B/blob/37561816e66b5b9153b1b64c10968c18c1e6f4a0/config.json",
+      "facts": [
+        {
+          "path": "main.hidden",
+          "value": 5120,
+          "status": "config-verified",
+          "config_path": "text_config.hidden_size"
+        },
+        {
+          "path": "main.layers",
+          "value": 64,
+          "status": "config-verified",
+          "config_path": "text_config.num_hidden_layers"
+        },
+        {
+          "path": "main.vocab",
+          "value": 248320,
+          "status": "config-verified",
+          "config_path": "text_config.vocab_size"
+        },
+        {
+          "path": "main.context",
+          "value": 262144,
+          "status": "config-verified",
+          "config_path": "text_config.max_position_embeddings"
+        }
+      ]
+    },
+    "source_revisions": [
+      {
+        "url": "https://huggingface.co/Qwen/Qwen3.8-27B/blob/37561816e66b5b9153b1b64c10968c18c1e6f4a0/config.json",
+        "status": "pinned"
+      },
+      {
+        "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/qwen3_5/modeling_qwen3_5.py",
+        "status": "pinned"
+      },
+      {
+        "url": "https://huggingface.co/Qwen/Qwen3.8-27B/blob/37561816e66b5b9153b1b64c10968c18c1e6f4a0/README.md",
+        "status": "pinned"
+      }
+    ],
+    "module_scope": {
+      "dense": "module",
+      "gqa": "module",
+      "gdn": "module"
+    },
+    "scope": "Configuration matches and source navigation; module citations do not establish numerical equivalence."
+  }
 }

@@ -589,7 +589,9 @@
           "ref": "Model overview",
           "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB/blob/e0590ed2f3a564fd99725d9d891cb09deb7cc201/README.md"
         }
-      ]
+      ],
+      "evidence_scope": "context",
+      "available_level": 2
     },
     {
       "id": "gqa",
@@ -681,7 +683,9 @@
           "ref": "Model overview",
           "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB/blob/e0590ed2f3a564fd99725d9d891cb09deb7cc201/README.md"
         }
-      ]
+      ],
+      "evidence_scope": "context",
+      "available_level": 2
     },
     {
       "id": "moe",
@@ -852,7 +856,9 @@
           "Experts consume a 1,024-dim latent input.",
           "The routed output is reduced in latent space before a shared up-projection. The shared expert runs directly in the original hidden space."
         ]
-      }
+      },
+      "evidence_scope": "context",
+      "available_level": 2
     }
   ],
   "sources": [
@@ -872,5 +878,60 @@
       "sha256": "e1cb5fc02e887983f0a445bf4c1a2604453b2cb2db4624c7004dcf663bbb1b6e"
     }
   ],
-  "footnote": "Architecture overview · operator and execution contracts are pending"
+  "footnote": "Architecture overview · operator and execution contracts are pending",
+  "evidence_contract": {
+    "version": 1,
+    "configuration": {
+      "status": "exact",
+      "path": "examples/configs/nemotron_3_5_bolt.json",
+      "sha256": "cf4e46f4d6d241e67a91ed949681531d3f378ca0a7e04e3f8af66324098d9587",
+      "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB/blob/e0590ed2f3a564fd99725d9d891cb09deb7cc201/config.json",
+      "facts": [
+        {
+          "path": "main.hidden",
+          "value": 4096,
+          "status": "unresolved",
+          "config_path": null
+        },
+        {
+          "path": "main.layers",
+          "value": 88,
+          "status": "unresolved",
+          "config_path": null
+        },
+        {
+          "path": "main.vocab",
+          "value": 131072,
+          "status": "unresolved",
+          "config_path": null
+        },
+        {
+          "path": "main.context",
+          "value": 262144,
+          "status": "unresolved",
+          "config_path": null
+        }
+      ]
+    },
+    "source_revisions": [
+      {
+        "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB/blob/e0590ed2f3a564fd99725d9d891cb09deb7cc201/config.json",
+        "status": "pinned"
+      },
+      {
+        "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB/blob/e0590ed2f3a564fd99725d9d891cb09deb7cc201/README.md",
+        "status": "pinned"
+      },
+      {
+        "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB/blob/e0590ed2f3a564fd99725d9d891cb09deb7cc201/modeling_nemotron_h.py",
+        "status": "pinned"
+      }
+    ],
+    "module_scope": {
+      "mamba": "context",
+      "gqa": "context",
+      "moe": "context"
+    },
+    "scope": "Configuration matches and source navigation; module citations do not establish numerical equivalence."
+  }
 }

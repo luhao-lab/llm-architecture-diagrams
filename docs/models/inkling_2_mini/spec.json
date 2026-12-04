@@ -45,13 +45,13 @@
         },
         {
           "id": "block1",
-          "label": "Shared loop core",
+          "label": "Shared loop core ×3",
           "rank": 3,
           "lane": 0.5,
           "width": 0.76,
           "role": "strong",
           "shape": "box",
-          "sub": "12 layers × 3 · local/global + MoE",
+          "sub": "12 parameter layers · prior-pass message",
           "kind": "recurrent",
           "refs": [
             "loop",
@@ -305,7 +305,9 @@
           "The second and third visits restart from the prelude states, retrieving messages from the previous visit.",
           "Four learned depth-attention queries retrieve Q, K, V and FFN messages. Each visit has its own cache slots."
         ]
-      }
+      },
+      "evidence_scope": "module",
+      "available_level": 2
     },
     {
       "id": "decoder",
@@ -503,7 +505,9 @@
           "The two residual branches are conditioned by block attention over depth. Each layer applies its own post-attention and post-MLP convolution.",
           "The loop core uses the same parameter layer at each visit; messages are applied to Q/K/V and MLP inputs."
         ]
-      }
+      },
+      "evidence_scope": "context",
+      "available_level": 2
     },
     {
       "id": "attn",
@@ -619,7 +623,9 @@
         "lines": [
           "Local layers use the sliding context. Global layers use full causal history."
         ]
-      }
+      },
+      "evidence_scope": "context",
+      "available_level": 2
     },
     {
       "id": "moe",
@@ -736,7 +742,9 @@
           "start": 1068,
           "end": 1108
         }
-      ]
+      ],
+      "evidence_scope": "context",
+      "available_level": 2
     },
     {
       "id": "attnres",
@@ -833,7 +841,9 @@
           "start": 1068,
           "end": 1108
         }
-      ]
+      ],
+      "evidence_scope": "context",
+      "available_level": 2
     }
   ],
   "sources": [
@@ -853,5 +863,62 @@
       "sha256": "ce9e8398b96e2fd0a4afb4eab5dd182dc4eda810f9e849a3ba7fb3cc29fd387d"
     }
   ],
-  "footnote": "Architecture overview · operator and execution contracts are pending"
+  "footnote": "Architecture overview · operator and execution contracts are pending",
+  "evidence_contract": {
+    "version": 1,
+    "configuration": {
+      "status": "exact",
+      "path": "examples/configs/inkling_2_mini.json",
+      "sha256": "a7a349601f0984c4abf999c480ef775d8567d21f5f84b4e8a3e035b44f288dc2",
+      "source_url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini/blob/fcd43a4241eb71e9f56f5f4d4bb125438cc613d9/config.json",
+      "facts": [
+        {
+          "path": "main.hidden",
+          "value": 2304,
+          "status": "config-verified",
+          "config_path": "text_config.hidden_size"
+        },
+        {
+          "path": "main.layers",
+          "value": 24,
+          "status": "config-verified",
+          "config_path": "text_config.num_hidden_layers"
+        },
+        {
+          "path": "main.vocab",
+          "value": 201024,
+          "status": "config-verified",
+          "config_path": "text_config.vocab_size"
+        },
+        {
+          "path": "main.context",
+          "value": 1048576,
+          "status": "unresolved",
+          "config_path": null
+        }
+      ]
+    },
+    "source_revisions": [
+      {
+        "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini/blob/fcd43a4241eb71e9f56f5f4d4bb125438cc613d9/config.json",
+        "status": "pinned"
+      },
+      {
+        "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini/blob/fcd43a4241eb71e9f56f5f4d4bb125438cc613d9/README.md",
+        "status": "pinned"
+      },
+      {
+        "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/inkling2_loop/modeling_inkling2_loop.py",
+        "status": "pinned"
+      }
+    ],
+    "module_scope": {
+      "loop": "module",
+      "decoder": "context",
+      "attn": "context",
+      "moe": "context",
+      "attnres": "context"
+    },
+    "scope": "Configuration matches and source navigation; module citations do not establish numerical equivalence."
+  }
 }

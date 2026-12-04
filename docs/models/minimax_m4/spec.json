@@ -45,12 +45,12 @@
         {
           "id": "attention",
           "label": "MSA2 sparse attention",
-          "rank": 3,
+          "rank": 4,
           "lane": 0.5,
           "width": 0.76,
           "role": "strong",
           "shape": "box",
-          "sub": "68 layers · 128 Q / 1 shared KV",
+          "sub": "128 Q / 1 KV · 66 lookahead + 2 direct",
           "kind": "attention",
           "refs": [
             "msa2"
@@ -59,7 +59,7 @@
         {
           "id": "sum1",
           "label": "+",
-          "rank": 4,
+          "rank": 5,
           "lane": 0.5,
           "width": 0.76,
           "role": "normal",
@@ -68,7 +68,7 @@
         {
           "id": "fnorm",
           "label": "RMSNorm",
-          "rank": 5,
+          "rank": 6,
           "lane": 0.5,
           "width": 0.76,
           "role": "normal",
@@ -77,7 +77,7 @@
         {
           "id": "ffn",
           "label": "Dense FFN or MoE",
-          "rank": 6,
+          "rank": 7,
           "lane": 0.5,
           "width": 0.76,
           "role": "strong",
@@ -91,7 +91,7 @@
         {
           "id": "sum2",
           "label": "+",
-          "rank": 7,
+          "rank": 8,
           "lane": 0.5,
           "width": 0.76,
           "role": "normal",
@@ -100,7 +100,7 @@
         {
           "id": "final",
           "label": "Final RMSNorm",
-          "rank": 8,
+          "rank": 9,
           "lane": 0.5,
           "width": 0.76,
           "role": "normal",
@@ -109,7 +109,7 @@
         {
           "id": "head",
           "label": "LM head",
-          "rank": 9,
+          "rank": 10,
           "lane": 0.5,
           "width": 0.76,
           "role": "normal",
@@ -119,11 +119,22 @@
         {
           "id": "logits",
           "label": "Vocabulary logits",
-          "rank": 10,
+          "rank": 11,
           "lane": 0.5,
           "width": 0.76,
           "role": "normal",
           "shape": "text"
+        },
+        {
+          "id": "lookahead",
+          "label": "Lookahead indexer",
+          "rank": 3,
+          "lane": 0.17,
+          "width": 0.28,
+          "role": "normal",
+          "shape": "box",
+          "sub": "x′ from n−2 · 66 layers",
+          "kind": "attention"
         }
       ],
       "edges": [
@@ -180,6 +191,13 @@
           "residual": true,
           "route": "right",
           "to_port": "right"
+        },
+        {
+          "from": "lookahead",
+          "to": "attention",
+          "from_port": "top",
+          "to_port": "bottom",
+          "to_frac": 0.07
         }
       ],
       "spine": [
@@ -203,7 +221,8 @@
             "sum1",
             "fnorm",
             "ffn",
-            "sum2"
+            "sum2",
+            "lookahead"
           ],
           "label": "68 layers",
           "label_right": "68 MSA2 · first 4 dense FFN"
@@ -419,7 +438,9 @@
           "The first and local blocks are included in the selected set. Main attention uses the shared uncompressed c vector.",
           "The indexer is detached from the backbone and trained with a KL objective."
         ]
-      }
+      },
+      "evidence_scope": "context",
+      "available_level": 2
     },
     {
       "id": "moe",
@@ -626,7 +647,9 @@
           "The selection bias changes which experts execute; original affinities determine expert weights.",
           "Visual tokens use a block-wise expert-choice route. The shared expert output is added to the routed sum."
         ]
-      }
+      },
+      "evidence_scope": "context",
+      "available_level": 2
     }
   ],
   "sources": [
@@ -636,5 +659,23 @@
       "sha256": "8d14062842a6b46df5cb45d5a0488183210a3e52f0ac52277183ff4cc72a8e3e"
     }
   ],
-  "footnote": "Architecture overview · operator and execution contracts are pending"
+  "footnote": "Architecture overview · operator and execution contracts are pending",
+  "evidence_contract": {
+    "version": 1,
+    "configuration": {
+      "status": "unavailable",
+      "facts": []
+    },
+    "source_revisions": [
+      {
+        "url": "https://github.com/MiniMax-AI/MiniMax-M4/blob/d9eb072eccf724f68ad96c53d0a57cd887d4843c/docs/MiniMax_M4_Technical_Report.pdf",
+        "status": "pinned"
+      }
+    ],
+    "module_scope": {
+      "msa2": "context",
+      "moe": "context"
+    },
+    "scope": "Configuration matches and source navigation; module citations do not establish numerical equivalence."
+  }
 }

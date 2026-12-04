@@ -4,7 +4,9 @@
   "sources": [
     {
       "label": "unsloth/gemma-3-4b-it config (bf46152c)",
-      "url": "https://huggingface.co/unsloth/gemma-3-4b-it/blob/bf46152c47f5dd20b896357cb51abc4c03b8ee8c/config.json"
+      "url": "https://huggingface.co/unsloth/gemma-3-4b-it/blob/bf46152c47f5dd20b896357cb51abc4c03b8ee8c/config.json",
+      "sha256": "6bed1ab02267c629a6937cf021c0c7bee97b5e2131d5c262e338aeac794db4df",
+      "snapshot_path": "examples/configs/raw/gemma3_4b.json"
     },
     {
       "label": "Transformers gemma3_text (c7dbc44b)",
@@ -1352,6 +1354,32 @@
           }
         ]
       },
+      "available_level": 3,
+      "evidence_scope": "module",
+      "evidence": [
+        {
+          "ref": "Gemma3Attention.forward",
+          "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L314-L356",
+          "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+          "start": 314,
+          "end": 356
+        },
+        {
+          "ref": "Gemma3Attention.__init__",
+          "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L283-L311",
+          "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+          "start": 283,
+          "end": 311
+        },
+        {
+          "ref": "Gemma3RMSNorm.forward",
+          "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L128-L133",
+          "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+          "start": 128,
+          "end": 133
+        }
+      ],
+      "claims": [],
       "abstraction": {
         "groups": [
           {
@@ -3299,6 +3327,18 @@
         ],
         "state_ports": []
       },
+      "available_level": 3,
+      "evidence_scope": "module",
+      "evidence": [
+        {
+          "ref": "Gemma3MLP.forward",
+          "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py#L114-L116",
+          "sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+          "start": 114,
+          "end": 116
+        }
+      ],
+      "claims": [],
       "abstraction": {},
       "views": {
         "L1": {
@@ -4151,5 +4191,55 @@
       "detail_anchor": null,
       "learning_illustration": null
     }
-  ]
+  ],
+  "evidence_contract": {
+    "version": 1,
+    "configuration": {
+      "status": "exact",
+      "path": "examples/configs/raw/gemma3_4b.json",
+      "sha256": "6bed1ab02267c629a6937cf021c0c7bee97b5e2131d5c262e338aeac794db4df",
+      "source_url": "https://huggingface.co/unsloth/gemma-3-4b-it/blob/bf46152c47f5dd20b896357cb51abc4c03b8ee8c/config.json",
+      "facts": [
+        {
+          "path": "main.hidden",
+          "value": 2560,
+          "status": "config-verified",
+          "config_path": "text_config.hidden_size"
+        },
+        {
+          "path": "main.layers",
+          "value": 34,
+          "status": "config-verified",
+          "config_path": "text_config.num_hidden_layers"
+        },
+        {
+          "path": "main.vocab",
+          "value": 262208,
+          "status": "config-verified",
+          "config_path": "text_config.vocab_size"
+        },
+        {
+          "path": "main.context",
+          "value": 131072,
+          "status": "config-verified",
+          "config_path": "text_config.max_position_embeddings"
+        }
+      ]
+    },
+    "source_revisions": [
+      {
+        "url": "https://huggingface.co/unsloth/gemma-3-4b-it/blob/bf46152c47f5dd20b896357cb51abc4c03b8ee8c/config.json",
+        "status": "pinned"
+      },
+      {
+        "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py",
+        "status": "pinned"
+      }
+    ],
+    "module_scope": {
+      "gqa": "module",
+      "geglu": "module"
+    },
+    "scope": "Configuration matches and source navigation; module citations do not establish numerical equivalence."
+  }
 }

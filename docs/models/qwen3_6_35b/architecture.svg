@@ -1076,7 +1076,7 @@
 <text x="851" y="1064" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="start">Per V head: gₜ = −exp(A_log) · softplus(aₜ + dt_bias)</text>
 <text x="851" y="1082" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="400" fill="#617075" text-anchor="start">λₜ = exp(gₜ) · βₜ = σ(bₜ) · A_log and dt_bias learned</text>
 <polyline points="46,1123 1381,1123" fill="none" stroke="#D8DEDE" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="46" y="1141" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="400" fill="#617075" text-anchor="start">Sources: Qwen/Qwen3.6-35B-A3B config (345d467b) · Reviewed Transformers forward @a800713 [sha:0d8c4de] · Model overview</text>
+<text x="46" y="1141" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="400" fill="#617075" text-anchor="start">Sources: Qwen/Qwen3.6-35B-A3B config (345d467b) [sha:93a4693] · Reviewed Transformers forward @a800713 [sha:0d8c4de] · Model overview</text>
 <text x="46" y="1159" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="400" fill="#617075" text-anchor="start">10 growing KV caches + 30 fixed-size recurrent states · 40 independent layers</text>
 <text x="46" y="1177" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="400" fill="#617075" text-anchor="start">GQA = Grouped-query attention   ·   GDN = Gated DeltaNet   ·   MoE = Mixture of experts   ·   FFN = Feed-forward network   ·   Depthwise = Per-channel convolution   ·   RoPE = Rotary position embedding</text>
 </svg>

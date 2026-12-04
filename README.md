@@ -50,6 +50,8 @@ python -m http.server 8000 --directory docs
 
 Open `http://localhost:8000` for the site. The build is deterministic with respect to the reviewed specs and checked-in source/config snapshots, and can operate without model downloads or LLM credentials. Each model contains SVG diagrams, a uniform-page-size vector PDF and canonical IR. Full atlases additionally contain machine-readable execution reports. GitHub Pages publishes the generated `docs/` tree.
 
+Use `python build_site.py --incremental` to reuse only verified, unchanged atlas artifacts. `--only MODEL_ID` renders the selected model while preserving a complete catalog, and requires reusable artifacts for all other models. `--web-only` refreshes the web presentation from verified artifacts. A changed renderer, spec, reference model or build environment invalidates reuse. The site is staged and checked before replacing the published directory.
+
 ## How it works
 
 1. **Evidence** — use the official model overview, configuration and source forward; pin revisions and record unresolved scope.
@@ -71,6 +73,8 @@ python benchmark_learning.py --spec-dir examples/specs --output output/benchmark
 
 - [`validation/runtime_report.json`](validation/runtime_report.json) records actual random-weight miniature Transformers execution, projection tensor contracts, cached decode vs full forward, finite input embedding gradients, and a real `torch.export` projection graph. Installed-version and unavailability status are explicit.
 - [`validation/blind_scores_round1.json`](validation/blind_scores_round1.json) and [`validation/blind_scores_round2.json`](validation/blind_scores_round2.json) document an independent image-to-code experiment for five Qwen4 mechanisms. The first round passed 18/21 reduced cases; a fresh GDN implementation passed after adding the exact L2 normalization formula, resulting in 21/21. Candidate implementations and numerical reference are included.
+- [`validation/blind_multifamily.json`](validation/blind_multifamily.json) and [`validation/blind_multifamily_round2.json`](validation/blind_multifamily_round2.json) extend the independent experiment to GPT-OSS attention sinks, DeepSeek-V3.2 DSA indexing, GLM-5 MoE and Nemotron-3-Nano Mamba-2. The first round passed 15/16 reduced cases; the GLM router failed at extreme small scores. Adding the source denominator epsilon to the mechanism diagram and requesting a fresh independent reconstruction yielded 16/16. The benchmark executes pure PyTorch math from the checked-in upstream snapshots. The tested contracts and candidate files are included.
+- [`validation/blind_backbone.json`](validation/blind_backbone.json) records separate image-only reconstructions of the GPT-OSS and Nemotron 3 Nano backbone control flow. Both exact layer schedules and all four synthetic output/gradient/trace scenarios passed (6/6 checks). Operators are supplied callables, so this assesses architecture composition and residual order rather than their mathematical internals.
 - [`docs/quality.json`](docs/quality.json) records render geometry results for every published view. A geometry pass does not imply mathematical or aesthetic perfection.
 
 Optional runtime dependencies: `torch>=2.6` and `transformers>=5.3`. Reproduce the verification with:
@@ -78,13 +82,20 @@ Optional runtime dependencies: `torch>=2.6` and `transformers>=5.3`. Reproduce t
 ```bash
 python runtime_evidence.py --output validation/runtime_report.json
 python atlas_reference_check.py --candidate-dir validation/blind_round2 --output output/blind_scores.json
+python benchmark_blind.py
+python benchmark_blind.py --router-candidate validation/blind_vnext_round2/router.py --output validation/blind_multifamily_round2.json
+python benchmark_backbone.py
 ```
+
+The canonical IR now includes the identity of configuration snapshots, per-field configuration matches, the granularity of module evidence, and explicit source-verified node-level claims where reviewed. A context citation is not a module-level or node-level verification. Architecture overviews declare their highest available graph level as L2. Repository creation dates are sourced from Hugging Face metadata and are labeled separately from official model release dates. The [mechanism index](https://luhao-lab.github.io/llm-architecture-diagrams/mechanisms.html) groups models by their disclosed mechanism tags.
 
 Analytical cost estimates count declared logical buffers and modeled arithmetic; measured GPU latency, throughput, actual memory allocation, communication and complete training FLOPs require separate profiling. The website labels these estimates accordingly.
 
 ## Contributing a model
 
 For a compatible new checkpoint variant, `python add_model.py --help` shows the reproducible registration command. Supply an immutable Hugging Face revision and a reviewed template; use `--dry-run` to validate the resulting atlas before registering it. For a new architecture, add its public checkpoint config and reference source, a validated spec or reusable family adapter, and a catalog record. Include source links, exact layer pattern, tensor and state contracts, and any unknown scope. Run the tests and site generation before submitting. Variants of an existing architecture should reuse the adapter with their actual configuration. Please include a small reproduction for novel mechanisms.
+
+The repository's Atlas quality workflow checks tests, published artifact digests, expected model IDs and source-derived specifications, then rebuilds the complete site in a clean directory. Artifacts from an unsupported or incomplete graph should retain an explicit overview scope.
 
 See [the roadmap](ROADMAP.md) for further work, including held-out architecture families, stronger execution coverage, and interactive numeric learning.
 

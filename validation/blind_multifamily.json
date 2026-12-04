@@ -1,0 +1,372 @@
+{
+  "scope": "Independent image-only reduced FP32 cases, using pinned PyTorch fallback math. No production weights, fused kernels, packed sequences or full checkpoint equivalence.",
+  "source_revision": "ec9fd15da16b732438520fad3acdf891c33ea282",
+  "torch": "2.6.0.dev20241112",
+  "mechanisms": {
+    "sink": {
+      "passed": 4,
+      "total": 4,
+      "cases": [
+        {
+          "case": "full",
+          "passed": true,
+          "checks": {
+            "output": true,
+            "gradient": true
+          },
+          "max_abs_error": {
+            "output": [
+              0.0
+            ],
+            "gradient": [
+              5.587935447692871e-09,
+              1.1175870895385742e-08,
+              0.0,
+              3.725290298461914e-09
+            ]
+          }
+        },
+        {
+          "case": "cached",
+          "passed": true,
+          "checks": {
+            "output": true,
+            "gradient": true
+          },
+          "max_abs_error": {
+            "output": [
+              0.0
+            ],
+            "gradient": [
+              5.587935447692871e-09,
+              4.190951585769653e-09,
+              0.0,
+              1.862645149230957e-09
+            ]
+          }
+        },
+        {
+          "case": "masked",
+          "passed": true,
+          "checks": {
+            "output": true,
+            "gradient": true
+          },
+          "max_abs_error": {
+            "output": [
+              0.0
+            ],
+            "gradient": [
+              1.1175870895385742e-08,
+              1.4901161193847656e-08,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "case": "unmasked",
+          "passed": true,
+          "checks": {
+            "output": true,
+            "gradient": true
+          },
+          "max_abs_error": {
+            "output": [
+              0.0
+            ],
+            "gradient": [
+              7.450580596923828e-09,
+              3.725290298461914e-09,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ],
+      "candidate_sha256": "134426ccfe59ff1a65567df54674120ae2696ca4c1aecea31dfa02f2c561e595"
+    },
+    "indexer": {
+      "passed": 4,
+      "total": 4,
+      "cases": [
+        {
+          "case": "causal",
+          "passed": true,
+          "checks": {
+            "output": true,
+            "gradient": true
+          },
+          "max_abs_error": {
+            "output": [
+              null
+            ],
+            "gradient": []
+          }
+        },
+        {
+          "case": "cached",
+          "passed": true,
+          "checks": {
+            "output": true,
+            "gradient": true
+          },
+          "max_abs_error": {
+            "output": [
+              null
+            ],
+            "gradient": []
+          }
+        },
+        {
+          "case": "short",
+          "passed": true,
+          "checks": {
+            "output": true,
+            "gradient": true
+          },
+          "max_abs_error": {
+            "output": [
+              null
+            ],
+            "gradient": []
+          }
+        },
+        {
+          "case": "empty",
+          "passed": true,
+          "checks": {
+            "output": true,
+            "gradient": true
+          },
+          "max_abs_error": {
+            "output": [
+              null
+            ],
+            "gradient": []
+          }
+        }
+      ],
+      "candidate_sha256": "e70eb1a7eddfa1f3f9f5c213d209877c7e428998b11f9528eb595177ce09c95f"
+    },
+    "router": {
+      "passed": 3,
+      "total": 4,
+      "cases": [
+        {
+          "case": "normal",
+          "passed": true,
+          "checks": {
+            "output": true,
+            "gradient": true
+          },
+          "max_abs_error": {
+            "output": [
+              1.9073486328125e-06,
+              null,
+              2.384185791015625e-07
+            ],
+            "gradient": [
+              3.0517578125e-05,
+              3.337860107421875e-06,
+              3.0517578125e-05,
+              3.814697265625e-06,
+              1.1444091796875e-05,
+              9.834766387939453e-07,
+              1.6093254089355469e-06,
+              9.5367431640625e-07
+            ]
+          }
+        },
+        {
+          "case": "single",
+          "passed": true,
+          "checks": {
+            "output": true,
+            "gradient": true
+          },
+          "max_abs_error": {
+            "output": [
+              5.960464477539063e-08,
+              null,
+              0.0
+            ],
+            "gradient": [
+              1.1920928955078125e-07,
+              0.0,
+              7.450580596923828e-09,
+              2.2351741790771484e-08,
+              6.51925802230835e-09,
+              1.3969838619232178e-09,
+              6.984919309616089e-10,
+              1.1175870895385742e-08
+            ]
+          }
+        },
+        {
+          "case": "larger",
+          "passed": true,
+          "checks": {
+            "output": true,
+            "gradient": true
+          },
+          "max_abs_error": {
+            "output": [
+              1.9073486328125e-06,
+              null,
+              1.1920928955078125e-07
+            ],
+            "gradient": [
+              1.52587890625e-05,
+              2.86102294921875e-06,
+              1.52587890625e-05,
+              3.814697265625e-06,
+              1.9073486328125e-06,
+              9.5367431640625e-07,
+              1.9073486328125e-06,
+              1.9073486328125e-06
+            ]
+          }
+        },
+        {
+          "case": "tiny_scores",
+          "passed": false,
+          "checks": {
+            "output": false,
+            "gradient": false
+          },
+          "max_abs_error": {
+            "output": [
+              null,
+              null,
+              null
+            ],
+            "gradient": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          }
+        }
+      ],
+      "candidate_sha256": "22a4c3b1be3296acf9ea0bcf394517127544b0da3e97c2d18217a125991bd131"
+    },
+    "mamba": {
+      "passed": 4,
+      "total": 4,
+      "cases": [
+        {
+          "case": "zero",
+          "passed": true,
+          "checks": {
+            "output": true,
+            "gradient": true
+          },
+          "max_abs_error": {
+            "output": [
+              3.2186508178710938e-06,
+              4.76837158203125e-07
+            ],
+            "gradient": [
+              1.0132789611816406e-06,
+              3.62396240234375e-05,
+              3.62396240234375e-05,
+              8.940696716308594e-07,
+              2.4437904357910156e-06,
+              8.58306884765625e-06,
+              1.3113021850585938e-06,
+              1.6093254089355469e-06,
+              3.5762786865234375e-07
+            ]
+          }
+        },
+        {
+          "case": "cached",
+          "passed": true,
+          "checks": {
+            "output": true,
+            "gradient": true
+          },
+          "max_abs_error": {
+            "output": [
+              4.76837158203125e-07,
+              0.0
+            ],
+            "gradient": [
+              1.1920928955078125e-07,
+              1.1920928955078125e-07,
+              2.1979212760925293e-07,
+              1.862645149230957e-08,
+              5.960464477539063e-08,
+              6.332993507385254e-08,
+              5.960464477539063e-08,
+              2.384185791015625e-07,
+              2.384185791015625e-07,
+              7.636845111846924e-08
+            ]
+          }
+        },
+        {
+          "case": "multi_chunk",
+          "passed": true,
+          "checks": {
+            "output": true,
+            "gradient": true
+          },
+          "max_abs_error": {
+            "output": [
+              4.76837158203125e-07,
+              4.76837158203125e-07
+            ],
+            "gradient": [
+              2.9802322387695312e-08,
+              6.705522537231445e-08,
+              8.195638656616211e-08,
+              4.470348358154297e-08,
+              2.0542211132124066e-07,
+              3.073364496231079e-08,
+              8.940696716308594e-08,
+              7.450580596923828e-08,
+              8.940696716308594e-08,
+              2.2351741790771484e-08
+            ]
+          }
+        },
+        {
+          "case": "one_group",
+          "passed": true,
+          "checks": {
+            "output": true,
+            "gradient": true
+          },
+          "max_abs_error": {
+            "output": [
+              7.152557373046875e-07,
+              2.384185791015625e-07
+            ],
+            "gradient": [
+              2.60770320892334e-07,
+              2.1606683731079102e-07,
+              1.6391277313232422e-07,
+              5.029141902923584e-08,
+              1.1478550732135773e-07,
+              1.1548399925231934e-07,
+              8.940696716308594e-08,
+              1.043081283569336e-07,
+              1.7881393432617188e-07,
+              1.341104507446289e-07
+            ]
+          }
+        }
+      ],
+      "candidate_sha256": "83276ab6a65885219310af761d6c48c90aa59bddd7fe48d8799aff7cc3535021"
+    }
+  },
+  "passed": 15,
+  "total": 16
+}

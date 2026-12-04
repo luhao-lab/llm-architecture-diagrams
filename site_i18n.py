@@ -5,6 +5,17 @@ import re
 
 
 ZH = {
+    'Mechanisms': '机制索引',
+    'Mechanism index': '机制索引',
+    'Explore models sharing the same architecture mechanism.': '按架构机制查找采用该机制的模型。',
+    'Sort models': '模型排序',
+    'Context references': '背景与相关实现',
+    'Node-level source evidence': '计算节点源码证据',
+    'Included configuration snapshot': '仓库内配置快照',
+    'Reviewed config snapshot': '已审核配置快照',
+    'Fit width': '适应宽度',
+    'Close': '关闭',
+    'Repository created': '配置仓库创建日期',
     'LLM Architecture Diagrams': '大模型架构图谱',
     'Model gallery': '模型图库',
     'Model Preview': '模型预览',
@@ -195,7 +206,9 @@ def source_zh(text):
 def localize_model(model):
     """Serialize the Chinese display fields used by both gallery and comparison."""
     row=dict(model)
-    for key in ('family','architecture','runtime_label','scope','state_coverage'):
+    for key in ('family','architecture','runtime_label','scope','state_coverage','compute_coverage'):
+        if key not in row:
+            continue
         row[f'{key}_zh']=row.get('architecture_zh',zh(row[key])) if key=='architecture' and row.get('coverage')=='overview' else zh(row[key])
     row['parameters_zh']=parameter_zh(row['parameters'])
     row['mechanism_text_zh']=' · '.join(zh(mechanism) for mechanism in row['mechanisms'])

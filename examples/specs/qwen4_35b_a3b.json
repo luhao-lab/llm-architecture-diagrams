@@ -9545,6 +9545,10 @@
             "end": 1309,
             "sha256": "c9631783e2a1ed9719a325a7a681f19b4e53b3763eaf943bc18d40e5ee0ed164"
           }
+        ],
+        "compact_lines": [
+          "Index K: mean(4 keys) → RMSNorm → start RoPE.",
+          "Score: Σₕ ReLU(qₕ·k_g)/√128; Q norm + RoPE."
         ]
       },
       "learning_detail": {
@@ -10897,6 +10901,10 @@
             "end": 1572,
             "sha256": "c9631783e2a1ed9719a325a7a681f19b4e53b3763eaf943bc18d40e5ee0ed164"
           }
+        ],
+        "compact_lines": [
+          "w = σ(W↑ SiLU(W↓ n/4)), n = concat(n₁…n₄)",
+          "Independent HC per sublayer; final merge has own w."
         ]
       },
       "learning_detail": {
@@ -13115,6 +13123,10 @@
             "end": 231,
             "sha256": "c9631783e2a1ed9719a325a7a681f19b4e53b3763eaf943bc18d40e5ee0ed164"
           }
+        ],
+        "compact_lines": [
+          "g = −exp(A_log)softplus(a+dt_bias); λ=eᵍ; β=σ(b).",
+          "L2-normalize Q/K; Q ← Q/√128."
         ]
       },
       "learning_detail": {

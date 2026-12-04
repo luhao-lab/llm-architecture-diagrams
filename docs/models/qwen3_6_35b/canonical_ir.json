@@ -4,7 +4,9 @@
   "sources": [
     {
       "label": "Qwen/Qwen3.6-35B-A3B config (345d467b)",
-      "url": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B/blob/345d467b117d1fd5eda9b879a5988de9ae5f47a7/config.json"
+      "url": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B/blob/345d467b117d1fd5eda9b879a5988de9ae5f47a7/config.json",
+      "sha256": "93a4693fa9d8392fbfccd4b3c9873f4bfdcb14fdede978b123d07d19675efe99",
+      "snapshot_path": "examples/configs/raw/qwen3_6_35b.json"
     },
     {
       "label": "Reviewed Transformers forward",
@@ -586,6 +588,18 @@
         ],
         "state_ports": []
       },
+      "available_level": 3,
+      "evidence_scope": "module",
+      "evidence": [
+        {
+          "ref": "Qwen3_5MoeSparseMoeBlock.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+          "start": 1002,
+          "end": 1013,
+          "sha256": "0d8c4de0515f57c1adb3016303b1b79370570cd2efd24911b5771302a453c3d0"
+        }
+      ],
+      "claims": [],
       "abstraction": {},
       "views": {
         "L1": {
@@ -1840,6 +1854,18 @@
           }
         ]
       },
+      "available_level": 3,
+      "evidence_scope": "module",
+      "evidence": [
+        {
+          "ref": "Qwen3_5MoeAttention.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+          "start": 870,
+          "end": 915,
+          "sha256": "0d8c4de0515f57c1adb3016303b1b79370570cd2efd24911b5771302a453c3d0"
+        }
+      ],
+      "claims": [],
       "abstraction": {
         "groups": [
           {
@@ -3554,6 +3580,18 @@
           }
         ]
       },
+      "available_level": 3,
+      "evidence_scope": "module",
+      "evidence": [
+        {
+          "ref": "Qwen3_5MoeGatedDeltaNet.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+          "start": 615,
+          "end": 754,
+          "sha256": "0d8c4de0515f57c1adb3016303b1b79370570cd2efd24911b5771302a453c3d0"
+        }
+      ],
+      "claims": [],
       "abstraction": {
         "groups": [
           {
@@ -4918,5 +4956,60 @@
       "detail_anchor": "delta",
       "learning_illustration": null
     }
-  ]
+  ],
+  "evidence_contract": {
+    "version": 1,
+    "configuration": {
+      "status": "exact",
+      "path": "examples/configs/raw/qwen3_6_35b.json",
+      "sha256": "93a4693fa9d8392fbfccd4b3c9873f4bfdcb14fdede978b123d07d19675efe99",
+      "source_url": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B/blob/345d467b117d1fd5eda9b879a5988de9ae5f47a7/config.json",
+      "facts": [
+        {
+          "path": "main.hidden",
+          "value": 2048,
+          "status": "config-verified",
+          "config_path": "text_config.hidden_size"
+        },
+        {
+          "path": "main.layers",
+          "value": 40,
+          "status": "config-verified",
+          "config_path": "text_config.num_hidden_layers"
+        },
+        {
+          "path": "main.vocab",
+          "value": 248320,
+          "status": "config-verified",
+          "config_path": "text_config.vocab_size"
+        },
+        {
+          "path": "main.context",
+          "value": 262144,
+          "status": "config-verified",
+          "config_path": "text_config.max_position_embeddings"
+        }
+      ]
+    },
+    "source_revisions": [
+      {
+        "url": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B/blob/345d467b117d1fd5eda9b879a5988de9ae5f47a7/config.json",
+        "status": "pinned"
+      },
+      {
+        "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+        "status": "pinned"
+      },
+      {
+        "url": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B/blob/345d467b117d1fd5eda9b879a5988de9ae5f47a7/README.md",
+        "status": "pinned"
+      }
+    ],
+    "module_scope": {
+      "moe": "module",
+      "gqa": "module",
+      "gdn": "module"
+    },
+    "scope": "Configuration matches and source navigation; module citations do not establish numerical equivalence."
+  }
 }

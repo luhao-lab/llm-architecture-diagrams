@@ -4,7 +4,9 @@
   "sources": [
     {
       "label": "deepseek-ai/DeepSeek-V3.1 config (c0781d03)",
-      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.1/blob/c0781d039fb7a1ba2abc4add0bdc293e92d2b8db/config.json"
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.1/blob/c0781d039fb7a1ba2abc4add0bdc293e92d2b8db/config.json",
+      "sha256": "3e5d192d745758862b0a3e6338ee181991db49933dbbd3185e1bde34944e7bad",
+      "snapshot_path": "examples/configs/raw/deepseek_v3_1.json"
     },
     {
       "label": "Transformers deepseek_v3 (c7dbc44b)",
@@ -564,6 +566,25 @@
         ],
         "state_ports": []
       },
+      "available_level": 3,
+      "evidence_scope": "module",
+      "evidence": [
+        {
+          "ref": "DeepseekV3MLP.__init__",
+          "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v3/modeling_deepseek_v3.py",
+          "start": 104,
+          "end": 112,
+          "sha256": "5d7d49e04ff97409400f186879f3464beb6bd2c5a4a562426ebb6e142a331a2e"
+        },
+        {
+          "ref": "DeepseekV3MLP.forward",
+          "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v3/modeling_deepseek_v3.py",
+          "start": 114,
+          "end": 116,
+          "sha256": "5d7d49e04ff97409400f186879f3464beb6bd2c5a4a562426ebb6e142a331a2e"
+        }
+      ],
+      "claims": [],
       "abstraction": {},
       "views": {
         "L1": {
@@ -1440,6 +1461,25 @@
         ],
         "state_ports": []
       },
+      "available_level": 3,
+      "evidence_scope": "module",
+      "evidence": [
+        {
+          "ref": "DeepseekV3MoE.__init__",
+          "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v3/modeling_deepseek_v3.py",
+          "start": 205,
+          "end": 212,
+          "sha256": "5d7d49e04ff97409400f186879f3464beb6bd2c5a4a562426ebb6e142a331a2e"
+        },
+        {
+          "ref": "DeepseekV3MoE.forward",
+          "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v3/modeling_deepseek_v3.py",
+          "start": 214,
+          "end": 221,
+          "sha256": "5d7d49e04ff97409400f186879f3464beb6bd2c5a4a562426ebb6e142a331a2e"
+        }
+      ],
+      "claims": [],
       "abstraction": {},
       "views": {
         "L1": {
@@ -2208,7 +2248,8 @@
         "notes": [
           "8 groups, Top-4 groups · Top-8 experts",
           "Normalized routed scores × 2.5",
-          "Shared expert output is added directly."
+          "Shared expert output is added directly.",
+          "Normalize selected scores with denominator Σ selected s + 1e-20."
         ]
       },
       "learning_detail": null,
@@ -2512,6 +2553,25 @@
           }
         ]
       },
+      "available_level": 3,
+      "evidence_scope": "module",
+      "evidence": [
+        {
+          "ref": "DeepseekV3Attention.__init__",
+          "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v3/modeling_deepseek_v3.py",
+          "start": 336,
+          "end": 389,
+          "sha256": "5d7d49e04ff97409400f186879f3464beb6bd2c5a4a562426ebb6e142a331a2e"
+        },
+        {
+          "ref": "DeepseekV3Attention.forward",
+          "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v3/modeling_deepseek_v3.py",
+          "start": 411,
+          "end": 467,
+          "sha256": "5d7d49e04ff97409400f186879f3464beb6bd2c5a4a562426ebb6e142a331a2e"
+        }
+      ],
+      "claims": [],
       "abstraction": {},
       "views": {
         "L1": {
@@ -3502,5 +3562,56 @@
       "detail_anchor": "cache",
       "learning_illustration": null
     }
-  ]
+  ],
+  "evidence_contract": {
+    "version": 1,
+    "configuration": {
+      "status": "exact",
+      "path": "examples/configs/raw/deepseek_v3_1.json",
+      "sha256": "3e5d192d745758862b0a3e6338ee181991db49933dbbd3185e1bde34944e7bad",
+      "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.1/blob/c0781d039fb7a1ba2abc4add0bdc293e92d2b8db/config.json",
+      "facts": [
+        {
+          "path": "main.hidden",
+          "value": 7168,
+          "status": "config-verified",
+          "config_path": "hidden_size"
+        },
+        {
+          "path": "main.layers",
+          "value": 61,
+          "status": "config-verified",
+          "config_path": "num_hidden_layers"
+        },
+        {
+          "path": "main.vocab",
+          "value": 129280,
+          "status": "config-verified",
+          "config_path": "vocab_size"
+        },
+        {
+          "path": "main.context",
+          "value": 163840,
+          "status": "config-verified",
+          "config_path": "max_position_embeddings"
+        }
+      ]
+    },
+    "source_revisions": [
+      {
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.1/blob/c0781d039fb7a1ba2abc4add0bdc293e92d2b8db/config.json",
+        "status": "pinned"
+      },
+      {
+        "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v3/modeling_deepseek_v3.py",
+        "status": "pinned"
+      }
+    ],
+    "module_scope": {
+      "dense": "module",
+      "moe": "module",
+      "mla": "module"
+    },
+    "scope": "Configuration matches and source navigation; module citations do not establish numerical equivalence."
+  }
 }

@@ -1,0 +1,64 @@
+{
+  "scope": "Image-only backbone schedule, residual control flow, callable operation order and gradients. Stub operators, no real attention/cache or checkpoint values.",
+  "source_revision": "ec9fd15da16b732438520fad3acdf891c33ea282",
+  "models": {
+    "gpt_oss_20b": {
+      "schedule": true,
+      "layers": 24,
+      "cases": [
+        {
+          "batch": 1,
+          "tokens": 1,
+          "checks": {
+            "output": true,
+            "gradient": true,
+            "execution_order": true
+          },
+          "max_abs_error": 0.0,
+          "passed": true
+        },
+        {
+          "batch": 2,
+          "tokens": 4,
+          "checks": {
+            "output": true,
+            "gradient": true,
+            "execution_order": true
+          },
+          "max_abs_error": 0.0,
+          "passed": true
+        }
+      ]
+    },
+    "nemotron_3_nano": {
+      "schedule": true,
+      "layers": 52,
+      "cases": [
+        {
+          "batch": 1,
+          "tokens": 1,
+          "checks": {
+            "output": true,
+            "gradient": true,
+            "execution_order": true
+          },
+          "max_abs_error": 0.0,
+          "passed": true
+        },
+        {
+          "batch": 2,
+          "tokens": 4,
+          "checks": {
+            "output": true,
+            "gradient": true,
+            "execution_order": true
+          },
+          "max_abs_error": 0.0,
+          "passed": true
+        }
+      ]
+    }
+  },
+  "passed": 6,
+  "total": 6
+}

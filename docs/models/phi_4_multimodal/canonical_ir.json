@@ -381,7 +381,17 @@
             "lane": 0.5,
             "width": 0.65,
             "role": "normal",
-            "shape": "text"
+            "shape": "text",
+            "canonical_nodes": [
+              "x"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [],
+            "boundary_outputs": [
+              "x->proj"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "proj",
@@ -391,7 +401,19 @@
             "width": 0.72,
             "role": "normal",
             "shape": "box",
-            "sub": "3,072 → 5,120"
+            "sub": "3,072 → 5,120",
+            "canonical_nodes": [
+              "proj"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "x->proj"
+            ],
+            "boundary_outputs": [
+              "proj->split"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "split",
@@ -401,7 +423,19 @@
             "width": 0.72,
             "role": "normal",
             "shape": "box",
-            "sub": "24 Q · 8 KV · dim 128"
+            "sub": "24 Q · 8 KV · dim 128",
+            "canonical_nodes": [
+              "split"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "proj->split"
+            ],
+            "boundary_outputs": [
+              "split->rope"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "rope",
@@ -410,7 +444,19 @@
             "lane": 0.5,
             "width": 0.72,
             "role": "normal",
-            "shape": "box"
+            "shape": "box",
+            "canonical_nodes": [
+              "rope"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "split->rope"
+            ],
+            "boundary_outputs": [
+              "rope->attn"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "attn",
@@ -419,7 +465,19 @@
             "lane": 0.5,
             "width": 0.76,
             "role": "key",
-            "shape": "box"
+            "shape": "box",
+            "canonical_nodes": [
+              "attn"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "rope->attn"
+            ],
+            "boundary_outputs": [
+              "attn->out"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "out",
@@ -429,7 +487,17 @@
             "width": 0.72,
             "role": "normal",
             "shape": "box",
-            "sub": "3,072 → 3,072"
+            "sub": "3,072 → 3,072",
+            "canonical_nodes": [
+              "out"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "attn->out"
+            ],
+            "boundary_outputs": [],
+            "input_tensors": [],
+            "output_tensors": []
           }
         ],
         "edges": [
@@ -437,33 +505,72 @@
             "from": "x",
             "to": "proj",
             "id": "x->proj",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "x->proj"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "proj",
             "to": "split",
             "id": "proj->split",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "proj->split"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "split",
             "to": "rope",
             "id": "split->rope",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "split->rope"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "rope",
             "to": "attn",
             "id": "rope->attn",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "rope->attn"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "attn",
             "to": "out",
             "id": "attn->out",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "attn->out"
+            ],
+            "tensors": [],
+            "evidence": []
           }
         ],
+        "inputs": [
+          "x"
+        ],
+        "outputs": [
+          "out"
+        ],
+        "canonical_partition": {
+          "x": "x",
+          "proj": "proj",
+          "split": "split",
+          "rope": "rope",
+          "attn": "attn",
+          "out": "out"
+        },
         "spine": [
           "x",
           "proj",
@@ -472,14 +579,42 @@
           "attn",
           "out"
         ],
-        "inputs": [
-          "x"
-        ],
-        "outputs": [
-          "out"
-        ],
+        "spine_lane": 0.5,
         "state_ports": []
       },
+      "available_level": 2,
+      "evidence_scope": "context",
+      "evidence": [
+        {
+          "ref": "Model overview",
+          "url": "https://huggingface.co/microsoft/Phi-4-multimodal-instruct/blob/93f923e1a7727d1c4f446756212d9d3e8fcc5d81/README.md"
+        },
+        {
+          "ref": "Phi4MMDecoderLayer.forward",
+          "url": "https://huggingface.co/microsoft/Phi-4-multimodal-instruct/blob/93f923e1a7727d1c4f446756212d9d3e8fcc5d81/modeling_phi4mm.py",
+          "start": 1420,
+          "end": 1484
+        },
+        {
+          "ref": "Phi4MMAttention.forward",
+          "url": "https://huggingface.co/microsoft/Phi-4-multimodal-instruct/blob/93f923e1a7727d1c4f446756212d9d3e8fcc5d81/modeling_phi4mm.py",
+          "start": 1105,
+          "end": 1176
+        },
+        {
+          "ref": "Phi4MMMLP.forward",
+          "url": "https://huggingface.co/microsoft/Phi-4-multimodal-instruct/blob/93f923e1a7727d1c4f446756212d9d3e8fcc5d81/modeling_phi4mm.py",
+          "start": 1031,
+          "end": 1037
+        },
+        {
+          "ref": "Phi4MMModel.forward",
+          "url": "https://huggingface.co/microsoft/Phi-4-multimodal-instruct/blob/93f923e1a7727d1c4f446756212d9d3e8fcc5d81/modeling_phi4mm.py",
+          "start": 1652,
+          "end": 1790
+        }
+      ],
+      "claims": [],
       "abstraction": {},
       "views": {
         "L1": {
@@ -834,7 +969,17 @@
             "width": 0.76,
             "role": "normal",
             "shape": "box",
-            "kind": "other"
+            "kind": "other",
+            "canonical_nodes": [
+              "n0"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [],
+            "boundary_outputs": [
+              "n0->n1"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "n1",
@@ -845,7 +990,19 @@
             "role": "normal",
             "shape": "box",
             "sub": "Modality-specific",
-            "kind": "other"
+            "kind": "other",
+            "canonical_nodes": [
+              "n1"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "n0->n1"
+            ],
+            "boundary_outputs": [
+              "n1->n2"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "n2",
@@ -856,7 +1013,19 @@
             "role": "normal",
             "shape": "box",
             "sub": "Hidden space",
-            "kind": "other"
+            "kind": "other",
+            "canonical_nodes": [
+              "n2"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "n1->n2"
+            ],
+            "boundary_outputs": [
+              "n2->n3"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "n3",
@@ -866,7 +1035,17 @@
             "width": 0.76,
             "role": "normal",
             "shape": "box",
-            "kind": "other"
+            "kind": "other",
+            "canonical_nodes": [
+              "n3"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "n2->n3"
+            ],
+            "boundary_outputs": [],
+            "input_tensors": [],
+            "output_tensors": []
           }
         ],
         "edges": [
@@ -874,26 +1053,35 @@
             "from": "n0",
             "to": "n1",
             "id": "n0->n1",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "n0->n1"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "n1",
             "to": "n2",
             "id": "n1->n2",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "n1->n2"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "n2",
             "to": "n3",
             "id": "n2->n3",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "n2->n3"
+            ],
+            "tensors": [],
+            "evidence": []
           }
-        ],
-        "spine": [
-          "n0",
-          "n1",
-          "n2",
-          "n3"
         ],
         "inputs": [
           "n0"
@@ -901,8 +1089,54 @@
         "outputs": [
           "n3"
         ],
+        "canonical_partition": {
+          "n0": "n0",
+          "n1": "n1",
+          "n2": "n2",
+          "n3": "n3"
+        },
+        "spine": [
+          "n0",
+          "n1",
+          "n2",
+          "n3"
+        ],
+        "spine_lane": 0.5,
         "state_ports": []
       },
+      "available_level": 2,
+      "evidence_scope": "context",
+      "evidence": [
+        {
+          "ref": "Model overview",
+          "url": "https://huggingface.co/microsoft/Phi-4-multimodal-instruct/blob/93f923e1a7727d1c4f446756212d9d3e8fcc5d81/README.md"
+        },
+        {
+          "ref": "Phi4MMDecoderLayer.forward",
+          "url": "https://huggingface.co/microsoft/Phi-4-multimodal-instruct/blob/93f923e1a7727d1c4f446756212d9d3e8fcc5d81/modeling_phi4mm.py",
+          "start": 1420,
+          "end": 1484
+        },
+        {
+          "ref": "Phi4MMAttention.forward",
+          "url": "https://huggingface.co/microsoft/Phi-4-multimodal-instruct/blob/93f923e1a7727d1c4f446756212d9d3e8fcc5d81/modeling_phi4mm.py",
+          "start": 1105,
+          "end": 1176
+        },
+        {
+          "ref": "Phi4MMMLP.forward",
+          "url": "https://huggingface.co/microsoft/Phi-4-multimodal-instruct/blob/93f923e1a7727d1c4f446756212d9d3e8fcc5d81/modeling_phi4mm.py",
+          "start": 1031,
+          "end": 1037
+        },
+        {
+          "ref": "Phi4MMModel.forward",
+          "url": "https://huggingface.co/microsoft/Phi-4-multimodal-instruct/blob/93f923e1a7727d1c4f446756212d9d3e8fcc5d81/modeling_phi4mm.py",
+          "start": 1652,
+          "end": 1790
+        }
+      ],
+      "claims": [],
       "abstraction": {},
       "views": {
         "L1": {
@@ -1175,5 +1409,59 @@
       "learning_illustration": null
     }
   ],
-  "coverage": "overview"
+  "coverage": "overview",
+  "evidence_contract": {
+    "version": 1,
+    "configuration": {
+      "status": "exact",
+      "path": "examples/configs/phi_4_multimodal.json",
+      "sha256": "49e1c05f93d43d7f17715b779a2576235b019f587285d7d914e5b05156253f62",
+      "source_url": "https://huggingface.co/microsoft/Phi-4-multimodal-instruct/blob/93f923e1a7727d1c4f446756212d9d3e8fcc5d81/config.json",
+      "facts": [
+        {
+          "path": "main.hidden",
+          "value": 3072,
+          "status": "config-verified",
+          "config_path": "hidden_size"
+        },
+        {
+          "path": "main.layers",
+          "value": 32,
+          "status": "config-verified",
+          "config_path": "num_hidden_layers"
+        },
+        {
+          "path": "main.vocab",
+          "value": 200064,
+          "status": "config-verified",
+          "config_path": "vocab_size"
+        },
+        {
+          "path": "main.context",
+          "value": 131072,
+          "status": "config-verified",
+          "config_path": "max_position_embeddings"
+        }
+      ]
+    },
+    "source_revisions": [
+      {
+        "url": "https://huggingface.co/microsoft/Phi-4-multimodal-instruct/blob/93f923e1a7727d1c4f446756212d9d3e8fcc5d81/config.json",
+        "status": "pinned"
+      },
+      {
+        "url": "https://huggingface.co/microsoft/Phi-4-multimodal-instruct/blob/93f923e1a7727d1c4f446756212d9d3e8fcc5d81/README.md",
+        "status": "pinned"
+      },
+      {
+        "url": "https://huggingface.co/microsoft/Phi-4-multimodal-instruct/blob/93f923e1a7727d1c4f446756212d9d3e8fcc5d81/modeling_phi4mm.py",
+        "status": "pinned"
+      }
+    ],
+    "module_scope": {
+      "gqa": "context",
+      "vision_audio": "context"
+    },
+    "scope": "Configuration matches and source navigation; module citations do not establish numerical equivalence."
+  }
 }

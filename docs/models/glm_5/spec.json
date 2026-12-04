@@ -689,7 +689,9 @@
           "start": 458,
           "end": 531
         }
-      ]
+      ],
+      "evidence_scope": "module",
+      "available_level": 3
     },
     {
       "id": "indexer",
@@ -1337,7 +1339,9 @@
           "start": 284,
           "end": 345
         }
-      ]
+      ],
+      "evidence_scope": "module",
+      "available_level": 3
     },
     {
       "id": "moe",
@@ -2444,7 +2448,7 @@
         "title": "Routing and expert mathematics",
         "lines": [
           "Selection uses corrected scores. Weights use original sigmoid scores.",
-          "Normalize selected scores by their sum, then multiply by router scaling.",
+          "Normalize selected scores: p_j = scale × s_j / (Σ selected s + 1e-20).",
           "Shared SwiGLU expert is always active; its output is added directly.",
           "E(x) = W_down[SiLU(W_gate x) × W_up x]."
         ]
@@ -2471,7 +2475,9 @@
           "start": 604,
           "end": 628
         }
-      ]
+      ],
+      "evidence_scope": "module",
+      "available_level": 3
     },
     {
       "id": "dense",
@@ -2809,13 +2815,17 @@
           "start": 545,
           "end": 547
         }
-      ]
+      ],
+      "evidence_scope": "module",
+      "available_level": 3
     }
   ],
   "sources": [
     {
       "label": "zai-org/GLM-5 config (c183ef8c)",
-      "url": "https://huggingface.co/zai-org/GLM-5/blob/c183ef8c61faee82855eca1ed9bb3a9a7ce3b0b2/config.json"
+      "url": "https://huggingface.co/zai-org/GLM-5/blob/c183ef8c61faee82855eca1ed9bb3a9a7ce3b0b2/config.json",
+      "sha256": "308d3ceebe7bd9c2246d20550d5b793098dd03838d1e504f8236063ae152bcae",
+      "snapshot_path": "examples/configs/raw/glm_5.json"
     },
     {
       "label": "Transformers glm_moe_dsa (c7dbc44b)",
@@ -2823,5 +2833,57 @@
       "sha256": "f3313b7c1273f1989c68e45735d810541ca2249389051f41d192b036b38d5e4a"
     }
   ],
-  "footnote": "Text backbone; forward arithmetic and declared logical cache. Auxiliary MTP and physical implementation are outside this scope."
+  "footnote": "Text backbone; forward arithmetic and declared logical cache. Auxiliary MTP and physical implementation are outside this scope.",
+  "evidence_contract": {
+    "version": 1,
+    "configuration": {
+      "status": "exact",
+      "path": "examples/configs/raw/glm_5.json",
+      "sha256": "308d3ceebe7bd9c2246d20550d5b793098dd03838d1e504f8236063ae152bcae",
+      "source_url": "https://huggingface.co/zai-org/GLM-5/blob/c183ef8c61faee82855eca1ed9bb3a9a7ce3b0b2/config.json",
+      "facts": [
+        {
+          "path": "main.hidden",
+          "value": 6144,
+          "status": "config-verified",
+          "config_path": "hidden_size"
+        },
+        {
+          "path": "main.layers",
+          "value": 78,
+          "status": "config-verified",
+          "config_path": "num_hidden_layers"
+        },
+        {
+          "path": "main.vocab",
+          "value": 154880,
+          "status": "config-verified",
+          "config_path": "vocab_size"
+        },
+        {
+          "path": "main.context",
+          "value": 202752,
+          "status": "config-verified",
+          "config_path": "max_position_embeddings"
+        }
+      ]
+    },
+    "source_revisions": [
+      {
+        "url": "https://huggingface.co/zai-org/GLM-5/blob/c183ef8c61faee82855eca1ed9bb3a9a7ce3b0b2/config.json",
+        "status": "pinned"
+      },
+      {
+        "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/glm_moe_dsa/modeling_glm_moe_dsa.py",
+        "status": "pinned"
+      }
+    ],
+    "module_scope": {
+      "mla": "module",
+      "indexer": "module",
+      "moe": "module",
+      "dense": "module"
+    },
+    "scope": "Configuration matches and source navigation; module citations do not establish numerical equivalence."
+  }
 }

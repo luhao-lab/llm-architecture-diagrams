@@ -5,109 +5,114 @@
 <text x="56" y="124" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#235A5F" text-anchor="start">Model dataflow</text>
 <text x="765" y="124" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#617075" text-anchor="start">Key modules</text>
 <rect x="56" y="144" width="637" height="904" rx="21" fill="#EEEFEF" stroke="#30383C" stroke-width="1.65"/>
-<rect x="137.64" y="398.032" width="473.72" height="467.266" rx="11" fill="#E0EDEC" stroke="#23646B" stroke-width="1.6"/>
-<text x="147.64" y="412.032" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" fill="#23646B" text-anchor="start">68 layers</text>
-<text x="601.36" y="412.032" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" fill="#23646B" text-anchor="end">68 MSA2 · first 4 dense FFN</text>
-<polyline points="374.5,973.417 374.5,940.802" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
-<polygon points="374.5,940.802 370.45,949.802 378.55,949.802" fill="#25383F"/>
-<polyline points="374.5,879.562 374.5,855.297" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
-<polygon points="374.5,855.297 370.45,864.297 378.55,864.297" fill="#25383F"/>
-<polyline points="374.5,807.975 374.5,783.711" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
-<polygon points="374.5,783.711 370.45,792.711 378.55,792.711" fill="#25383F"/>
-<polyline points="374.5,722.471 374.5,695.423" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
-<polygon points="374.5,695.423 370.45,704.423 378.55,704.423" fill="#25383F"/>
-<polyline points="374.5,653.668 374.5,619.661" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
-<polygon points="374.5,619.661 370.45,628.661 378.55,628.661" fill="#25383F"/>
-<polyline points="374.5,572.339 374.5,548.075" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
-<polygon points="374.5,548.075 370.45,557.075 378.55,557.075" fill="#25383F"/>
-<polyline points="374.5,486.834 374.5,459.787" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
-<polygon points="374.5,459.787 370.45,468.787 378.55,468.787" fill="#25383F"/>
-<polyline points="374.5,418.032 374.5,384.025" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
-<polygon points="374.5,384.025 370.45,393.025 378.55,393.025" fill="#25383F"/>
-<polyline points="374.5,336.703 374.5,312.438" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
-<polygon points="374.5,312.438 370.45,321.438 378.55,321.438" fill="#25383F"/>
-<polyline points="374.5,251.198 374.5,218.583" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
-<polygon points="374.5,218.583 370.45,227.583 378.55,227.583" fill="#25383F"/>
-<polyline points="374.5,879.562 374.5,869.562 670,869.562 670,674.545 395.377,674.545" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
-<polygon points="395.377,674.545 404.377,678.595 404.377,670.495" fill="#25383F"/>
-<polyline points="374.5,653.668 374.5,643.668 670,643.668 670,438.909 395.377,438.909" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
-<polygon points="395.377,438.909 404.377,442.959 404.377,434.859" fill="#25383F"/>
-<text x="374.5" y="993.207" font-family="Arial,Helvetica,sans-serif" font-size="15.12" font-weight="600" fill="#617075" text-anchor="middle">Token IDs [B,T]</text>
-<rect x="147.64" y="879.562" width="453.72" height="61.2405" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
-<text x="374.5" y="909.182" font-family="Arial,Helvetica,sans-serif" font-size="17.36" font-weight="500" fill="#30383C" text-anchor="middle">Token embedding</text>
-<text x="374.5" y="925.622" font-family="Arial,Helvetica,sans-serif" font-size="13.44" font-weight="400" fill="#617075" text-anchor="middle">D = 7,168</text>
-<rect x="147.64" y="807.975" width="453.72" height="47.3222" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
-<text x="374.5" y="837.539" font-family="Arial,Helvetica,sans-serif" font-size="17.36" font-weight="500" fill="#30383C" text-anchor="middle">RMSNorm</text>
-<rect x="147.64" y="722.471" width="453.72" height="61.2405" rx="6" fill="#4C6494" stroke="#4C6494" stroke-width="1.25"/>
-<text x="374.5" y="752.091" font-family="Arial,Helvetica,sans-serif" font-size="17.36" font-weight="600" fill="#FFFFFF" text-anchor="middle">MSA2 sparse attention</text>
-<text x="374.5" y="768.531" font-family="Arial,Helvetica,sans-serif" font-size="13.44" font-weight="400" fill="#FFFFFF" text-anchor="middle">68 layers · 128 Q / 1 shared KV</text>
-<circle cx="374.5" cy="674.545" r="20.8775" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
-<text x="374.5" y="681.505" font-family="Arial,Helvetica,sans-serif" font-size="23.6611" font-weight="600" fill="#30383C" text-anchor="middle">+</text>
-<rect x="147.64" y="572.339" width="453.72" height="47.3222" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
-<text x="374.5" y="601.902" font-family="Arial,Helvetica,sans-serif" font-size="17.36" font-weight="500" fill="#30383C" text-anchor="middle">RMSNorm</text>
-<rect x="147.64" y="486.834" width="453.72" height="61.2405" rx="6" fill="#A75D46" stroke="#A75D46" stroke-width="1.25"/>
-<text x="374.5" y="516.455" font-family="Arial,Helvetica,sans-serif" font-size="17.36" font-weight="600" fill="#FFFFFF" text-anchor="middle">Dense FFN or MoE</text>
-<text x="374.5" y="532.895" font-family="Arial,Helvetica,sans-serif" font-size="13.44" font-weight="400" fill="#FFFFFF" text-anchor="middle">4 dense · 64 MoE</text>
-<circle cx="374.5" cy="438.909" r="20.8775" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
-<text x="374.5" y="445.868" font-family="Arial,Helvetica,sans-serif" font-size="23.6611" font-weight="600" fill="#30383C" text-anchor="middle">+</text>
-<rect x="147.64" y="336.703" width="453.72" height="47.3222" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
-<text x="374.5" y="366.266" font-family="Arial,Helvetica,sans-serif" font-size="17.36" font-weight="500" fill="#30383C" text-anchor="middle">Final RMSNorm</text>
-<rect x="147.64" y="251.198" width="453.72" height="61.2405" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
-<text x="374.5" y="280.818" font-family="Arial,Helvetica,sans-serif" font-size="17.36" font-weight="500" fill="#30383C" text-anchor="middle">LM head</text>
-<text x="374.5" y="297.258" font-family="Arial,Helvetica,sans-serif" font-size="13.44" font-weight="400" fill="#617075" text-anchor="middle">Vocabulary projection</text>
-<text x="374.5" y="207.753" font-family="Arial,Helvetica,sans-serif" font-size="15.12" font-weight="600" fill="#617075" text-anchor="middle">Vocabulary logits</text>
-<circle cx="601.36" cy="753.091" r="1.3" fill="#4C6494" stroke="#4C6494" stroke-width="0"/>
-<circle cx="607.906" cy="753.091" r="1.3" fill="#4C6494" stroke="#4C6494" stroke-width="0"/>
-<circle cx="614.451" cy="753.091" r="1.3" fill="#4C6494" stroke="#4C6494" stroke-width="0"/>
-<circle cx="620.997" cy="753.091" r="1.3" fill="#4C6494" stroke="#4C6494" stroke-width="0"/>
-<circle cx="627.543" cy="753.091" r="1.3" fill="#4C6494" stroke="#4C6494" stroke-width="0"/>
-<circle cx="634.089" cy="753.091" r="1.3" fill="#4C6494" stroke="#4C6494" stroke-width="0"/>
-<circle cx="640.634" cy="753.091" r="1.3" fill="#4C6494" stroke="#4C6494" stroke-width="0"/>
-<circle cx="647.18" cy="753.091" r="1.3" fill="#4C6494" stroke="#4C6494" stroke-width="0"/>
-<circle cx="653.726" cy="753.091" r="1.3" fill="#4C6494" stroke="#4C6494" stroke-width="0"/>
-<circle cx="660.271" cy="753.091" r="1.3" fill="#4C6494" stroke="#4C6494" stroke-width="0"/>
-<circle cx="666.817" cy="753.091" r="1.3" fill="#4C6494" stroke="#4C6494" stroke-width="0"/>
-<circle cx="673.363" cy="753.091" r="1.3" fill="#4C6494" stroke="#4C6494" stroke-width="0"/>
-<circle cx="679.909" cy="753.091" r="1.3" fill="#4C6494" stroke="#4C6494" stroke-width="0"/>
-<circle cx="686.454" cy="753.091" r="1.3" fill="#4C6494" stroke="#4C6494" stroke-width="0"/>
-<circle cx="693" cy="753.091" r="1.3" fill="#4C6494" stroke="#4C6494" stroke-width="0"/>
-<circle cx="699.545" cy="753.091" r="1.3" fill="#4C6494" stroke="#4C6494" stroke-width="0"/>
-<circle cx="706.091" cy="753.091" r="1.3" fill="#4C6494" stroke="#4C6494" stroke-width="0"/>
-<circle cx="712.636" cy="753.091" r="1.3" fill="#4C6494" stroke="#4C6494" stroke-width="0"/>
-<circle cx="719.182" cy="753.091" r="1.3" fill="#4C6494" stroke="#4C6494" stroke-width="0"/>
-<circle cx="725.727" cy="753.091" r="1.3" fill="#4C6494" stroke="#4C6494" stroke-width="0"/>
-<circle cx="732.273" cy="753.091" r="1.3" fill="#4C6494" stroke="#4C6494" stroke-width="0"/>
-<circle cx="738.818" cy="753.091" r="1.3" fill="#4C6494" stroke="#4C6494" stroke-width="0"/>
-<circle cx="745.364" cy="753.091" r="1.3" fill="#4C6494" stroke="#4C6494" stroke-width="0"/>
-<circle cx="751.909" cy="753.091" r="1.3" fill="#4C6494" stroke="#4C6494" stroke-width="0"/>
-<circle cx="758.455" cy="753.091" r="1.3" fill="#4C6494" stroke="#4C6494" stroke-width="0"/>
-<circle cx="765" cy="753.091" r="1.3" fill="#4C6494" stroke="#4C6494" stroke-width="0"/>
-<circle cx="601.36" cy="517.455" r="1.3" fill="#A75D46" stroke="#A75D46" stroke-width="0"/>
-<circle cx="607.906" cy="517.455" r="1.3" fill="#A75D46" stroke="#A75D46" stroke-width="0"/>
-<circle cx="614.451" cy="517.455" r="1.3" fill="#A75D46" stroke="#A75D46" stroke-width="0"/>
-<circle cx="620.997" cy="517.455" r="1.3" fill="#A75D46" stroke="#A75D46" stroke-width="0"/>
-<circle cx="627.543" cy="517.455" r="1.3" fill="#A75D46" stroke="#A75D46" stroke-width="0"/>
-<circle cx="634.089" cy="517.455" r="1.3" fill="#A75D46" stroke="#A75D46" stroke-width="0"/>
-<circle cx="640.634" cy="517.455" r="1.3" fill="#A75D46" stroke="#A75D46" stroke-width="0"/>
-<circle cx="647.18" cy="517.455" r="1.3" fill="#A75D46" stroke="#A75D46" stroke-width="0"/>
-<circle cx="653.726" cy="517.455" r="1.3" fill="#A75D46" stroke="#A75D46" stroke-width="0"/>
-<circle cx="660.271" cy="517.455" r="1.3" fill="#A75D46" stroke="#A75D46" stroke-width="0"/>
-<circle cx="666.817" cy="517.455" r="1.3" fill="#A75D46" stroke="#A75D46" stroke-width="0"/>
-<circle cx="673.363" cy="517.455" r="1.3" fill="#A75D46" stroke="#A75D46" stroke-width="0"/>
-<circle cx="679.909" cy="517.455" r="1.3" fill="#A75D46" stroke="#A75D46" stroke-width="0"/>
-<circle cx="686.454" cy="517.455" r="1.3" fill="#A75D46" stroke="#A75D46" stroke-width="0"/>
-<circle cx="693" cy="517.455" r="1.3" fill="#A75D46" stroke="#A75D46" stroke-width="0"/>
-<circle cx="699.545" cy="517.455" r="1.3" fill="#A75D46" stroke="#A75D46" stroke-width="0"/>
-<circle cx="706.091" cy="517.455" r="1.3" fill="#A75D46" stroke="#A75D46" stroke-width="0"/>
-<circle cx="712.636" cy="517.455" r="1.3" fill="#A75D46" stroke="#A75D46" stroke-width="0"/>
-<circle cx="719.182" cy="517.455" r="1.3" fill="#A75D46" stroke="#A75D46" stroke-width="0"/>
-<circle cx="725.727" cy="517.455" r="1.3" fill="#A75D46" stroke="#A75D46" stroke-width="0"/>
-<circle cx="732.273" cy="517.455" r="1.3" fill="#A75D46" stroke="#A75D46" stroke-width="0"/>
-<circle cx="738.818" cy="517.455" r="1.3" fill="#A75D46" stroke="#A75D46" stroke-width="0"/>
-<circle cx="745.364" cy="517.455" r="1.3" fill="#A75D46" stroke="#A75D46" stroke-width="0"/>
-<circle cx="751.909" cy="517.455" r="1.3" fill="#A75D46" stroke="#A75D46" stroke-width="0"/>
-<circle cx="758.455" cy="517.455" r="1.3" fill="#A75D46" stroke="#A75D46" stroke-width="0"/>
-<circle cx="765" cy="517.455" r="1.3" fill="#A75D46" stroke="#A75D46" stroke-width="0"/>
+<rect x="83.91" y="376.726" width="527.45" height="503.117" rx="11" fill="#E0EDEC" stroke="#23646B" stroke-width="1.6"/>
+<text x="93.91" y="390.726" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" fill="#23646B" text-anchor="start">68 layers</text>
+<text x="601.36" y="390.726" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" fill="#23646B" text-anchor="end">68 MSA2 · first 4 dense FFN</text>
+<polyline points="374.5,977.866 374.5,948.268" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="374.5,948.268 370.45,957.268 378.55,957.268" fill="#25383F"/>
+<polyline points="374.5,891.732 374.5,869.844" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="374.5,869.844 370.45,878.844 378.55,878.844" fill="#25383F"/>
+<polyline points="374.5,826.156 374.5,732.268" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="374.5,732.268 370.45,741.268 378.55,741.268" fill="#25383F"/>
+<polyline points="374.5,675.732 374.5,651.274" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="374.5,651.274 370.45,660.274 378.55,660.274" fill="#25383F"/>
+<polyline points="374.5,612.726 374.5,581.844" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="374.5,581.844 370.45,590.844 378.55,590.844" fill="#25383F"/>
+<polyline points="374.5,538.156 374.5,516.268" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="374.5,516.268 370.45,525.268 378.55,525.268" fill="#25383F"/>
+<polyline points="374.5,459.732 374.5,435.274" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="374.5,435.274 370.45,444.274 378.55,444.274" fill="#25383F"/>
+<polyline points="374.5,396.726 374.5,365.844" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="374.5,365.844 370.45,374.844 378.55,374.844" fill="#25383F"/>
+<polyline points="374.5,322.156 374.5,300.268" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="374.5,300.268 370.45,309.268 378.55,309.268" fill="#25383F"/>
+<polyline points="374.5,243.732 374.5,214.134" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="374.5,214.134 370.45,223.134 378.55,223.134" fill="#25383F"/>
+<polyline points="374.5,891.732 374.5,881.732 670,881.732 670,632 393.774,632" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="393.774,632 402.774,636.05 402.774,627.95" fill="#25383F"/>
+<polyline points="374.5,612.726 374.5,602.726 670,602.726 670,416 393.774,416" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="393.774,416 402.774,420.05 402.774,411.95" fill="#25383F"/>
+<polyline points="179.4,747.732 179.4,732.268" fill="none" stroke="#25383F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="179.4,732.268 175.35,741.268 183.45,741.268" fill="#25383F"/>
+<text x="374.5" y="996.48" font-family="Arial,Helvetica,sans-serif" font-size="15.12" font-weight="600" fill="#617075" text-anchor="middle">Token IDs [B,T]</text>
+<rect x="147.64" y="891.732" width="453.72" height="56.5363" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="374.5" y="919" font-family="Arial,Helvetica,sans-serif" font-size="17.36" font-weight="500" fill="#30383C" text-anchor="middle">Token embedding</text>
+<text x="374.5" y="935.44" font-family="Arial,Helvetica,sans-serif" font-size="13.44" font-weight="400" fill="#617075" text-anchor="middle">D = 7,168</text>
+<rect x="147.64" y="826.156" width="453.72" height="43.6872" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="374.5" y="853.902" font-family="Arial,Helvetica,sans-serif" font-size="17.36" font-weight="500" fill="#30383C" text-anchor="middle">RMSNorm</text>
+<rect x="147.64" y="675.732" width="453.72" height="56.5363" rx="6" fill="#4C6494" stroke="#4C6494" stroke-width="1.25"/>
+<text x="374.5" y="703" font-family="Arial,Helvetica,sans-serif" font-size="17.36" font-weight="600" fill="#FFFFFF" text-anchor="middle">MSA2 sparse attention</text>
+<text x="374.5" y="719.44" font-family="Arial,Helvetica,sans-serif" font-size="13.44" font-weight="400" fill="#FFFFFF" text-anchor="middle">128 Q / 1 KV · 66 lookahead + 2 direct</text>
+<circle cx="374.5" cy="632" r="19.2737" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="374.5" y="638.425" font-family="Arial,Helvetica,sans-serif" font-size="21.8436" font-weight="600" fill="#30383C" text-anchor="middle">+</text>
+<rect x="147.64" y="538.156" width="453.72" height="43.6872" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="374.5" y="565.902" font-family="Arial,Helvetica,sans-serif" font-size="17.36" font-weight="500" fill="#30383C" text-anchor="middle">RMSNorm</text>
+<rect x="147.64" y="459.732" width="453.72" height="56.5363" rx="6" fill="#A75D46" stroke="#A75D46" stroke-width="1.25"/>
+<text x="374.5" y="487" font-family="Arial,Helvetica,sans-serif" font-size="17.36" font-weight="600" fill="#FFFFFF" text-anchor="middle">Dense FFN or MoE</text>
+<text x="374.5" y="503.44" font-family="Arial,Helvetica,sans-serif" font-size="13.44" font-weight="400" fill="#FFFFFF" text-anchor="middle">4 dense · 64 MoE</text>
+<circle cx="374.5" cy="416" r="19.2737" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="374.5" y="422.425" font-family="Arial,Helvetica,sans-serif" font-size="21.8436" font-weight="600" fill="#30383C" text-anchor="middle">+</text>
+<rect x="147.64" y="322.156" width="453.72" height="43.6872" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="374.5" y="349.902" font-family="Arial,Helvetica,sans-serif" font-size="17.36" font-weight="500" fill="#30383C" text-anchor="middle">Final RMSNorm</text>
+<rect x="147.64" y="243.732" width="453.72" height="56.5363" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="374.5" y="271" font-family="Arial,Helvetica,sans-serif" font-size="17.36" font-weight="500" fill="#30383C" text-anchor="middle">LM head</text>
+<text x="374.5" y="287.44" font-family="Arial,Helvetica,sans-serif" font-size="13.44" font-weight="400" fill="#617075" text-anchor="middle">Vocabulary projection</text>
+<text x="374.5" y="204.48" font-family="Arial,Helvetica,sans-serif" font-size="15.12" font-weight="600" fill="#617075" text-anchor="middle">Vocabulary logits</text>
+<rect x="93.91" y="747.732" width="167.16" height="56.5363" rx="6" fill="#FFFFFF" stroke="#30383C" stroke-width="1.25"/>
+<text x="177.49" y="775" font-family="Arial,Helvetica,sans-serif" font-size="16.2983" font-weight="500" fill="#30383C" text-anchor="middle">Lookahead indexer</text>
+<text x="177.49" y="790.728" font-family="Arial,Helvetica,sans-serif" font-size="12.7285" font-weight="400" fill="#617075" text-anchor="middle">x′ from n−2 · 66 layers</text>
+<circle cx="601.36" cy="704" r="1.3" fill="#4C6494" stroke="#4C6494" stroke-width="0"/>
+<circle cx="607.906" cy="704" r="1.3" fill="#4C6494" stroke="#4C6494" stroke-width="0"/>
+<circle cx="614.451" cy="704" r="1.3" fill="#4C6494" stroke="#4C6494" stroke-width="0"/>
+<circle cx="620.997" cy="704" r="1.3" fill="#4C6494" stroke="#4C6494" stroke-width="0"/>
+<circle cx="627.543" cy="704" r="1.3" fill="#4C6494" stroke="#4C6494" stroke-width="0"/>
+<circle cx="634.089" cy="704" r="1.3" fill="#4C6494" stroke="#4C6494" stroke-width="0"/>
+<circle cx="640.634" cy="704" r="1.3" fill="#4C6494" stroke="#4C6494" stroke-width="0"/>
+<circle cx="647.18" cy="704" r="1.3" fill="#4C6494" stroke="#4C6494" stroke-width="0"/>
+<circle cx="653.726" cy="704" r="1.3" fill="#4C6494" stroke="#4C6494" stroke-width="0"/>
+<circle cx="660.271" cy="704" r="1.3" fill="#4C6494" stroke="#4C6494" stroke-width="0"/>
+<circle cx="666.817" cy="704" r="1.3" fill="#4C6494" stroke="#4C6494" stroke-width="0"/>
+<circle cx="673.363" cy="704" r="1.3" fill="#4C6494" stroke="#4C6494" stroke-width="0"/>
+<circle cx="679.909" cy="704" r="1.3" fill="#4C6494" stroke="#4C6494" stroke-width="0"/>
+<circle cx="686.454" cy="704" r="1.3" fill="#4C6494" stroke="#4C6494" stroke-width="0"/>
+<circle cx="693" cy="704" r="1.3" fill="#4C6494" stroke="#4C6494" stroke-width="0"/>
+<circle cx="699.545" cy="705.909" r="1.3" fill="#4C6494" stroke="#4C6494" stroke-width="0"/>
+<circle cx="706.091" cy="707.818" r="1.3" fill="#4C6494" stroke="#4C6494" stroke-width="0"/>
+<circle cx="712.636" cy="709.727" r="1.3" fill="#4C6494" stroke="#4C6494" stroke-width="0"/>
+<circle cx="719.182" cy="711.636" r="1.3" fill="#4C6494" stroke="#4C6494" stroke-width="0"/>
+<circle cx="725.727" cy="713.545" r="1.3" fill="#4C6494" stroke="#4C6494" stroke-width="0"/>
+<circle cx="732.273" cy="715.455" r="1.3" fill="#4C6494" stroke="#4C6494" stroke-width="0"/>
+<circle cx="738.818" cy="717.364" r="1.3" fill="#4C6494" stroke="#4C6494" stroke-width="0"/>
+<circle cx="745.364" cy="719.273" r="1.3" fill="#4C6494" stroke="#4C6494" stroke-width="0"/>
+<circle cx="751.909" cy="721.182" r="1.3" fill="#4C6494" stroke="#4C6494" stroke-width="0"/>
+<circle cx="758.455" cy="723.091" r="1.3" fill="#4C6494" stroke="#4C6494" stroke-width="0"/>
+<circle cx="765" cy="725" r="1.3" fill="#4C6494" stroke="#4C6494" stroke-width="0"/>
+<circle cx="601.36" cy="488" r="1.3" fill="#A75D46" stroke="#A75D46" stroke-width="0"/>
+<circle cx="607.906" cy="488" r="1.3" fill="#A75D46" stroke="#A75D46" stroke-width="0"/>
+<circle cx="614.451" cy="488" r="1.3" fill="#A75D46" stroke="#A75D46" stroke-width="0"/>
+<circle cx="620.997" cy="488" r="1.3" fill="#A75D46" stroke="#A75D46" stroke-width="0"/>
+<circle cx="627.543" cy="488" r="1.3" fill="#A75D46" stroke="#A75D46" stroke-width="0"/>
+<circle cx="634.089" cy="488" r="1.3" fill="#A75D46" stroke="#A75D46" stroke-width="0"/>
+<circle cx="640.634" cy="488" r="1.3" fill="#A75D46" stroke="#A75D46" stroke-width="0"/>
+<circle cx="647.18" cy="488" r="1.3" fill="#A75D46" stroke="#A75D46" stroke-width="0"/>
+<circle cx="653.726" cy="488" r="1.3" fill="#A75D46" stroke="#A75D46" stroke-width="0"/>
+<circle cx="660.271" cy="488" r="1.3" fill="#A75D46" stroke="#A75D46" stroke-width="0"/>
+<circle cx="666.817" cy="488" r="1.3" fill="#A75D46" stroke="#A75D46" stroke-width="0"/>
+<circle cx="673.363" cy="488" r="1.3" fill="#A75D46" stroke="#A75D46" stroke-width="0"/>
+<circle cx="679.909" cy="488" r="1.3" fill="#A75D46" stroke="#A75D46" stroke-width="0"/>
+<circle cx="686.454" cy="488" r="1.3" fill="#A75D46" stroke="#A75D46" stroke-width="0"/>
+<circle cx="693" cy="488" r="1.3" fill="#A75D46" stroke="#A75D46" stroke-width="0"/>
+<circle cx="699.545" cy="488" r="1.3" fill="#A75D46" stroke="#A75D46" stroke-width="0"/>
+<circle cx="706.091" cy="488" r="1.3" fill="#A75D46" stroke="#A75D46" stroke-width="0"/>
+<circle cx="712.636" cy="488" r="1.3" fill="#A75D46" stroke="#A75D46" stroke-width="0"/>
+<circle cx="719.182" cy="488" r="1.3" fill="#A75D46" stroke="#A75D46" stroke-width="0"/>
+<circle cx="725.727" cy="488" r="1.3" fill="#A75D46" stroke="#A75D46" stroke-width="0"/>
+<circle cx="732.273" cy="488" r="1.3" fill="#A75D46" stroke="#A75D46" stroke-width="0"/>
+<circle cx="738.818" cy="488" r="1.3" fill="#A75D46" stroke="#A75D46" stroke-width="0"/>
+<circle cx="745.364" cy="488" r="1.3" fill="#A75D46" stroke="#A75D46" stroke-width="0"/>
+<circle cx="751.909" cy="488" r="1.3" fill="#A75D46" stroke="#A75D46" stroke-width="0"/>
+<circle cx="758.455" cy="488" r="1.3" fill="#A75D46" stroke="#A75D46" stroke-width="0"/>
+<circle cx="765" cy="488" r="1.3" fill="#A75D46" stroke="#A75D46" stroke-width="0"/>
 <text x="765" y="155" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="700" fill="#A75D46" text-anchor="start">Sparse Mixture of Experts</text>
 <text x="1313" y="154" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="600" fill="#617075" text-anchor="end"></text>
 <circle cx="1303" cy="164" r="1.05" fill="#A75D46" stroke="#A75D46" stroke-width="0"/>

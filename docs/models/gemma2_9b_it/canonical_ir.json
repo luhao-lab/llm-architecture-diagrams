@@ -3,9 +3,11 @@
   "title": "Gemma 2 (9B)",
   "sources": [
     {
-      "label": "Model config",
-      "url": "https://huggingface.co/unsloth/gemma-2-9b-it/blob/main/config.json",
-      "sha256": "254c9ec00ccbe74996e1926f2629e6a4e4a1b5ebd97ed5f0cb7a6ab726689d3b"
+      "label": "Reviewed config snapshot",
+      "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/configs/gemma2_9b_it.json",
+      "sha256": "7b881c1a317cc0ff34d36efdbd3668c10a2e7e6d5acae600a07f62bdd74d2cf8",
+      "upstream_sha256": "254c9ec00ccbe74996e1926f2629e6a4e4a1b5ebd97ed5f0cb7a6ab726689d3b",
+      "upstream_url": "https://huggingface.co/unsloth/gemma-2-9b-it/blob/main/config.json"
     },
     {
       "label": "modeling_gemma2",
@@ -1921,6 +1923,39 @@
           }
         ]
       },
+      "available_level": 3,
+      "evidence_scope": "module",
+      "evidence": [
+        {
+          "ref": "modeling_gemma2:Gemma2Attention.forward",
+          "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+          "start": 202,
+          "end": 261,
+          "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+        },
+        {
+          "ref": "modeling_gemma2:Gemma2Attention.__init__",
+          "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+          "start": 177,
+          "end": 200,
+          "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+        },
+        {
+          "ref": "modeling_gemma2:eager_attention_forward",
+          "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+          "start": 139,
+          "end": 171,
+          "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+        },
+        {
+          "ref": "modeling_gemma2:Gemma2DecoderLayer.forward",
+          "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+          "start": 279,
+          "end": 344,
+          "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+        }
+      ],
+      "claims": [],
       "abstraction": {
         "groups": [
           {
@@ -4288,6 +4323,25 @@
         ],
         "state_ports": []
       },
+      "available_level": 3,
+      "evidence_scope": "module",
+      "evidence": [
+        {
+          "ref": "modeling_gemma2:Gemma2MLP.forward",
+          "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+          "start": 88,
+          "end": 90,
+          "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+        },
+        {
+          "ref": "modeling_gemma2:Gemma2MLP.__init__",
+          "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+          "start": 78,
+          "end": 86,
+          "sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06"
+        }
+      ],
+      "claims": [],
       "abstraction": {},
       "views": {
         "L1": {
@@ -5162,5 +5216,55 @@
       "detail_anchor": null,
       "learning_illustration": null
     }
-  ]
+  ],
+  "evidence_contract": {
+    "version": 1,
+    "configuration": {
+      "status": "adapted",
+      "path": "examples/configs/gemma2_9b_it.json",
+      "sha256": "7b881c1a317cc0ff34d36efdbd3668c10a2e7e6d5acae600a07f62bdd74d2cf8",
+      "source_url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/configs/gemma2_9b_it.json",
+      "facts": [
+        {
+          "path": "main.hidden",
+          "value": 3584,
+          "status": "snapshot-matched",
+          "config_path": "hidden_size"
+        },
+        {
+          "path": "main.layers",
+          "value": 42,
+          "status": "snapshot-matched",
+          "config_path": "num_hidden_layers"
+        },
+        {
+          "path": "main.vocab",
+          "value": 256000,
+          "status": "snapshot-matched",
+          "config_path": "vocab_size"
+        },
+        {
+          "path": "main.context",
+          "value": 8192,
+          "status": "snapshot-matched",
+          "config_path": "max_position_embeddings"
+        }
+      ]
+    },
+    "source_revisions": [
+      {
+        "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/configs/gemma2_9b_it.json",
+        "status": "pinned"
+      },
+      {
+        "url": "https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/models/gemma2/modeling_gemma2.py",
+        "status": "reference-link"
+      }
+    ],
+    "module_scope": {
+      "gqa": "module",
+      "geglu": "module"
+    },
+    "scope": "Configuration matches and source navigation; module citations do not establish numerical equivalence."
+  }
 }

@@ -380,7 +380,19 @@
             "lane": 0.5,
             "width": 0.65,
             "role": "normal",
-            "shape": "text"
+            "shape": "text",
+            "canonical_nodes": [
+              "x"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [],
+            "boundary_outputs": [
+              "x->b0_0",
+              "x->b1_0",
+              "x->b2_0"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "b0_0",
@@ -390,7 +402,19 @@
             "width": 0.29333333333333333,
             "role": "normal",
             "shape": "box",
-            "sub": "64 Q heads"
+            "sub": "64 Q heads",
+            "canonical_nodes": [
+              "b0_0"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "x->b0_0"
+            ],
+            "boundary_outputs": [
+              "b0_0->merge"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "b1_0",
@@ -400,7 +424,19 @@
             "width": 0.29333333333333333,
             "role": "normal",
             "shape": "box",
-            "sub": "4 KV heads · D=128"
+            "sub": "4 KV heads · D=128",
+            "canonical_nodes": [
+              "b1_0"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "x->b1_0"
+            ],
+            "boundary_outputs": [
+              "b1_0->merge"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "b2_0",
@@ -410,7 +446,19 @@
             "width": 0.29333333333333333,
             "role": "normal",
             "shape": "box",
-            "sub": "4 index heads · D=128"
+            "sub": "4 index heads · D=128",
+            "canonical_nodes": [
+              "b2_0"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "x->b2_0"
+            ],
+            "boundary_outputs": [
+              "b2_0->b2_1"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "b2_1",
@@ -420,7 +468,19 @@
             "width": 0.29333333333333333,
             "role": "normal",
             "shape": "box",
-            "sub": "16 blocks × 128 tokens"
+            "sub": "16 blocks × 128 tokens",
+            "canonical_nodes": [
+              "b2_1"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "b2_0->b2_1"
+            ],
+            "boundary_outputs": [
+              "b2_1->merge"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "merge",
@@ -430,7 +490,21 @@
             "width": 0.78,
             "role": "key",
             "shape": "box",
-            "sub": "Causal visibility"
+            "sub": "Causal visibility",
+            "canonical_nodes": [
+              "merge"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "b0_0->merge",
+              "b1_0->merge",
+              "b2_1->merge"
+            ],
+            "boundary_outputs": [
+              "merge->out"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "out",
@@ -440,7 +514,17 @@
             "width": 0.72,
             "role": "normal",
             "shape": "box",
-            "sub": "Back to hidden size"
+            "sub": "Back to hidden size",
+            "canonical_nodes": [
+              "out"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "merge->out"
+            ],
+            "boundary_outputs": [],
+            "input_tensors": [],
+            "output_tensors": []
           }
         ],
         "edges": [
@@ -449,54 +533,94 @@
             "to": "b0_0",
             "from_frac": 0.16666666666666666,
             "id": "x->b0_0",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "x->b0_0"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "b0_0",
             "to": "merge",
             "to_frac": 0.16666666666666666,
             "id": "b0_0->merge",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "b0_0->merge"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "x",
             "to": "b1_0",
             "from_frac": 0.5,
             "id": "x->b1_0",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "x->b1_0"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "b1_0",
             "to": "merge",
             "to_frac": 0.5,
             "id": "b1_0->merge",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "b1_0->merge"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "x",
             "to": "b2_0",
             "from_frac": 0.8333333333333334,
             "id": "x->b2_0",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "x->b2_0"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "b2_0",
             "to": "b2_1",
             "id": "b2_0->b2_1",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "b2_0->b2_1"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "b2_1",
             "to": "merge",
             "to_frac": 0.8333333333333334,
             "id": "b2_1->merge",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "b2_1->merge"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "merge",
             "to": "out",
             "id": "merge->out",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "merge->out"
+            ],
+            "tensors": [],
+            "evidence": []
           }
         ],
         "inputs": [
@@ -505,8 +629,38 @@
         "outputs": [
           "out"
         ],
+        "canonical_partition": {
+          "x": "x",
+          "b0_0": "b0_0",
+          "b1_0": "b1_0",
+          "b2_0": "b2_0",
+          "b2_1": "b2_1",
+          "merge": "merge",
+          "out": "out"
+        },
         "state_ports": []
       },
+      "available_level": 2,
+      "evidence_scope": "context",
+      "evidence": [
+        {
+          "ref": "Model overview",
+          "url": "https://huggingface.co/MiniMaxAI/MiniMax-M3/blob/8f11016727d9e05be3ca12d45ce8ad88ccb2bafe/README.md"
+        },
+        {
+          "ref": "MiniMaxM3VLDecoderLayer.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/minimax_m3_vl/modeling_minimax_m3_vl.py",
+          "start": 516,
+          "end": 540
+        },
+        {
+          "ref": "MiniMaxM3VLTextModel.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/minimax_m3_vl/modeling_minimax_m3_vl.py",
+          "start": 598,
+          "end": 657
+        }
+      ],
+      "claims": [],
       "abstraction": {},
       "views": {
         "L1": {
@@ -950,7 +1104,19 @@
             "lane": 0.5,
             "width": 0.65,
             "role": "normal",
-            "shape": "text"
+            "shape": "text",
+            "canonical_nodes": [
+              "x"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [],
+            "boundary_outputs": [
+              "x->router",
+              "x->routed",
+              "x->shared"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "router",
@@ -960,7 +1126,20 @@
             "width": 0.3,
             "role": "normal",
             "shape": "box",
-            "sub": "4 / 128 selected"
+            "sub": "4 / 128 selected",
+            "canonical_nodes": [
+              "router"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "x->router"
+            ],
+            "boundary_outputs": [
+              "router->routed",
+              "router->merge"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "routed",
@@ -970,7 +1149,20 @@
             "width": 0.35,
             "role": "normal",
             "shape": "box",
-            "sub": "3,072 wide"
+            "sub": "3,072 wide",
+            "canonical_nodes": [
+              "routed"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "x->routed",
+              "router->routed"
+            ],
+            "boundary_outputs": [
+              "routed->merge"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "merge",
@@ -979,7 +1171,20 @@
             "lane": 0.54,
             "width": 0.4,
             "role": "key",
-            "shape": "box"
+            "shape": "box",
+            "canonical_nodes": [
+              "merge"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "routed->merge",
+              "router->merge"
+            ],
+            "boundary_outputs": [
+              "merge->add"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "shared",
@@ -989,7 +1194,19 @@
             "width": 0.24,
             "role": "normal",
             "shape": "box",
-            "sub": "1 shared"
+            "sub": "1 shared",
+            "canonical_nodes": [
+              "shared"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "x->shared"
+            ],
+            "boundary_outputs": [
+              "shared->add"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "add",
@@ -998,7 +1215,20 @@
             "lane": 0.54,
             "width": 0.65,
             "role": "normal",
-            "shape": "op"
+            "shape": "op",
+            "canonical_nodes": [
+              "add"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "merge->add",
+              "shared->add"
+            ],
+            "boundary_outputs": [
+              "add->out"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "out",
@@ -1007,7 +1237,17 @@
             "lane": 0.54,
             "width": 0.6,
             "role": "normal",
-            "shape": "text"
+            "shape": "text",
+            "canonical_nodes": [
+              "out"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "add->out"
+            ],
+            "boundary_outputs": [],
+            "input_tensors": [],
+            "output_tensors": []
           }
         ],
         "edges": [
@@ -1016,14 +1256,24 @@
             "to": "router",
             "from_frac": 0.2,
             "id": "x->router",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "x->router"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "x",
             "to": "routed",
             "from_frac": 0.55,
             "id": "x->routed",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "x->routed"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "router",
@@ -1031,13 +1281,23 @@
             "kind": "control",
             "to_port": "left",
             "from_port": "top",
-            "id": "router->routed"
+            "id": "router->routed",
+            "canonical_edges": [
+              "router->routed"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "routed",
             "to": "merge",
             "id": "routed->merge",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "routed->merge"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "router",
@@ -1047,20 +1307,35 @@
             "from_port": "left",
             "to_port": "left",
             "id": "router->merge",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "router->merge"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "x",
             "to": "shared",
             "from_frac": 0.9,
             "id": "x->shared",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "x->shared"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "merge",
             "to": "add",
             "id": "merge->add",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "merge->add"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "shared",
@@ -1068,13 +1343,23 @@
             "route": "right",
             "to_port": "right",
             "id": "shared->add",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "shared->add"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "add",
             "to": "out",
             "id": "add->out",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "add->out"
+            ],
+            "tensors": [],
+            "evidence": []
           }
         ],
         "inputs": [
@@ -1083,8 +1368,38 @@
         "outputs": [
           "out"
         ],
+        "canonical_partition": {
+          "x": "x",
+          "router": "router",
+          "routed": "routed",
+          "merge": "merge",
+          "shared": "shared",
+          "add": "add",
+          "out": "out"
+        },
         "state_ports": []
       },
+      "available_level": 2,
+      "evidence_scope": "context",
+      "evidence": [
+        {
+          "ref": "Model overview",
+          "url": "https://huggingface.co/MiniMaxAI/MiniMax-M3/blob/8f11016727d9e05be3ca12d45ce8ad88ccb2bafe/README.md"
+        },
+        {
+          "ref": "MiniMaxM3VLDecoderLayer.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/minimax_m3_vl/modeling_minimax_m3_vl.py",
+          "start": 516,
+          "end": 540
+        },
+        {
+          "ref": "MiniMaxM3VLTextModel.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/minimax_m3_vl/modeling_minimax_m3_vl.py",
+          "start": 598,
+          "end": 657
+        }
+      ],
+      "claims": [],
       "abstraction": {},
       "views": {
         "L1": {
@@ -1531,5 +1846,59 @@
       "learning_illustration": null
     }
   ],
-  "coverage": "overview"
+  "coverage": "overview",
+  "evidence_contract": {
+    "version": 1,
+    "configuration": {
+      "status": "exact",
+      "path": "examples/configs/minimax_m3.json",
+      "sha256": "c9c97ce1e4eece60012d5a10ea87717458bfb1f19c2c7a615a3dbff83d090c6b",
+      "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-M3/blob/8f11016727d9e05be3ca12d45ce8ad88ccb2bafe/config.json",
+      "facts": [
+        {
+          "path": "main.hidden",
+          "value": 6144,
+          "status": "config-verified",
+          "config_path": "text_config.hidden_size"
+        },
+        {
+          "path": "main.layers",
+          "value": 60,
+          "status": "config-verified",
+          "config_path": "text_config.num_hidden_layers"
+        },
+        {
+          "path": "main.vocab",
+          "value": 200064,
+          "status": "config-verified",
+          "config_path": "text_config.vocab_size"
+        },
+        {
+          "path": "main.context",
+          "value": 1048576,
+          "status": "config-verified",
+          "config_path": "text_config.max_position_embeddings"
+        }
+      ]
+    },
+    "source_revisions": [
+      {
+        "url": "https://huggingface.co/MiniMaxAI/MiniMax-M3/blob/8f11016727d9e05be3ca12d45ce8ad88ccb2bafe/config.json",
+        "status": "pinned"
+      },
+      {
+        "url": "https://huggingface.co/MiniMaxAI/MiniMax-M3/blob/8f11016727d9e05be3ca12d45ce8ad88ccb2bafe/README.md",
+        "status": "pinned"
+      },
+      {
+        "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/minimax_m3_vl/modeling_minimax_m3_vl.py",
+        "status": "pinned"
+      }
+    ],
+    "module_scope": {
+      "msa": "context",
+      "moe": "context"
+    },
+    "scope": "Configuration matches and source navigation; module citations do not establish numerical equivalence."
+  }
 }

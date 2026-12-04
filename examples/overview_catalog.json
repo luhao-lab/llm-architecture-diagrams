@@ -397,7 +397,18 @@
         "other"
       ]
     ],
-    "block_label": "40 Transformer layers"
+    "block_label": "40 Transformer layers",
+    "repository_created": "2026-10-17",
+    "repository_date_source": "https://huggingface.co/api/models/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "model_repository": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "main_side_paths": [
+      {
+        "id": "shared_global_kv",
+        "label": "Shared global K/V",
+        "source": "block1",
+        "target": "block2"
+      }
+    ]
   },
   {
     "id": "deepseek_v4_pro",
@@ -751,7 +762,10 @@
         "other"
       ]
     ],
-    "block_label": "61 Transformer layers"
+    "block_label": "61 Transformer layers",
+    "repository_created": "2026-04-22",
+    "repository_date_source": "https://huggingface.co/api/models/deepseek-ai/DeepSeek-V4-Pro",
+    "model_repository": "deepseek-ai/DeepSeek-V4-Pro"
   },
   {
     "id": "kimi_k3_1_pro",
@@ -1137,7 +1151,10 @@
         "other"
       ]
     ],
-    "notes_zh": "K3.1 的门控 DSA 来自官方模型概述，KDA 和 Attention Residual 复用 K3 系列公开源码作为参考。"
+    "notes_zh": "K3.1 的门控 DSA 来自官方模型概述，KDA 和 Attention Residual 复用 K3 系列公开源码作为参考。",
+    "repository_created": "2026-11-02",
+    "repository_date_source": "https://huggingface.co/api/models/moonshotai/Kimi-K3.1-Pro",
+    "model_repository": "moonshotai/Kimi-K3.1-Pro"
   },
   {
     "id": "glm_5_3_flash",
@@ -1485,7 +1502,10 @@
         "other"
       ]
     ],
-    "block_label": "45 Transformer layers"
+    "block_label": "45 Transformer layers",
+    "repository_created": "2026-08-25",
+    "repository_date_source": "https://huggingface.co/api/models/zai-org/GLM-5.3-Flash",
+    "model_repository": "zai-org/GLM-5.3-Flash"
   },
   {
     "id": "minimax_m3_1_flash",
@@ -1731,7 +1751,10 @@
     "attention_refs": [
       "msa"
     ],
-    "ffn_refs": []
+    "ffn_refs": [],
+    "repository_created": "2026-10-17",
+    "repository_date_source": "https://huggingface.co/api/models/MiniMaxAI/MiniMax-M3.1-Flash",
+    "model_repository": "MiniMaxAI/MiniMax-M3.1-Flash"
   },
   {
     "id": "minimax_m4",
@@ -1743,7 +1766,7 @@
     "block": "pre",
     "attention": [
       "MSA2 sparse attention",
-      "68 layers · 128 Q / 1 shared KV"
+      "128 Q / 1 KV · 66 lookahead + 2 direct"
     ],
     "ffn": [
       "Dense FFN or MoE",
@@ -2185,7 +2208,15 @@
       "moe"
     ],
     "context_display": "1M (report)",
-    "notes_zh": "根据技术报告 §2.1 与 §4.2 绘制。词表大小和 checkpoint Forward 实现仍待确认。"
+    "notes_zh": "根据技术报告 §2.1 与 §4.2 绘制。词表大小和 checkpoint Forward 实现仍待确认。",
+    "main_side_paths": [
+      {
+        "id": "lookahead",
+        "label": "Lookahead indexer",
+        "sub": "x′ from n−2 · 66 layers",
+        "target": "attention"
+      }
+    ]
   },
   {
     "id": "inkling_2_mini",
@@ -2746,8 +2777,8 @@
         "other"
       ],
       [
-        "Shared loop core",
-        "12 layers × 3 · local/global + MoE",
+        "Shared loop core ×3",
+        "12 parameter layers · prior-pass message",
         "recurrent",
         [
           "loop",
@@ -2766,7 +2797,10 @@
       "executed_layers": 48,
       "parameter_sharing": true
     },
-    "block_label": "24 parameter layers · 48 executions"
+    "block_label": "24 parameter layers · 48 executions",
+    "repository_created": "2026-11-17",
+    "repository_date_source": "https://huggingface.co/api/models/thinkingmachines/Inkling-2-Mini",
+    "model_repository": "thinkingmachines/Inkling-2-Mini"
   },
   {
     "id": "sensenova_loop_9b",
@@ -2957,7 +2991,10 @@
       "executed_layers": 56,
       "parameter_sharing": true
     },
-    "block_label": "32 parameter layers · 56 executions"
+    "block_label": "32 parameter layers · 56 executions",
+    "repository_created": "2026-11-17",
+    "repository_date_source": "https://huggingface.co/api/models/sensenova/SenseNova-Loop-9B",
+    "model_repository": "sensenova/SenseNova-Loop-9B"
   },
   {
     "id": "hy4",
@@ -3243,7 +3280,10 @@
         "",
         "other"
       ]
-    ]
+    ],
+    "repository_created": "2026-10-29",
+    "repository_date_source": "https://huggingface.co/api/models/tencent/Hy4",
+    "model_repository": "tencent/Hy4"
   },
   {
     "id": "mimo_v2_6_pro",
@@ -3436,7 +3476,10 @@
     "attention_refs": [
       "gqa"
     ],
-    "ffn_refs": []
+    "ffn_refs": [],
+    "repository_created": "2026-09-21",
+    "repository_date_source": "https://huggingface.co/api/models/XiaomiMiMo/MiMo-V2.6-Pro-RL",
+    "model_repository": "XiaomiMiMo/MiMo-V2.6-Pro-RL"
   },
   {
     "id": "nemotron_3_5_super_vl",
@@ -3834,7 +3877,10 @@
       "mamba",
       "moe"
     ],
-    "context_display": "1,048,576"
+    "context_display": "1,048,576",
+    "repository_created": "2026-10-12",
+    "repository_date_source": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+    "model_repository": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16"
   },
   {
     "id": "muse_spark_open",
@@ -4029,7 +4075,10 @@
     ],
     "ffn_refs": [],
     "notes_zh": "官方 checkpoint 配置受限。维度取自官方模型概述和公开参考实现。",
-    "context_display": "1M (reported)"
+    "context_display": "1M (reported)",
+    "repository_created": "2026-09-15",
+    "repository_date_source": "https://huggingface.co/api/models/meta-models/Muse-Spark-Open-816B-A42B",
+    "model_repository": "meta-models/Muse-Spark-Open-816B-A42B"
   },
   {
     "id": "mistral_large_4",
@@ -4272,7 +4321,10 @@
     "attention_refs": [
       "dsa"
     ],
-    "ffn_refs": []
+    "ffn_refs": [],
+    "repository_created": "2026-09-30",
+    "repository_date_source": "https://huggingface.co/api/models/mistralai/Mistral-Large-4-1T-A52B",
+    "model_repository": "mistralai/Mistral-Large-4-1T-A52B"
   },
   {
     "id": "gemma4_26b_a4b",
@@ -4473,7 +4525,10 @@
     "attention_refs": [
       "gqa"
     ],
-    "ffn_refs": []
+    "ffn_refs": [],
+    "repository_created": "2026-03-12",
+    "repository_date_source": "https://huggingface.co/api/models/google/gemma-4-26B-A4B",
+    "model_repository": "google/gemma-4-26B-A4B"
   },
   {
     "id": "amazon_ergo",
@@ -4697,7 +4752,10 @@
     "attention_refs": [
       "gqa"
     ],
-    "ffn_refs": []
+    "ffn_refs": [],
+    "repository_created": "2026-11-23",
+    "repository_date_source": "https://huggingface.co/api/models/Amazon-FMR/Ergo",
+    "model_repository": "Amazon-FMR/Ergo"
   },
   {
     "id": "ernie_5_5_flash",
@@ -4971,7 +5029,10 @@
         "expert"
       ]
     ],
-    "notes_zh": "官方模型卡和配置确认混合注意力层数。残差连接与底层算子仍需源码核对。"
+    "notes_zh": "官方模型卡和配置确认混合注意力层数。残差连接与底层算子仍需源码核对。",
+    "repository_created": "2026-10-21",
+    "repository_date_source": "https://huggingface.co/api/models/baidu/ERNIE-5.5-Flash-Base",
+    "model_repository": "baidu/ERNIE-5.5-Flash-Base"
   },
   {
     "id": "step_5_preview",
@@ -5176,7 +5237,10 @@
     "attention_refs": [
       "csa"
     ],
-    "ffn_refs": []
+    "ffn_refs": [],
+    "repository_created": "2026-09-20",
+    "repository_date_source": "https://huggingface.co/api/models/stepfun-ai/Step-5-Preview",
+    "model_repository": "stepfun-ai/Step-5-Preview"
   },
   {
     "id": "olmicro_2_7b",
@@ -5592,7 +5656,10 @@
       "gqa"
     ],
     "ffn_refs": [],
-    "embedding_norm": true
+    "embedding_norm": true,
+    "repository_created": "2026-11-15",
+    "repository_date_source": "https://huggingface.co/api/models/allenai/olmicro-2.7b-base",
+    "model_repository": "allenai/olmicro-2.7b-base"
   },
   {
     "id": "longcat_2_5",
@@ -5785,7 +5852,10 @@
         ]
       ]
     ],
-    "notes_zh": "官方配置确认这些机制。具体子层拓扑和路由规则仍待 Forward 源码核对。"
+    "notes_zh": "官方配置确认这些机制。具体子层拓扑和路由规则仍待 Forward 源码核对。",
+    "repository_created": "2026-11-04",
+    "repository_date_source": "https://huggingface.co/api/models/meituan-longcat/LongCat-2.5",
+    "model_repository": "meituan-longcat/LongCat-2.5"
   },
   {
     "id": "ling_3_2_air",
@@ -6040,7 +6110,10 @@
       "linear",
       "mla"
     ],
-    "ffn_refs": []
+    "ffn_refs": [],
+    "repository_created": "2026-11-23",
+    "repository_date_source": "https://huggingface.co/api/models/inclusionAI/Ling-3.2-air",
+    "model_repository": "inclusionAI/Ling-3.2-air"
   },
   {
     "id": "deepseek_v4_flash",
@@ -6394,7 +6467,10 @@
         "other"
       ]
     ],
-    "block_label": "43 Transformer layers"
+    "block_label": "43 Transformer layers",
+    "repository_created": "2026-04-22",
+    "repository_date_source": "https://huggingface.co/api/models/deepseek-ai/DeepSeek-V4-Flash",
+    "model_repository": "deepseek-ai/DeepSeek-V4-Flash"
   },
   {
     "id": "kimi_k3",
@@ -6769,7 +6845,10 @@
         "",
         "other"
       ]
-    ]
+    ],
+    "repository_created": "2026-06-13",
+    "repository_date_source": "https://huggingface.co/api/models/moonshotai/Kimi-K3",
+    "model_repository": "moonshotai/Kimi-K3"
   },
   {
     "id": "kimi_linear",
@@ -7026,7 +7105,10 @@
       "linear",
       "mla"
     ],
-    "ffn_refs": []
+    "ffn_refs": [],
+    "repository_created": "2025-10-30",
+    "repository_date_source": "https://huggingface.co/api/models/moonshotai/Kimi-Linear-48B-A3B-Base",
+    "model_repository": "moonshotai/Kimi-Linear-48B-A3B-Base"
   },
   {
     "id": "minimax_m3",
@@ -7272,7 +7354,10 @@
     "attention_refs": [
       "msa"
     ],
-    "ffn_refs": []
+    "ffn_refs": [],
+    "repository_created": "2026-06-02",
+    "repository_date_source": "https://huggingface.co/api/models/MiniMaxAI/MiniMax-M3",
+    "model_repository": "MiniMaxAI/MiniMax-M3"
   },
   {
     "id": "inkling_2_small",
@@ -7542,7 +7627,10 @@
         "other"
       ]
     ],
-    "block_label": "48 Transformer layers"
+    "block_label": "48 Transformer layers",
+    "repository_created": "2026-11-04",
+    "repository_date_source": "https://huggingface.co/api/models/thinkingmachines/Inkling-2-Small",
+    "model_repository": "thinkingmachines/Inkling-2-Small"
   },
   {
     "id": "hy4_flash",
@@ -7792,7 +7880,10 @@
       "dsa"
     ],
     "ffn_refs": [],
-    "notes_zh": "根据官方配置与模型概述绘制，Forward 实现待核对。"
+    "notes_zh": "根据官方配置与模型概述绘制，Forward 实现待核对。",
+    "repository_created": "2026-11-17",
+    "repository_date_source": "https://huggingface.co/api/models/tencent/Hy4-flash",
+    "model_repository": "tencent/Hy4-flash"
   },
   {
     "id": "mimo_v2_6_flash",
@@ -7985,7 +8076,10 @@
     "attention_refs": [
       "gqa"
     ],
-    "ffn_refs": []
+    "ffn_refs": [],
+    "repository_created": "2026-09-21",
+    "repository_date_source": "https://huggingface.co/api/models/XiaomiMiMo/MiMo-V2.6-Flash-RL",
+    "model_repository": "XiaomiMiMo/MiMo-V2.6-Flash-RL"
   },
   {
     "id": "mistral_small_4",
@@ -8210,7 +8304,10 @@
     "attention_refs": [
       "mla"
     ],
-    "ffn_refs": []
+    "ffn_refs": [],
+    "repository_created": "2026-01-23",
+    "repository_date_source": "https://huggingface.co/api/models/mistralai/Mistral-Small-4-119B-2603",
+    "model_repository": "mistralai/Mistral-Small-4-119B-2603"
   },
   {
     "id": "nemotron_3_ultra",
@@ -8629,7 +8726,10 @@
       "mamba",
       "moe"
     ],
-    "context_display": "262,144"
+    "context_display": "262,144",
+    "repository_created": "2026-06-03",
+    "repository_date_source": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4",
+    "model_repository": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4"
   },
   {
     "id": "nemotron_3_5_lightning",
@@ -8959,7 +9059,10 @@
       "mamba",
       "moe"
     ],
-    "context_display": "262,144"
+    "context_display": "262,144",
+    "repository_created": "2026-08-05",
+    "repository_date_source": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-Base-BF16",
+    "model_repository": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-Base-BF16"
   },
   {
     "id": "nemotron_3_5_bolt",
@@ -9359,7 +9462,10 @@
       "mamba",
       "moe"
     ],
-    "context_display": "262,144"
+    "context_display": "262,144",
+    "repository_created": "2026-10-07",
+    "repository_date_source": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB",
+    "model_repository": "nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB"
   },
   {
     "id": "gemma4_12b",
@@ -9465,7 +9571,10 @@
     "attention_refs": [
       "gqa"
     ],
-    "ffn_refs": []
+    "ffn_refs": [],
+    "repository_created": "2026-05-23",
+    "repository_date_source": "https://huggingface.co/api/models/google/gemma-4-12B",
+    "model_repository": "google/gemma-4-12B"
   },
   {
     "id": "gemma4_31b",
@@ -9571,7 +9680,10 @@
     "attention_refs": [
       "gqa"
     ],
-    "ffn_refs": []
+    "ffn_refs": [],
+    "repository_created": "2026-03-12",
+    "repository_date_source": "https://huggingface.co/api/models/google/gemma-4-31B",
+    "model_repository": "google/gemma-4-31B"
   },
   {
     "id": "gemma4_e4b",
@@ -9682,7 +9794,10 @@
     "layer_suffix": [
       "Per-layer input fusion",
       "Embedding gate + projection"
-    ]
+    ],
+    "repository_created": "2026-03-02",
+    "repository_date_source": "https://huggingface.co/api/models/google/gemma-4-E4B",
+    "model_repository": "google/gemma-4-E4B"
   },
   {
     "id": "muse_glimmer",
@@ -9785,7 +9900,10 @@
     "attention_refs": [
       "gqa"
     ],
-    "ffn_refs": []
+    "ffn_refs": [],
+    "repository_created": "2026-08-09",
+    "repository_date_source": "https://huggingface.co/api/models/meta-models/Muse-Glimmer-30B",
+    "model_repository": "meta-models/Muse-Glimmer-30B"
   },
   {
     "id": "llama_4_maverick",
@@ -10018,7 +10136,10 @@
       "gqa"
     ],
     "ffn_refs": [],
-    "notes_zh": "官方 checkpoint 配置受限，使用公开兼容架构镜像的配置。"
+    "notes_zh": "官方 checkpoint 配置受限，使用公开兼容架构镜像的配置。",
+    "repository_created": "2025-04-06",
+    "repository_date_source": "https://huggingface.co/api/models/unsloth/Llama-4-Maverick-17B-128E-Instruct",
+    "model_repository": "unsloth/Llama-4-Maverick-17B-128E-Instruct"
   },
   {
     "id": "ling_3_1_flash",
@@ -10273,7 +10394,10 @@
       "linear",
       "mla"
     ],
-    "ffn_refs": []
+    "ffn_refs": [],
+    "repository_created": "2026-10-13",
+    "repository_date_source": "https://huggingface.co/api/models/inclusionAI/Ling-3.1-flash",
+    "model_repository": "inclusionAI/Ling-3.1-flash"
   },
   {
     "id": "lfm3_1_7b",
@@ -10400,7 +10524,10 @@
       "conv",
       "gqa"
     ],
-    "ffn_refs": []
+    "ffn_refs": [],
+    "repository_created": "2026-10-23",
+    "repository_date_source": "https://huggingface.co/api/models/LiquidAI/LFM3-1.7B",
+    "model_repository": "LiquidAI/LFM3-1.7B"
   },
   {
     "id": "command_a_plus",
@@ -10646,7 +10773,10 @@
         "other"
       ]
     ],
-    "notes_zh": "Forward 对同一归一化输入并行执行注意力与 FFN。参数规模采用官方披露口径。"
+    "notes_zh": "Forward 对同一归一化输入并行执行注意力与 FFN。参数规模采用官方披露口径。",
+    "repository_created": "2026-05-18",
+    "repository_date_source": "https://huggingface.co/api/models/CohereLabs/command-a-plus-05-2026-w4a4",
+    "model_repository": "CohereLabs/command-a-plus-05-2026-w4a4"
   },
   {
     "id": "granite_4_1_30b",
@@ -10744,7 +10874,10 @@
       "gqa"
     ],
     "ffn_refs": [],
-    "notes_zh": "源码对每个残差分支的输出执行乘法缩放，再与主干相加。"
+    "notes_zh": "源码对每个残差分支的输出执行乘法缩放，再与主干相加。",
+    "repository_created": "2026-04-06",
+    "repository_date_source": "https://huggingface.co/api/models/ibm-granite/granite-4.1-30b-base",
+    "model_repository": "ibm-granite/granite-4.1-30b-base"
   },
   {
     "id": "trinity_large",
@@ -10969,7 +11102,10 @@
     "attention_refs": [
       "gqa"
     ],
-    "ffn_refs": []
+    "ffn_refs": [],
+    "repository_created": "2026-01-27",
+    "repository_date_source": "https://huggingface.co/api/models/arcee-ai/Trinity-Large-Preview",
+    "model_repository": "arcee-ai/Trinity-Large-Preview"
   },
   {
     "id": "seed_oss_36b",
@@ -11067,7 +11203,10 @@
     "attention_refs": [
       "gqa"
     ],
-    "ffn_refs": []
+    "ffn_refs": [],
+    "repository_created": "2025-08-20",
+    "repository_date_source": "https://huggingface.co/api/models/ByteDance-Seed/Seed-OSS-36B-Instruct",
+    "model_repository": "ByteDance-Seed/Seed-OSS-36B-Instruct"
   },
   {
     "id": "phi_4_multimodal",
@@ -11282,6 +11421,9 @@
       "gqa"
     ],
     "ffn_refs": [],
-    "notes_zh": "图中标明文本主干和多模态适配器的公开源码入口，训练 Dropout 与适配器底层细节待补。"
+    "notes_zh": "图中标明文本主干和多模态适配器的公开源码入口，训练 Dropout 与适配器底层细节待补。",
+    "repository_created": "2025-02-24",
+    "repository_date_source": "https://huggingface.co/api/models/microsoft/Phi-4-multimodal-instruct",
+    "model_repository": "microsoft/Phi-4-multimodal-instruct"
   }
 ]

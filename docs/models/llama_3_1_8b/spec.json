@@ -234,7 +234,25 @@
           "3 × 4,096 × 14,336 linear weights (bias excluded).",
           "Gate and up project independently to 14,336; down returns to 4,096."
         ]
-      }
+      },
+      "evidence": [
+        {
+          "ref": "LlamaMLP.__init__",
+          "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/llama/modeling_llama.py",
+          "start": 153,
+          "end": 161,
+          "sha256": "372c7cbc56a0d265b43ab5acf96b0e3bc4cdd01010ef64106558206e51258432"
+        },
+        {
+          "ref": "LlamaMLP.forward",
+          "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/llama/modeling_llama.py",
+          "start": 163,
+          "end": 165,
+          "sha256": "372c7cbc56a0d265b43ab5acf96b0e3bc4cdd01010ef64106558206e51258432"
+        }
+      ],
+      "evidence_scope": "module",
+      "available_level": 3
     },
     {
       "id": "gqa",
@@ -686,13 +704,33 @@
           "Q: 4,096 · K/V: 1,024 each.",
           "O projection: 4,096 → 4,096."
         ]
-      }
+      },
+      "evidence": [
+        {
+          "ref": "LlamaAttention.__init__",
+          "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/llama/modeling_llama.py",
+          "start": 209,
+          "end": 230,
+          "sha256": "372c7cbc56a0d265b43ab5acf96b0e3bc4cdd01010ef64106558206e51258432"
+        },
+        {
+          "ref": "LlamaAttention.forward",
+          "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/llama/modeling_llama.py",
+          "start": 233,
+          "end": 271,
+          "sha256": "372c7cbc56a0d265b43ab5acf96b0e3bc4cdd01010ef64106558206e51258432"
+        }
+      ],
+      "evidence_scope": "module",
+      "available_level": 3
     }
   ],
   "sources": [
     {
       "label": "unsloth/Meta-Llama-3.1-8B-Instruct config (a2856192)",
-      "url": "https://huggingface.co/unsloth/Meta-Llama-3.1-8B-Instruct/blob/a2856192dd7c25b842431f39c179a6c2c2f627d1/config.json"
+      "url": "https://huggingface.co/unsloth/Meta-Llama-3.1-8B-Instruct/blob/a2856192dd7c25b842431f39c179a6c2c2f627d1/config.json",
+      "sha256": "073b48b1c601acd5e592000aaf13131055f26bb22e8fc71befced9b9213b6799",
+      "snapshot_path": "examples/configs/raw/llama_3_1_8b.json"
     },
     {
       "label": "Transformers llama (c7dbc44b)",
@@ -700,5 +738,55 @@
       "sha256": "372c7cbc56a0d265b43ab5acf96b0e3bc4cdd01010ef64106558206e51258432"
     }
   ],
-  "footnote": "32 growing KV caches · independent decoder layers"
+  "footnote": "32 growing KV caches · independent decoder layers",
+  "evidence_contract": {
+    "version": 1,
+    "configuration": {
+      "status": "exact",
+      "path": "examples/configs/raw/llama_3_1_8b.json",
+      "sha256": "073b48b1c601acd5e592000aaf13131055f26bb22e8fc71befced9b9213b6799",
+      "source_url": "https://huggingface.co/unsloth/Meta-Llama-3.1-8B-Instruct/blob/a2856192dd7c25b842431f39c179a6c2c2f627d1/config.json",
+      "facts": [
+        {
+          "path": "main.hidden",
+          "value": 4096,
+          "status": "config-verified",
+          "config_path": "hidden_size"
+        },
+        {
+          "path": "main.layers",
+          "value": 32,
+          "status": "config-verified",
+          "config_path": "num_hidden_layers"
+        },
+        {
+          "path": "main.vocab",
+          "value": 128256,
+          "status": "config-verified",
+          "config_path": "vocab_size"
+        },
+        {
+          "path": "main.context",
+          "value": 131072,
+          "status": "config-verified",
+          "config_path": "max_position_embeddings"
+        }
+      ]
+    },
+    "source_revisions": [
+      {
+        "url": "https://huggingface.co/unsloth/Meta-Llama-3.1-8B-Instruct/blob/a2856192dd7c25b842431f39c179a6c2c2f627d1/config.json",
+        "status": "pinned"
+      },
+      {
+        "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/llama/modeling_llama.py",
+        "status": "pinned"
+      }
+    ],
+    "module_scope": {
+      "dense": "module",
+      "gqa": "module"
+    },
+    "scope": "Configuration matches and source navigation; module citations do not establish numerical equivalence."
+  }
 }

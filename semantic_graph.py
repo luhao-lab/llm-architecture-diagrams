@@ -371,7 +371,11 @@ def architecture_ir(spec):
         "main":main_graph(spec["main"]),"execution":execution_schedule(spec["main"]),
         "training":deepcopy(spec["main"].get("training")),
         "modules":[{
-            "id":m["id"],"title":m["title"],"kind":m.get("kind"),"graph":module_graph(m,3),
+            "id":m["id"],"title":m["title"],"kind":m.get("kind"),
+            "graph":module_graph(m,m.get("available_level",3)),
+            "available_level":m.get("available_level",3),
+            "evidence_scope":m.get("evidence_scope"),"evidence":deepcopy(m.get("evidence",[])),
+            "claims":deepcopy(m.get("claims",[])),
             "abstraction":deepcopy(m.get("abstraction",{})),
             "views":{"L1":module_graph(m,1),"L2":module_graph(m,2)},
             "states":deepcopy(m.get("states",[])),"cost":deepcopy(m.get("cost")),
@@ -384,6 +388,8 @@ def architecture_ir(spec):
     }
     if spec.get("coverage"):
         result["coverage"]=spec["coverage"]
+    if spec.get("evidence_contract"):
+        result["evidence_contract"]=deepcopy(spec["evidence_contract"])
     if spec["main"].get("abstraction"):
         result["main_abstraction"]=deepcopy(spec["main"]["abstraction"])
         result["main_display"]=main_graph(spec["main"],2)

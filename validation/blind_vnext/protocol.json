@@ -1,0 +1,56 @@
+{
+  "scope": "Fresh threads received only the frozen raster and a reduced function signature. They were instructed not to read source, config, oracle or prior candidates, and reported compliance.",
+  "inputs": {
+    "sink": {
+      "image": "validation/blind_vnext/images/sink.png",
+      "sha256": "1dcee7013c401f789e37209390f28a2ec9ab44e148baf5088cf8bf98689f66b5",
+      "model": "gpt_oss_20b",
+      "diagram": "docs/models/gpt_oss_20b/mechanisms/gqa.svg",
+      "input_revision": "ec9fd15da16b732438520fad3acdf891c33ea282"
+    },
+    "indexer": {
+      "image": "validation/blind_vnext/images/indexer.png",
+      "sha256": "6f91c9988a39acde1fea0998836730353de442737b4e1c10db79eabb0315109a",
+      "model": "deepseek_v3_2",
+      "diagram": "docs/models/deepseek_v3_2/mechanisms/indexer.svg",
+      "input_revision": "ec9fd15da16b732438520fad3acdf891c33ea282"
+    },
+    "router": {
+      "image": "validation/blind_vnext/images/router.png",
+      "sha256": "34eeb64a30ec485d37f817ee1c78d81bc791256899aadcc33da6fea2258fd0c0",
+      "model": "glm_5",
+      "diagram": "docs/models/glm_5/mechanisms/moe.svg",
+      "input_revision": "ec9fd15da16b732438520fad3acdf891c33ea282"
+    },
+    "mamba": {
+      "image": "validation/blind_vnext/images/mamba.png",
+      "sha256": "591f13eea5c53efb06a5dcfd3645c4a0d79ecf8ac31544bf0c907dceb6a70714",
+      "model": "nemotron_3_nano",
+      "diagram": "docs/models/nemotron_3_nano/mechanisms/mamba.svg",
+      "input_revision": "ec9fd15da16b732438520fad3acdf891c33ea282"
+    },
+    "router_round2": {
+      "image": "validation/blind_vnext/images/router_round2.png",
+      "sha256": "6d70ac8438aa97aa014675a3b9d64c8e9de9cb2f385f8330887f7025c47a7998",
+      "model": "glm_5",
+      "diagram": "docs/models/glm_5/mechanisms/moe.svg",
+      "input_revision": "round2 corrected GLM graph"
+    },
+    "gptoss_backbone": {
+      "image": "validation/blind_vnext/images/gptoss_backbone.png",
+      "sha256": "806e37d99278317730baf4eda1b62bef0ddb0a6a94876db0ce46efd28ef2b6d7",
+      "model": "gpt_oss_20b",
+      "diagram": "docs/models/gpt_oss_20b/architecture.svg",
+      "input_revision": "ec9fd15da16b732438520fad3acdf891c33ea282"
+    },
+    "nemotron_backbone": {
+      "image": "validation/blind_vnext/images/nemotron_backbone.png",
+      "sha256": "3aa00b93f11c2d281b48e70e216958e02f2e3afc1f8ac7f7f11cef3a0fd8ca1a",
+      "model": "nemotron_3_nano",
+      "diagram": "docs/models/nemotron_3_nano/architecture.svg",
+      "input_revision": "ec9fd15da16b732438520fad3acdf891c33ea282"
+    }
+  },
+  "reference": "Pinned upstream source snapshot functions extracted without optional hardware-kernel decorators. Synthetic CPU tensors.",
+  "round2": "Only GLM router was independently reconstructed again after adding the explicit source denominator epsilon."
+}

@@ -70,7 +70,7 @@
       {
         "id": "block2",
         "label": "Causal decoder",
-        "rank": 4,
+        "rank": 5,
         "lane": 0.5,
         "width": 0.76,
         "role": "strong",
@@ -85,7 +85,7 @@
       {
         "id": "block3",
         "label": "Collapse residual streams",
-        "rank": 5,
+        "rank": 6,
         "lane": 0.5,
         "width": 0.76,
         "role": "normal",
@@ -94,7 +94,7 @@
       {
         "id": "final",
         "label": "Final RMSNorm",
-        "rank": 6,
+        "rank": 7,
         "lane": 0.5,
         "width": 0.76,
         "role": "normal",
@@ -103,7 +103,7 @@
       {
         "id": "head",
         "label": "LM head",
-        "rank": 7,
+        "rank": 8,
         "lane": 0.5,
         "width": 0.76,
         "role": "normal",
@@ -113,11 +113,21 @@
       {
         "id": "logits",
         "label": "Logits [B,T,129,280]",
-        "rank": 8,
+        "rank": 9,
         "lane": 0.5,
         "width": 0.76,
         "role": "normal",
         "shape": "text"
+      },
+      {
+        "id": "shared_global_kv",
+        "label": "Shared global K/V",
+        "rank": 4,
+        "lane": 0.17,
+        "width": 0.28,
+        "role": "normal",
+        "shape": "box",
+        "kind": "attention"
       }
     ],
     "edges": [
@@ -168,6 +178,24 @@
         "to": "logits",
         "id": "head->logits",
         "kind": "data"
+      },
+      {
+        "from": "block1",
+        "to": "shared_global_kv",
+        "from_port": "top",
+        "from_frac": 0.07,
+        "to_port": "bottom",
+        "id": "block1->shared_global_kv",
+        "kind": "data"
+      },
+      {
+        "from": "shared_global_kv",
+        "to": "block2",
+        "from_port": "top",
+        "to_port": "bottom",
+        "to_frac": 0.07,
+        "id": "shared_global_kv->block2",
+        "kind": "data"
       }
     ],
     "spine": [
@@ -185,7 +213,8 @@
       {
         "nodes": [
           "block1",
-          "block2"
+          "block2",
+          "shared_global_kv"
         ],
         "label": "40 Transformer layers",
         "label_right": "20 encoder + 20 decoder"
@@ -218,7 +247,18 @@
             "lane": 0.25,
             "width": 0.41,
             "role": "normal",
-            "shape": "text"
+            "shape": "text",
+            "canonical_nodes": [
+              "dec"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [],
+            "boundary_outputs": [
+              "dec->q",
+              "dec->local"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "enc",
@@ -227,7 +267,17 @@
             "lane": 0.76,
             "width": 0.42,
             "role": "normal",
-            "shape": "text"
+            "shape": "text",
+            "canonical_nodes": [
+              "enc"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [],
+            "boundary_outputs": [
+              "enc->global"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "q",
@@ -236,7 +286,19 @@
             "lane": 0.16,
             "width": 0.27,
             "role": "normal",
-            "shape": "box"
+            "shape": "box",
+            "canonical_nodes": [
+              "q"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "dec->q"
+            ],
+            "boundary_outputs": [
+              "q->attn"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "local",
@@ -245,7 +307,19 @@
             "lane": 0.5,
             "width": 0.27,
             "role": "normal",
-            "shape": "box"
+            "shape": "box",
+            "canonical_nodes": [
+              "local"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "dec->local"
+            ],
+            "boundary_outputs": [
+              "local->attn"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "global",
@@ -255,7 +329,19 @@
             "width": 0.27,
             "role": "normal",
             "shape": "box",
-            "sub": "Encoder-derived"
+            "sub": "Encoder-derived",
+            "canonical_nodes": [
+              "global"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "enc->global"
+            ],
+            "boundary_outputs": [
+              "global->attn"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "attn",
@@ -265,7 +351,21 @@
             "width": 0.8,
             "role": "key",
             "shape": "box",
-            "sub": "Decoder queries read both paths"
+            "sub": "Decoder queries read both paths",
+            "canonical_nodes": [
+              "attn"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "q->attn",
+              "local->attn",
+              "global->attn"
+            ],
+            "boundary_outputs": [
+              "attn->out"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "out",
@@ -274,7 +374,17 @@
             "lane": 0.5,
             "width": 0.7,
             "role": "normal",
-            "shape": "text"
+            "shape": "text",
+            "canonical_nodes": [
+              "out"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "attn->out"
+            ],
+            "boundary_outputs": [],
+            "input_tensors": [],
+            "output_tensors": []
           }
         ],
         "edges": [
@@ -283,46 +393,81 @@
             "to": "q",
             "from_frac": 0.25,
             "id": "dec->q",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "dec->q"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "dec",
             "to": "local",
             "from_frac": 0.8,
             "id": "dec->local",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "dec->local"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "enc",
             "to": "global",
             "id": "enc->global",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "enc->global"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "q",
             "to": "attn",
             "to_frac": 0.18,
             "id": "q->attn",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "q->attn"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "local",
             "to": "attn",
             "id": "local->attn",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "local->attn"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "global",
             "to": "attn",
             "to_frac": 0.82,
             "id": "global->attn",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "global->attn"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "attn",
             "to": "out",
             "id": "attn->out",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "attn->out"
+            ],
+            "tensors": [],
+            "evidence": []
           }
         ],
         "inputs": [
@@ -332,8 +477,42 @@
         "outputs": [
           "out"
         ],
+        "canonical_partition": {
+          "dec": "dec",
+          "enc": "enc",
+          "q": "q",
+          "local": "local",
+          "global": "global",
+          "attn": "attn",
+          "out": "out"
+        },
         "state_ports": []
       },
+      "available_level": 2,
+      "evidence_scope": "module",
+      "evidence": [
+        {
+          "ref": "Model overview",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/08c8657f02291e11b6f6b63e0e16014f8e748518/README.md"
+        },
+        {
+          "ref": "Block.forward",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/08c8657f02291e11b6f6b63e0e16014f8e748518/inference/model.py",
+          "start": 970,
+          "end": 996
+        },
+        {
+          "ref": "Transformer.forward",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/08c8657f02291e11b6f6b63e0e16014f8e748518/inference/model.py",
+          "start": 1245,
+          "end": 1275
+        },
+        {
+          "ref": "Technical report: causal encoder-decoder",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/DeepSeek_V41_Tech_Report.pdf"
+        }
+      ],
+      "claims": [],
       "abstraction": {},
       "views": {
         "L1": {
@@ -776,7 +955,17 @@
             "role": "normal",
             "shape": "box",
             "sub": "Text tokens",
-            "kind": "other"
+            "kind": "other",
+            "canonical_nodes": [
+              "n0"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [],
+            "boundary_outputs": [
+              "n0->n1"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "n1",
@@ -787,7 +976,19 @@
             "role": "key",
             "shape": "box",
             "sub": "Layers 1, 14 (zero-based)",
-            "kind": "recurrent"
+            "kind": "recurrent",
+            "canonical_nodes": [
+              "n1"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "n0->n1"
+            ],
+            "boundary_outputs": [
+              "n1->n2"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "n2",
@@ -798,7 +999,19 @@
             "role": "key",
             "shape": "box",
             "sub": "Residual streams",
-            "kind": "recurrent"
+            "kind": "recurrent",
+            "canonical_nodes": [
+              "n2"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "n1->n2"
+            ],
+            "boundary_outputs": [
+              "n2->n3"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "n3",
@@ -808,7 +1021,17 @@
             "width": 0.76,
             "role": "normal",
             "shape": "box",
-            "kind": "other"
+            "kind": "other",
+            "canonical_nodes": [
+              "n3"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "n2->n3"
+            ],
+            "boundary_outputs": [],
+            "input_tensors": [],
+            "output_tensors": []
           }
         ],
         "edges": [
@@ -816,26 +1039,35 @@
             "from": "n0",
             "to": "n1",
             "id": "n0->n1",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "n0->n1"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "n1",
             "to": "n2",
             "id": "n1->n2",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "n1->n2"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "n2",
             "to": "n3",
             "id": "n2->n3",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "n2->n3"
+            ],
+            "tensors": [],
+            "evidence": []
           }
-        ],
-        "spine": [
-          "n0",
-          "n1",
-          "n2",
-          "n3"
         ],
         "inputs": [
           "n0"
@@ -843,8 +1075,42 @@
         "outputs": [
           "n3"
         ],
+        "canonical_partition": {
+          "n0": "n0",
+          "n1": "n1",
+          "n2": "n2",
+          "n3": "n3"
+        },
+        "spine": [
+          "n0",
+          "n1",
+          "n2",
+          "n3"
+        ],
+        "spine_lane": 0.5,
         "state_ports": []
       },
+      "available_level": 2,
+      "evidence_scope": "context",
+      "evidence": [
+        {
+          "ref": "Model overview",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/08c8657f02291e11b6f6b63e0e16014f8e748518/README.md"
+        },
+        {
+          "ref": "Block.forward",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/08c8657f02291e11b6f6b63e0e16014f8e748518/inference/model.py",
+          "start": 970,
+          "end": 996
+        },
+        {
+          "ref": "Transformer.forward",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/08c8657f02291e11b6f6b63e0e16014f8e748518/inference/model.py",
+          "start": 1245,
+          "end": 1275
+        }
+      ],
+      "claims": [],
       "abstraction": {},
       "views": {
         "L1": {
@@ -1131,7 +1397,19 @@
             "lane": 0.5,
             "width": 0.65,
             "role": "normal",
-            "shape": "text"
+            "shape": "text",
+            "canonical_nodes": [
+              "x"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [],
+            "boundary_outputs": [
+              "x->router",
+              "x->routed",
+              "x->shared"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "router",
@@ -1141,7 +1419,20 @@
             "width": 0.3,
             "role": "normal",
             "shape": "box",
-            "sub": "6 / 384 selected"
+            "sub": "6 / 384 selected",
+            "canonical_nodes": [
+              "router"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "x->router"
+            ],
+            "boundary_outputs": [
+              "router->routed",
+              "router->merge"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "routed",
@@ -1151,7 +1442,20 @@
             "width": 0.35,
             "role": "normal",
             "shape": "box",
-            "sub": "Selected expert FFN"
+            "sub": "Selected expert FFN",
+            "canonical_nodes": [
+              "routed"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "x->routed",
+              "router->routed"
+            ],
+            "boundary_outputs": [
+              "routed->merge"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "merge",
@@ -1160,7 +1464,20 @@
             "lane": 0.54,
             "width": 0.4,
             "role": "key",
-            "shape": "box"
+            "shape": "box",
+            "canonical_nodes": [
+              "merge"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "routed->merge",
+              "router->merge"
+            ],
+            "boundary_outputs": [
+              "merge->add"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "shared",
@@ -1170,7 +1487,19 @@
             "width": 0.24,
             "role": "normal",
             "shape": "box",
-            "sub": "1 shared"
+            "sub": "1 shared",
+            "canonical_nodes": [
+              "shared"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "x->shared"
+            ],
+            "boundary_outputs": [
+              "shared->add"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "add",
@@ -1179,7 +1508,20 @@
             "lane": 0.54,
             "width": 0.65,
             "role": "normal",
-            "shape": "op"
+            "shape": "op",
+            "canonical_nodes": [
+              "add"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "merge->add",
+              "shared->add"
+            ],
+            "boundary_outputs": [
+              "add->out"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "out",
@@ -1188,7 +1530,17 @@
             "lane": 0.54,
             "width": 0.6,
             "role": "normal",
-            "shape": "text"
+            "shape": "text",
+            "canonical_nodes": [
+              "out"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "add->out"
+            ],
+            "boundary_outputs": [],
+            "input_tensors": [],
+            "output_tensors": []
           }
         ],
         "edges": [
@@ -1197,14 +1549,24 @@
             "to": "router",
             "from_frac": 0.2,
             "id": "x->router",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "x->router"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "x",
             "to": "routed",
             "from_frac": 0.55,
             "id": "x->routed",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "x->routed"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "router",
@@ -1212,13 +1574,23 @@
             "kind": "control",
             "to_port": "left",
             "from_port": "top",
-            "id": "router->routed"
+            "id": "router->routed",
+            "canonical_edges": [
+              "router->routed"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "routed",
             "to": "merge",
             "id": "routed->merge",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "routed->merge"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "router",
@@ -1228,20 +1600,35 @@
             "from_port": "left",
             "to_port": "left",
             "id": "router->merge",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "router->merge"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "x",
             "to": "shared",
             "from_frac": 0.9,
             "id": "x->shared",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "x->shared"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "merge",
             "to": "add",
             "id": "merge->add",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "merge->add"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "shared",
@@ -1249,13 +1636,23 @@
             "route": "right",
             "to_port": "right",
             "id": "shared->add",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "shared->add"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "add",
             "to": "out",
             "id": "add->out",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "add->out"
+            ],
+            "tensors": [],
+            "evidence": []
           }
         ],
         "inputs": [
@@ -1264,8 +1661,38 @@
         "outputs": [
           "out"
         ],
+        "canonical_partition": {
+          "x": "x",
+          "router": "router",
+          "routed": "routed",
+          "merge": "merge",
+          "shared": "shared",
+          "add": "add",
+          "out": "out"
+        },
         "state_ports": []
       },
+      "available_level": 2,
+      "evidence_scope": "context",
+      "evidence": [
+        {
+          "ref": "Model overview",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/08c8657f02291e11b6f6b63e0e16014f8e748518/README.md"
+        },
+        {
+          "ref": "Block.forward",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/08c8657f02291e11b6f6b63e0e16014f8e748518/inference/model.py",
+          "start": 970,
+          "end": 996
+        },
+        {
+          "ref": "Transformer.forward",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/08c8657f02291e11b6f6b63e0e16014f8e748518/inference/model.py",
+          "start": 1245,
+          "end": 1275
+        }
+      ],
+      "claims": [],
       "abstraction": {},
       "views": {
         "L1": {
@@ -1707,5 +2134,64 @@
       "learning_illustration": null
     }
   ],
-  "coverage": "overview"
+  "coverage": "overview",
+  "evidence_contract": {
+    "version": 1,
+    "configuration": {
+      "status": "exact",
+      "path": "examples/configs/deepseek_v4_1_flash.json",
+      "sha256": "8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879",
+      "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/08c8657f02291e11b6f6b63e0e16014f8e748518/config.json",
+      "facts": [
+        {
+          "path": "main.hidden",
+          "value": 5120,
+          "status": "config-verified",
+          "config_path": "text_config.hidden_size"
+        },
+        {
+          "path": "main.layers",
+          "value": 40,
+          "status": "config-verified",
+          "config_path": "text_config.num_hidden_layers"
+        },
+        {
+          "path": "main.vocab",
+          "value": 129280,
+          "status": "config-verified",
+          "config_path": "text_config.vocab_size"
+        },
+        {
+          "path": "main.context",
+          "value": 1048576,
+          "status": "config-verified",
+          "config_path": "text_config.max_position_embeddings"
+        }
+      ]
+    },
+    "source_revisions": [
+      {
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/08c8657f02291e11b6f6b63e0e16014f8e748518/config.json",
+        "status": "pinned"
+      },
+      {
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/08c8657f02291e11b6f6b63e0e16014f8e748518/README.md",
+        "status": "pinned"
+      },
+      {
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/08c8657f02291e11b6f6b63e0e16014f8e748518/inference/model.py",
+        "status": "pinned"
+      },
+      {
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/DeepSeek_V41_Tech_Report.pdf",
+        "status": "pinned"
+      }
+    ],
+    "module_scope": {
+      "ced": "module",
+      "engram": "context",
+      "moe": "context"
+    },
+    "scope": "Configuration matches and source navigation; module citations do not establish numerical equivalence."
+  }
 }

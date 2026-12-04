@@ -159,5 +159,41 @@
         "ambiguous_shared_rails": []
       }
     }
+  },
+  "build_fingerprint": "ceac8dfee182020606a5e51b095ec540d0eb5f5a4830b05c92bfd21a402a8b59",
+  "build_environment": {
+    "format": 2,
+    "python": "3.12.9",
+    "platform": "darwin",
+    "pymupdf": "1.27.2.3",
+    "renderer": {
+      "archdiag.py": "6be029bd27b57edd0ae1fffe68d0563bbb63915facf36a66e1f9e1161913cd8f",
+      "semantic_graph.py": "d0765cd0190dcba1d8ba17a44584d190ea633f76276a6b1472baefd3cbd53b66",
+      "figure.py": "4721766059ba9a10eac13db63dd38b73818c7ebbafd4cab145db570eaffce0c8",
+      "learning_views.py": "8427aa0dbe4e465271d4e9feb662f1c8b4fc335b4d2f755a36bc1429f58c9fc3",
+      "execution.py": "abd59e28b49f3d85f5d2148ab26d52e081bc3851f7bbf5cf1bd41665a72e9fd3",
+      "visual_review.py": "e1a861400290a52cb98a352af4a0951633a67174d7bf976d016508f363ef5e2d",
+      "visual_primitives.py": "402ef620082432e739c9127c8fa1b8dd3a104ccc76b0b376580cd89e46a1dec8",
+      "overview_atlas.py": "529e7abee2da558c341c3f96c35618d237801e27091fee37e7e7fcc64c94fbee",
+      "schedule_views.py": "1e3272df3721a454bbb5d20cbb0bb5b1dcc638f9003be1bb6c2948c60ee428b3",
+      "adapters.py": "cb74bd96552cf6f37b3eb68826db1b69d53abc6dcb86c5daf77735f93a67cf1f",
+      "catalog_adapters.py": "94968458943ed87055359a87a1159c007032c7dc3f18fb3285be29aa18a8eaec",
+      "evidence.py": "8e609e02d7ac74079e627a953c68818654d586256e461d828cba59ab3981d3e3"
+    }
+  },
+  "artifact_sha256": {
+    "architecture.svg": "d130a4ecf5f902b0c10b6ec29098b1562d0894da3b02eda304222e1fd01317e4",
+    "canonical_ir.json": "ff498bc70fc8bad77b5ce8a79cc55b3bab3e2d7bb5007aa2e85c96946e0fdcf0",
+    "comparison.json": "3145606d510a669dcce3f40f4189890ed4b6f5b5e5b06d04cb499e352cf184fd",
+    "comparison.svg": "9bcd30698809a3dec19d345afaf3ecb6bf57ca275cac4358007740b4253dd00a",
+    "execution.json": "3482d230d084b8b58e3329b83d99d556769b3f9708e75d2e5411c6df5b8f9c1a",
+    "execution.svg": "f9e9db3b65e69d5e6b48aa1bbea287c06ce8cb5d782eda6eb95f5b2ba5d6dec0",
+    "learning_atlas.pdf": "3e1a01664b2e446ac6a08c4c6ad382bf19c8fad68fe0d6bc6e3e67c3c987f209",
+    "mechanisms/dense.svg": "28a5f856ce12a86a2e0449b7f7bcdff90abd72cadd64ad884222fcaf4c489bed",
+    "mechanisms/gqa.svg": "470c3587f89a6e634db5b529d760d9bdffafa46818488c655a28f4ed440018ec",
+    "spec.json": "abf4d79931c812b88aa6dbc0b0157c6621b0eecad81e5a0e75519383375c98f6",
+    "stages/decode.svg": "5b28f8e5edc785b5fb30da4305e98274b798a802628137b277ce19d886a14478",
+    "stages/prefill.svg": "7c3746fa9e0b6d19cf7804f31cef0aa2c05a4a24831243bd203ac5fe2dcf984e",
+    "stages/train.svg": "8a75ab4fce0ac6aa4438e004494cfecbfdba5ea2b1707e62da29c9a62cbb89da"
   }
 }

@@ -43,7 +43,7 @@ class SiteI18nTests(unittest.TestCase):
 
     def test_every_html_page_has_english_default_and_both_languages(self):
         pages = list((ROOT/'docs').rglob('*.html'))
-        self.assertEqual(len(pages), len(json.loads((ROOT/'docs/catalog.json').read_text()))+2)
+        self.assertEqual(len(pages), len(json.loads((ROOT/'docs/catalog.json').read_text()))+3)
         for path in pages:
             with self.subTest(page=path.relative_to(ROOT)):
                 parser=LanguageMarkup();parser.feed(path.read_text())
@@ -136,6 +136,7 @@ class SiteI18nTests(unittest.TestCase):
                 self.assertIsNone(row['state_mib'])
                 self.assertIsNone(row['decode_gflops'])
                 self.assertEqual(row['state_coverage'],'unavailable')
+                self.assertEqual(row['compute_coverage'],'unavailable')
                 self.assertNotIn('execution',manifest['views'])
                 self.assertNotIn('comparison',manifest['views'])
                 self.assertFalse((folder/'execution.json').is_file())

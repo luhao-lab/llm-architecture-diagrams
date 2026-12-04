@@ -314,7 +314,20 @@
             "lane": 0.5,
             "width": 0.68,
             "role": "normal",
-            "shape": "text"
+            "shape": "text",
+            "canonical_nodes": [
+              "x"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [],
+            "boundary_outputs": [
+              "x->qkv",
+              "x->beta",
+              "x->decay",
+              "x->outnorm"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "qkv",
@@ -324,7 +337,19 @@
             "width": 0.4,
             "role": "normal",
             "shape": "box",
-            "sub": "16 × 128 / 128 / 256"
+            "sub": "16 × 128 / 128 / 256",
+            "canonical_nodes": [
+              "qkv"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "x->qkv"
+            ],
+            "boundary_outputs": [
+              "qkv->conv"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "beta",
@@ -334,7 +359,19 @@
             "width": 0.25,
             "role": "normal",
             "shape": "box",
-            "sub": "2 × sigmoid"
+            "sub": "2 × sigmoid",
+            "canonical_nodes": [
+              "beta"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "x->beta"
+            ],
+            "boundary_outputs": [
+              "beta->rule"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "decay",
@@ -344,7 +381,19 @@
             "width": 0.25,
             "role": "normal",
             "shape": "box",
-            "sub": "−exp(A) × softplus"
+            "sub": "−exp(A) × softplus",
+            "canonical_nodes": [
+              "decay"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "x->decay"
+            ],
+            "boundary_outputs": [
+              "decay->rule"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "conv",
@@ -354,7 +403,19 @@
             "width": 0.4,
             "role": "normal",
             "shape": "box",
-            "sub": "Kernel 4 · SiLU"
+            "sub": "Kernel 4 · SiLU",
+            "canonical_nodes": [
+              "conv"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "qkv->conv"
+            ],
+            "boundary_outputs": [
+              "conv->norm"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "norm",
@@ -364,7 +425,19 @@
             "width": 0.4,
             "role": "normal",
             "shape": "box",
-            "sub": "Q scale 1/√128"
+            "sub": "Q scale 1/√128",
+            "canonical_nodes": [
+              "norm"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "conv->norm"
+            ],
+            "boundary_outputs": [
+              "norm->rule"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "rule",
@@ -374,7 +447,21 @@
             "width": 0.76,
             "role": "key",
             "shape": "box",
-            "sub": "Decay, correct, write, read"
+            "sub": "Decay, correct, write, read",
+            "canonical_nodes": [
+              "rule"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "norm->rule",
+              "beta->rule",
+              "decay->rule"
+            ],
+            "boundary_outputs": [
+              "rule->outnorm"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "outnorm",
@@ -383,7 +470,20 @@
             "lane": 0.5,
             "width": 0.74,
             "role": "normal",
-            "shape": "box"
+            "shape": "box",
+            "canonical_nodes": [
+              "outnorm"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "rule->outnorm",
+              "x->outnorm"
+            ],
+            "boundary_outputs": [
+              "outnorm->out"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "out",
@@ -393,7 +493,17 @@
             "width": 0.63,
             "role": "normal",
             "shape": "box",
-            "sub": "4,096 → 1,536"
+            "sub": "4,096 → 1,536",
+            "canonical_nodes": [
+              "out"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "outnorm->out"
+            ],
+            "boundary_outputs": [],
+            "input_tensors": [],
+            "output_tensors": []
           }
         ],
         "edges": [
@@ -402,66 +512,116 @@
             "to": "qkv",
             "from_frac": 0.15,
             "id": "x->qkv",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "x->qkv"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "x",
             "to": "beta",
             "from_frac": 0.57,
             "id": "x->beta",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "x->beta"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "x",
             "to": "decay",
             "from_frac": 0.94,
             "id": "x->decay",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "x->decay"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "qkv",
             "to": "conv",
             "id": "qkv->conv",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "qkv->conv"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "conv",
             "to": "norm",
             "id": "conv->norm",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "conv->norm"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "norm",
             "to": "rule",
             "to_frac": 0.2,
             "id": "norm->rule",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "norm->rule"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "beta",
             "to": "rule",
             "to_frac": 0.55,
             "id": "beta->rule",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "beta->rule"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "decay",
             "to": "rule",
             "to_frac": 0.85,
             "id": "decay->rule",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "decay->rule"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "rule",
             "to": "outnorm",
             "id": "rule->outnorm",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "rule->outnorm"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "outnorm",
             "to": "out",
             "id": "outnorm->out",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "outnorm->out"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "x",
@@ -471,7 +631,12 @@
             "to_port": "right",
             "label": "gate",
             "id": "x->outnorm",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "x->outnorm"
+            ],
+            "tensors": [],
+            "evidence": []
           }
         ],
         "inputs": [
@@ -480,8 +645,40 @@
         "outputs": [
           "out"
         ],
+        "canonical_partition": {
+          "x": "x",
+          "qkv": "qkv",
+          "beta": "beta",
+          "decay": "decay",
+          "conv": "conv",
+          "norm": "norm",
+          "rule": "rule",
+          "outnorm": "outnorm",
+          "out": "out"
+        },
         "state_ports": []
       },
+      "available_level": 2,
+      "evidence_scope": "context",
+      "evidence": [
+        {
+          "ref": "Model overview",
+          "url": "https://huggingface.co/allenai/olmicro-2.7b-base/blob/7a7826f1f95306b8e8f11da69a4ae6905dceab89/README.md"
+        },
+        {
+          "ref": "OlmicroAttentionDecoderLayer.forward",
+          "url": "https://huggingface.co/allenai/olmicro-2.7b-base/blob/7a7826f1f95306b8e8f11da69a4ae6905dceab89/modeling_olmicro.py",
+          "start": 812,
+          "end": 843
+        },
+        {
+          "ref": "OlmicroLinearAttentionDecoderLayer.forward",
+          "url": "https://huggingface.co/allenai/olmicro-2.7b-base/blob/7a7826f1f95306b8e8f11da69a4ae6905dceab89/modeling_olmicro.py",
+          "start": 868,
+          "end": 897
+        }
+      ],
+      "claims": [],
       "abstraction": {},
       "views": {
         "L1": {
@@ -1033,7 +1230,20 @@
             "lane": 0.5,
             "width": 0.72,
             "role": "normal",
-            "shape": "text"
+            "shape": "text",
+            "canonical_nodes": [
+              "x"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [],
+            "boundary_outputs": [
+              "x->q",
+              "x->k",
+              "x->v",
+              "x->gate"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "q",
@@ -1043,7 +1253,19 @@
             "width": 0.22,
             "role": "normal",
             "shape": "box",
-            "sub": "16 × 128"
+            "sub": "16 × 128",
+            "canonical_nodes": [
+              "q"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "x->q"
+            ],
+            "boundary_outputs": [
+              "q->qn"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "k",
@@ -1053,7 +1275,19 @@
             "width": 0.22,
             "role": "normal",
             "shape": "box",
-            "sub": "8 × 128"
+            "sub": "8 × 128",
+            "canonical_nodes": [
+              "k"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "x->k"
+            ],
+            "boundary_outputs": [
+              "k->kn"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "v",
@@ -1063,7 +1297,19 @@
             "width": 0.22,
             "role": "normal",
             "shape": "box",
-            "sub": "8 × 128"
+            "sub": "8 × 128",
+            "canonical_nodes": [
+              "v"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "x->v"
+            ],
+            "boundary_outputs": [
+              "v->attn"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "gate",
@@ -1073,7 +1319,19 @@
             "width": 0.23,
             "role": "normal",
             "shape": "box",
-            "sub": "2,048"
+            "sub": "2,048",
+            "canonical_nodes": [
+              "gate"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "x->gate"
+            ],
+            "boundary_outputs": [
+              "gate->sig"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "qn",
@@ -1082,7 +1340,19 @@
             "lane": 0.13,
             "width": 0.22,
             "role": "normal",
-            "shape": "box"
+            "shape": "box",
+            "canonical_nodes": [
+              "qn"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "q->qn"
+            ],
+            "boundary_outputs": [
+              "qn->attn"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "kn",
@@ -1091,7 +1361,19 @@
             "lane": 0.37,
             "width": 0.22,
             "role": "normal",
-            "shape": "box"
+            "shape": "box",
+            "canonical_nodes": [
+              "kn"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "k->kn"
+            ],
+            "boundary_outputs": [
+              "kn->attn"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "sig",
@@ -1100,7 +1382,19 @@
             "lane": 0.85,
             "width": 0.23,
             "role": "normal",
-            "shape": "box"
+            "shape": "box",
+            "canonical_nodes": [
+              "sig"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "gate->sig"
+            ],
+            "boundary_outputs": [
+              "sig->mul"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "attn",
@@ -1110,7 +1404,21 @@
             "width": 0.68,
             "role": "key",
             "shape": "box",
-            "sub": "16 Q / 8 KV"
+            "sub": "16 Q / 8 KV",
+            "canonical_nodes": [
+              "attn"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "qn->attn",
+              "kn->attn",
+              "v->attn"
+            ],
+            "boundary_outputs": [
+              "attn->mul"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "mul",
@@ -1119,7 +1427,20 @@
             "lane": 0.5,
             "width": 0.72,
             "role": "normal",
-            "shape": "op"
+            "shape": "op",
+            "canonical_nodes": [
+              "mul"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "attn->mul",
+              "sig->mul"
+            ],
+            "boundary_outputs": [
+              "mul->out"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "out",
@@ -1129,7 +1450,17 @@
             "width": 0.68,
             "role": "normal",
             "shape": "box",
-            "sub": "2,048 → 1,536"
+            "sub": "2,048 → 1,536",
+            "canonical_nodes": [
+              "out"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "mul->out"
+            ],
+            "boundary_outputs": [],
+            "input_tensors": [],
+            "output_tensors": []
           }
         ],
         "edges": [
@@ -1138,73 +1469,128 @@
             "to": "q",
             "from_frac": 0.13,
             "id": "x->q",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "x->q"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "x",
             "to": "k",
             "from_frac": 0.37,
             "id": "x->k",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "x->k"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "x",
             "to": "v",
             "from_frac": 0.61,
             "id": "x->v",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "x->v"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "x",
             "to": "gate",
             "from_frac": 0.85,
             "id": "x->gate",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "x->gate"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "q",
             "to": "qn",
             "id": "q->qn",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "q->qn"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "k",
             "to": "kn",
             "id": "k->kn",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "k->kn"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "gate",
             "to": "sig",
             "id": "gate->sig",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "gate->sig"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "qn",
             "to": "attn",
             "to_frac": 0.15,
             "id": "qn->attn",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "qn->attn"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "kn",
             "to": "attn",
             "to_frac": 0.48,
             "id": "kn->attn",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "kn->attn"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "v",
             "to": "attn",
             "to_frac": 0.8,
             "id": "v->attn",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "v->attn"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "attn",
             "to": "mul",
             "id": "attn->mul",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "attn->mul"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "sig",
@@ -1212,13 +1598,23 @@
             "to_port": "right",
             "route": "right",
             "id": "sig->mul",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "sig->mul"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "mul",
             "to": "out",
             "id": "mul->out",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "mul->out"
+            ],
+            "tensors": [],
+            "evidence": []
           }
         ],
         "inputs": [
@@ -1227,8 +1623,42 @@
         "outputs": [
           "out"
         ],
+        "canonical_partition": {
+          "x": "x",
+          "q": "q",
+          "k": "k",
+          "v": "v",
+          "gate": "gate",
+          "qn": "qn",
+          "kn": "kn",
+          "sig": "sig",
+          "attn": "attn",
+          "mul": "mul",
+          "out": "out"
+        },
         "state_ports": []
       },
+      "available_level": 2,
+      "evidence_scope": "context",
+      "evidence": [
+        {
+          "ref": "Model overview",
+          "url": "https://huggingface.co/allenai/olmicro-2.7b-base/blob/7a7826f1f95306b8e8f11da69a4ae6905dceab89/README.md"
+        },
+        {
+          "ref": "OlmicroAttentionDecoderLayer.forward",
+          "url": "https://huggingface.co/allenai/olmicro-2.7b-base/blob/7a7826f1f95306b8e8f11da69a4ae6905dceab89/modeling_olmicro.py",
+          "start": 812,
+          "end": 843
+        },
+        {
+          "ref": "OlmicroLinearAttentionDecoderLayer.forward",
+          "url": "https://huggingface.co/allenai/olmicro-2.7b-base/blob/7a7826f1f95306b8e8f11da69a4ae6905dceab89/modeling_olmicro.py",
+          "start": 868,
+          "end": 897
+        }
+      ],
+      "claims": [],
       "abstraction": {},
       "views": {
         "L1": {
@@ -1835,5 +2265,59 @@
       "learning_illustration": null
     }
   ],
-  "coverage": "overview"
+  "coverage": "overview",
+  "evidence_contract": {
+    "version": 1,
+    "configuration": {
+      "status": "exact",
+      "path": "examples/configs/olmicro_2_7b.json",
+      "sha256": "5945b9c4e4ce239790f21ca05e4479ad1407caf9383274c501fa1a40ced47d67",
+      "source_url": "https://huggingface.co/allenai/olmicro-2.7b-base/blob/7a7826f1f95306b8e8f11da69a4ae6905dceab89/config.json",
+      "facts": [
+        {
+          "path": "main.hidden",
+          "value": 1536,
+          "status": "config-verified",
+          "config_path": "hidden_size"
+        },
+        {
+          "path": "main.layers",
+          "value": 30,
+          "status": "config-verified",
+          "config_path": "num_hidden_layers"
+        },
+        {
+          "path": "main.vocab",
+          "value": 100352,
+          "status": "config-verified",
+          "config_path": "vocab_size"
+        },
+        {
+          "path": "main.context",
+          "value": 65536,
+          "status": "config-verified",
+          "config_path": "max_position_embeddings"
+        }
+      ]
+    },
+    "source_revisions": [
+      {
+        "url": "https://huggingface.co/allenai/olmicro-2.7b-base/blob/7a7826f1f95306b8e8f11da69a4ae6905dceab89/config.json",
+        "status": "pinned"
+      },
+      {
+        "url": "https://huggingface.co/allenai/olmicro-2.7b-base/blob/7a7826f1f95306b8e8f11da69a4ae6905dceab89/README.md",
+        "status": "pinned"
+      },
+      {
+        "url": "https://huggingface.co/allenai/olmicro-2.7b-base/blob/7a7826f1f95306b8e8f11da69a4ae6905dceab89/modeling_olmicro.py",
+        "status": "pinned"
+      }
+    ],
+    "module_scope": {
+      "linear": "context",
+      "gqa": "context"
+    },
+    "scope": "Configuration matches and source navigation; module citations do not establish numerical equivalence."
+  }
 }

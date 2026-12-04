@@ -678,6 +678,7 @@ def from_config(config:dict,name=None):
                 f"{c['n_group']} groups, Top-{c['topk_group']} groups · Top-{topk} experts",
                 f"{'Normalized' if c.get('norm_topk_prob',True) else 'Unnormalized'} routed scores × {c['routed_scaling_factor']}",
                 "Shared expert output is added directly.",
+                *(["Normalize selected scores with denominator Σ selected s + 1e-20."] if c.get("norm_topk_prob",True) else []),
               ],router_graph=routing)
         m["figure_detail"]={"title":"Grouped expert routing","flow":[f"{experts} scores",f"{selected_groups}/{groups} groups",f"Top-{topk}",f"{norm} × {c['routed_scaling_factor']}"],"lines":["Rank with correction bias; weight with original sigmoid scores."]}
         a=mla(d,q,c["q_lora_rank"],c["kv_lora_rank"],c["qk_nope_head_dim"],c["qk_rope_head_dim"],c["v_head_dim"],layers)

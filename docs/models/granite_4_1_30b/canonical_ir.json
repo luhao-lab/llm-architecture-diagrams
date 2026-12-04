@@ -299,7 +299,18 @@
             "lane": 0.5,
             "width": 0.65,
             "role": "normal",
-            "shape": "text"
+            "shape": "text",
+            "canonical_nodes": [
+              "x"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [],
+            "boundary_outputs": [
+              "x->b0_0",
+              "x->b1_0"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "b0_0",
@@ -309,7 +320,19 @@
             "width": 0.44,
             "role": "normal",
             "shape": "box",
-            "sub": "32 Q heads"
+            "sub": "32 Q heads",
+            "canonical_nodes": [
+              "b0_0"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "x->b0_0"
+            ],
+            "boundary_outputs": [
+              "b0_0->merge"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "b1_0",
@@ -319,7 +342,19 @@
             "width": 0.44,
             "role": "normal",
             "shape": "box",
-            "sub": "8 KV heads"
+            "sub": "8 KV heads",
+            "canonical_nodes": [
+              "b1_0"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "x->b1_0"
+            ],
+            "boundary_outputs": [
+              "b1_0->merge"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "merge",
@@ -329,7 +364,20 @@
             "width": 0.78,
             "role": "key",
             "shape": "box",
-            "sub": "Causal visibility"
+            "sub": "Causal visibility",
+            "canonical_nodes": [
+              "merge"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "b0_0->merge",
+              "b1_0->merge"
+            ],
+            "boundary_outputs": [
+              "merge->out"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "out",
@@ -339,7 +387,17 @@
             "width": 0.72,
             "role": "normal",
             "shape": "box",
-            "sub": "Back to hidden size"
+            "sub": "Back to hidden size",
+            "canonical_nodes": [
+              "out"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "merge->out"
+            ],
+            "boundary_outputs": [],
+            "input_tensors": [],
+            "output_tensors": []
           }
         ],
         "edges": [
@@ -348,34 +406,59 @@
             "to": "b0_0",
             "from_frac": 0.25,
             "id": "x->b0_0",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "x->b0_0"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "b0_0",
             "to": "merge",
             "to_frac": 0.25,
             "id": "b0_0->merge",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "b0_0->merge"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "x",
             "to": "b1_0",
             "from_frac": 0.75,
             "id": "x->b1_0",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "x->b1_0"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "b1_0",
             "to": "merge",
             "to_frac": 0.75,
             "id": "b1_0->merge",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "b1_0->merge"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "merge",
             "to": "out",
             "id": "merge->out",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "merge->out"
+            ],
+            "tensors": [],
+            "evidence": []
           }
         ],
         "inputs": [
@@ -384,8 +467,30 @@
         "outputs": [
           "out"
         ],
+        "canonical_partition": {
+          "x": "x",
+          "b0_0": "b0_0",
+          "b1_0": "b1_0",
+          "merge": "merge",
+          "out": "out"
+        },
         "state_ports": []
       },
+      "available_level": 2,
+      "evidence_scope": "context",
+      "evidence": [
+        {
+          "ref": "Model overview",
+          "url": "https://huggingface.co/ibm-granite/granite-4.1-30b-base/blob/9bb22a92d17f4a51788c4750d32764ed068d94f2/README.md"
+        },
+        {
+          "ref": "GraniteDecoderLayer.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/granite/modeling_granite.py",
+          "start": 232,
+          "end": 282
+        }
+      ],
+      "claims": [],
       "abstraction": {},
       "views": {
         "L1": {
@@ -709,5 +814,58 @@
       "learning_illustration": null
     }
   ],
-  "coverage": "overview"
+  "coverage": "overview",
+  "evidence_contract": {
+    "version": 1,
+    "configuration": {
+      "status": "exact",
+      "path": "examples/configs/granite_4_1_30b.json",
+      "sha256": "55d371a447a90537b838c5ff1f2845808fff000cb0d3e1412d9a1b3a38eb8fa0",
+      "source_url": "https://huggingface.co/ibm-granite/granite-4.1-30b-base/blob/9bb22a92d17f4a51788c4750d32764ed068d94f2/config.json",
+      "facts": [
+        {
+          "path": "main.hidden",
+          "value": 4096,
+          "status": "config-verified",
+          "config_path": "hidden_size"
+        },
+        {
+          "path": "main.layers",
+          "value": 64,
+          "status": "config-verified",
+          "config_path": "num_hidden_layers"
+        },
+        {
+          "path": "main.vocab",
+          "value": 100352,
+          "status": "config-verified",
+          "config_path": "vocab_size"
+        },
+        {
+          "path": "main.context",
+          "value": 131072,
+          "status": "config-verified",
+          "config_path": "max_position_embeddings"
+        }
+      ]
+    },
+    "source_revisions": [
+      {
+        "url": "https://huggingface.co/ibm-granite/granite-4.1-30b-base/blob/9bb22a92d17f4a51788c4750d32764ed068d94f2/config.json",
+        "status": "pinned"
+      },
+      {
+        "url": "https://huggingface.co/ibm-granite/granite-4.1-30b-base/blob/9bb22a92d17f4a51788c4750d32764ed068d94f2/README.md",
+        "status": "pinned"
+      },
+      {
+        "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/granite/modeling_granite.py",
+        "status": "pinned"
+      }
+    ],
+    "module_scope": {
+      "gqa": "context"
+    },
+    "scope": "Configuration matches and source navigation; module citations do not establish numerical equivalence."
+  }
 }

@@ -18,7 +18,10 @@
     "scope": "Reviewed compatible text-backbone variant; auxiliary training and serving paths excluded.",
     "reference": "llama_3_1_8b",
     "status": "source-reviewed",
-    "config_origin": "public checkpoint snapshot"
+    "config_origin": "public checkpoint snapshot",
+    "repository_created": "2026-09-06",
+    "repository_date_source": "https://huggingface.co/api/models/openbmb/MiniCPM5-2B",
+    "model_repository": "openbmb/MiniCPM5-2B"
   },
   {
     "id": "glm_5_3",
@@ -40,7 +43,10 @@
     "scope": "Reviewed compatible text-backbone variant; auxiliary training and serving paths excluded.",
     "reference": "glm_5",
     "status": "source-reviewed",
-    "config_origin": "public checkpoint snapshot"
+    "config_origin": "public checkpoint snapshot",
+    "repository_created": "2026-08-25",
+    "repository_date_source": "https://huggingface.co/api/models/zai-org/GLM-5.3",
+    "model_repository": "zai-org/GLM-5.3"
   },
   {
     "id": "qwen3_8_27b",
@@ -62,7 +68,10 @@
     "scope": "Reviewed compatible text-backbone variant; auxiliary training and serving paths excluded.",
     "reference": "qwen3_8_max",
     "status": "source-reviewed",
-    "config_origin": "public checkpoint snapshot"
+    "config_origin": "public checkpoint snapshot",
+    "repository_created": "2026-08-05",
+    "repository_date_source": "https://huggingface.co/api/models/Qwen/Qwen3.8-27B",
+    "model_repository": "Qwen/Qwen3.8-27B"
   },
   {
     "id": "qwen3_6_35b",
@@ -85,7 +94,10 @@
     "reference": "qwen3_8_max",
     "status": "source-reviewed",
     "config_origin": "public checkpoint snapshot",
-    "source_revision": "a8007138aa16822b56ed839c3dfbc0e578250328"
+    "source_revision": "a8007138aa16822b56ed839c3dfbc0e578250328",
+    "repository_created": "2026-04-15",
+    "repository_date_source": "https://huggingface.co/api/models/Qwen/Qwen3.6-35B-A3B",
+    "model_repository": "Qwen/Qwen3.6-35B-A3B"
   },
   {
     "id": "qwen3_5_397b",
@@ -108,7 +120,10 @@
     "reference": "qwen3_8_max",
     "status": "source-reviewed",
     "config_origin": "public checkpoint snapshot",
-    "source_revision": "a8007138aa16822b56ed839c3dfbc0e578250328"
+    "source_revision": "a8007138aa16822b56ed839c3dfbc0e578250328",
+    "repository_created": "2026-02-16",
+    "repository_date_source": "https://huggingface.co/api/models/Qwen/Qwen3.5-397B-A17B",
+    "model_repository": "Qwen/Qwen3.5-397B-A17B"
   },
   {
     "id": "qwen4_35b_a3b",
@@ -128,7 +143,10 @@
     "scope": "Text backbone; only publicly evidenced forward and logical cost/state. Additional evidenced vision input path; MTP forward unavailable in the snapshot.",
     "reference": "qwen3_8_flash_next",
     "status": "source-reviewed",
-    "config_origin": "public checkpoint snapshot"
+    "config_origin": "public checkpoint snapshot",
+    "repository_created": "2026-12-03",
+    "repository_date_source": "https://huggingface.co/api/models/Qwen/Qwen4-35B-A3B",
+    "model_repository": "Qwen/Qwen4-35B-A3B"
   },
   {
     "id": "qwen3_14b",
@@ -155,7 +173,10 @@
       "SwiGLU"
     ],
     "reference": "qwen3_8b",
-    "runtime_fixture": "qwen3_4b"
+    "runtime_fixture": "qwen3_4b",
+    "repository_created": "2025-04-27",
+    "repository_date_source": "https://huggingface.co/api/models/Qwen/Qwen3-14B",
+    "model_repository": "Qwen/Qwen3-14B"
   },
   {
     "id": "qwen3_235b_a22b",
@@ -181,7 +202,10 @@
       "MoE"
     ],
     "reference": "qwen3_30b_a3b",
-    "runtime_fixture": "qwen3_30b_a3b"
+    "runtime_fixture": "qwen3_30b_a3b",
+    "repository_created": "2025-04-27",
+    "repository_date_source": "https://huggingface.co/api/models/Qwen/Qwen3-235B-A22B",
+    "model_repository": "Qwen/Qwen3-235B-A22B"
   },
   {
     "id": "qwen3_30b_a3b",
@@ -207,7 +231,10 @@
       "MoE"
     ],
     "reference": "qwen3_8b",
-    "runtime_fixture": "qwen3_30b_a3b"
+    "runtime_fixture": "qwen3_30b_a3b",
+    "repository_created": "2025-04-27",
+    "repository_date_source": "https://huggingface.co/api/models/Qwen/Qwen3-30B-A3B",
+    "model_repository": "Qwen/Qwen3-30B-A3B"
   },
   {
     "id": "qwen3_4b",
@@ -234,7 +261,10 @@
       "SwiGLU"
     ],
     "reference": "qwen3_8b",
-    "runtime_fixture": "qwen3_4b"
+    "runtime_fixture": "qwen3_4b",
+    "repository_created": "2025-04-27",
+    "repository_date_source": "https://huggingface.co/api/models/Qwen/Qwen3-4B",
+    "model_repository": "Qwen/Qwen3-4B"
   },
   {
     "id": "qwen3_8_flash_next",
@@ -254,7 +284,10 @@
     "scope": "Text backbone; only publicly evidenced forward and logical cost/state. Additional evidenced vision input path; MTP forward unavailable in the snapshot.",
     "reference": "qwen4_35b_a3b",
     "status": "source-reviewed",
-    "config_origin": "public checkpoint snapshot"
+    "config_origin": "public checkpoint snapshot",
+    "repository_created": "2026-08-24",
+    "repository_date_source": "https://huggingface.co/api/models/Qwen/Qwen3.8-Flash-Next",
+    "model_repository": "Qwen/Qwen3.8-Flash-Next"
   },
   {
     "id": "qwen3_8_max",
@@ -272,7 +305,10 @@
     "scope": "Text backbone; only publicly evidenced forward and logical cost/state. Auxiliary training/serving implementation excluded.",
     "reference": "qwen4_35b_a3b",
     "status": "source-reviewed",
-    "config_origin": "public checkpoint snapshot"
+    "config_origin": "public checkpoint snapshot",
+    "repository_created": "2026-08-08",
+    "repository_date_source": "https://huggingface.co/api/models/Qwen/Qwen3.8-2.4T-A95B",
+    "model_repository": "Qwen/Qwen3.8-2.4T-A95B"
   },
   {
     "id": "qwen3_8b",
@@ -290,7 +326,10 @@
     "scope": "Text backbone; only publicly evidenced forward and logical cost/state. Auxiliary training/serving implementation excluded.",
     "reference": "qwen3_4b",
     "status": "source-reviewed",
-    "config_origin": "public checkpoint snapshot"
+    "config_origin": "public checkpoint snapshot",
+    "repository_created": "2025-04-27",
+    "repository_date_source": "https://huggingface.co/api/models/Qwen/Qwen3-8B",
+    "model_repository": "Qwen/Qwen3-8B"
   },
   {
     "id": "deepseek_v3_2",
@@ -317,7 +356,10 @@
       "MoE"
     ],
     "reference": "deepseek_v3",
-    "runtime_fixture": null
+    "runtime_fixture": null,
+    "repository_created": "2025-12-01",
+    "repository_date_source": "https://huggingface.co/api/models/deepseek-ai/DeepSeek-V3.2",
+    "model_repository": "deepseek-ai/DeepSeek-V3.2"
   },
   {
     "id": "deepseek_v3",
@@ -334,7 +376,10 @@
     "scope": "Text backbone; only publicly evidenced forward and logical cost/state. Auxiliary training/serving implementation excluded.",
     "reference": "deepseek_v3_2",
     "status": "source-reviewed",
-    "config_origin": "public checkpoint snapshot"
+    "config_origin": "public checkpoint snapshot",
+    "repository_created": "2024-12-25",
+    "repository_date_source": "https://huggingface.co/api/models/deepseek-ai/DeepSeek-V3",
+    "model_repository": "deepseek-ai/DeepSeek-V3"
   },
   {
     "id": "deepseek_v3_1",
@@ -360,7 +405,10 @@
       "MoE"
     ],
     "reference": "deepseek_v3",
-    "runtime_fixture": null
+    "runtime_fixture": null,
+    "repository_created": "2025-08-21",
+    "repository_date_source": "https://huggingface.co/api/models/deepseek-ai/DeepSeek-V3.1",
+    "model_repository": "deepseek-ai/DeepSeek-V3.1"
   },
   {
     "id": "gpt_oss_120b",
@@ -388,7 +436,10 @@
       "Attention sink"
     ],
     "reference": "gpt_oss_20b",
-    "runtime_fixture": "gpt_oss_20b"
+    "runtime_fixture": "gpt_oss_20b",
+    "repository_created": "2025-08-04",
+    "repository_date_source": "https://huggingface.co/api/models/openai/gpt-oss-120b",
+    "model_repository": "openai/gpt-oss-120b"
   },
   {
     "id": "gpt_oss_20b",
@@ -416,7 +467,10 @@
       "Attention sink"
     ],
     "reference": "gpt_oss_120b",
-    "runtime_fixture": "gpt_oss_20b"
+    "runtime_fixture": "gpt_oss_20b",
+    "repository_created": "2025-08-04",
+    "repository_date_source": "https://huggingface.co/api/models/openai/gpt-oss-20b",
+    "model_repository": "openai/gpt-oss-20b"
   },
   {
     "id": "glm_5",
@@ -443,7 +497,10 @@
       "MoE"
     ],
     "reference": "glm_4_7",
-    "runtime_fixture": null
+    "runtime_fixture": null,
+    "repository_created": "2026-02-11",
+    "repository_date_source": "https://huggingface.co/api/models/zai-org/GLM-5",
+    "model_repository": "zai-org/GLM-5"
   },
   {
     "id": "glm_4_5",
@@ -469,7 +526,10 @@
       "MoE"
     ],
     "reference": "glm_4_5_air",
-    "runtime_fixture": "glm_4_5"
+    "runtime_fixture": "glm_4_5",
+    "repository_created": "2025-07-20",
+    "repository_date_source": "https://huggingface.co/api/models/zai-org/GLM-4.5",
+    "model_repository": "zai-org/GLM-4.5"
   },
   {
     "id": "glm_4_5_air",
@@ -495,7 +555,10 @@
       "MoE"
     ],
     "reference": "glm_4_5",
-    "runtime_fixture": "glm_4_5"
+    "runtime_fixture": "glm_4_5",
+    "repository_created": "2025-07-20",
+    "repository_date_source": "https://huggingface.co/api/models/zai-org/GLM-4.5-Air",
+    "model_repository": "zai-org/GLM-4.5-Air"
   },
   {
     "id": "glm_4_7",
@@ -521,7 +584,10 @@
       "MoE"
     ],
     "reference": "glm_4_5",
-    "runtime_fixture": "glm_4_5"
+    "runtime_fixture": "glm_4_5",
+    "repository_created": "2025-12-22",
+    "repository_date_source": "https://huggingface.co/api/models/zai-org/GLM-4.7",
+    "model_repository": "zai-org/GLM-4.7"
   },
   {
     "id": "minimax_m2_5",
@@ -547,7 +613,10 @@
       "QK norm"
     ],
     "reference": "minimax_m2",
-    "runtime_fixture": "minimax_m2_5"
+    "runtime_fixture": "minimax_m2_5",
+    "repository_created": "2026-02-12",
+    "repository_date_source": "https://huggingface.co/api/models/MiniMaxAI/MiniMax-M2.5",
+    "model_repository": "MiniMaxAI/MiniMax-M2.5"
   },
   {
     "id": "minimax_m2",
@@ -573,7 +642,10 @@
       "QK norm"
     ],
     "reference": "minimax_m2_5",
-    "runtime_fixture": "minimax_m2_5"
+    "runtime_fixture": "minimax_m2_5",
+    "repository_created": "2025-10-22",
+    "repository_date_source": "https://huggingface.co/api/models/MiniMaxAI/MiniMax-M2",
+    "model_repository": "MiniMaxAI/MiniMax-M2"
   },
   {
     "id": "nemotron_3_nano",
@@ -591,7 +663,10 @@
     "scope": "Text backbone; only publicly evidenced forward and logical cost/state. Auxiliary training/serving implementation excluded.",
     "reference": null,
     "status": "source-reviewed",
-    "config_origin": "public checkpoint snapshot"
+    "config_origin": "public checkpoint snapshot",
+    "repository_created": "2025-12-03",
+    "repository_date_source": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-Base-BF16",
+    "model_repository": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-Base-BF16"
   },
   {
     "id": "llama_3_1_8b",
@@ -617,7 +692,10 @@
       "SwiGLU"
     ],
     "reference": "llama_3_2_3b",
-    "runtime_fixture": null
+    "runtime_fixture": null,
+    "repository_created": "2024-07-23",
+    "repository_date_source": "https://huggingface.co/api/models/unsloth/Meta-Llama-3.1-8B-Instruct",
+    "model_repository": "unsloth/Meta-Llama-3.1-8B-Instruct"
   },
   {
     "id": "llama_3_2_3b",
@@ -634,7 +712,10 @@
     "scope": "Text backbone; only publicly evidenced forward and logical cost/state. Configuration from a public mirror.",
     "reference": "llama_3_1_8b",
     "status": "source-reviewed",
-    "config_origin": "public mirror"
+    "config_origin": "public mirror",
+    "repository_created": "2026-06-17",
+    "repository_date_source": "https://huggingface.co/api/models/project-free-llama/Llama-3.2-3B",
+    "model_repository": "project-free-llama/Llama-3.2-3B"
   },
   {
     "id": "gemma3_4b",
@@ -661,7 +742,10 @@
       "GeGLU"
     ],
     "reference": "gemma2_9b_it",
-    "runtime_fixture": null
+    "runtime_fixture": null,
+    "repository_created": "2025-03-12",
+    "repository_date_source": "https://huggingface.co/api/models/unsloth/gemma-3-4b-it",
+    "model_repository": "unsloth/gemma-3-4b-it"
   },
   {
     "id": "gemma2_9b_it",
@@ -679,7 +763,10 @@
     "scope": "Text backbone; only publicly evidenced forward and logical cost/state. Configuration from a public mirror.",
     "reference": "gemma3_4b",
     "status": "source-reviewed",
-    "config_origin": "public mirror"
+    "config_origin": "public mirror",
+    "repository_created": "2024-07-03",
+    "repository_date_source": "https://huggingface.co/api/models/unsloth/gemma-2-9b-it",
+    "model_repository": "unsloth/gemma-2-9b-it"
   },
   {
     "id": "mistral_7b_v03",
@@ -705,7 +792,10 @@
       "SwiGLU"
     ],
     "reference": "mixtral_8x7b",
-    "runtime_fixture": null
+    "runtime_fixture": null,
+    "repository_created": "2024-05-22",
+    "repository_date_source": "https://huggingface.co/api/models/mistralai/Mistral-7B-Instruct-v0.3",
+    "model_repository": "mistralai/Mistral-7B-Instruct-v0.3"
   },
   {
     "id": "mixtral_8x22b",
@@ -731,7 +821,10 @@
       "MoE"
     ],
     "reference": "mixtral_8x7b",
-    "runtime_fixture": "mixtral_8x7b"
+    "runtime_fixture": "mixtral_8x7b",
+    "repository_created": "2024-04-16",
+    "repository_date_source": "https://huggingface.co/api/models/mistralai/Mixtral-8x22B-Instruct-v0.1",
+    "model_repository": "mistralai/Mixtral-8x22B-Instruct-v0.1"
   },
   {
     "id": "mixtral_8x7b",
@@ -757,7 +850,10 @@
       "MoE"
     ],
     "reference": "mistral_7b_v03",
-    "runtime_fixture": "mixtral_8x7b"
+    "runtime_fixture": "mixtral_8x7b",
+    "repository_created": "2023-12-10",
+    "repository_date_source": "https://huggingface.co/api/models/mistralai/Mixtral-8x7B-Instruct-v0.1",
+    "model_repository": "mistralai/Mixtral-8x7B-Instruct-v0.1"
   },
   {
     "id": "phi_4",
@@ -784,6 +880,9 @@
       "GQA"
     ],
     "reference": "llama_3_1_8b",
-    "runtime_fixture": null
+    "runtime_fixture": null,
+    "repository_created": "2024-12-11",
+    "repository_date_source": "https://huggingface.co/api/models/microsoft/phi-4",
+    "model_repository": "microsoft/phi-4"
   }
 ]

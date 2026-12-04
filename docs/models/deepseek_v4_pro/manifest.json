@@ -107,5 +107,36 @@
       }
     }
   },
-  "coverage": "overview"
+  "coverage": "overview",
+  "build_fingerprint": "9f5da0ad757c3329f1913ecac41bc7de65d844176d120338de19c64e926437db",
+  "build_environment": {
+    "format": 2,
+    "python": "3.12.9",
+    "platform": "darwin",
+    "pymupdf": "1.27.2.3",
+    "renderer": {
+      "archdiag.py": "6be029bd27b57edd0ae1fffe68d0563bbb63915facf36a66e1f9e1161913cd8f",
+      "semantic_graph.py": "d0765cd0190dcba1d8ba17a44584d190ea633f76276a6b1472baefd3cbd53b66",
+      "figure.py": "4721766059ba9a10eac13db63dd38b73818c7ebbafd4cab145db570eaffce0c8",
+      "learning_views.py": "8427aa0dbe4e465271d4e9feb662f1c8b4fc335b4d2f755a36bc1429f58c9fc3",
+      "execution.py": "abd59e28b49f3d85f5d2148ab26d52e081bc3851f7bbf5cf1bd41665a72e9fd3",
+      "visual_review.py": "e1a861400290a52cb98a352af4a0951633a67174d7bf976d016508f363ef5e2d",
+      "visual_primitives.py": "402ef620082432e739c9127c8fa1b8dd3a104ccc76b0b376580cd89e46a1dec8",
+      "overview_atlas.py": "529e7abee2da558c341c3f96c35618d237801e27091fee37e7e7fcc64c94fbee",
+      "schedule_views.py": "1e3272df3721a454bbb5d20cbb0bb5b1dcc638f9003be1bb6c2948c60ee428b3",
+      "adapters.py": "cb74bd96552cf6f37b3eb68826db1b69d53abc6dcb86c5daf77735f93a67cf1f",
+      "catalog_adapters.py": "94968458943ed87055359a87a1159c007032c7dc3f18fb3285be29aa18a8eaec",
+      "evidence.py": "8e609e02d7ac74079e627a953c68818654d586256e461d828cba59ab3981d3e3"
+    }
+  },
+  "artifact_sha256": {
+    "architecture.svg": "1a388cc182e4b14db2e3ec8b2378c0f602fca8c94a379ef4717b0873bad2b301",
+    "canonical_ir.json": "e262644448a18ef47a3ed71dece7a4d9cf9f09cb837c7f09d3b345515cc82436",
+    "learning_atlas.pdf": "0bf492adee0ebd8922936b656fe3855018240a25cdde65f744c9de2c1b94f1c9",
+    "mechanisms/csa.svg": "f4defe83b726c4480ebc216ec44925bed035b90816667df851e5c49add3479b9",
+    "mechanisms/hca.svg": "f1f54edb84bdb60b70000c896a48c3d27901269d0bc72af7758de39a89c89392",
+    "mechanisms/mhc.svg": "b8b7aeac714b7232e5da1cae0d8d3da157ab265b1a2a453d4d8add3eac23ea22",
+    "mechanisms/moe.svg": "a1badf36a2c70406c94563701f58766350058f9f4f05be2f19a676adb9bd6888",
+    "spec.json": "2b32f0d41721d549497ca635ad73d0893af35d8498485c407dbcc5cbff16e3d6"
+  }
 }

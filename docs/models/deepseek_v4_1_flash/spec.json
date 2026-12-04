@@ -60,7 +60,7 @@
         {
           "id": "block2",
           "label": "Causal decoder",
-          "rank": 4,
+          "rank": 5,
           "lane": 0.5,
           "width": 0.76,
           "role": "strong",
@@ -75,7 +75,7 @@
         {
           "id": "block3",
           "label": "Collapse residual streams",
-          "rank": 5,
+          "rank": 6,
           "lane": 0.5,
           "width": 0.76,
           "role": "normal",
@@ -84,7 +84,7 @@
         {
           "id": "final",
           "label": "Final RMSNorm",
-          "rank": 6,
+          "rank": 7,
           "lane": 0.5,
           "width": 0.76,
           "role": "normal",
@@ -93,7 +93,7 @@
         {
           "id": "head",
           "label": "LM head",
-          "rank": 7,
+          "rank": 8,
           "lane": 0.5,
           "width": 0.76,
           "role": "normal",
@@ -103,11 +103,21 @@
         {
           "id": "logits",
           "label": "Logits [B,T,129,280]",
-          "rank": 8,
+          "rank": 9,
           "lane": 0.5,
           "width": 0.76,
           "role": "normal",
           "shape": "text"
+        },
+        {
+          "id": "shared_global_kv",
+          "label": "Shared global K/V",
+          "rank": 4,
+          "lane": 0.17,
+          "width": 0.28,
+          "role": "normal",
+          "shape": "box",
+          "kind": "attention"
         }
       ],
       "edges": [
@@ -142,6 +152,20 @@
         {
           "from": "head",
           "to": "logits"
+        },
+        {
+          "from": "block1",
+          "to": "shared_global_kv",
+          "from_port": "top",
+          "from_frac": 0.07,
+          "to_port": "bottom"
+        },
+        {
+          "from": "shared_global_kv",
+          "to": "block2",
+          "from_port": "top",
+          "to_port": "bottom",
+          "to_frac": 0.07
         }
       ],
       "spine": [
@@ -159,7 +183,8 @@
         {
           "nodes": [
             "block1",
-            "block2"
+            "block2",
+            "shared_global_kv"
           ],
           "label": "40 Transformer layers",
           "label_right": "20 encoder + 20 decoder"
@@ -305,7 +330,9 @@
           "Encoder-derived global K/V is shared by selected decoder layers. Local SWA state belongs to the decoder.",
           "SWA bounded replay reconstructs the local state after prefill; no measured runtime quantities are shown."
         ]
-      }
+      },
+      "evidence_scope": "module",
+      "available_level": 2
     },
     {
       "id": "engram",
@@ -397,7 +424,9 @@
           "start": 1245,
           "end": 1275
         }
-      ]
+      ],
+      "evidence_scope": "context",
+      "available_level": 2
     },
     {
       "id": "moe",
@@ -542,7 +571,9 @@
           "start": 1245,
           "end": 1275
         }
-      ]
+      ],
+      "evidence_scope": "context",
+      "available_level": 2
     }
   ],
   "sources": [
@@ -566,5 +597,64 @@
       "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/DeepSeek_V41_Tech_Report.pdf"
     }
   ],
-  "footnote": "Architecture overview · operator and execution contracts are pending"
+  "footnote": "Architecture overview · operator and execution contracts are pending",
+  "evidence_contract": {
+    "version": 1,
+    "configuration": {
+      "status": "exact",
+      "path": "examples/configs/deepseek_v4_1_flash.json",
+      "sha256": "8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879",
+      "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/08c8657f02291e11b6f6b63e0e16014f8e748518/config.json",
+      "facts": [
+        {
+          "path": "main.hidden",
+          "value": 5120,
+          "status": "config-verified",
+          "config_path": "text_config.hidden_size"
+        },
+        {
+          "path": "main.layers",
+          "value": 40,
+          "status": "config-verified",
+          "config_path": "text_config.num_hidden_layers"
+        },
+        {
+          "path": "main.vocab",
+          "value": 129280,
+          "status": "config-verified",
+          "config_path": "text_config.vocab_size"
+        },
+        {
+          "path": "main.context",
+          "value": 1048576,
+          "status": "config-verified",
+          "config_path": "text_config.max_position_embeddings"
+        }
+      ]
+    },
+    "source_revisions": [
+      {
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/08c8657f02291e11b6f6b63e0e16014f8e748518/config.json",
+        "status": "pinned"
+      },
+      {
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/08c8657f02291e11b6f6b63e0e16014f8e748518/README.md",
+        "status": "pinned"
+      },
+      {
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/08c8657f02291e11b6f6b63e0e16014f8e748518/inference/model.py",
+        "status": "pinned"
+      },
+      {
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/DeepSeek_V41_Tech_Report.pdf",
+        "status": "pinned"
+      }
+    ],
+    "module_scope": {
+      "ced": "module",
+      "engram": "context",
+      "moe": "context"
+    },
+    "scope": "Configuration matches and source navigation; module citations do not establish numerical equivalence."
+  }
 }

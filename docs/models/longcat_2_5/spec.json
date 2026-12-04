@@ -208,7 +208,9 @@
           "ref": "Model overview",
           "url": "https://huggingface.co/meituan-longcat/LongCat-2.5/blob/60032d966e6369b822f0e61d2eff01368d38b111/README.md"
         }
-      ]
+      ],
+      "evidence_scope": "context",
+      "available_level": 2
     },
     {
       "id": "moe",
@@ -313,7 +315,9 @@
         "lines": [
           "Config also specifies 128 zero/identity experts. Their exact routing semantics require source review."
         ]
-      }
+      },
+      "evidence_scope": "context",
+      "available_level": 2
     }
   ],
   "sources": [
@@ -328,5 +332,55 @@
       "sha256": "133d2710e55be46c7e2037b301c7ffbfdc6714ecea8361878eb934ddd260f8ef"
     }
   ],
-  "footnote": "Architecture overview · operator and execution contracts are pending"
+  "footnote": "Architecture overview · operator and execution contracts are pending",
+  "evidence_contract": {
+    "version": 1,
+    "configuration": {
+      "status": "exact",
+      "path": "examples/configs/longcat_2_5.json",
+      "sha256": "3205affd35b93bf5f0dbb89315fa12ce8be04087b5a7e01d7b9455a9fe38d4e6",
+      "source_url": "https://huggingface.co/meituan-longcat/LongCat-2.5/blob/60032d966e6369b822f0e61d2eff01368d38b111/config.json",
+      "facts": [
+        {
+          "path": "main.hidden",
+          "value": 8192,
+          "status": "config-verified",
+          "config_path": "hidden_size"
+        },
+        {
+          "path": "main.layers",
+          "value": 38,
+          "status": "unresolved",
+          "config_path": null
+        },
+        {
+          "path": "main.vocab",
+          "value": 163840,
+          "status": "config-verified",
+          "config_path": "vocab_size"
+        },
+        {
+          "path": "main.context",
+          "value": 524288,
+          "status": "config-verified",
+          "config_path": "max_position_embeddings"
+        }
+      ]
+    },
+    "source_revisions": [
+      {
+        "url": "https://huggingface.co/meituan-longcat/LongCat-2.5/blob/60032d966e6369b822f0e61d2eff01368d38b111/config.json",
+        "status": "pinned"
+      },
+      {
+        "url": "https://huggingface.co/meituan-longcat/LongCat-2.5/blob/60032d966e6369b822f0e61d2eff01368d38b111/README.md",
+        "status": "pinned"
+      }
+    ],
+    "module_scope": {
+      "mla": "context",
+      "moe": "context"
+    },
+    "scope": "Configuration matches and source navigation; module citations do not establish numerical equivalence."
+  }
 }

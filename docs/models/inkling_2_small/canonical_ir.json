@@ -248,7 +248,18 @@
             "lane": 0.5,
             "width": 0.65,
             "role": "normal",
-            "shape": "text"
+            "shape": "text",
+            "canonical_nodes": [
+              "x"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [],
+            "boundary_outputs": [
+              "x->b0_0",
+              "x->b1_0"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "b0_0",
@@ -258,7 +269,19 @@
             "width": 0.44,
             "role": "normal",
             "shape": "box",
-            "sub": "Q / message-gated Q"
+            "sub": "Q / message-gated Q",
+            "canonical_nodes": [
+              "b0_0"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "x->b0_0"
+            ],
+            "boundary_outputs": [
+              "b0_0->merge"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "b1_0",
@@ -268,7 +291,19 @@
             "width": 0.44,
             "role": "normal",
             "shape": "box",
-            "sub": "K/V projections"
+            "sub": "K/V projections",
+            "canonical_nodes": [
+              "b1_0"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "x->b1_0"
+            ],
+            "boundary_outputs": [
+              "b1_0->merge"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "merge",
@@ -278,7 +313,20 @@
             "width": 0.78,
             "role": "key",
             "shape": "box",
-            "sub": "Causal visibility"
+            "sub": "Causal visibility",
+            "canonical_nodes": [
+              "merge"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "b0_0->merge",
+              "b1_0->merge"
+            ],
+            "boundary_outputs": [
+              "merge->out"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "out",
@@ -288,7 +336,17 @@
             "width": 0.72,
             "role": "normal",
             "shape": "box",
-            "sub": "Back to hidden size"
+            "sub": "Back to hidden size",
+            "canonical_nodes": [
+              "out"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "merge->out"
+            ],
+            "boundary_outputs": [],
+            "input_tensors": [],
+            "output_tensors": []
           }
         ],
         "edges": [
@@ -297,34 +355,59 @@
             "to": "b0_0",
             "from_frac": 0.25,
             "id": "x->b0_0",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "x->b0_0"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "b0_0",
             "to": "merge",
             "to_frac": 0.25,
             "id": "b0_0->merge",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "b0_0->merge"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "x",
             "to": "b1_0",
             "from_frac": 0.75,
             "id": "x->b1_0",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "x->b1_0"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "b1_0",
             "to": "merge",
             "to_frac": 0.75,
             "id": "b1_0->merge",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "b1_0->merge"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "merge",
             "to": "out",
             "id": "merge->out",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "merge->out"
+            ],
+            "tensors": [],
+            "evidence": []
           }
         ],
         "inputs": [
@@ -333,8 +416,42 @@
         "outputs": [
           "out"
         ],
+        "canonical_partition": {
+          "x": "x",
+          "b0_0": "b0_0",
+          "b1_0": "b1_0",
+          "merge": "merge",
+          "out": "out"
+        },
         "state_ports": []
       },
+      "available_level": 2,
+      "evidence_scope": "context",
+      "evidence": [
+        {
+          "ref": "Model overview",
+          "url": "https://huggingface.co/thinkingmachines/Inkling-2-Small/blob/885d78bfca61a7e9a498e33cfa7ad35850533b8c/README.md"
+        },
+        {
+          "ref": "Inkling2SlidingDecoderLayer.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/inkling2/modeling_inkling2.py",
+          "start": 927,
+          "end": 961
+        },
+        {
+          "ref": "Inkling2FullDecoderLayer.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/inkling2/modeling_inkling2.py",
+          "start": 986,
+          "end": 1026
+        },
+        {
+          "ref": "Inkling2TextModel.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/inkling2/modeling_inkling2.py",
+          "start": 1422,
+          "end": 1486
+        }
+      ],
+      "claims": [],
       "abstraction": {},
       "views": {
         "L1": {
@@ -675,7 +792,18 @@
             "lane": 0.5,
             "width": 0.65,
             "role": "normal",
-            "shape": "text"
+            "shape": "text",
+            "canonical_nodes": [
+              "x"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [],
+            "boundary_outputs": [
+              "x->router",
+              "x->routed"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "router",
@@ -685,7 +813,20 @@
             "width": 0.3,
             "role": "normal",
             "shape": "box",
-            "sub": "8 / 384 selected"
+            "sub": "8 / 384 selected",
+            "canonical_nodes": [
+              "router"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "x->router"
+            ],
+            "boundary_outputs": [
+              "router->routed",
+              "router->merge"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "routed",
@@ -695,7 +836,20 @@
             "width": 0.35,
             "role": "normal",
             "shape": "box",
-            "sub": "Selected expert FFN"
+            "sub": "Selected expert FFN",
+            "canonical_nodes": [
+              "routed"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "x->routed",
+              "router->routed"
+            ],
+            "boundary_outputs": [
+              "routed->merge"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "merge",
@@ -704,7 +858,20 @@
             "lane": 0.54,
             "width": 0.4,
             "role": "key",
-            "shape": "box"
+            "shape": "box",
+            "canonical_nodes": [
+              "merge"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "routed->merge",
+              "router->merge"
+            ],
+            "boundary_outputs": [
+              "merge->out"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "out",
@@ -713,7 +880,17 @@
             "lane": 0.54,
             "width": 0.6,
             "role": "normal",
-            "shape": "text"
+            "shape": "text",
+            "canonical_nodes": [
+              "out"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "merge->out"
+            ],
+            "boundary_outputs": [],
+            "input_tensors": [],
+            "output_tensors": []
           }
         ],
         "edges": [
@@ -722,14 +899,24 @@
             "to": "router",
             "from_frac": 0.2,
             "id": "x->router",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "x->router"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "x",
             "to": "routed",
             "from_frac": 0.55,
             "id": "x->routed",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "x->routed"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "router",
@@ -737,13 +924,23 @@
             "kind": "control",
             "to_port": "left",
             "from_port": "top",
-            "id": "router->routed"
+            "id": "router->routed",
+            "canonical_edges": [
+              "router->routed"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "routed",
             "to": "merge",
             "id": "routed->merge",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "routed->merge"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "router",
@@ -753,13 +950,23 @@
             "from_port": "left",
             "to_port": "left",
             "id": "router->merge",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "router->merge"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "merge",
             "to": "out",
             "id": "merge->out",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "merge->out"
+            ],
+            "tensors": [],
+            "evidence": []
           }
         ],
         "inputs": [
@@ -768,8 +975,42 @@
         "outputs": [
           "out"
         ],
+        "canonical_partition": {
+          "x": "x",
+          "router": "router",
+          "routed": "routed",
+          "merge": "merge",
+          "out": "out"
+        },
         "state_ports": []
       },
+      "available_level": 2,
+      "evidence_scope": "context",
+      "evidence": [
+        {
+          "ref": "Model overview",
+          "url": "https://huggingface.co/thinkingmachines/Inkling-2-Small/blob/885d78bfca61a7e9a498e33cfa7ad35850533b8c/README.md"
+        },
+        {
+          "ref": "Inkling2SlidingDecoderLayer.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/inkling2/modeling_inkling2.py",
+          "start": 927,
+          "end": 961
+        },
+        {
+          "ref": "Inkling2FullDecoderLayer.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/inkling2/modeling_inkling2.py",
+          "start": 986,
+          "end": 1026
+        },
+        {
+          "ref": "Inkling2TextModel.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/inkling2/modeling_inkling2.py",
+          "start": 1422,
+          "end": 1486
+        }
+      ],
+      "claims": [],
       "abstraction": {},
       "views": {
         "L1": {
@@ -1122,7 +1363,17 @@
             "role": "normal",
             "shape": "box",
             "sub": "Current partial sum",
-            "kind": "other"
+            "kind": "other",
+            "canonical_nodes": [
+              "n0"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [],
+            "boundary_outputs": [
+              "n0->n1"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "n1",
@@ -1133,7 +1384,19 @@
             "role": "normal",
             "shape": "box",
             "sub": "Select weighted features",
-            "kind": "other"
+            "kind": "other",
+            "canonical_nodes": [
+              "n1"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "n0->n1"
+            ],
+            "boundary_outputs": [
+              "n1->n2"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "n2",
@@ -1143,7 +1406,19 @@
             "width": 0.76,
             "role": "normal",
             "shape": "box",
-            "kind": "other"
+            "kind": "other",
+            "canonical_nodes": [
+              "n2"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "n1->n2"
+            ],
+            "boundary_outputs": [
+              "n2->n3"
+            ],
+            "input_tensors": [],
+            "output_tensors": []
           },
           {
             "id": "n3",
@@ -1153,7 +1428,17 @@
             "width": 0.76,
             "role": "normal",
             "shape": "box",
-            "kind": "other"
+            "kind": "other",
+            "canonical_nodes": [
+              "n3"
+            ],
+            "internal_edges": [],
+            "boundary_inputs": [
+              "n2->n3"
+            ],
+            "boundary_outputs": [],
+            "input_tensors": [],
+            "output_tensors": []
           }
         ],
         "edges": [
@@ -1161,26 +1446,35 @@
             "from": "n0",
             "to": "n1",
             "id": "n0->n1",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "n0->n1"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "n1",
             "to": "n2",
             "id": "n1->n2",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "n1->n2"
+            ],
+            "tensors": [],
+            "evidence": []
           },
           {
             "from": "n2",
             "to": "n3",
             "id": "n2->n3",
-            "kind": "data"
+            "kind": "data",
+            "canonical_edges": [
+              "n2->n3"
+            ],
+            "tensors": [],
+            "evidence": []
           }
-        ],
-        "spine": [
-          "n0",
-          "n1",
-          "n2",
-          "n3"
         ],
         "inputs": [
           "n0"
@@ -1188,8 +1482,48 @@
         "outputs": [
           "n3"
         ],
+        "canonical_partition": {
+          "n0": "n0",
+          "n1": "n1",
+          "n2": "n2",
+          "n3": "n3"
+        },
+        "spine": [
+          "n0",
+          "n1",
+          "n2",
+          "n3"
+        ],
+        "spine_lane": 0.5,
         "state_ports": []
       },
+      "available_level": 2,
+      "evidence_scope": "context",
+      "evidence": [
+        {
+          "ref": "Model overview",
+          "url": "https://huggingface.co/thinkingmachines/Inkling-2-Small/blob/885d78bfca61a7e9a498e33cfa7ad35850533b8c/README.md"
+        },
+        {
+          "ref": "Inkling2SlidingDecoderLayer.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/inkling2/modeling_inkling2.py",
+          "start": 927,
+          "end": 961
+        },
+        {
+          "ref": "Inkling2FullDecoderLayer.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/inkling2/modeling_inkling2.py",
+          "start": 986,
+          "end": 1026
+        },
+        {
+          "ref": "Inkling2TextModel.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/inkling2/modeling_inkling2.py",
+          "start": 1422,
+          "end": 1486
+        }
+      ],
+      "claims": [],
       "abstraction": {},
       "views": {
         "L1": {
@@ -1463,5 +1797,60 @@
       "learning_illustration": null
     }
   ],
-  "coverage": "overview"
+  "coverage": "overview",
+  "evidence_contract": {
+    "version": 1,
+    "configuration": {
+      "status": "exact",
+      "path": "examples/configs/inkling_2_small.json",
+      "sha256": "58211cb34baf5e71ef4cc12c2f17466775a0bfb2c23d5abae9ecc3bd44f770fb",
+      "source_url": "https://huggingface.co/thinkingmachines/Inkling-2-Small/blob/885d78bfca61a7e9a498e33cfa7ad35850533b8c/config.json",
+      "facts": [
+        {
+          "path": "main.hidden",
+          "value": 4608,
+          "status": "config-verified",
+          "config_path": "text_config.hidden_size"
+        },
+        {
+          "path": "main.layers",
+          "value": 48,
+          "status": "config-verified",
+          "config_path": "text_config.num_hidden_layers"
+        },
+        {
+          "path": "main.vocab",
+          "value": 201024,
+          "status": "config-verified",
+          "config_path": "text_config.vocab_size"
+        },
+        {
+          "path": "main.context",
+          "value": 1048576,
+          "status": "unresolved",
+          "config_path": null
+        }
+      ]
+    },
+    "source_revisions": [
+      {
+        "url": "https://huggingface.co/thinkingmachines/Inkling-2-Small/blob/885d78bfca61a7e9a498e33cfa7ad35850533b8c/config.json",
+        "status": "pinned"
+      },
+      {
+        "url": "https://huggingface.co/thinkingmachines/Inkling-2-Small/blob/885d78bfca61a7e9a498e33cfa7ad35850533b8c/README.md",
+        "status": "pinned"
+      },
+      {
+        "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/inkling2/modeling_inkling2.py",
+        "status": "pinned"
+      }
+    ],
+    "module_scope": {
+      "attn": "context",
+      "moe": "context",
+      "attnres": "context"
+    },
+    "scope": "Configuration matches and source navigation; module citations do not establish numerical equivalence."
+  }
 }

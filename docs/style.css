@@ -11,3 +11,17 @@
 
 /* Coverage is visible both on the overview card and in the full atlas filter. */
 .coverage-summary{color:var(--muted);font-size:13px;margin:12px 0 0}.card[data-coverage=overview] .status{background:#f5f1e6;border-color:#e9ddbd;color:#7d6530}.release-watch{margin-top:30px}.release-watch h2{font-size:16px;margin:0 0 8px}.release-watch p{font-size:13px;margin:0;color:var(--muted)}
+
+/* Mechanism discovery and accessible full-canvas diagram reading. */
+.repository-date{font-variant-numeric:tabular-nums;color:var(--muted);font-size:11px}
+.mechanism-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;align-items:start;margin-top:24px}
+.mechanism-group{border:1px solid var(--line);border-radius:var(--radius);background:var(--white);padding:16px 18px}
+.mechanism-group h2{margin:0 0 8px;font-size:18px;line-height:1.35}.mechanism-group h2 small{font-size:12px;color:var(--muted);font-weight:500}
+.mechanism-group ul{list-style:none;margin:0;padding:0}.mechanism-group li{display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:space-between;padding:6px 0;border-top:1px solid #e8eeeb}.mechanism-group li small{color:var(--muted)}
+.claim-evidence{border-top:1px solid var(--line);padding:10px 14px;color:var(--text);font-size:13px}.claim-evidence summary{cursor:pointer;font-weight:650;color:var(--brand)}.claim-evidence li{margin:6px 0}
+#diagram-viewer{width:min(96vw,1500px);height:94dvh;max-width:none;max-height:none;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--white);overflow:hidden}
+#diagram-viewer::backdrop{background:#142522bd}.viewer-toolbar{display:flex;align-items:center;gap:9px;padding:9px 12px;border-bottom:1px solid var(--line);background:var(--white)}
+.viewer-toolbar button{font:inherit;min-height:40px;padding:5px 13px;border:1px solid var(--line);border-radius:7px;background:var(--white);color:var(--brand);cursor:pointer}.viewer-toolbar output{font-variant-numeric:tabular-nums;color:var(--text);min-width:48px}.viewer-toolbar [data-viewer-close]{margin-left:auto}
+.viewer-scroll{height:calc(100% - 59px);overflow:auto;overscroll-behavior:contain;background:white}.viewer-scroll img{display:block;width:100%;max-width:none;height:auto}
+.diagram-image{cursor:zoom-in}
+@media(max-width:780px){nav .navlinks{gap:10px;flex-wrap:wrap}nav .navlinks a{font-size:12px}#diagram-viewer{width:100vw;height:100dvh;border-radius:0;border:0}.viewer-toolbar{gap:5px;padding:8px}.viewer-toolbar button{padding:5px 9px}.viewer-toolbar output{min-width:40px;font-size:13px}}

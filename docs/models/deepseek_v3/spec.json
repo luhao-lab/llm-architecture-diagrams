@@ -236,7 +236,25 @@
           "3 × 7,168 × 18,432 linear weights (bias excluded).",
           "Gate and up project independently to 18,432; down returns to 7,168."
         ]
-      }
+      },
+      "evidence": [
+        {
+          "ref": "DeepseekV3MLP.__init__",
+          "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v3/modeling_deepseek_v3.py",
+          "start": 104,
+          "end": 112,
+          "sha256": "5d7d49e04ff97409400f186879f3464beb6bd2c5a4a562426ebb6e142a331a2e"
+        },
+        {
+          "ref": "DeepseekV3MLP.forward",
+          "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v3/modeling_deepseek_v3.py",
+          "start": 114,
+          "end": 116,
+          "sha256": "5d7d49e04ff97409400f186879f3464beb6bd2c5a4a562426ebb6e142a331a2e"
+        }
+      ],
+      "evidence_scope": "module",
+      "available_level": 3
     },
     {
       "id": "moe",
@@ -485,7 +503,8 @@
         "notes": [
           "8 groups, Top-4 groups · Top-8 experts",
           "Normalized routed scores × 2.5",
-          "Shared expert output is added directly."
+          "Shared expert output is added directly.",
+          "Normalize selected scores with denominator Σ selected s + 1e-20."
         ]
       },
       "cost": {
@@ -510,7 +529,25 @@
         "lines": [
           "Rank with correction bias; weight with original sigmoid scores."
         ]
-      }
+      },
+      "evidence": [
+        {
+          "ref": "DeepseekV3MoE.__init__",
+          "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v3/modeling_deepseek_v3.py",
+          "start": 205,
+          "end": 212,
+          "sha256": "5d7d49e04ff97409400f186879f3464beb6bd2c5a4a562426ebb6e142a331a2e"
+        },
+        {
+          "ref": "DeepseekV3MoE.forward",
+          "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v3/modeling_deepseek_v3.py",
+          "start": 214,
+          "end": 221,
+          "sha256": "5d7d49e04ff97409400f186879f3464beb6bd2c5a4a562426ebb6e142a331a2e"
+        }
+      ],
+      "evidence_scope": "module",
+      "available_level": 3
     },
     {
       "id": "mla",
@@ -885,13 +922,34 @@
           "Per head: Q/K NoPE 128 + RoPE 64, V 128.",
           "Reference forward: cache latents, then expand K/V."
         ]
-      }
+      },
+      "evidence": [
+        {
+          "ref": "DeepseekV3Attention.__init__",
+          "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v3/modeling_deepseek_v3.py",
+          "start": 336,
+          "end": 389,
+          "sha256": "5d7d49e04ff97409400f186879f3464beb6bd2c5a4a562426ebb6e142a331a2e"
+        },
+        {
+          "ref": "DeepseekV3Attention.forward",
+          "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v3/modeling_deepseek_v3.py",
+          "start": 411,
+          "end": 467,
+          "sha256": "5d7d49e04ff97409400f186879f3464beb6bd2c5a4a562426ebb6e142a331a2e"
+        }
+      ],
+      "evidence_scope": "module",
+      "available_level": 3
     }
   ],
   "sources": [
     {
-      "label": "DeepSeek-V3 config",
-      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3/blob/main/config.json"
+      "label": "Reviewed config snapshot",
+      "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/configs/deepseek_v3.json",
+      "upstream_sha256": null,
+      "sha256": "f84b12e19adf784f3ccdc860eb26cbc4f54f4d1fe61bebf434a10c57bbd20632",
+      "upstream_url": "https://huggingface.co/deepseek-ai/DeepSeek-V3/blob/main/config.json"
     },
     {
       "label": "Transformers DeepseekV3 forward",
@@ -899,5 +957,56 @@
       "sha256": "5d7d49e04ff97409400f186879f3464beb6bd2c5a4a562426ebb6e142a331a2e"
     }
   ],
-  "footnote": "Compressed MLA KV representation · independent decoder layers"
+  "footnote": "Compressed MLA KV representation · independent decoder layers",
+  "evidence_contract": {
+    "version": 1,
+    "configuration": {
+      "status": "adapted",
+      "path": "examples/configs/deepseek_v3.json",
+      "sha256": "f84b12e19adf784f3ccdc860eb26cbc4f54f4d1fe61bebf434a10c57bbd20632",
+      "source_url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/configs/deepseek_v3.json",
+      "facts": [
+        {
+          "path": "main.hidden",
+          "value": 7168,
+          "status": "snapshot-matched",
+          "config_path": "hidden_size"
+        },
+        {
+          "path": "main.layers",
+          "value": 61,
+          "status": "snapshot-matched",
+          "config_path": "num_hidden_layers"
+        },
+        {
+          "path": "main.vocab",
+          "value": 129280,
+          "status": "snapshot-matched",
+          "config_path": "vocab_size"
+        },
+        {
+          "path": "main.context",
+          "value": 163840,
+          "status": "snapshot-matched",
+          "config_path": "max_position_embeddings"
+        }
+      ]
+    },
+    "source_revisions": [
+      {
+        "url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/configs/deepseek_v3.json",
+        "status": "pinned"
+      },
+      {
+        "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v3/modeling_deepseek_v3.py",
+        "status": "pinned"
+      }
+    ],
+    "module_scope": {
+      "dense": "module",
+      "moe": "module",
+      "mla": "module"
+    },
+    "scope": "Configuration matches and source navigation; module citations do not establish numerical equivalence."
+  }
 }
