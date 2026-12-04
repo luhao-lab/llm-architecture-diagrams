@@ -390,15 +390,16 @@ def lfm3(c,source):
 def gemma_attention(c,source,prefix,full,layers):
     d,q=c["hidden_size"],c["num_attention_heads"]
     dim=c["global_head_dim"] if full else c["head_dim"]
-    kv=c["num_global_key_value_heads"] if full and c["attention_k_eq_v"] else c["num_key_value_heads"]
+    shared_projection=full and c["attention_k_eq_v"]
+    kv=c["num_global_key_value_heads"] if shared_projection else c["num_key_value_heads"]
     kind="full_attention" if full else "sliding_attention"
     rope_dim=int(dim*c["rope_parameters"][kind].get("partial_rotary_factor",1))
     a=gqa(d,q,kv,dim,layers,qk_norm=True,rope_dim=rope_dim)
-    a.update(id="global_gqa" if full else "local_gqa",title="Global GQA · shared K/V projection" if full else "Local GQA")
+    a.update(id="global_gqa" if full else "local_gqa",title=("Global GQA · shared K/V projection" if shared_projection else "Global GQA") if full else "Local GQA")
     g=a["graph"]
     g["nodes"].append(n("vnorm","V RMSNorm",2,.82,.27,"No learned scale"))
     g["edges"]=[item for item in g["edges"] if (item["from"],item["to"])!=("vproj","cache")]
-    if full and c["attention_k_eq_v"]:
+    if shared_projection:
         g["nodes"]=[item for item in g["nodes"] if item["id"]!="vproj"]
         g["edges"]=[item for item in g["edges"] if item["to"]!="vproj"]
         node(a,"kproj").update(label="Shared K/V projection",lane=.69,width=.43,role="key")
@@ -417,26 +418,27 @@ def gemma_attention(c,source,prefix,full,layers):
     for group in a["abstraction"]["groups"]:
         if group["id"]=="attn":
             group["sub"]=f"Scale 1.0 · {q} Q / {kv} KV · {dim}D"
-    a["figure_detail"]={"lines":["Shared raw K/V; separate transforms" if full else f"Local visibility {c['sliding_window']:,}"]}
+    a["figure_detail"]={"lines":["Shared raw K/V; separate transforms" if shared_projection else ("Distinct K/V projections" if full else f"Local visibility {c['sliding_window']:,}")]}
     a["learning_detail"]={"title":"Normalized Q / K / V","lines":[
         f"RMSNorm(x) = x / √(mean(x²) + {c['rms_norm_eps']:g}). Q/K multiply by learned gain; V has no gain.",
         "RoPE uses half-rotation of Q/K and supplied cos/sin; unrotated dimensions are left unchanged.",
         "Attention score multiplier = 1.0."]}
     a["detail"]={"title":"K/V cache contract","lines":[
         "Q/K: RMSNorm then RoPE. V: RMSNorm without learned scale.",
-        "Global attention shares the raw K/V projection; K and V are different after normalization and rotation." if full else "Local attention uses distinct K and V projections.",
+        "Global attention shares the raw K/V projection; K and V are different after normalization and rotation." if shared_projection else "Local attention uses distinct K and V projections." if not full else "Global attention uses distinct K and V projections.",
         "K and V retain separate logical cache tensors. Attention score scaling is exactly 1.0."]}
     a.pop("overview_detail",None)
     attach(a,source,[prefix+"TextAttention.__init__",prefix+"TextAttention.forward"],[
         (["qnorm","knorm","rope","vnorm"],"Q and K have learned RMSNorm and RoPE; V has unscaled RMSNorm.",prefix+"TextAttention.forward"),
         (["attn"],"Attention uses a score multiplier of 1.0.",prefix+"TextAttention.__init__"),
-        (["kproj","vnorm"] if full else ["kproj","vproj"],"Global K and V share the raw projection; local K and V are independently projected.",prefix+"TextAttention.forward")])
+        (["kproj","vnorm"] if shared_projection else ["kproj","vproj"],"Global K and V share the raw projection; local K and V are independently projected." if c["attention_k_eq_v"] else "K and V use independent projections.",prefix+"TextAttention.forward")])
     return a
 
 
 def gemma(c,source):
     if c.get("num_kv_shared_layers",0) or c.get("hidden_size_per_layer_input",0):
-        raise SpecError("This adapter requires the dense Gemma 4 variant without cross-layer KV reuse or PLE")
+        from llm_architecture_diagrams.adapters.deepened import gemma_ple
+        return gemma_ple(c,source)
     if not c["attention_k_eq_v"] or c.get("use_double_wide_mlp",False) or c.get("use_bidirectional_attention")=="all":
         raise SpecError("Unsupported Gemma 4 variant")
     prefix="Gemma4Unified" if c["model_type"]=="gemma4_unified_text" else "Gemma4"

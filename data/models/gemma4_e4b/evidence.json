@@ -7,11 +7,174 @@
     "status": "exact"
   },
   "module_scope": {
-    "gqa": "context"
+    "local_gqa": "module",
+    "global_gqa": "module",
+    "geglu": "module",
+    "ple": "module"
   },
   "source_snapshot": {
     "path": "data/upstream/sources/9485fcd93164ece7/modeling_gemma4.py",
     "sha256": "9485fcd93164ece7ec077e39c608459ad7cd02227922459f4c0516dca426f53f",
     "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/gemma4/modeling_gemma4.py"
+  },
+  "supplemental_snapshots": [
+    {
+      "path": "data/upstream/sources/24d9279592571e22/configuration_gemma4.py",
+      "sha256": "24d9279592571e22b9d3377dede8d08dcfa78505d7ef18e26bbf344618f48c2a",
+      "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/gemma4/configuration_gemma4.py"
+    }
+  ],
+  "claims": {
+    "local_gqa": [
+      {
+        "targets": [
+          "qproj",
+          "qnorm",
+          "rope",
+          "out"
+        ],
+        "statement": "Every layer computes normalized rotated Q and an output projection.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Gemma4TextAttention.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/gemma4/modeling_gemma4.py",
+          "start": 1185,
+          "end": 1245,
+          "sha256": "9485fcd93164ece7ec077e39c608459ad7cd02227922459f4c0516dca426f53f"
+        }
+      },
+      {
+        "targets": [
+          "kproj",
+          "vproj",
+          "cache",
+          "shared_kv"
+        ],
+        "statement": "Independent layers compute K and V, consumers read the last same-type producer and have no K/V projection weights.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Gemma4TextAttention.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/gemma4/modeling_gemma4.py",
+          "start": 1185,
+          "end": 1245,
+          "sha256": "9485fcd93164ece7ec077e39c608459ad7cd02227922459f4c0516dca426f53f"
+        }
+      }
+    ],
+    "global_gqa": [
+      {
+        "targets": [
+          "qproj",
+          "qnorm",
+          "rope",
+          "out"
+        ],
+        "statement": "Every layer computes normalized rotated Q and an output projection.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Gemma4TextAttention.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/gemma4/modeling_gemma4.py",
+          "start": 1185,
+          "end": 1245,
+          "sha256": "9485fcd93164ece7ec077e39c608459ad7cd02227922459f4c0516dca426f53f"
+        }
+      },
+      {
+        "targets": [
+          "kproj",
+          "vproj",
+          "cache",
+          "shared_kv"
+        ],
+        "statement": "Independent layers compute K and V, consumers read the last same-type producer and have no K/V projection weights.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Gemma4TextAttention.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/gemma4/modeling_gemma4.py",
+          "start": 1185,
+          "end": 1245,
+          "sha256": "9485fcd93164ece7ec077e39c608459ad7cd02227922459f4c0516dca426f53f"
+        }
+      }
+    ],
+    "geglu": [
+      {
+        "targets": [
+          "gate",
+          "up",
+          "silu",
+          "multiply",
+          "down"
+        ],
+        "statement": "Tanh GELU gating and up projection.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Gemma4TextMLP.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/gemma4/modeling_gemma4.py",
+          "start": 1064,
+          "end": 1066,
+          "sha256": "9485fcd93164ece7ec077e39c608459ad7cd02227922459f4c0516dca426f53f"
+        }
+      }
+    ],
+    "ple": [
+      {
+        "targets": [
+          "lookup"
+        ],
+        "statement": "Packed scaled token lookup, reshaped to a layer bank.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Gemma4TextModel.get_per_layer_inputs",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/gemma4/modeling_gemma4.py",
+          "start": 1699,
+          "end": 1743,
+          "sha256": "9485fcd93164ece7ec077e39c608459ad7cd02227922459f4c0516dca426f53f"
+        }
+      },
+      {
+        "targets": [
+          "project",
+          "norm",
+          "bank"
+        ],
+        "statement": "Project input embeddings, normalize per-layer and combine with token identity.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Gemma4TextModel.project_per_layer_inputs",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/gemma4/modeling_gemma4.py",
+          "start": 1745,
+          "end": 1778,
+          "sha256": "9485fcd93164ece7ec077e39c608459ad7cd02227922459f4c0516dca426f53f"
+        }
+      },
+      {
+        "targets": [
+          "slice",
+          "gate",
+          "mul",
+          "restore",
+          "post",
+          "sum"
+        ],
+        "statement": "Inject the selected layer input after FFN through a gated residual branch.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Gemma4TextDecoderLayer.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/gemma4/modeling_gemma4.py",
+          "start": 1355,
+          "end": 1412,
+          "sha256": "9485fcd93164ece7ec077e39c608459ad7cd02227922459f4c0516dca426f53f"
+        }
+      }
+    ]
+  },
+  "architecture_review": {
+    "version": 1,
+    "mode": "adapter-replay",
+    "normalized_config_sha256": "0b9e38aa2db22e34b8be6e4ca3f39138d2f173bb104ac05bba78fce475dc4771",
+    "architecture_sha256": "2a61287e81dc4cc075044bc352ab0086bb373fbf88ed10272b71f041307ec685",
+    "configuration_sha256": "f27a045f32c39fb9cd930204920de6b0962810cf09929a8810901ffaec780f20",
+    "source_sha256": "9485fcd93164ece7ec077e39c608459ad7cd02227922459f4c0516dca426f53f"
   }
 }

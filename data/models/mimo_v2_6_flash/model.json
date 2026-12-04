@@ -3,21 +3,25 @@
   "family": "Xiaomi",
   "name": "MiMo-V2.6-Flash-RL",
   "parameters": "309B / 15B active",
-  "architecture": "Sliding / global GQA + MoE",
-  "architecture_zh": "滑动窗口/全局 GQA 与 MoE",
+  "architecture": "Asymmetric GQA + sliding attention sink + MoE",
+  "architecture_zh": "非对称 GQA + 滑窗 Attention Sink + MoE",
   "mechanisms": [
     "GQA",
+    "Attention Sink",
     "MoE"
   ],
   "model_id": "XiaomiMiMo/MiMo-V2.6-Flash-RL",
   "config_revision": "9ab15d2b55a7c40b0886b26ca22ef3b52f1d9f92",
-  "status": "overview-reviewed",
-  "scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
-  "notes": "",
+  "status": "source-reviewed",
+  "scope": "Reviewed MiMo text inference forward. The pinned router rejects training mode; training views are logical forward estimates. Multimodal encoders and hardware kernels excluded.",
   "repository_created": "2026-09-21",
   "repository_date_source": "https://huggingface.co/api/models/XiaomiMiMo/MiMo-V2.6-Flash-RL",
   "model_repository": "XiaomiMiMo/MiMo-V2.6-Flash-RL",
-  "coverage": "overview",
+  "coverage": "full",
   "source_file": "data/upstream/sources/a8c3cb3aae473bcc/modeling_mimo_v2.py",
-  "source_sha256": "a8c3cb3aae473bcc15f023010547c919f15eba6546e6ed7efb61a8937b12f3ad"
+  "source_sha256": "a8c3cb3aae473bcc15f023010547c919f15eba6546e6ed7efb61a8937b12f3ad",
+  "reference": "mimo_v2_6_pro",
+  "config_origin": "public checkpoint snapshot",
+  "config_url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL/blob/9ab15d2b55a7c40b0886b26ca22ef3b52f1d9f92/config.json",
+  "source_url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL/blob/9ab15d2b55a7c40b0886b26ca22ef3b52f1d9f92/modeling_mimo_v2.py"
 }

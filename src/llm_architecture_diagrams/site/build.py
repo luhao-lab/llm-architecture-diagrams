@@ -175,9 +175,12 @@ def bound_reconstructions(directory, specs, runner_name="heldout_contracts", rep
                 continue
             targets.setdefault(target,[]).append(result)
         for target,checks in targets.items():
-            results[target]={'passed':sum(case['passed'] for case in checks),'total':len(checks),
-                'frozen':True,'report':str((directory/report_name).relative_to(ROOT)),
-                'bound':True,'related':target!=slug}
+            bound=results.setdefault(target,{'passed':0,'total':0,'frozen':True,
+                'report':str((directory/report_name).relative_to(ROOT)),
+                'bound':True,'related':True})
+            bound['passed']+=sum(case['passed'] for case in checks)
+            bound['total']+=len(checks)
+            bound['related'] &= target!=slug
     return results
 
 
@@ -207,6 +210,7 @@ def build_staged(output, previous, only, web_only, incremental):
                 blind_by_model[entry['model']]={'passed':sum(case['passed'] for case in cases),'total':len(cases),'frozen':True}
     blind_by_model.update(bound_reconstructions(BENCHMARKS/'diagram_to_code/contracts',specs))
     blind_by_model.update(bound_reconstructions(BENCHMARKS/'diagram_to_code/advanced',specs,'heldout_advanced','results_round2.json'))
+    blind_by_model.update(bound_reconstructions(BENCHMARKS/'diagram_to_code/sharing',specs,'heldout_sharing','results_round2.json'))
     backbone=read(cross_family/'backbone.json').get('models',{}) if (cross_family/'backbone.json').is_file() else {}
     output.mkdir(parents=True,exist_ok=True)
     for asset in ['style.css','app.js']:shutil.copy2(STATIC/asset,output/asset)

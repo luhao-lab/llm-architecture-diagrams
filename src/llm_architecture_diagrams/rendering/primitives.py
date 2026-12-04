@@ -170,7 +170,8 @@ def heading(c,r,text,sub=None):
 def _gqa(c,r,obj):
     heads,kv,dim=obj["heads"],obj["kv_heads"],obj["head_dim"]
     ratio=heads//kv
-    heading(c,r,"Head sharing",f"{heads} Q heads · {kv} K/V heads · head_dim {dim}")
+    vd=obj.get("value_dim",dim)
+    heading(c,r,"Head sharing",f"{heads} Q heads · {kv} K/V heads · "+(f"Q/K {dim}D · V {vd}D" if vd!=dim else f"head_dim {dim}"))
     x,y,w=r.x,r.y+76,r.w
     groups=min(kv,3)
     gw=w/groups
@@ -197,7 +198,19 @@ def _gqa(c,r,obj):
     if obj.get("window"):
         windows.append(obj["window"])
     chunks=[g["chunk_size"] for g in obj.get("layer_groups",[]) if g.get("chunk_size")]
-    if chunks:
+    blocks=[g for g in obj.get("layer_groups",[]) if g.get("block_size")]
+    if blocks:
+        c.text(x,gy-33,"Illustration · block-sparse causal mask",16,700,TEAL,"start")
+        size=6;cell=31
+        # Two-slot blocks, at most current plus one historical block.
+        selected={(i,j) for i in range(size) for j in range(i+1)
+                  if j//2 in {i//2,0}}
+        cell_matrix(c,x+60,gy,size,size,cell=cell,selected=selected,
+                    row_labels=list("123456"),col_labels=list("123456"))
+        c.text(x+278,gy+48,"Current block + selected history",13,500,MUTED,"start")
+        fit_text(c,x+278,gy+77,f"{blocks[0]['topk_blocks']} × {blocks[0]['block_size']} slots / KV group",w-278,13,600,TEAL,"start")
+        c.text(x+278,gy+106,"Shown: two-slot blocks",12,400,MUTED,"start")
+    elif chunks:
         c.text(x,gy-33,"Chunked vs full causal mask",16,700,TEAL,"start")
         size=6; cell=27
         left=x+34; right=x+w/2+34
@@ -228,7 +241,7 @@ def _gqa(c,r,obj):
 
 
 def _mla(c,r,obj):
-    heading(c,r,"Compressed KV representation",f"{obj['heads']} query heads · latent rank {obj['kvrank']}")
+    heading(c,r,"Compressed KV representation",f"{obj['heads']} query heads · latent rank {obj['kvrank']}"+(" · RoPE producer shown" if obj.get("layer_groups") else ""))
     x,y,w=r.x,r.y+87,r.w
     tensor_strip(c,Box(x,y,w,36),[(f"latent c_KV · {obj['kvrank']}","#D8E4F2"),(f"rotary key · {obj['rope']}","#F0D49D")],caption="Logical cached vector per token")
     arrow(c,(x+w/2,y+34),(x+w/2,y+83))

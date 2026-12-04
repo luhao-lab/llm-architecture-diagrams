@@ -34,7 +34,18 @@ The [second round](../benchmarks/diagram_to_code/advanced/results_round2.json) p
 Supplemental pinned configuration classes establish derived layer schedules and
 config aliases. The reviewed cache implementation is linked with its observed digest.
 
-The remaining 27 overview models retain their declared coverage. Fourteen have both an exact configuration and a checked-in source snapshot, one has a snapshot but lacks the exact configuration, eleven have an exact configuration without a checked-in source, and one lacks both. A downloaded file is source identity evidence, not automatic verification of each operator. Models with more complex auxiliary streams, cross-layer KV reuse, multimodal paths or incomplete public forwards need further source-specific review before promotion.
+## Third coverage cohort · v0.6
+
+| Model | Reviewed architecture distinction |
+| --- | --- |
+| Gemma 4 E4B | 24 KV-producing layers, 18 Q-only consumers; packed per-layer token and context embeddings, tanh-GELU residual injection |
+| MiMo V2.6 Pro / Flash | 192-dimensional Q/K and 128-dimensional V, value scaling before cache, sliding attention sink; Flash uses different local and global KV group counts |
+| Mistral Large 4 | 54 RoPE and 9 NoPE latent producers; 9 NoPE latent consumers with their own K/V expansion; 44 index producers, 28 index consumers |
+| MiniMax M3 / M3.1 Flash | Per-KV-group block-max indexing, prioritized local block, padding-aware physical token IDs; 57 / 60 indexed layers, clipped SwiGLU MoE |
+
+The [frozen-image reconstruction](../benchmarks/diagram_to_code/sharing/README.md) improved from 15/18 to 18/18 after making the PLE GELU approximation explicit. Pinned forward methods are evaluated on reduced tensors, with input gradients where differentiable. The MiMo router in the pinned implementation rejects training mode, so its training page describes logical forward estimates. The scope excludes multimodal encoders, auxiliary prediction heads and hardware kernels.
+
+The remaining 21 overview models retain their declared coverage. Eight have both an exact configuration and a checked-in source snapshot, one has a snapshot but lacks the exact configuration, eleven have an exact configuration without a checked-in source, and one lacks both. A downloaded file establishes source identity; an upgrade requires review of the architecture and operator contracts.
 
 ## Visual review
 

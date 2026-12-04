@@ -586,7 +586,10 @@ def from_config(config:dict,name=None):
     c=config.get("text_config",config.get("llm_config",config))
     kind=c.get("model_type",config.get("model_type"))
     from llm_architecture_diagrams.adapters.compatibility import validate_activation
-    validate_activation(c)
+    validate_activation(c,kind=kind)
+    from llm_architecture_diagrams.adapters.deepened import FAMILIES as DEEPENED, build as deepened_build
+    if kind in DEEPENED:
+        return deepened_build(config,name)
     from llm_architecture_diagrams.adapters.advanced import FAMILIES as ADVANCED, build as advanced_build
     if kind in ADVANCED or (kind=="nemotron_h" and c.get("layers_block_type") and config.get("_diagram",{}).get("source_sha256")):
         return advanced_build(config,name)

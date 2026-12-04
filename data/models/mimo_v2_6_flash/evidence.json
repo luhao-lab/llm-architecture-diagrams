@@ -7,12 +7,180 @@
     "status": "exact"
   },
   "module_scope": {
-    "gqa": "context",
-    "moe": "context"
+    "local_gqa": "module",
+    "global_gqa": "module",
+    "moe": "module",
+    "dense": "module"
   },
   "source_snapshot": {
     "path": "data/upstream/sources/a8c3cb3aae473bcc/modeling_mimo_v2.py",
     "sha256": "a8c3cb3aae473bcc15f023010547c919f15eba6546e6ed7efb61a8937b12f3ad",
     "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL/blob/9ab15d2b55a7c40b0886b26ca22ef3b52f1d9f92/modeling_mimo_v2.py"
+  },
+  "claims": {
+    "local_gqa": [
+      {
+        "targets": [
+          "qkv",
+          "q",
+          "k",
+          "v"
+        ],
+        "statement": "Fused projection split into asymmetric Q/K/V shapes.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "MiMoV2Attention.forward",
+          "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL/blob/9ab15d2b55a7c40b0886b26ca22ef3b52f1d9f92/modeling_mimo_v2.py",
+          "start": 358,
+          "end": 391,
+          "sha256": "a8c3cb3aae473bcc15f023010547c919f15eba6546e6ed7efb61a8937b12f3ad"
+        }
+      },
+      {
+        "targets": [
+          "value_scale",
+          "rope",
+          "cache"
+        ],
+        "statement": "Scale V and rotate Q/K before cache update.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "MiMoV2Attention._forward_attention",
+          "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL/blob/9ab15d2b55a7c40b0886b26ca22ef3b52f1d9f92/modeling_mimo_v2.py",
+          "start": 290,
+          "end": 356,
+          "sha256": "a8c3cb3aae473bcc15f023010547c919f15eba6546e6ed7efb61a8937b12f3ad"
+        }
+      },
+      {
+        "targets": [
+          "attn",
+          "sink"
+        ],
+        "statement": "Eager softmax includes a sink when configured, then strips its probability before AV.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "eager_attention_forward",
+          "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL/blob/9ab15d2b55a7c40b0886b26ca22ef3b52f1d9f92/modeling_mimo_v2.py",
+          "start": 71,
+          "end": 102,
+          "sha256": "a8c3cb3aae473bcc15f023010547c919f15eba6546e6ed7efb61a8937b12f3ad"
+        }
+      }
+    ],
+    "global_gqa": [
+      {
+        "targets": [
+          "qkv",
+          "q",
+          "k",
+          "v"
+        ],
+        "statement": "Fused projection split into asymmetric Q/K/V shapes.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "MiMoV2Attention.forward",
+          "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL/blob/9ab15d2b55a7c40b0886b26ca22ef3b52f1d9f92/modeling_mimo_v2.py",
+          "start": 358,
+          "end": 391,
+          "sha256": "a8c3cb3aae473bcc15f023010547c919f15eba6546e6ed7efb61a8937b12f3ad"
+        }
+      },
+      {
+        "targets": [
+          "value_scale",
+          "rope",
+          "cache"
+        ],
+        "statement": "Scale V and rotate Q/K before cache update.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "MiMoV2Attention._forward_attention",
+          "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL/blob/9ab15d2b55a7c40b0886b26ca22ef3b52f1d9f92/modeling_mimo_v2.py",
+          "start": 290,
+          "end": 356,
+          "sha256": "a8c3cb3aae473bcc15f023010547c919f15eba6546e6ed7efb61a8937b12f3ad"
+        }
+      },
+      {
+        "targets": [
+          "attn"
+        ],
+        "statement": "Eager softmax includes a sink when configured, then strips its probability before AV.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "eager_attention_forward",
+          "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL/blob/9ab15d2b55a7c40b0886b26ca22ef3b52f1d9f92/modeling_mimo_v2.py",
+          "start": 71,
+          "end": 102,
+          "sha256": "a8c3cb3aae473bcc15f023010547c919f15eba6546e6ed7efb61a8937b12f3ad"
+        }
+      }
+    ],
+    "moe": [
+      {
+        "targets": [
+          "logits",
+          "scores",
+          "select",
+          "weights"
+        ],
+        "statement": "Inference-only sigmoid router with correction bias for selection and original normalized weights.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "MiMoV2MoEGate.forward",
+          "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL/blob/9ab15d2b55a7c40b0886b26ca22ef3b52f1d9f92/modeling_mimo_v2.py",
+          "start": 152,
+          "end": 184,
+          "sha256": "a8c3cb3aae473bcc15f023010547c919f15eba6546e6ed7efb61a8937b12f3ad"
+        }
+      },
+      {
+        "targets": [
+          "expert_in",
+          "up",
+          "act",
+          "down",
+          "merge"
+        ],
+        "statement": "Weighted routed MLP results sum at each original token.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "MiMoV2MoE.moe",
+          "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL/blob/9ab15d2b55a7c40b0886b26ca22ef3b52f1d9f92/modeling_mimo_v2.py",
+          "start": 196,
+          "end": 210,
+          "sha256": "a8c3cb3aae473bcc15f023010547c919f15eba6546e6ed7efb61a8937b12f3ad"
+        }
+      }
+    ],
+    "dense": [
+      {
+        "targets": [
+          "gate",
+          "up",
+          "silu",
+          "multiply",
+          "down"
+        ],
+        "statement": "Dense SwiGLU.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "MiMoV2MLP.forward",
+          "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL/blob/9ab15d2b55a7c40b0886b26ca22ef3b52f1d9f92/modeling_mimo_v2.py",
+          "start": 131,
+          "end": 132,
+          "sha256": "a8c3cb3aae473bcc15f023010547c919f15eba6546e6ed7efb61a8937b12f3ad"
+        }
+      }
+    ]
+  },
+  "architecture_review": {
+    "version": 1,
+    "mode": "adapter-replay",
+    "normalized_config_sha256": "6a55149707f865b01caee5771ca9d65ab695255aa53a7eb15ec71ab943009ecb",
+    "architecture_sha256": "71a146c11c8de5006e985f04328fa9b830b59acb541b745f9673871d560d1539",
+    "configuration_sha256": "61bea4a0f7a0dd8969f8cae528761e26b697dd12ff63e98804c3f0945492e621",
+    "source_sha256": "a8c3cb3aae473bcc15f023010547c919f15eba6546e6ed7efb61a8937b12f3ad"
   }
 }

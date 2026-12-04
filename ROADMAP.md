@@ -1,6 +1,6 @@
 # Roadmap
 
-The current release supports 76 models across 27 families, including 49 full source-backed atlases and 27 architecture overviews. The [coverage audit](docs/coverage.md) documents the nine upgraded backbones, 39 retrieved fixed-source references, and the independent frozen-image evaluation. Version 0.4 adds version-bound architecture contracts, 599 matching configuration facts, six new independent reconstruction cases and adaptive single-module/grid layouts. Version 0.5 upgrades seven additional source-reviewed backbones, adds 16 new frozen-image reconstruction cases and extends the cost model for chunked attention and LatentMoE. The upcoming work focuses on correctness, reading quality and sustainable model onboarding.
+The current release supports 76 models across 27 families, including 55 full source-backed atlases and 21 architecture overviews. The [coverage audit](docs/coverage.md) documents the 22 upgraded backbones and remaining source readiness. Version 0.6 adds six text backbones, 18 independently reconstructed CPU cases, 862 matching configuration facts, and explicit PLE, shared-KV, asymmetric GQA and block-indexing contracts. Eight remaining overviews have exact configurations and checked-in forward snapshots. Upcoming work prioritizes their detailed forward review, source identity and sustainable model onboarding.
 
 | Priority | Work | Acceptance |
 | --- | --- | --- |

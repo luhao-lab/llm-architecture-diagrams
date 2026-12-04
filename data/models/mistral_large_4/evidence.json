@@ -7,12 +7,195 @@
     "status": "exact"
   },
   "module_scope": {
-    "dsa": "context",
-    "moe": "context"
+    "mla": "module",
+    "indexer": "module",
+    "moe": "module",
+    "dense": "module"
   },
   "source_snapshot": {
     "path": "data/upstream/sources/bd87d2cd069c2309/modeling_mistral_large4.py",
     "sha256": "bd87d2cd069c2309d7f100d23d34626d14008cc7f3b992fd9311e4f175b887df",
     "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/mistral_large4/modeling_mistral_large4.py"
+  },
+  "supplemental_snapshots": [
+    {
+      "path": "data/upstream/sources/75204363a9e15a4f/configuration_mistral_large4.py",
+      "sha256": "75204363a9e15a4f5ca74c3d9ba948874c973b2e0c5e5e5e64a4a3333190a971",
+      "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/mistral_large4/configuration_mistral_large4.py"
+    }
+  ],
+  "claims": {
+    "mla": [
+      {
+        "targets": [
+          "q",
+          "qrot"
+        ],
+        "statement": "Direct query projection and learned position scaling.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "MistralLarge4TextAttention.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/mistral_large4/modeling_mistral_large4.py",
+          "start": 489,
+          "end": 578,
+          "sha256": "bd87d2cd069c2309d7f100d23d34626d14008cc7f3b992fd9311e4f175b887df"
+        }
+      },
+      {
+        "targets": [
+          "cache",
+          "shared"
+        ],
+        "statement": "Write own normalized compressed latent or reuse earlier NoPE bank.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "MistralLarge4TextAttention.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/mistral_large4/modeling_mistral_large4.py",
+          "start": 489,
+          "end": 578,
+          "sha256": "bd87d2cd069c2309d7f100d23d34626d14008cc7f3b992fd9311e4f175b887df"
+        }
+      },
+      {
+        "targets": [
+          "expand",
+          "attn",
+          "ids"
+        ],
+        "statement": "Every layer expands K/V and applies selected-token DSA attention.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "MistralLarge4TextAttention.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/mistral_large4/modeling_mistral_large4.py",
+          "start": 489,
+          "end": 578,
+          "sha256": "bd87d2cd069c2309d7f100d23d34626d14008cc7f3b992fd9311e4f175b887df"
+        }
+      }
+    ],
+    "indexer": [
+      {
+        "targets": [
+          "q",
+          "qscale",
+          "krope"
+        ],
+        "statement": "Direct Q from normalized hidden and learned position scale.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "MistralLarge4TextIndexer.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/mistral_large4/modeling_mistral_large4.py",
+          "start": 316,
+          "end": 380,
+          "sha256": "bd87d2cd069c2309d7f100d23d34626d14008cc7f3b992fd9311e4f175b887df"
+        }
+      },
+      {
+        "targets": [
+          "keys"
+        ],
+        "statement": "Compact valid-token K entries before cache update.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "prepare_indexer_keys",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/mistral_large4/modeling_mistral_large4.py",
+          "start": 148,
+          "end": 187,
+          "sha256": "bd87d2cd069c2309d7f100d23d34626d14008cc7f3b992fd9311e4f175b887df"
+        }
+      },
+      {
+        "targets": [
+          "score",
+          "sum"
+        ],
+        "statement": "FP32 dot products, ReLU, head weighting and reduction.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "MistralLarge4TextIndexer.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/mistral_large4/modeling_mistral_large4.py",
+          "start": 316,
+          "end": 380,
+          "sha256": "bd87d2cd069c2309d7f100d23d34626d14008cc7f3b992fd9311e4f175b887df"
+        }
+      },
+      {
+        "targets": [
+          "topk",
+          "out"
+        ],
+        "statement": "Causal packed-sequence rank selection and conversion to physical indices.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "select_indexer_tokens",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/mistral_large4/modeling_mistral_large4.py",
+          "start": 202,
+          "end": 244,
+          "sha256": "bd87d2cd069c2309d7f100d23d34626d14008cc7f3b992fd9311e4f175b887df"
+        }
+      }
+    ],
+    "moe": [
+      {
+        "targets": [
+          "logits",
+          "scores",
+          "select",
+          "weights"
+        ],
+        "statement": "All-expert softmax, normalized selected probabilities.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "MistralLarge4TextTopkRouter.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/mistral_large4/modeling_mistral_large4.py",
+          "start": 610,
+          "end": 633,
+          "sha256": "bd87d2cd069c2309d7f100d23d34626d14008cc7f3b992fd9311e4f175b887df"
+        }
+      },
+      {
+        "targets": [
+          "shared",
+          "sum"
+        ],
+        "statement": "Add shared SwiGLU output.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "MistralLarge4TextMoE.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/mistral_large4/modeling_mistral_large4.py",
+          "start": 690,
+          "end": 697,
+          "sha256": "bd87d2cd069c2309d7f100d23d34626d14008cc7f3b992fd9311e4f175b887df"
+        }
+      }
+    ],
+    "dense": [
+      {
+        "targets": [
+          "gate",
+          "up",
+          "silu",
+          "multiply",
+          "down"
+        ],
+        "statement": "Dense SwiGLU.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "MistralLarge4TextMLP.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/mistral_large4/modeling_mistral_large4.py",
+          "start": 592,
+          "end": 594,
+          "sha256": "bd87d2cd069c2309d7f100d23d34626d14008cc7f3b992fd9311e4f175b887df"
+        }
+      }
+    ]
+  },
+  "architecture_review": {
+    "version": 1,
+    "mode": "adapter-replay",
+    "normalized_config_sha256": "5ccaf7a28c2718b68f756b40fad8209ae3079daa7e403a01fe6dc9838f976814",
+    "architecture_sha256": "64972f1818063cf4f08a393cb69d9e49f73c96e5cf1efe8543ba72904b11ac5b",
+    "configuration_sha256": "3081fb94f5001f34a21e08437df710bb0b6423beada9184b566a8f5b1ee46277",
+    "source_sha256": "bd87d2cd069c2309d7f100d23d34626d14008cc7f3b992fd9311e4f175b887df"
   }
 }

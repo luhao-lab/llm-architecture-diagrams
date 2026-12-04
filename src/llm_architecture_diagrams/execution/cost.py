@@ -34,6 +34,19 @@ def chunked_causal_pairs(tokens, past, chunk):
     return prefix(past+tokens)-prefix(past)
 
 
+def local_block_sparse_pairs(tokens,past,block_size,topk_blocks):
+    """Causal pairs for full historical blocks plus the prioritized current block."""
+    if min(tokens,block_size,topk_blocks)<1 or past<0:
+        raise SpecError("Invalid block-sparse dimensions")
+    def prefix(length):
+        complete,remainder=divmod(length,block_size)
+        growing=min(complete,topk_blocks)
+        full=block_size*block_size*(growing*(growing-1)//2+max(0,complete-growing)*(topk_blocks-1))
+        full+=complete*block_size*(block_size+1)//2
+        return full+remainder*min(complete,topk_blocks-1)*block_size+remainder*(remainder+1)//2
+    return prefix(past+tokens)-prefix(past)
+
+
 def grouped_attention_pairs(tokens, past, group_size, topk_groups):
     """Logical causal index scores and selected original-token pairs, unpadded."""
     if min(tokens,group_size,topk_groups)<1 or past<0:
@@ -65,8 +78,13 @@ def module_compute(module,batch,tokens,past,phase):
     notes=[]
     if kind in {"gqa","indexed_attention"}:
         h,k,dim=cost["heads"],cost["kv_heads"],cost["head_dim"]
+        vd=cost.get("value_dim",dim)
         q=h*dim+cost.get("gate_width",h*dim if cost.get("gated") else 0)
-        weight_params=d*(q+cost.get("kv_projection_count",2)*k*dim+h*dim)
+        kv_count=cost.get("kv_projection_count",2)
+        def weights(count):
+            kv=k*(dim+vd) if count==2 else k*dim*count
+            return d*(q+kv+h*vd)
+        weight_params=weights(kv_count)
         groups=cost.get("layer_groups",[{"layers":layers,"window":cost.get("window")}])
         if sum(group["layers"] for group in groups)!=layers:
             raise SpecError("Attention layer groups must account for all layers")
@@ -75,10 +93,20 @@ def module_compute(module,batch,tokens,past,phase):
             window=group.get("window")
             if kind=="indexed_attention":
                 window=min(window,cost["topk"]) if window else cost["topk"]
-            pairs+=group["layers"]*(chunked_causal_pairs(tokens,past,group["chunk_size"])
-                                     if group.get("chunk_size") else causal_pairs(tokens,past,window))
-        core=4*batch*h*dim*pairs
+            if group.get("chunk_size"):
+                group_pairs=chunked_causal_pairs(tokens,past,group["chunk_size"])
+            elif group.get("block_size"):
+                group_pairs=local_block_sparse_pairs(tokens,past,group["block_size"],group["topk_blocks"])
+            else:
+                group_pairs=causal_pairs(tokens,past,window)
+            pairs+=group["layers"]*group_pairs
+            extra_params+=group["layers"]*(weights(group.get("kv_projection_count",kv_count))-weight_params)
+        core=2*batch*h*(dim+vd)*pairs
         notes.append("Logical causal score/value matmuls; softmax, masks, normalization and padding excluded.")
+        if any(group.get("kv_projection_count",kv_count)==0 for group in groups):
+            notes.append("KV-sharing consumers have no K/V projection weights or independent KV cache.")
+        if any(group.get("block_size") for group in groups):
+            notes.append("Selected blocks include the causal current block; count selected token pairs in unpadded sequences.")
         if kind=="indexed_attention":
             notes.append("At most Top-K selected keys per query; indexer and gather traffic excluded.")
     elif kind=="grouped_index_attention":
@@ -131,11 +159,29 @@ def module_compute(module,batch,tokens,past,phase):
         qdim=cost["nope"]+cost["rope"]
         vd=cost["value_dim"]
         q=d*qr+qr*h*qdim if qr else d*h*qdim
-        weight_params=q+d*(kr+cost["rope"])+kr*h*(cost["nope"]+vd)+d*h*vd
+        def weights(nope,rope,produce):
+            return q+(d*(kr+rope) if produce else 0)+kr*h*(nope+vd)+d*h*vd
+        weight_params=weights(cost["nope"],cost["rope"],True)
+        groups=cost.get("layer_groups",[{"layers":layers}])
+        if sum(group["layers"] for group in groups)!=layers:
+            raise SpecError("MLA layer groups must account for all layers")
+        for group in groups:
+            group_weights=weights(group.get("nope",cost["nope"]),group.get("rope",cost["rope"]),group.get("kv_down_projection",True))
+            extra_params+=group["layers"]*(group_weights-weight_params)
         core=2*batch*layers*h*(qdim+vd)*causal_pairs(tokens,past,cost.get("topk"))
         notes.append("Expanded-K/V logical reference; latent-cache kernel and history expansion costs depend on implementation.")
+        if any(not group.get("kv_down_projection",True) for group in groups):
+            notes.append("Latent K/V reuse removes only the down-projection; each layer retains its own expansion and output projection.")
         if cost.get("topk"):
             notes.append("Selected-token sparse attention arithmetic; dense fallback and index selection can perform extra work.")
+    elif kind=="per_layer_embedding":
+        weight_params=3*d*cost["width"]
+        notes.append("One packed embedding projection plus per-layer gate and restore projections; token table lookup and norms excluded.")
+    elif kind=="block_indexer":
+        h,dim=cost["index_heads"],cost["index_head_dim"]
+        weight_params=d*(h+1)*dim
+        core=2*batch*layers*h*dim*causal_pairs(tokens,past)
+        notes.append("Logical all-key index dot products; block-max pooling, masks and Top-K selection excluded.")
     elif kind=="dsa_indexer":
         h,dim,qr=cost["index_heads"],cost["index_head_dim"],cost["qrank"]
         weight_params=qr*h*dim+d*dim+d*h
@@ -260,10 +306,21 @@ def phase_report(spec,phase,prompt_tokens=4096,batch=1,activation_bytes=2):
             values={"B":batch,"T":tokens,"S":context_length}
             if module.get('cost',{}).get('group_size'):
                 values['G']=context_length//module['cost']['group_size']
+            if module.get('cost',{}).get('block_size'):
+                block_size=module['cost']['block_size']
+                values['NB']=(context_length+block_size-1)//block_size
+            def enabled(item):
+                return all(variant.get(key)==value for key,value in item.get('when',{}).items())
+            edge_contracts=[]
+            for edge in graph['edges']:
+                if not enabled(edge):
+                    continue
+                tensors=[{**t,"shape":[values.get(d,d) for d in t["shape"]]}
+                         for t in edge.get("tensors",[]) if enabled(t)]
+                if tensors:
+                    edge_contracts.append({"canonical_edge":edge["id"],"tensors":tensors})
             contracts.append({"layer_group":variant,"shape_scope":"Logical tensor contracts; backend allocation may differ",
-                "edges":[{"canonical_edge":edge["id"],"tensors":[
-                    {**t,"shape":[values.get(d,d) for d in t["shape"]]} for t in edge["tensors"]
-                ]} for edge in graph["edges"] if edge.get("tensors")]})
+                              "edges":edge_contracts})
         result["modules"].append({"id":module["id"],"title":module["title"],"compute":cost,
                                   "states":states,"state_coverage":state_coverage,"state_edges":links,
                                   "tensor_contracts":contracts,"tensor_coverage":tensor_coverage(graph)})

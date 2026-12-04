@@ -7,12 +7,170 @@
     "status": "exact"
   },
   "module_scope": {
-    "msa": "context",
-    "moe": "context"
+    "gqa": "module",
+    "indexer": "module",
+    "moe": "module",
+    "dense": "module"
   },
   "source_snapshot": {
     "path": "data/upstream/sources/1a2a6d18239f047d/modeling_minimax_m3_vl.py",
     "sha256": "1a2a6d18239f047df13b996d3375aa8b1a480d977dac5f4c954b1eaaf3d95bf9",
     "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/minimax_m3_vl/modeling_minimax_m3_vl.py"
+  },
+  "supplemental_snapshots": [
+    {
+      "path": "data/upstream/sources/968d2e8bd2aebcdd/configuration_minimax_m3_vl.py",
+      "sha256": "968d2e8bd2aebcdd266beb8016332806f0444b1a21965dafee00c957ff072797",
+      "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/minimax_m3_vl/configuration_minimax_m3_vl.py"
+    }
+  ],
+  "claims": {
+    "gqa": [
+      {
+        "targets": [
+          "qnorm",
+          "knorm",
+          "rope"
+        ],
+        "statement": "Zero-centered per-head normalization and rotary position transform.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "MiniMaxM3VLAttention.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/minimax_m3_vl/modeling_minimax_m3_vl.py",
+          "start": 339,
+          "end": 395,
+          "sha256": "1a2a6d18239f047df13b996d3375aa8b1a480d977dac5f4c954b1eaaf3d95bf9"
+        }
+      },
+      {
+        "targets": [
+          "cache",
+          "ids",
+          "attn"
+        ],
+        "statement": "Cache all original K/V and restrict attention via group-wise selected blocks.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "MiniMaxM3VLAttention.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/minimax_m3_vl/modeling_minimax_m3_vl.py",
+          "start": 339,
+          "end": 395,
+          "sha256": "1a2a6d18239f047df13b996d3375aa8b1a480d977dac5f4c954b1eaaf3d95bf9"
+        }
+      }
+    ],
+    "indexer": [
+      {
+        "targets": [
+          "q",
+          "k",
+          "rope",
+          "keys"
+        ],
+        "statement": "Project, normalize, rotate and cache shared index K.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "MiniMaxM3VLIndexer.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/minimax_m3_vl/modeling_minimax_m3_vl.py",
+          "start": 442,
+          "end": 497,
+          "sha256": "1a2a6d18239f047df13b996d3375aa8b1a480d977dac5f4c954b1eaaf3d95bf9"
+        }
+      },
+      {
+        "targets": [
+          "score",
+          "pool",
+          "local",
+          "topk",
+          "out"
+        ],
+        "statement": "Causal masked dot products, physical block max pooling, local priority and Top-K expansion.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "MiniMaxM3VLIndexer.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/minimax_m3_vl/modeling_minimax_m3_vl.py",
+          "start": 442,
+          "end": 497,
+          "sha256": "1a2a6d18239f047df13b996d3375aa8b1a480d977dac5f4c954b1eaaf3d95bf9"
+        }
+      }
+    ],
+    "moe": [
+      {
+        "targets": [
+          "logits",
+          "scores",
+          "select",
+          "weights"
+        ],
+        "statement": "Bias-based sigmoid selection and normalized original weights.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "MiniMaxM3VLTopKRouter.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/minimax_m3_vl/modeling_minimax_m3_vl.py",
+          "start": 151,
+          "end": 160,
+          "sha256": "1a2a6d18239f047df13b996d3375aa8b1a480d977dac5f4c954b1eaaf3d95bf9"
+        }
+      },
+      {
+        "targets": [
+          "act"
+        ],
+        "statement": "Split gate/up and use clipped activation.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "MiniMaxM3VLExperts._apply_gate",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/minimax_m3_vl/modeling_minimax_m3_vl.py",
+          "start": 133,
+          "end": 139,
+          "sha256": "1a2a6d18239f047df13b996d3375aa8b1a480d977dac5f4c954b1eaaf3d95bf9"
+        }
+      },
+      {
+        "targets": [
+          "merge",
+          "scale",
+          "shared",
+          "sum"
+        ],
+        "statement": "Scale expert sum, then add shared FFN.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "MiniMaxM3VLSparseMoeBlock.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/minimax_m3_vl/modeling_minimax_m3_vl.py",
+          "start": 171,
+          "end": 183,
+          "sha256": "1a2a6d18239f047df13b996d3375aa8b1a480d977dac5f4c954b1eaaf3d95bf9"
+        }
+      }
+    ],
+    "dense": [
+      {
+        "targets": [
+          "up",
+          "act",
+          "down"
+        ],
+        "statement": "Dense clipped gate/up activation and down projection.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "MiniMaxM3VLDenseMLP.forward",
+          "url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/minimax_m3_vl/modeling_minimax_m3_vl.py",
+          "start": 87,
+          "end": 93,
+          "sha256": "1a2a6d18239f047df13b996d3375aa8b1a480d977dac5f4c954b1eaaf3d95bf9"
+        }
+      }
+    ]
+  },
+  "architecture_review": {
+    "version": 1,
+    "mode": "adapter-replay",
+    "normalized_config_sha256": "57a915b26d165605defdb486a688d5f02f4a4d96134915484e5ae124501a2faf",
+    "architecture_sha256": "ed20da3fcf7864cd9efca42344d3434bbcc26e38dcbea8f7c23556ef3a3f5663",
+    "configuration_sha256": "df6a3668e2de5b8dc0e883e3767495ad17af7e4d69fabe9683088be015fda9ab",
+    "source_sha256": "1a2a6d18239f047df13b996d3375aa8b1a480d977dac5f4c954b1eaaf3d95bf9"
   }
 }

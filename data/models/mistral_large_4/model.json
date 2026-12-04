@@ -3,21 +3,26 @@
   "family": "Mistral",
   "name": "Mistral-Large-4-1T-A52B",
   "parameters": "1T / 52B active incl. embeddings",
-  "architecture": "MLA + DSA + cross-layer KV reuse",
-  "architecture_zh": "MLA、DSA 与跨层 KV 复用",
+  "architecture": "Indexed MLA + cross-layer KV and index reuse + MoE",
+  "architecture_zh": "Indexed MLA + 跨层 KV 与索引复用 + MoE",
   "mechanisms": [
     "MLA",
-    "DSA"
+    "DSA",
+    "KV Sharing",
+    "MoE"
   ],
   "model_id": "mistralai/Mistral-Large-4-1T-A52B",
   "config_revision": "6c0166e17ab8a3d504ff1553804abec9fb0993dc",
-  "status": "overview-reviewed",
-  "scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
-  "notes": "",
+  "status": "source-reviewed",
+  "scope": "Reviewed text-backbone forward with exact checkpoint config and fixed source snapshots. Multimodal encoders, auxiliary training heads and serving kernels are outside this scope.",
   "repository_created": "2026-09-30",
   "repository_date_source": "https://huggingface.co/api/models/mistralai/Mistral-Large-4-1T-A52B",
   "model_repository": "mistralai/Mistral-Large-4-1T-A52B",
-  "coverage": "overview",
+  "coverage": "full",
   "source_file": "data/upstream/sources/bd87d2cd069c2309/modeling_mistral_large4.py",
-  "source_sha256": "bd87d2cd069c2309d7f100d23d34626d14008cc7f3b992fd9311e4f175b887df"
+  "source_sha256": "bd87d2cd069c2309d7f100d23d34626d14008cc7f3b992fd9311e4f175b887df",
+  "reference": "mistral_small_4",
+  "config_origin": "public checkpoint snapshot",
+  "config_url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/blob/6c0166e17ab8a3d504ff1553804abec9fb0993dc/config.json",
+  "source_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/mistral_large4/modeling_mistral_large4.py"
 }

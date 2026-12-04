@@ -33,6 +33,7 @@ COST_FIELDS = {
             'topk': ('num_experts_per_tok', 'top_k_experts'), 'width': ('moe_intermediate_size', 'expert_intermediate_size')},
     'residual_streams': {'streams': ('hc_count',), 'bottleneck': ('hc_lowrank',)},
     'ngram_embedding': {'embedding_dim': ('ple_embed_dim',), 'kernel': ('ple_conv_kernel_size',)},
+    'per_layer_embedding': {'width': ('hidden_size_per_layer_input',), 'table_rows': ('vocab_size_per_layer_input',)},
     'mamba': {'heads': ('mamba_num_heads',), 'head_dim': ('mamba_head_dim',),
               'groups': ('n_groups',), 'state_size': ('ssm_state_size',), 'kernel': ('conv_kernel',)},
     'mla': {'heads': ('num_attention_heads',), 'qrank': ('q_lora_rank',), 'kvrank': ('kv_lora_rank',),
@@ -45,6 +46,7 @@ def operator_facts(spec, raw, status):
     text_key = next((key for key in ('text_config','llm_config') if key in raw),None)
     config = raw[text_key] if text_key else raw
     prefix = text_key+'.' if text_key else ''
+    model_kind=config.get('model_type',raw.get('model_type'))
     facts = []
     for module in spec['modules']:
         cost = module.get('cost', {})
@@ -64,9 +66,19 @@ def operator_facts(spec, raw, status):
             fields['width']=('intermediate_size_mlp',)
         if cost.get('kind')=='ffn' and config.get('model_type')=='ergo':
             fields['width']=('first_dense_intermediate_size',)
-        if module['id'] == 'global_gqa':
-            fields['kv_heads'] = ('num_global_key_value_heads',)
-            fields['head_dim'] = ('global_head_dim',)
+        if model_kind=='minimax_m3_vl':
+            if cost.get('kind')=='ffn':fields['width']=('dense_intermediate_size',)
+            if cost.get('kind')=='moe':
+                fields['width']=('intermediate_size',)
+                fields['shared_width']=('shared_intermediate_size',)
+        if module['id']=='global_gqa' and (model_kind or '').startswith('gemma'):
+            if config.get('attention_k_eq_v') and config.get('num_global_key_value_heads') is not None:
+                fields['kv_heads']=('num_global_key_value_heads',)
+            fields['head_dim']=('global_head_dim',)
+        if model_kind=='mimo_v2' and cost.get('kind')=='gqa':
+            swa='swa_' if module['id']=='local_gqa' else ''
+            fields.update(heads=(swa+'num_attention_heads',),kv_heads=(swa+'num_key_value_heads',),
+                          head_dim=(swa+'head_dim',),value_dim=(swa+'v_head_dim',))
         for key, aliases in fields.items():
             if key not in cost:
                 continue
@@ -87,6 +99,11 @@ def operator_facts(spec, raw, status):
         if layer_types and module['id'] in {'local_gqa','global_gqa'}:
             layer_type='sliding_attention' if module['id']=='local_gqa' else 'full_attention'
             derived.append(('layers',layer_types.count(layer_type),'layer_types',f'count({layer_type})'))
+        if model_kind=='mimo_v2' and module['id'] in {'local_gqa','global_gqa'}:
+            flag=1 if module['id']=='local_gqa' else 0
+            derived.append(('layers',config['hybrid_layer_pattern'].count(flag),'hybrid_layer_pattern',f'count({flag})'))
+        if model_kind=='mistral_large4_text' and cost.get('kind')=='dsa_indexer':
+            derived.append(('layers',config['indexer_types'].count('full'),'indexer_types','count(full)'))
         blocks=config.get('layers_block_type',[])
         if blocks:
             names={'mamba':{'mamba','linear_attention'},'gqa':{'attention','full_attention'},'moe':{'moe'}}
@@ -104,6 +121,12 @@ def operator_facts(spec, raw, status):
             derived.append(('layers', len(config['ple_layer_ids']), 'ple_layer_ids', 'len(ple_layer_ids)'))
         if cost.get('kind') == 'residual_streams' and 'hc_count' in config:
             derived.append(('layers', 2*config['num_hidden_layers'], 'num_hidden_layers', '2 sublayers per decoder layer'))
+        if model_kind=='minimax_m3_vl' and cost.get('kind')=='block_indexer':
+            sparse=config['sparse_attention_config']
+            for key,field in [('index_heads','sparse_num_index_heads'),('index_head_dim','sparse_index_dim'),
+                              ('block_size','sparse_block_size'),('topk_blocks','sparse_topk_blocks')]:
+                derived.append((key,sparse[field],'sparse_attention_config.'+field,'configuration alias'))
+            derived.append(('layers',sum(sparse['sparse_attention_freq']),'sparse_attention_config.sparse_attention_freq','sum(flags)'))
         for key, expected, field, derivation in derived:
             if key in cost:
                 facts.append({'path': f'modules.{module["id"]}.cost.{key}', 'value': cost[key],

@@ -22,9 +22,9 @@ FAMILY_DIMENSIONS = {
 }
 
 
-def validate_activation(config):
-    kind = config.get('model_type')
-    expected = 'gelu_pytorch_tanh' if kind in GELU_FAMILIES else 'silu'
+def validate_activation(config,kind=None):
+    kind = kind or config.get('model_type')
+    expected = 'gelu_pytorch_tanh' if kind in GELU_FAMILIES else 'swigluoai' if kind=='minimax_m3_vl' else 'silu'
     for field in ('hidden_act', 'hidden_activation'):
         if field in config and config[field] != expected:
             raise SpecError(f'{kind}: {field}={config[field]!r} differs from reviewed {expected!r} activation')
@@ -42,8 +42,8 @@ def validate_variant(reference, candidate):
         raise SpecError('Checkpoint configuration nesting differs from the reviewed template')
     old = reference[wrapped] if wrapped else reference
     new = candidate[wrapped] if wrapped else candidate
-    kind = old.get('model_type')
-    if kind != new.get('model_type'):
+    kind = old.get('model_type',reference.get('model_type'))
+    if kind != new.get('model_type',candidate.get('model_type')):
         raise SpecError('Model type differs from reviewed adapter')
     allowed = DIMENSIONS | METADATA | FAMILY_DIMENSIONS.get(kind, set())
     missing = object()
@@ -56,5 +56,5 @@ def validate_variant(reference, candidate):
                         and reference.get(key, missing) != candidate.get(key, missing)}
     if unsupported:
         raise SpecError('Unreviewed configuration changes: ' + ', '.join(sorted(unsupported)))
-    validate_activation(new)
+    validate_activation(new,kind=kind)
     return changed - METADATA

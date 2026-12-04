@@ -3,22 +3,25 @@
   "family": "MiniMax",
   "name": "MiniMax-M3.1-Flash",
   "parameters": "428B / 23B active",
-  "architecture": "MSA + GQA + sparse MoE",
-  "architecture_zh": "MSA、GQA 与稀疏 MoE",
+  "architecture": "Block-max sparse GQA + clipped SwiGLU MoE",
+  "architecture_zh": "Block-max 稀疏 GQA + Clipped SwiGLU MoE",
   "mechanisms": [
     "GQA",
-    "MoE",
-    "MSA"
+    "Block-sparse Attention",
+    "MoE"
   ],
   "model_id": "MiniMaxAI/MiniMax-M3.1-Flash",
   "config_revision": "ce7f4df87d2e05262f5775f373dac4772f134041",
-  "status": "overview-reviewed",
-  "scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
-  "notes": "",
+  "status": "source-reviewed",
+  "scope": "Reviewed text-backbone forward with exact checkpoint config and fixed source snapshots. Multimodal encoders, auxiliary training heads and serving kernels are outside this scope.",
   "repository_created": "2026-10-17",
   "repository_date_source": "https://huggingface.co/api/models/MiniMaxAI/MiniMax-M3.1-Flash",
   "model_repository": "MiniMaxAI/MiniMax-M3.1-Flash",
-  "coverage": "overview",
+  "coverage": "full",
   "source_file": "data/upstream/sources/1a2a6d18239f047d/modeling_minimax_m3_vl.py",
-  "source_sha256": "1a2a6d18239f047df13b996d3375aa8b1a480d977dac5f4c954b1eaaf3d95bf9"
+  "source_sha256": "1a2a6d18239f047df13b996d3375aa8b1a480d977dac5f4c954b1eaaf3d95bf9",
+  "reference": "minimax_m3",
+  "config_origin": "public checkpoint snapshot",
+  "config_url": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash/blob/ce7f4df87d2e05262f5775f373dac4772f134041/config.json",
+  "source_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/minimax_m3_vl/modeling_minimax_m3_vl.py"
 }

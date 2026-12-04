@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.0 — 2026-12-04
+
+- Promote Gemma 4 E4B, MiMo V2.6 Pro and Flash, Mistral Large 4, MiniMax M3 and M3.1 Flash. Coverage reaches 55 full atlases and 21 overviews; 862 configuration facts match.
+- Model Gemma PLE and full-K/V reuse, compressed MLA latent reuse with independent K/V expansion, asymmetric QK/V dimensions and the MiMo sliding attention sink, and group-specific block-max sparse indexing.
+- Account for producer-only cache and projection weights, position-dependent query scaling, block-sparse causal pair counts and distinct key/value storage shapes.
+- Compare six frozen mechanism images against pinned forward methods in 18 reduced CPU fixtures. First-round PLE failures identify the missing tanh GELU variant; independently reconstructed revised figures pass all 18 cases.
+- Aggregate current version-bound reconstruction results across multiple modules per model.
+
 ## 0.5.0 — 2026-12-04
 
 - Promote seven exact-config text backbones: Mistral Small 4, Llama 4 Maverick, Gemma 4 26B-A4B, Amazon Ergo, and Nemotron 3.5 Lightning, 3 Ultra and 3.5 Super-VL. Coverage is now 49 complete atlases and 27 overviews.

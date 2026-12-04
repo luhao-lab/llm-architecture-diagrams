@@ -3,21 +3,25 @@
   "family": "Google",
   "name": "Gemma 4 E4B",
   "parameters": "4.5B effective / 8B incl. embeddings",
-  "architecture": "Local/global GQA + GeGLU + per-layer input",
-  "architecture_zh": "局部/全局 GQA 与 GeGLU、逐层输入",
+  "architecture": "Local/global GQA + KV Sharing + PLE",
+  "architecture_zh": "局部 / 全局 GQA + KV 共享 + PLE",
   "mechanisms": [
     "GQA",
-    "GeGLU"
+    "KV Sharing",
+    "PLE"
   ],
   "model_id": "google/gemma-4-E4B",
   "config_revision": "11b8250ef59eb3ebc5dae7b21144d7b84f2c06dd",
-  "status": "overview-reviewed",
-  "scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
-  "notes": "",
+  "status": "source-reviewed",
+  "scope": "Reviewed text-backbone forward with exact checkpoint config and fixed source snapshots. Multimodal encoders, auxiliary training heads and serving kernels are outside this scope.",
   "repository_created": "2026-03-02",
   "repository_date_source": "https://huggingface.co/api/models/google/gemma-4-E4B",
   "model_repository": "google/gemma-4-E4B",
-  "coverage": "overview",
+  "coverage": "full",
   "source_file": "data/upstream/sources/9485fcd93164ece7/modeling_gemma4.py",
-  "source_sha256": "9485fcd93164ece7ec077e39c608459ad7cd02227922459f4c0516dca426f53f"
+  "source_sha256": "9485fcd93164ece7ec077e39c608459ad7cd02227922459f4c0516dca426f53f",
+  "reference": "gemma4_31b",
+  "config_origin": "public checkpoint snapshot",
+  "config_url": "https://huggingface.co/google/gemma-4-E4B/blob/11b8250ef59eb3ebc5dae7b21144d7b84f2c06dd/config.json",
+  "source_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/gemma4/modeling_gemma4.py"
 }
