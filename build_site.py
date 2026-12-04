@@ -10,6 +10,7 @@ import tempfile
 import re
 from pathlib import Path
 from urllib.parse import urlsplit
+from xml.etree import ElementTree
 
 from learning_views import publish_learning
 from execution import phase_report
@@ -110,16 +111,66 @@ def model_preview(item,figure_count):
 <div class="facts">{facts}</div><div class="preview-evidence"><p class="badge">{translated(item['runtime_label'],item['runtime_label_zh'])} · {translated(f'{figure_count} learning diagrams',f'{figure_count} 张学习图')}</p><p class="preview-scope">{translated(scope+'.',scope_zh+'。')} {translated('Analytical estimates use logical tensor contracts; no measured latency or checkpoint-weight inference.')}</p></div></section>'''
 
 
-def model_page(item,spec,manifest):
-    cards=[];nav=[];lookup={m['id']:m for m in spec['modules']+spec.get('learning_scopes',[])}
+def view_anchor(view):
+    return Path(view['file']).with_suffix('.svg').as_posix().removesuffix('.svg').replace('/','-')
+
+
+def chapter_navigation(manifest):
+    """Group the actual published atlas views and keep navigation labels concise."""
+    views=manifest['views']
+    short_labels={
+        'Model dataflow':'Model dataflow',
+        'Training · Prefill · Decode':'Execution overview',
+        'Training dataflow':'Training',
+        'Prefill dataflow':'Prefill',
+        'Decode dataflow':'Decode',
+        'Logical state and cost comparison':'Cost comparison',
+        'N-gram Embedding (PLE)':'N-gram Embedding (PLE)',
+        'Qwen Sparse Attention (QSA)':'Sparse Attention (QSA)',
+        'Vision encoder and multimodal input':'Vision & multimodal',
+        'Sparse Mixture of Experts':'Sparse MoE',
+        'Multi-head Latent Attention':'MLA',
+        'MLA with DeepSeek Sparse Attention':'MLA + DSA',
+        'Local and global grouped-query attention':'Local / global GQA',
+        'Grouped-query attention · NoPE':'GQA · NoPE',
+        'Grouped-query attention':'GQA',
+        'Window / full GQA with attention sinks':'Window / full GQA + sinks',
+    }
+    def entries(key):
+        return [(view_anchor(view),short_labels.get(view['label'],view['label'])) for view in views.get(key,[])]
+    sections=[
+        ('Overview',[('model-preview','Model Preview')]+entries('architecture')),
+        ('Key mechanisms',entries('mechanisms')),
+        ('Additional scopes',entries('additional scopes')),
+        ('Execution',entries('execution')),
+        ('Analysis',entries('comparison')+[('sources','Sources & scope')]),
+    ]
+    known={'architecture','mechanisms','additional scopes','execution','comparison'}
+    for key in views:
+        if key not in known:
+            sections.insert(-1,(key.title(),entries(key)))
+    groups=[]
+    for title,items in sections:
+        if not items:
+            continue
+        links=''.join(f'<a class="chapter-link" href="#{h(anchor)}" data-chapter="{h(anchor)}"'+(' aria-current="location"' if anchor=='model-preview' else '')+f'>{translated(label)}</a>' for anchor,label in items)
+        groups.append(f'<div class="contents-group"><div class="contents-group-label">{translated(title)}</div>{links}</div>')
+    return f'''<aside class="contents" {translation_attr('aria-label','Atlas contents')}>
+<div class="contents-heading">{translated('Contents')}</div><button class="contents-toggle" type="button" aria-expanded="false" aria-controls="chapter-contents"><span class="contents-toggle-text"><span class="contents-toggle-label">{translated('Contents')}</span><span class="current-chapter">Model Preview</span></span><span class="contents-chevron" aria-hidden="true"></span></button>
+<div class="contents-body" id="chapter-contents">{''.join(groups)}</div></aside>'''
+
+
+def model_page(item,spec,manifest,destination):
+    cards=[];lookup={m['id']:m for m in spec['modules']+spec.get('learning_scopes',[])}
     for section,views in manifest['views'].items():
         for v in views:
-            file=Path(v['file']).with_suffix('.svg').as_posix();anchor=file.removesuffix('.svg').replace('/','-');label=v['label'];module=lookup.get(Path(file).stem)
+            file=Path(v['file']).with_suffix('.svg').as_posix();anchor=view_anchor(v);label=v['label'];module=lookup.get(Path(file).stem)
             links=source_evidence(module) if module and section in {'mechanisms','additional scopes'} else ''
             caption=links
-            nav.append(f'<a href="#{h(anchor)}">{translated(label)}</a>')
             alt=translation_attr('alt',spec['title']+' — '+label,spec['title']+' — '+zh(label))
-            cards.append(f'<section class="diagram-card" id="{h(anchor)}"><div class="diagram-head"><h3>{translated(label)}</h3><a class="action" href="{h(file)}" target="_blank" rel="noopener">{translated("Full-size SVG")}</a></div><a class="diagram-image" href="{h(file)}" target="_blank" rel="noopener"><img loading="{"eager" if section=="architecture" else "lazy"}" src="{h(file)}" {alt}></a>{caption}</section>')
+            svg=ElementTree.parse(destination/file).getroot()
+            dimensions=f'width="{h(svg.attrib["width"])}" height="{h(svg.attrib["height"])}"'
+            cards.append(f'<section class="diagram-card" id="{h(anchor)}"><div class="diagram-head"><h3>{translated(label)}</h3><a class="action" href="{h(file)}" target="_blank" rel="noopener">{translated("Full-size SVG")}</a></div><a class="diagram-image" href="{h(file)}" target="_blank" rel="noopener"><img loading="{"eager" if section=="architecture" else "lazy"}" src="{h(file)}" {dimensions} {alt}></a>{caption}</section>')
     sources=[]
     for s in spec['sources']:
         label=translated(s['label'],source_zh(s['label']));url=s.get('url','');link=f'<a href="{h(url)}">{label}</a>' if url.startswith('https://') else label
@@ -129,7 +180,7 @@ def model_page(item,spec,manifest):
     if snapshot:sources.append(f'<li><a href="{REPO}/blob/main/{h(snapshot)}">{translated("Included reference source snapshot")}</a></li>')
     preview=model_preview(item,len(cards))
     return page(item['name'],f'''<div class="model-nav"><a data-page-link href="../../index.html">{translated('← All models')}</a></div>
-{preview}<div class="model-layout"><aside class="contents" {translation_attr('aria-label','Atlas contents')}><strong>{translated('Contents')}</strong><a href="#model-preview">{translated('Model Preview')}</a>{''.join(nav)}<a href="#sources">{translated('Sources & scope')}</a></aside>
+{preview}<div class="model-layout">{chapter_navigation(manifest)}
 <div>{''.join(cards)}<section class="sources" id="sources"><h3>{translated('Sources & scope')}</h3><ul>{''.join(sources)}</ul><p><a href="canonical_ir.json">{translated('Canonical architecture IR')}</a> · <a href="execution.json">{translated('Execution contracts')}</a> · <a href="comparison.json">{translated('Analytical comparison data')}</a></p><p>{translated(item['scope'],item['scope_zh'])}</p></section></div></div>''','../../')
 
 
@@ -196,7 +247,7 @@ def build(output, only=None, web_only=False):
              'state_mib':round(report['known_persistent_state_bytes_after']/2**20,2),'decode_gflops':round(report['known_forward_flops']/1e9,3),
              'state_coverage':report['coverage']['persistent_state']['status']}
         row=localize_model(row)
-        write(destination/'index.html',model_page(row,spec,manifest));models.append(row)
+        write(destination/'index.html',model_page(row,spec,manifest,destination));models.append(row)
         checks.append({'id':slug,'views':len(manifest['reviews']),'reviews':{k:v['quality'] for k,v in manifest['reviews'].items()}})
         print(f'{slug}: {row["views"]} reviewed views',flush=True)
     if not models:raise ValueError('No catalog models selected')

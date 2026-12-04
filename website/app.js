@@ -98,6 +98,67 @@
     right.addEventListener('change',renderComparison);
   }
 
+  const contents = document.querySelector('.contents');
+  let updateChapterNavigation = () => {};
+  if (contents) {
+    const toggle = contents.querySelector('.contents-toggle');
+    const current = contents.querySelector('.current-chapter');
+    const links = Array.from(contents.querySelectorAll('[data-chapter]'));
+    const chapters = links.map(link => ({link, section:document.getElementById(link.dataset.chapter)}))
+      .filter(chapter => chapter.section);
+    let activeLink = contents.querySelector('[aria-current="location"]');
+    let pending = false;
+    function setActive(link) {
+      if (activeLink !== link) {
+        if (activeLink) activeLink.removeAttribute('aria-current');
+        link.setAttribute('aria-current','location');
+        activeLink = link;
+        // Keep the selected chapter visible in an independently scrolling desktop directory.
+        if (contents.scrollHeight > contents.clientHeight && window.innerWidth > 780) {
+          const outer=contents.getBoundingClientRect(), inner=link.getBoundingClientRect();
+          if (inner.top < outer.top) contents.scrollTop -= outer.top-inner.top+12;
+          else if (inner.bottom > outer.bottom) contents.scrollTop += inner.bottom-outer.bottom+12;
+        }
+      }
+      current.textContent=link.textContent.trim();
+    }
+    function setExpanded(expanded) {
+      contents.classList.toggle('is-open',expanded);
+      toggle.setAttribute('aria-expanded',String(expanded));
+      if (expanded && activeLink) {
+        const panel = contents.querySelector('.contents-body');
+        const outer = panel.getBoundingClientRect(), inner = activeLink.getBoundingClientRect();
+        if (inner.top < outer.top) panel.scrollTop -= outer.top-inner.top+12;
+        else if (inner.bottom > outer.bottom) panel.scrollTop += inner.bottom-outer.bottom+12;
+      }
+    }
+    function update() {
+      pending = false;
+      const offset = window.innerWidth <= 780 ? 100 : 120;
+      let selected = chapters[0];
+      for (const chapter of chapters) {
+        if (chapter.section.getBoundingClientRect().top <= offset) selected=chapter;
+        else break;
+      }
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) {
+        selected=chapters[chapters.length-1];
+      }
+      if (selected) setActive(selected.link);
+    }
+    function scheduleUpdate() {
+      if (!pending) { pending=true; requestAnimationFrame(update); }
+    }
+    toggle.addEventListener('click',() => setExpanded(toggle.getAttribute('aria-expanded') !== 'true'));
+    for (const {link} of chapters) {
+      link.addEventListener('click',() => { setActive(link); setExpanded(false); });
+    }
+    window.addEventListener('scroll',scheduleUpdate,{passive:true});
+    window.addEventListener('resize',scheduleUpdate);
+    window.addEventListener('load',scheduleUpdate);
+    window.addEventListener('hashchange',scheduleUpdate);
+    updateChapterNavigation=update;
+  }
+
   const languageButtons = Array.from(document.querySelectorAll('[data-language]'));
   const pageLinks = Array.from(document.querySelectorAll('[data-page-link]'), element => ({element, href:element.getAttribute('href')}));
   const readmeLink = document.querySelector('[data-readme-link]');
@@ -108,7 +169,7 @@
     for (const {element,href} of pageLinks) element.href=pageURL(href);
     if (readmeLink) readmeLink.href=readmeLink.href.replace(/README(?:\.zh-CN)?\.md$/,text('README.md','README.zh-CN.md'));
     for (const button of languageButtons) button.setAttribute('aria-pressed',String(button.dataset.language===language));
-    filter(); renderComparison();
+    filter(); renderComparison(); updateChapterNavigation();
   }
   for (const button of languageButtons) {
     button.addEventListener('click', () => {

@@ -92,5 +92,30 @@ class SiteI18nTests(unittest.TestCase):
                 self.assertCountEqual(parser.links,expected)
                 self.assertEqual(parser.groups,groups)
 
+    def test_chapter_navigation_covers_each_view_once(self):
+        class ChapterMarkup(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.chapter_links=[]
+                self.group_count=0
+                self.selected=[]
+            def handle_starttag(self,tag,attrs):
+                attrs=dict(attrs)
+                if attrs.get('class')=='contents-group':self.group_count+=1
+                if attrs.get('class')=='chapter-link':
+                    self.chapter_links.append(attrs['href'])
+                    if attrs.get('aria-current')=='location':self.selected.append(attrs['href'])
+        for page in (ROOT/'docs/models').glob('*/index.html'):
+            with self.subTest(model=page.parent.name):
+                parser=ChapterMarkup();parser.feed(page.read_text())
+                manifest=json.loads((page.parent/'manifest.json').read_text())
+                targets=['#model-preview']
+                for group in manifest['views'].values():
+                    targets.extend('#'+Path(view['file']).with_suffix('.svg').as_posix().removesuffix('.svg').replace('/','-') for view in group)
+                targets.append('#sources')
+                self.assertEqual(parser.chapter_links,targets)
+                self.assertEqual(parser.selected,['#model-preview'])
+                self.assertEqual(parser.group_count,5 if manifest['views'].get('additional scopes') else 4)
+
 
 if __name__=='__main__':unittest.main()
