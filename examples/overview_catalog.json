@@ -3443,8 +3443,8 @@
     "family": "NVIDIA",
     "name": "Nemotron-3.5-Super-VL",
     "parameters": "120B / 12B active",
-    "architecture": "Mamba-2 + GQA + MoE",
-    "architecture_zh": "Mamba-2、GQA 与 MoE",
+    "architecture": "Mamba-2 + GQA + LatentMoE",
+    "architecture_zh": "Mamba-2、GQA 与 LatentMoE",
     "block": "heterogeneous",
     "attention": [
       "Attention",
@@ -8966,8 +8966,8 @@
     "family": "NVIDIA",
     "name": "Nemotron-3.5-Bolt",
     "parameters": "74B / 9B active",
-    "architecture": "Mamba-2 + GQA + MoE",
-    "architecture_zh": "Mamba-2、GQA 与 MoE",
+    "architecture": "Mamba-2 + GQA + LatentMoE",
+    "architecture_zh": "Mamba-2、GQA 与 LatentMoE",
     "block": "heterogeneous",
     "attention": [
       "Attention",
