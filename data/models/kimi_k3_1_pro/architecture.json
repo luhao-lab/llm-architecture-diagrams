@@ -748,6 +748,16 @@
       "label": "Reference forward",
       "url": "https://huggingface.co/moonshotai/Kimi-K3/blob/0352df43ab9ad7b90c37b473adbcdda2d4a7a66b/modeling_kimi_linear.py",
       "sha256": "9e3564c70ac21854ce5a090cc946c5dc76b70d1050ef50840449181a20fff44a"
+    },
+    {
+      "label": "Pinned vLLM implementation (review pending)",
+      "url": "https://github.com/vllm-project/vllm/blob/c1c04896c1aa7db80c5c6d6872fdcedfa1b3a7f2/vllm/models/kimi_k3/nvidia/model.py",
+      "sha256": "90ba458733513c8e76c61b55380902a0a38b209fc638ae4acfdbb4930d704fea"
+    },
+    {
+      "label": "Pinned vLLM implementation (review pending)",
+      "url": "https://github.com/vllm-project/vllm/blob/c1c04896c1aa7db80c5c6d6872fdcedfa1b3a7f2/vllm/models/kimi_k3/nvidia/dsa.py",
+      "sha256": "e2df26f32f4fc1ada7c05a81872b36bb6d8750f0354676057df9ebabe13cc938"
     }
   ],
   "footnote": "Architecture overview · operator and execution contracts are pending"

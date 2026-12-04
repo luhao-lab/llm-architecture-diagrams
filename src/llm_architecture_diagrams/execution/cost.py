@@ -126,7 +126,7 @@ def module_compute(module,batch,tokens,past,phase):
             notes.append("At most Top-K selected keys per query; indexer and gather traffic excluded.")
     elif kind=="shared_mqa":
         h,hd,qr,g,r=(cost[k] for k in ('heads','head_dim','qrank','output_groups','output_rank'))
-        weight_params=d*qr+qr*h*hd+d*hd+h*hd*r+g*r*d
+        weight_params=d*qr+qr*h*hd+d*hd+h*hd*r+g*r*d+qr*cost.get("gate_qrank_width",0)
         groups=cost['layer_groups']
         if sum(group['layers'] for group in groups)!=layers:
             raise SpecError('Shared MQA groups must cover all layers')
@@ -253,7 +253,7 @@ def module_compute(module,batch,tokens,past,phase):
         expert=cost["projections"]*(latent_dim or d)*cost["width"]
         latent=2*d*latent_dim if latent_dim else 0
         shared=cost["projections"]*d*cost["shared_width"]
-        router=d*cost["experts"]+(d if cost.get("shared_gate") else 0)
+        router=d*cost["experts"]*cost.get("router_count",1)+(d if cost.get("shared_gate") else 0)
         weight_params=expert*cost["experts"]+shared+router+latent
         active_params=expert*cost["topk"]+shared+router+latent
         if cost.get("layer_groups"):
@@ -264,7 +264,7 @@ def module_compute(module,batch,tokens,past,phase):
             for group in groups:
                 n,k,w=(group[key] for key in ("experts","topk","width"))
                 routed=cost["projections"]*(latent_dim or d)*w
-                base=shared+d*n+(d if cost.get("shared_gate") else 0)+latent
+                base=shared+d*n*cost.get("router_count",1)+(d if cost.get("shared_gate") else 0)+latent
                 weight_extra+=group["layers"]*(routed*n+base-weight_params)
                 extra_params+=group["layers"]*(routed*k+base-active_params)
             notes.append("Exact per-layer expert counts and widths are summed across heterogeneous groups.")
@@ -277,7 +277,7 @@ def module_compute(module,batch,tokens,past,phase):
         vd=cost["value_dim"]
         q=d*qr+qr*h*qdim if qr else d*h*qdim
         def weights(nope,rope,produce):
-            return q+(d*(kr+rope) if produce else 0)+kr*h*(nope+vd)+d*h*vd+d*cost.get("gate_width",0)
+            return q+(d*(kr+rope) if produce else 0)+kr*h*(nope+vd)+d*h*vd+(qr if cost.get("gate_from_qrank") else d)*cost.get("gate_width",0)
         weight_params=weights(cost["nope"],cost["rope"],True)
         groups=cost.get("layer_groups",[{"layers":layers}])
         if sum(group["layers"] for group in groups)!=layers:
@@ -286,8 +286,12 @@ def module_compute(module,batch,tokens,past,phase):
             group_weights=weights(group.get("nope",cost["nope"]),group.get("rope",cost["rope"]),group.get("kv_down_projection",True))
             extra_params+=group["layers"]*(group_weights-weight_params)
         pairs=grouped_attention_pairs(tokens,past,cost["group_size"],cost["topk_groups"])[1] if cost.get("group_size") else causal_pairs(tokens,past,cost.get("topk"))
-        core=2*batch*layers*h*(qdim+vd)*pairs
-        notes.append("Expanded-K/V logical reference; latent-cache kernel and history expansion costs depend on implementation.")
+        if cost.get("absorbed"):
+            core=2*batch*layers*h*(2*kr+cost["rope"])*pairs
+            notes.append("Absorbed sparse MLA: latent K/Q width kvrank+rope and latent V width kvrank; K up is absorbed into Q and V up follows attention.")
+        else:
+            core=2*batch*layers*h*(qdim+vd)*pairs
+            notes.append("Expanded-K/V logical reference; latent-cache kernel and history expansion costs depend on implementation.")
         if any(not group.get("kv_down_projection",True) for group in groups):
             notes.append("Latent K/V reuse removes only the down-projection; each layer retains its own expansion and output projection.")
         if cost.get("topk"):
@@ -303,8 +307,12 @@ def module_compute(module,batch,tokens,past,phase):
     elif kind=="dsa_indexer":
         h,dim,qr=cost["index_heads"],cost["index_head_dim"],cost["qrank"]
         weight_params=qr*h*dim+d*dim+d*h
-        core=2*batch*layers*h*(dim+1)*causal_pairs(tokens,past)
-        notes.append("Dense causal index scores and head-weighted reduction; selection, masking and gather excluded.")
+        pairs=causal_pairs(tokens,past)
+        if cost.get("exclude_window"):
+            pairs-=causal_pairs(tokens,past,cost["exclude_window"])
+            notes.append("Index scores exclude the trailing causal window; the window is appended separately.")
+        core=2*batch*layers*h*(dim+1)*pairs
+        notes.append("Logical causal index scores and head-weighted reduction; selection, masking and gather excluded.")
     elif kind=="mamba":
         h,p,g,n=cost["heads"],cost["head_dim"],cost["groups"],cost["state_size"]
         inner=h*p
@@ -318,12 +326,18 @@ def module_compute(module,batch,tokens,past,phase):
     if active_params is None:
         active_params=weight_params
     projection=2*batch*tokens*(layers*active_params+extra_params)
+    vha_params=0
+    if cost.get("vha_rank"):
+        h=cost["heads"]; width=cost.get("value_dim",cost.get("head_dim"))
+        vha_params=2*h*cost["vha_rank"]
+        core+=2*batch*tokens*layers*h*h*width
+        notes.append("VHA uses a pre-folded dense head-mixing matrix at TP=1; learned low-rank U/V parameters counted separately. TP>1 uses low-rank projections plus all-reduce.")
     total=projection+conv+(core or 0)
     return {"known":True,"kind":kind,"layers":layers,
             "execution_variant":cost.get('decode_mode' if phase=='decode' else 'sequence_mode'),
-            "linear_weight_parameters":parameter_layers*weight_params+(extra_params if weight_extra is None else weight_extra),
+            "linear_weight_parameters":parameter_layers*(weight_params+vha_params)+(extra_params if weight_extra is None else weight_extra),
             **({"parameter_layers":parameter_layers} if parameter_layers!=layers else {}),
-            "active_linear_weights_per_token":layers*active_params+extra_params,
+            "active_linear_weights_per_token":layers*(active_params+vha_params)+extra_params,
             "linear_flops":projection,"conv_flops":conv,"core_flops":core,
             "known_forward_flops":total,"complete_forward":False,
             "estimate_scope":"Forward arithmetic, two FLOPs per multiply-accumulate",

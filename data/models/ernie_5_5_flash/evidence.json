@@ -7,9 +7,13 @@
     "status": "exact"
   },
   "module_scope": {
-    "hca": "context",
-    "dsa": "context",
-    "moe": "context"
+    "hca": "module",
+    "compressor": "module",
+    "dsa": "module",
+    "indexer": "module",
+    "mhc": "module",
+    "moe": "module",
+    "dense": "module"
   },
   "source_snapshot": {
     "path": "data/upstream/sources/5ed1b6d243472f75/model.py",
@@ -83,7 +87,549 @@
       "license_path": "data/upstream/licenses/baidu-vllm-ernie-apache-2.0/LICENSE",
       "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
       "license_url": "https://github.com/baidu/vLLM-ERNIE/blob/ba322a5634f91d3e6f96ae711df72ddaf3c38b6e/LICENSE"
+    },
+    {
+      "path": "data/upstream/sources/61a384a091344d82/tilelang_kernels.py",
+      "sha256": "61a384a091344d8207a04b2b7c74d30a81626eec4c068cf1dd034699cbfc34b5",
+      "url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/vllm/model_executor/kernels/mhc/tilelang_kernels.py",
+      "license": "Apache-2.0",
+      "license_path": "data/upstream/licenses/vllm-apache-2.0/LICENSE",
+      "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "license_url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/LICENSE"
+    },
+    {
+      "path": "data/upstream/sources/bebeddbd4997f49f/activation.py",
+      "sha256": "bebeddbd4997f49f54471ee31ac42b22c3c11dfe25244e55d20c36f390489c05",
+      "url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/vllm/model_executor/layers/activation.py",
+      "license": "Apache-2.0",
+      "license_path": "data/upstream/licenses/vllm-apache-2.0/LICENSE",
+      "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "license_url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/LICENSE"
+    },
+    {
+      "path": "data/upstream/sources/de56c230eb97012b/mla_attention.py",
+      "sha256": "de56c230eb97012b4fdf4c2aaef51f9659908017dc52066395468269c414691f",
+      "url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/vllm/model_executor/layers/attention/mla_attention.py",
+      "license": "Apache-2.0",
+      "license_path": "data/upstream/licenses/vllm-apache-2.0/LICENSE",
+      "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "license_url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/LICENSE"
+    },
+    {
+      "path": "data/upstream/sources/20b69fe514bebd67/moe_runner.py",
+      "sha256": "20b69fe514bebd6723a1378f89a564c8fec4144c30244101f629c3f32c188183",
+      "url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/vllm/model_executor/layers/fused_moe/runner/moe_runner.py",
+      "license": "Apache-2.0",
+      "license_path": "data/upstream/licenses/vllm-apache-2.0/LICENSE",
+      "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "license_url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/LICENSE"
+    },
+    {
+      "path": "data/upstream/sources/75d14da5e2b8c237/sparse_attn_indexer.py",
+      "sha256": "75d14da5e2b8c237f7fc0a807d2b72677660a945c70d23825da3517801d9ca10",
+      "url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/vllm/model_executor/layers/sparse_attn_indexer.py",
+      "license": "Apache-2.0",
+      "license_path": "data/upstream/licenses/vllm-apache-2.0/LICENSE",
+      "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "license_url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/LICENSE"
+    },
+    {
+      "path": "data/upstream/sources/896da67731ead60c/attention.py",
+      "sha256": "896da67731ead60c3278625173005d8e586c22290c20e7348249212124c29dba",
+      "url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/vllm/models/deepseek_v4/attention.py",
+      "license": "Apache-2.0",
+      "license_path": "data/upstream/licenses/vllm-apache-2.0/LICENSE",
+      "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "license_url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/LICENSE"
+    },
+    {
+      "path": "data/upstream/sources/5a20631846031656/compressor.py",
+      "sha256": "5a20631846031656185b50d60787750dd6080700bcc339c298ce15be39bd2303",
+      "url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/vllm/models/deepseek_v4/compressor.py",
+      "license": "Apache-2.0",
+      "license_path": "data/upstream/licenses/vllm-apache-2.0/LICENSE",
+      "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "license_url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/LICENSE"
+    },
+    {
+      "path": "data/upstream/sources/f9add43cb828118e/flashinfer_sparse.py",
+      "sha256": "f9add43cb828118e141db6b925d7f756524226cd91ede0ab6fe26b1b1c78b1de",
+      "url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/vllm/models/deepseek_v4/nvidia/flashinfer_sparse.py",
+      "license": "Apache-2.0",
+      "license_path": "data/upstream/licenses/vllm-apache-2.0/LICENSE",
+      "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "license_url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/LICENSE"
+    },
+    {
+      "path": "data/upstream/sources/28f636943e330702/flashmla.py",
+      "sha256": "28f636943e330702ce1d02ad1a6a242237bbce2503ee55f167274afa7d1ca0fe",
+      "url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/vllm/models/deepseek_v4/nvidia/flashmla.py",
+      "license": "Apache-2.0",
+      "license_path": "data/upstream/licenses/vllm-apache-2.0/LICENSE",
+      "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "license_url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/LICENSE"
+    },
+    {
+      "path": "data/upstream/sources/f2893ee6458eef50/o_proj.py",
+      "sha256": "f2893ee6458eef50a371aae835b03fe1296f60f604236ab56235235637836e91",
+      "url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/vllm/models/deepseek_v4/nvidia/ops/o_proj.py",
+      "license": "Apache-2.0",
+      "license_path": "data/upstream/licenses/vllm-apache-2.0/LICENSE",
+      "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "license_url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/LICENSE"
+    },
+    {
+      "path": "data/upstream/sources/e7c2437865490d30/sparse_attn_compress_cutedsl.py",
+      "sha256": "e7c2437865490d300a6ebd81c520792d1f153c0c0ead67f849265cfb240c15be",
+      "url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/vllm/models/deepseek_v4/nvidia/ops/sparse_attn_compress_cutedsl.py",
+      "license": "Apache-2.0",
+      "license_path": "data/upstream/licenses/vllm-apache-2.0/LICENSE",
+      "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "license_url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/LICENSE"
+    },
+    {
+      "path": "data/upstream/sources/e28e8f75f27cc2e2/sparse_mla.py",
+      "sha256": "e28e8f75f27cc2e2262d63e2ff767496e070a45cc9c37c9108d0ca557ba20067",
+      "url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/vllm/models/deepseek_v4/sparse_mla.py",
+      "license": "Apache-2.0",
+      "license_path": "data/upstream/licenses/vllm-apache-2.0/LICENSE",
+      "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "license_url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/LICENSE"
+    },
+    {
+      "path": "data/upstream/sources/f7831e570e6d69b8/flashmla_sparse.py",
+      "sha256": "f7831e570e6d69b890d93830b3010a1a63eabd0a92315e1590e404127edc522d",
+      "url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/vllm/v1/attention/backends/mla/flashmla_sparse.py",
+      "license": "Apache-2.0",
+      "license_path": "data/upstream/licenses/vllm-apache-2.0/LICENSE",
+      "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "license_url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/LICENSE"
+    },
+    {
+      "path": "data/upstream/sources/aabcb7f2e78b1136/indexer.py",
+      "sha256": "aabcb7f2e78b1136072edc87223b0d6e3bbd359b91dda5e1d0c86cba22f98f0e",
+      "url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/vllm/v1/attention/backends/mla/indexer.py",
+      "license": "Apache-2.0",
+      "license_path": "data/upstream/licenses/vllm-apache-2.0/LICENSE",
+      "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "license_url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/LICENSE"
     }
   ],
-  "bind_supplemental_sources": true
+  "bind_supplemental_sources": true,
+  "claims": {
+    "hca": [
+      {
+        "targets": [
+          "q",
+          "kv",
+          "qrot",
+          "local"
+        ],
+        "statement": "Inherited low-rank Q, shared KV, per-head normalization and paged cache write.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "DeepseekV4Attention._fused_qnorm_rope_kv_insert",
+          "url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/vllm/models/deepseek_v4/attention.py",
+          "start": 759,
+          "end": 847,
+          "sha256": "896da67731ead60c3278625173005d8e586c22290c20e7348249212124c29dba"
+        }
+      },
+      {
+        "targets": [
+          "pool",
+          "bank"
+        ],
+        "statement": "Independent compressor and no indexer at C128.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "DeepseekV4Attention.__init__",
+          "url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/vllm/models/deepseek_v4/attention.py",
+          "start": 195,
+          "end": 469,
+          "sha256": "896da67731ead60c3278625173005d8e586c22290c20e7348249212124c29dba"
+        }
+      },
+      {
+        "targets": [
+          "attn"
+        ],
+        "statement": "C128 sparse backend reads all complete global slots and local window.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "DeepseekV4FlashMLAAttention.forward_mqa",
+          "url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/vllm/models/deepseek_v4/nvidia/flashmla.py",
+          "start": 87,
+          "end": 172,
+          "sha256": "28f636943e330702ce1d02ad1a6a242237bbce2503ee55f167274afa7d1ca0fe"
+        }
+      },
+      {
+        "targets": [
+          "vha",
+          "oa",
+          "gate",
+          "mul",
+          "ob",
+          "out"
+        ],
+        "statement": "VHA and latent-derived gate around inherited grouped output projection.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Ernie5_5HCAAttentionMixin.forward",
+          "url": "https://github.com/baidu/vLLM-ERNIE/blob/ba322a5634f91d3e6f96ae711df72ddaf3c38b6e/src/vllm_ernie/models/ernie5_5/nvidia/attention.py",
+          "start": 486,
+          "end": 554,
+          "sha256": "c01daadbef2df1263e158d7139f4046d1cbcadc6e7e088249c231fb4362989f5"
+        }
+      },
+      {
+        "targets": [
+          "vha"
+        ],
+        "statement": "TP=1 folded matrix; TP>1 low-rank head reduction and all-reduce.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "VHAPostMix.forward",
+          "url": "https://github.com/baidu/vLLM-ERNIE/blob/ba322a5634f91d3e6f96ae711df72ddaf3c38b6e/src/vllm_ernie/models/ernie5_5/nvidia/attention.py",
+          "start": 163,
+          "end": 172,
+          "sha256": "c01daadbef2df1263e158d7139f4046d1cbcadc6e7e088249c231fb4362989f5"
+        }
+      }
+    ],
+    "compressor": [
+      {
+        "targets": [
+          "v",
+          "s",
+          "partial",
+          "norm",
+          "out"
+        ],
+        "statement": "C128 value/score state, positional offsets and fused write.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "DeepseekCompressor.forward",
+          "url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/vllm/models/deepseek_v4/compressor.py",
+          "start": 354,
+          "end": 499,
+          "sha256": "5a20631846031656185b50d60787750dd6080700bcc339c298ce15be39bd2303"
+        }
+      },
+      {
+        "targets": [
+          "pool"
+        ],
+        "statement": "Disjoint C128 compressor followed by norm, rotation and insertion.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "split_kv_compress_norm_rope_insert_sparse_attn_cutedsl",
+          "url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/vllm/models/deepseek_v4/nvidia/ops/sparse_attn_compress_cutedsl.py",
+          "start": 2244,
+          "end": 2340,
+          "sha256": "e7c2437865490d300a6ebd81c520792d1f153c0c0ead67f849265cfb240c15be"
+        }
+      }
+    ],
+    "dsa": [
+      {
+        "targets": [
+          "q",
+          "kv",
+          "qrot",
+          "cache",
+          "gate",
+          "vha",
+          "mul",
+          "out"
+        ],
+        "statement": "Separate DSA dimensions, latent cache, VHA and output gate.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Ernie5_5DSAAttention.forward",
+          "url": "https://github.com/baidu/vLLM-ERNIE/blob/ba322a5634f91d3e6f96ae711df72ddaf3c38b6e/src/vllm_ernie/models/ernie5_5/nvidia/attention.py",
+          "start": 1239,
+          "end": 1269,
+          "sha256": "c01daadbef2df1263e158d7139f4046d1cbcadc6e7e088249c231fb4362989f5"
+        }
+      },
+      {
+        "targets": [
+          "idx",
+          "ids"
+        ],
+        "statement": "Run each indexer, append local window then call MLA.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Ernie5_5DSAAttention._indexer_and_attn",
+          "url": "https://github.com/baidu/vLLM-ERNIE/blob/ba322a5634f91d3e6f96ae711df72ddaf3c38b6e/src/vllm_ernie/models/ernie5_5/nvidia/attention.py",
+          "start": 1272,
+          "end": 1292,
+          "sha256": "c01daadbef2df1263e158d7139f4046d1cbcadc6e7e088249c231fb4362989f5"
+        }
+      },
+      {
+        "targets": [
+          "attn"
+        ],
+        "statement": "Sparse flash MLA applies per-head sink.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Ernie5_5FlashMLASparseImpl._bf16_flash_mla_kernel",
+          "url": "https://github.com/baidu/vLLM-ERNIE/blob/ba322a5634f91d3e6f96ae711df72ddaf3c38b6e/src/vllm_ernie/models/ernie5_5/nvidia/attention.py",
+          "start": 782,
+          "end": 820,
+          "sha256": "c01daadbef2df1263e158d7139f4046d1cbcadc6e7e088249c231fb4362989f5"
+        }
+      },
+      {
+        "targets": [
+          "absorb",
+          "vup"
+        ],
+        "statement": "Force sparse MQA with absorbed K and V up-projection.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "MLAAttention.forward",
+          "url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/vllm/model_executor/layers/attention/mla_attention.py",
+          "start": 813,
+          "end": 882,
+          "sha256": "de56c230eb97012b4fdf4c2aaef51f9659908017dc52066395468269c414691f"
+        }
+      },
+      {
+        "targets": [
+          "vha"
+        ],
+        "statement": "Apply head-axis mix after V expansion; TP>1 communicates the rank-16 intermediate.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "VHAPostMix.forward",
+          "url": "https://github.com/baidu/vLLM-ERNIE/blob/ba322a5634f91d3e6f96ae711df72ddaf3c38b6e/src/vllm_ernie/models/ernie5_5/nvidia/attention.py",
+          "start": 163,
+          "end": 172,
+          "sha256": "c01daadbef2df1263e158d7139f4046d1cbcadc6e7e088249c231fb4362989f5"
+        }
+      }
+    ],
+    "indexer": [
+      {
+        "targets": [
+          "q",
+          "key",
+          "weight",
+          "qrot",
+          "cache",
+          "score",
+          "select"
+        ],
+        "statement": "Index Q/K, head weights, rotation and quantized scoring.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Ernie5_5Indexer.forward",
+          "url": "https://github.com/baidu/vLLM-ERNIE/blob/ba322a5634f91d3e6f96ae711df72ddaf3c38b6e/src/vllm_ernie/models/ernie5_5/nvidia/attention.py",
+          "start": 1009,
+          "end": 1042,
+          "sha256": "c01daadbef2df1263e158d7139f4046d1cbcadc6e7e088249c231fb4362989f5"
+        }
+      },
+      {
+        "targets": [
+          "merge",
+          "out"
+        ],
+        "statement": "Append exactly the current local window; pad unused columns with −1.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "merge_swa_topk",
+          "url": "https://github.com/baidu/vLLM-ERNIE/blob/ba322a5634f91d3e6f96ae711df72ddaf3c38b6e/src/vllm_ernie/models/ernie5_5/nvidia/attention.py",
+          "start": 621,
+          "end": 656,
+          "sha256": "c01daadbef2df1263e158d7139f4046d1cbcadc6e7e088249c231fb4362989f5"
+        }
+      }
+    ],
+    "mhc": [
+      {
+        "targets": [
+          "weights",
+          "pre",
+          "post",
+          "comb",
+          "collapse",
+          "block"
+        ],
+        "statement": "Current gate and Sinkhorn mix; fused D-wide RMSNorm.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "mhc_pre_big_fuse_with_norm_tilelang",
+          "url": "https://github.com/baidu/vLLM-ERNIE/blob/ba322a5634f91d3e6f96ae711df72ddaf3c38b6e/src/vllm_ernie/models/ernie5_5/mhc_kernels.py",
+          "start": 198,
+          "end": 401,
+          "sha256": "2882c6e84ac83d06175fe6e440c058a4797438a1d2cf289c6857557160814d5c"
+        }
+      },
+      {
+        "targets": [
+          "expand",
+          "mix",
+          "sum",
+          "out"
+        ],
+        "statement": "Post expansion plus comb-transpose residual mixing.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "mhc_post_tilelang",
+          "url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/vllm/model_executor/kernels/mhc/tilelang_kernels.py",
+          "start": 789,
+          "end": 838,
+          "sha256": "61a384a091344d8207a04b2b7c74d30a81626eec4c068cf1dd034699cbfc34b5"
+        }
+      },
+      {
+        "targets": [
+          "out"
+        ],
+        "statement": "Distinct final learned collapse with its own epsilon convention.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "hc_head_fuse_tilelang",
+          "url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/vllm/model_executor/kernels/mhc/tilelang_kernels.py",
+          "start": 1021,
+          "end": 1114,
+          "sha256": "61a384a091344d8207a04b2b7c74d30a81626eec4c068cf1dd034699cbfc34b5"
+        }
+      }
+    ],
+    "moe": [
+      {
+        "targets": [
+          "route",
+          "score",
+          "select",
+          "weight"
+        ],
+        "statement": "Sum two sigmoid routers; choose corrected IDs and weight original scores.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "_ernie5_5_routing_torch",
+          "url": "https://github.com/baidu/vLLM-ERNIE/blob/ba322a5634f91d3e6f96ae711df72ddaf3c38b6e/src/vllm_ernie/models/ernie5_5/nvidia/moe.py",
+          "start": 170,
+          "end": 188,
+          "sha256": "da723ed088ed7ed1552edf7756f5a85dd6989b1bfd41b34d7e4653609d591d74"
+        }
+      },
+      {
+        "targets": [
+          "down",
+          "expert",
+          "shared"
+        ],
+        "statement": "Separate latent and original-hidden shared expert inputs.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Ernie5_5MoE.forward",
+          "url": "https://github.com/baidu/vLLM-ERNIE/blob/ba322a5634f91d3e6f96ae711df72ddaf3c38b6e/src/vllm_ernie/models/ernie5_5/nvidia/moe.py",
+          "start": 381,
+          "end": 400,
+          "sha256": "da723ed088ed7ed1552edf7756f5a85dd6989b1bfd41b34d7e4653609d591d74"
+        }
+      },
+      {
+        "targets": [
+          "combine",
+          "up",
+          "sum"
+        ],
+        "statement": "RMSNorm and up after expert combine.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Ernie5_5RoutedOutputTransform.forward",
+          "url": "https://github.com/baidu/vLLM-ERNIE/blob/ba322a5634f91d3e6f96ae711df72ddaf3c38b6e/src/vllm_ernie/models/ernie5_5/nvidia/moe.py",
+          "start": 262,
+          "end": 264,
+          "sha256": "da723ed088ed7ed1552edf7756f5a85dd6989b1bfd41b34d7e4653609d591d74"
+        }
+      },
+      {
+        "targets": [
+          "expert",
+          "shared"
+        ],
+        "statement": "SiTU and soft-clipped up projection.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "SituAndMul.forward_native",
+          "url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/vllm/model_executor/layers/activation.py",
+          "start": 184,
+          "end": 191,
+          "sha256": "bebeddbd4997f49f54471ee31ac42b22c3c11dfe25244e55d20c36f390489c05"
+        }
+      },
+      {
+        "targets": [
+          "combine",
+          "up",
+          "sum"
+        ],
+        "statement": "Apply post-combine transform before adding the original-width shared expert.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "MoERunner.forward",
+          "url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/vllm/model_executor/layers/fused_moe/runner/moe_runner.py",
+          "start": 688,
+          "end": 797,
+          "sha256": "20b69fe514bebd6723a1378f89a564c8fec4144c30244101f629c3f32c188183"
+        }
+      }
+    ],
+    "dense": [
+      {
+        "targets": [
+          "x",
+          "gate",
+          "up",
+          "silu",
+          "multiply",
+          "down",
+          "out"
+        ],
+        "statement": "Dense SiTU-GLU forward.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "Ernie5_5MLP.forward",
+          "url": "https://github.com/baidu/vLLM-ERNIE/blob/ba322a5634f91d3e6f96ae711df72ddaf3c38b6e/src/vllm_ernie/models/ernie5_5/nvidia/moe.py",
+          "start": 65,
+          "end": 69,
+          "sha256": "da723ed088ed7ed1552edf7756f5a85dd6989b1bfd41b34d7e4653609d591d74"
+        }
+      },
+      {
+        "targets": [
+          "silu",
+          "up",
+          "multiply"
+        ],
+        "statement": "Exact SiTU and soft-clipped up activation.",
+        "status": "source-verified",
+        "evidence": {
+          "ref": "SituAndMul.forward_native",
+          "url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/vllm/model_executor/layers/activation.py",
+          "start": 184,
+          "end": 191,
+          "sha256": "bebeddbd4997f49f54471ee31ac42b22c3c11dfe25244e55d20c36f390489c05"
+        }
+      }
+    ]
+  },
+  "architecture_review": {
+    "version": 1,
+    "mode": "adapter-replay",
+    "normalized_config_sha256": "67d67a122c61a3bf461ec139001c779e01f399eb57b63aa1b46e2488428b11f3",
+    "architecture_sha256": "f7560f0909f90de83fdb432f8391a3101ce16d74720fb38d5765d1aa40e19d71",
+    "configuration_sha256": "89e8fb64b12d57b9d6965c63497e14fd58c771ac2e58a3be66778e72e6c84555",
+    "source_sha256": "5ed1b6d243472f75cc13154a84f89a61e8db79ef875f49312812e69f40fe4473",
+    "source_bundle_sha256": "7ed22cf9b31c579e9b5b91e7e01682d55a6b9cefa8557b3e8d1d547367fe6465"
+  }
 }

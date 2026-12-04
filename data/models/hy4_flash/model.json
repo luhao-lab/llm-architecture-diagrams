@@ -14,10 +14,13 @@
   "config_revision": "1e3e4005da28b6ef7f53c1298b09c8e00bfc659e",
   "status": "overview-reviewed",
   "scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
-  "notes": " Exact forward implementation has not been matched.",
-  "notes_zh": "根据官方配置与模型概述绘制，Forward 实现待核对。",
+  "notes": "Pinned model-specific vLLM Flash forward, hybrid MLA, and config. Inherited common/base implementations and checkpoint alignment pending.",
+  "notes_zh": "已固定 vLLM Flash 专用 forward、混合 MLA 和配置，待核对继承实现及 checkpoint 对齐。",
   "repository_created": "2026-11-17",
   "repository_date_source": "https://huggingface.co/api/models/tencent/Hy4-flash",
   "model_repository": "tencent/Hy4-flash",
-  "coverage": "overview"
+  "coverage": "overview",
+  "source_file": "data/upstream/sources/f6a02f545e22bfe8/model.py",
+  "source_sha256": "f6a02f545e22bfe8e79c88f586fd03e0cd1454c242dc82b75e7738d8542747c1",
+  "source_url": "https://github.com/vllm-project/vllm/blob/c1c04896c1aa7db80c5c6d6872fdcedfa1b3a7f2/vllm/models/hy_v4_flash/nvidia/model.py"
 }

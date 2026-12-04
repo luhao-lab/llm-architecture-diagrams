@@ -49,6 +49,13 @@ def source_display_label(source):
     return f"{label} [sha:{digest[:7]}]"
 
 
+def source_footer_label(sources):
+    labels = [source_display_label(source) for source in sources]
+    if len(labels) > 8:
+        labels = labels[:2] + [f"{len(labels)-2} additional pinned references in the evidence panel"]
+    return "Sources: " + " · ".join(labels)
+
+
 def glossary_lines(terms, width):
     """One short legend for terms actually displayed, wrapped at term boundaries."""
     lines, current = [], ""
@@ -882,7 +889,7 @@ def render_figure(spec, *, profile="auto", expanded_modules=(), audit=None, leve
             draw_compact_detail(c,detail,Box(p.x+18,dy+5,p.w-36,details_height(detail)),colors)
     fy=top+body+22
     c.wire([(margin,fy),(width-margin,fy)],"#D8DEDE",1,False)
-    source="Sources: "+" · ".join(source_display_label(s) for s in spec["sources"])
+    source=source_footer_label(spec["sources"])
     c.text(margin,fy+18,source,min(11,(width-2*margin)/max(1,len(source))/.56),400,MUTED,"start")
     if spec.get("footnote"):
         c.text(margin,fy+36,spec["footnote"],11,400,MUTED,"start")

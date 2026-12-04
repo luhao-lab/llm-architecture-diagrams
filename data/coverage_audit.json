@@ -65,12 +65,20 @@
     {
       "id": "kimi_k3_1_pro",
       "config_status": "exact",
-      "status": "source_read_reference_only",
-      "source_url": "https://huggingface.co/moonshotai/Kimi-K3/blob/0352df43ab9ad7b90c37b473adbcdda2d4a7a66b/modeling_kimi_linear.py",
-      "sha256": "9e3564c70ac21854ce5a090cc946c5dc76b70d1050ef50840449181a20fff44a",
-      "bytes": 51506,
+      "status": "source_snapshotted",
+      "source_url": "https://github.com/vllm-project/vllm/blob/c1c04896c1aa7db80c5c6d6872fdcedfa1b3a7f2/vllm/models/kimi_k3/nvidia/model.py",
+      "sha256": "90ba458733513c8e76c61b55380902a0a38b209fc638ae4acfdbb4930d704fea",
+      "bytes": 89225,
       "forward_review": "pending",
-      "note": "Pinned K3 file is a related-family reference, not a K3.1 Gated DSA implementation. On 2026-12-05 the K3.1 checkpoint still had no model forward file; custom Kimi K3.1 license."
+      "note": "2026-12-05: Pinned Apache-2.0 vLLM K3.1 DSA implementation and shared K3 backbone with explicit per-layer DSA selection. Exact checkpoint mapping and remaining operators pending.",
+      "path": "data/upstream/sources/90ba458733513c8e/model.py",
+      "license": "Apache-2.0",
+      "license_url": "https://github.com/vllm-project/vllm/blob/c1c04896c1aa7db80c5c6d6872fdcedfa1b3a7f2/LICENSE",
+      "earlier_reference": {
+        "source_url": "https://huggingface.co/moonshotai/Kimi-K3/blob/0352df43ab9ad7b90c37b473adbcdda2d4a7a66b/modeling_kimi_linear.py",
+        "sha256": "9e3564c70ac21854ce5a090cc946c5dc76b70d1050ef50840449181a20fff44a",
+        "bytes": 51506
+      }
     },
     {
       "id": "glm_5_3_flash",
@@ -143,7 +151,7 @@
       "bytes": 74987,
       "path": "data/upstream/sources/ddaa24bdf430072d/modeling_muse_spark.py",
       "forward_review": "pending",
-      "note": "2026-12-05: BF16 and NVFP4 official checkpoints both require approval; exact config not retrieved."
+      "note": "2026-12-05: BF16/NVFP4 official checkpoints require approval. Third-party MLX quantized export exposes a config, but exact official base bytes are unverified."
     },
     {
       "id": "mistral_large_4",
@@ -169,8 +177,8 @@
       "id": "ernie_5_5_flash",
       "config_status": "exact",
       "status": "source_snapshotted",
-      "forward_review": "pending",
-      "note": "2026-12-05: official vLLM-ERNIE model-specific implementation found; eight pinned Python sources with Apache-2.0 headers parsed. Inherited vLLM attention and cache paths require separate review.",
+      "forward_review": "full_text_backbone",
+      "note": "2026-12-05: pinned official NVIDIA vLLM-ERNIE + exact vLLM 0.32.0 dependency commit 5df63a7203cdb9328d824a27b682e77c7b9928be; reviewed C128, sparse absorbed MLA, per-layer index, VHA and gated output, mHC, multi-router latent MoE and SiTU. Training/MTP excluded.",
       "source_url": "https://github.com/baidu/vLLM-ERNIE/blob/ba322a5634f91d3e6f96ae711df72ddaf3c38b6e/src/vllm_ernie/models/ernie5_5/nvidia/model.py",
       "sha256": "5ed1b6d243472f75cc13154a84f89a61e8db79ef875f49312812e69f40fe4473",
       "bytes": 34077,
@@ -181,19 +189,27 @@
     {
       "id": "step_5_preview",
       "config_status": "exact",
-      "status": "source_read_reference_only",
-      "source_url": "https://huggingface.co/stepfun-ai/Step-5-Preview/blob/364b3b03fed2477aa0953fe855a2c4c8c48ee3cc/inference/model.py",
-      "sha256": "330a166878910b21e37f65669033a84fcaada3b58d7903fc16ef55c496cb1ea5",
-      "bytes": 108500,
+      "status": "source_snapshotted",
+      "source_url": "https://github.com/vllm-project/vllm/blob/c1c04896c1aa7db80c5c6d6872fdcedfa1b3a7f2/vllm/models/step5/nvidia/model.py",
+      "sha256": "d6c64295f71cf5d638ff4f9362d841b9512c46d2dbd0f1489ac82958f202c0ac",
+      "bytes": 95919,
       "forward_review": "pending",
-      "note": "Pinned source bytes were retrieved and parsed. Redistribution license has not been confirmed for this entire file."
+      "note": "2026-12-05: Pinned Apache-2.0 vLLM Step5 forward; source-specific attention/index/serving dependencies and exact config review pending. Original StepFun inference file remains external under StepFun Model License.",
+      "path": "data/upstream/sources/d6c64295f71cf5d6/model.py",
+      "license": "Apache-2.0",
+      "license_url": "https://github.com/vllm-project/vllm/blob/c1c04896c1aa7db80c5c6d6872fdcedfa1b3a7f2/LICENSE",
+      "earlier_reference": {
+        "source_url": "https://huggingface.co/stepfun-ai/Step-5-Preview/blob/364b3b03fed2477aa0953fe855a2c4c8c48ee3cc/inference/model.py",
+        "sha256": "330a166878910b21e37f65669033a84fcaada3b58d7903fc16ef55c496cb1ea5",
+        "bytes": 108500
+      }
     },
     {
       "id": "longcat_2_5",
       "config_status": "exact",
       "status": "reference_unavailable",
       "forward_review": "pending",
-      "note": "2026-12-05: official checkpoint has config and license but no Python forward; auto_map refers to absent modeling_longcat_oe file."
+      "note": "2026-12-05: checkpoint has config/license, no own forward; SGLang config parser aliases LongcatCausalLM to longcat_flash but exact 2.5 operator compatibility has not been established. Do not substitute the Flash forward without review."
     },
     {
       "id": "ling_3_2_air",
@@ -220,12 +236,20 @@
     {
       "id": "kimi_k3",
       "config_status": "exact",
-      "status": "source_read_reference_only",
-      "source_url": "https://huggingface.co/moonshotai/Kimi-K3/blob/0352df43ab9ad7b90c37b473adbcdda2d4a7a66b/modeling_kimi_linear.py",
-      "sha256": "9e3564c70ac21854ce5a090cc946c5dc76b70d1050ef50840449181a20fff44a",
-      "bytes": 51506,
+      "status": "source_snapshotted",
+      "source_url": "https://github.com/vllm-project/vllm/blob/c1c04896c1aa7db80c5c6d6872fdcedfa1b3a7f2/vllm/models/kimi_k3/nvidia/model.py",
+      "sha256": "90ba458733513c8e76c61b55380902a0a38b209fc638ae4acfdbb4930d704fea",
+      "bytes": 89225,
       "forward_review": "pending",
-      "note": "Pinned source retrieved and parsed. File header identifies mixed Apache and Kimi K3-specific licensing; retained only as external reference and digest."
+      "note": "2026-12-05: Pinned Apache-2.0 vLLM K3 text backbone. KDA, NoPE MLA, AttnRes, latent MoE and wrapper dependencies require separate review.",
+      "path": "data/upstream/sources/90ba458733513c8e/model.py",
+      "license": "Apache-2.0",
+      "license_url": "https://github.com/vllm-project/vllm/blob/c1c04896c1aa7db80c5c6d6872fdcedfa1b3a7f2/LICENSE",
+      "earlier_reference": {
+        "source_url": "https://huggingface.co/moonshotai/Kimi-K3/blob/0352df43ab9ad7b90c37b473adbcdda2d4a7a66b/modeling_kimi_linear.py",
+        "sha256": "9e3564c70ac21854ce5a090cc946c5dc76b70d1050ef50840449181a20fff44a",
+        "bytes": 51506
+      }
     },
     {
       "id": "kimi_linear",
@@ -262,9 +286,15 @@
     {
       "id": "hy4_flash",
       "config_status": "exact",
-      "status": "reference_unavailable",
+      "status": "source_snapshotted",
       "forward_review": "pending",
-      "note": "2026-12-05: official checkpoint lists training wrappers and framework patches, not a model forward. HYV4Flash architecture differs from the pinned Hy4 implementation."
+      "note": "2026-12-05: Pinned model-specific vLLM Flash forward, hybrid MLA, and config. Inherited common/base implementations and checkpoint alignment pending.",
+      "source_url": "https://github.com/vllm-project/vllm/blob/c1c04896c1aa7db80c5c6d6872fdcedfa1b3a7f2/vllm/models/hy_v4_flash/nvidia/model.py",
+      "sha256": "f6a02f545e22bfe8e79c88f586fd03e0cd1454c242dc82b75e7738d8542747c1",
+      "bytes": 8495,
+      "path": "data/upstream/sources/f6a02f545e22bfe8/model.py",
+      "license": "Apache-2.0",
+      "license_url": "https://github.com/vllm-project/vllm/blob/c1c04896c1aa7db80c5c6d6872fdcedfa1b3a7f2/LICENSE"
     },
     {
       "id": "mimo_v2_6_flash",

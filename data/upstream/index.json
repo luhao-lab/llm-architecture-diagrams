@@ -541,5 +541,185 @@
     "license_path": "data/upstream/licenses/baidu-vllm-ernie-apache-2.0/LICENSE",
     "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
     "license_url": "https://github.com/baidu/vLLM-ERNIE/blob/ba322a5634f91d3e6f96ae711df72ddaf3c38b6e/LICENSE"
+  },
+  "vllm/model_executor/kernels/mhc/tilelang_kernels.py": {
+    "path": "data/upstream/sources/61a384a091344d82/tilelang_kernels.py",
+    "sha256": "61a384a091344d8207a04b2b7c74d30a81626eec4c068cf1dd034699cbfc34b5",
+    "url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/vllm/model_executor/kernels/mhc/tilelang_kernels.py",
+    "license": "Apache-2.0",
+    "license_path": "data/upstream/licenses/vllm-apache-2.0/LICENSE",
+    "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "license_url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/LICENSE"
+  },
+  "vllm/model_executor/layers/activation.py": {
+    "path": "data/upstream/sources/bebeddbd4997f49f/activation.py",
+    "sha256": "bebeddbd4997f49f54471ee31ac42b22c3c11dfe25244e55d20c36f390489c05",
+    "url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/vllm/model_executor/layers/activation.py",
+    "license": "Apache-2.0",
+    "license_path": "data/upstream/licenses/vllm-apache-2.0/LICENSE",
+    "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "license_url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/LICENSE"
+  },
+  "vllm/model_executor/layers/attention/mla_attention.py": {
+    "path": "data/upstream/sources/de56c230eb97012b/mla_attention.py",
+    "sha256": "de56c230eb97012b4fdf4c2aaef51f9659908017dc52066395468269c414691f",
+    "url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/vllm/model_executor/layers/attention/mla_attention.py",
+    "license": "Apache-2.0",
+    "license_path": "data/upstream/licenses/vllm-apache-2.0/LICENSE",
+    "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "license_url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/LICENSE"
+  },
+  "vllm/model_executor/layers/fused_moe/runner/moe_runner.py": {
+    "path": "data/upstream/sources/20b69fe514bebd67/moe_runner.py",
+    "sha256": "20b69fe514bebd6723a1378f89a564c8fec4144c30244101f629c3f32c188183",
+    "url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/vllm/model_executor/layers/fused_moe/runner/moe_runner.py",
+    "license": "Apache-2.0",
+    "license_path": "data/upstream/licenses/vllm-apache-2.0/LICENSE",
+    "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "license_url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/LICENSE"
+  },
+  "vllm/model_executor/layers/sparse_attn_indexer.py": {
+    "path": "data/upstream/sources/75d14da5e2b8c237/sparse_attn_indexer.py",
+    "sha256": "75d14da5e2b8c237f7fc0a807d2b72677660a945c70d23825da3517801d9ca10",
+    "url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/vllm/model_executor/layers/sparse_attn_indexer.py",
+    "license": "Apache-2.0",
+    "license_path": "data/upstream/licenses/vllm-apache-2.0/LICENSE",
+    "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "license_url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/LICENSE"
+  },
+  "vllm/models/deepseek_v4/attention.py": {
+    "path": "data/upstream/sources/896da67731ead60c/attention.py",
+    "sha256": "896da67731ead60c3278625173005d8e586c22290c20e7348249212124c29dba",
+    "url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/vllm/models/deepseek_v4/attention.py",
+    "license": "Apache-2.0",
+    "license_path": "data/upstream/licenses/vllm-apache-2.0/LICENSE",
+    "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "license_url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/LICENSE"
+  },
+  "vllm/models/deepseek_v4/compressor.py": {
+    "path": "data/upstream/sources/5a20631846031656/compressor.py",
+    "sha256": "5a20631846031656185b50d60787750dd6080700bcc339c298ce15be39bd2303",
+    "url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/vllm/models/deepseek_v4/compressor.py",
+    "license": "Apache-2.0",
+    "license_path": "data/upstream/licenses/vllm-apache-2.0/LICENSE",
+    "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "license_url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/LICENSE"
+  },
+  "vllm/models/deepseek_v4/nvidia/flashinfer_sparse.py": {
+    "path": "data/upstream/sources/f9add43cb828118e/flashinfer_sparse.py",
+    "sha256": "f9add43cb828118e141db6b925d7f756524226cd91ede0ab6fe26b1b1c78b1de",
+    "url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/vllm/models/deepseek_v4/nvidia/flashinfer_sparse.py",
+    "license": "Apache-2.0",
+    "license_path": "data/upstream/licenses/vllm-apache-2.0/LICENSE",
+    "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "license_url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/LICENSE"
+  },
+  "vllm/models/deepseek_v4/nvidia/flashmla.py": {
+    "path": "data/upstream/sources/28f636943e330702/flashmla.py",
+    "sha256": "28f636943e330702ce1d02ad1a6a242237bbce2503ee55f167274afa7d1ca0fe",
+    "url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/vllm/models/deepseek_v4/nvidia/flashmla.py",
+    "license": "Apache-2.0",
+    "license_path": "data/upstream/licenses/vllm-apache-2.0/LICENSE",
+    "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "license_url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/LICENSE"
+  },
+  "vllm/models/deepseek_v4/nvidia/ops/o_proj.py": {
+    "path": "data/upstream/sources/f2893ee6458eef50/o_proj.py",
+    "sha256": "f2893ee6458eef50a371aae835b03fe1296f60f604236ab56235235637836e91",
+    "url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/vllm/models/deepseek_v4/nvidia/ops/o_proj.py",
+    "license": "Apache-2.0",
+    "license_path": "data/upstream/licenses/vllm-apache-2.0/LICENSE",
+    "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "license_url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/LICENSE"
+  },
+  "vllm/models/deepseek_v4/nvidia/ops/sparse_attn_compress_cutedsl.py": {
+    "path": "data/upstream/sources/e7c2437865490d30/sparse_attn_compress_cutedsl.py",
+    "sha256": "e7c2437865490d300a6ebd81c520792d1f153c0c0ead67f849265cfb240c15be",
+    "url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/vllm/models/deepseek_v4/nvidia/ops/sparse_attn_compress_cutedsl.py",
+    "license": "Apache-2.0",
+    "license_path": "data/upstream/licenses/vllm-apache-2.0/LICENSE",
+    "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "license_url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/LICENSE"
+  },
+  "vllm/models/deepseek_v4/sparse_mla.py": {
+    "path": "data/upstream/sources/e28e8f75f27cc2e2/sparse_mla.py",
+    "sha256": "e28e8f75f27cc2e2262d63e2ff767496e070a45cc9c37c9108d0ca557ba20067",
+    "url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/vllm/models/deepseek_v4/sparse_mla.py",
+    "license": "Apache-2.0",
+    "license_path": "data/upstream/licenses/vllm-apache-2.0/LICENSE",
+    "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "license_url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/LICENSE"
+  },
+  "vllm/v1/attention/backends/mla/flashmla_sparse.py": {
+    "path": "data/upstream/sources/f7831e570e6d69b8/flashmla_sparse.py",
+    "sha256": "f7831e570e6d69b890d93830b3010a1a63eabd0a92315e1590e404127edc522d",
+    "url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/vllm/v1/attention/backends/mla/flashmla_sparse.py",
+    "license": "Apache-2.0",
+    "license_path": "data/upstream/licenses/vllm-apache-2.0/LICENSE",
+    "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "license_url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/LICENSE"
+  },
+  "vllm/v1/attention/backends/mla/indexer.py": {
+    "path": "data/upstream/sources/aabcb7f2e78b1136/indexer.py",
+    "sha256": "aabcb7f2e78b1136072edc87223b0d6e3bbd359b91dda5e1d0c86cba22f98f0e",
+    "url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/vllm/v1/attention/backends/mla/indexer.py",
+    "license": "Apache-2.0",
+    "license_path": "data/upstream/licenses/vllm-apache-2.0/LICENSE",
+    "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "license_url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/LICENSE"
+  },
+  "vllm/models/hy_v4_flash/configs.py": {
+    "path": "data/upstream/sources/9826359ec2217f36/configs.py",
+    "sha256": "9826359ec2217f368ceb6c5f0460e07af18a9c24f78ef90df0dbdc77cc4e7e7c",
+    "url": "https://github.com/vllm-project/vllm/blob/c1c04896c1aa7db80c5c6d6872fdcedfa1b3a7f2/vllm/models/hy_v4_flash/configs.py",
+    "license": "Apache-2.0",
+    "license_path": "data/upstream/licenses/vllm-apache-2.0/LICENSE",
+    "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "license_url": "https://github.com/vllm-project/vllm/blob/c1c04896c1aa7db80c5c6d6872fdcedfa1b3a7f2/LICENSE"
+  },
+  "vllm/models/hy_v4_flash/nvidia/attention.py": {
+    "path": "data/upstream/sources/502fd7caccf9b67c/attention.py",
+    "sha256": "502fd7caccf9b67c3700905864ab4e0e9ac079cc8f4f2b2f10f3199a58e5d463",
+    "url": "https://github.com/vllm-project/vllm/blob/c1c04896c1aa7db80c5c6d6872fdcedfa1b3a7f2/vllm/models/hy_v4_flash/nvidia/attention.py",
+    "license": "Apache-2.0",
+    "license_path": "data/upstream/licenses/vllm-apache-2.0/LICENSE",
+    "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "license_url": "https://github.com/vllm-project/vllm/blob/c1c04896c1aa7db80c5c6d6872fdcedfa1b3a7f2/LICENSE"
+  },
+  "vllm/models/hy_v4_flash/nvidia/model.py": {
+    "path": "data/upstream/sources/f6a02f545e22bfe8/model.py",
+    "sha256": "f6a02f545e22bfe8e79c88f586fd03e0cd1454c242dc82b75e7738d8542747c1",
+    "url": "https://github.com/vllm-project/vllm/blob/c1c04896c1aa7db80c5c6d6872fdcedfa1b3a7f2/vllm/models/hy_v4_flash/nvidia/model.py",
+    "license": "Apache-2.0",
+    "license_path": "data/upstream/licenses/vllm-apache-2.0/LICENSE",
+    "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "license_url": "https://github.com/vllm-project/vllm/blob/c1c04896c1aa7db80c5c6d6872fdcedfa1b3a7f2/LICENSE"
+  },
+  "vllm/models/kimi_k3/nvidia/dsa.py": {
+    "path": "data/upstream/sources/e2df26f32f4fc1ad/dsa.py",
+    "sha256": "e2df26f32f4fc1ada7c05a81872b36bb6d8750f0354676057df9ebabe13cc938",
+    "url": "https://github.com/vllm-project/vllm/blob/c1c04896c1aa7db80c5c6d6872fdcedfa1b3a7f2/vllm/models/kimi_k3/nvidia/dsa.py",
+    "license": "Apache-2.0",
+    "license_path": "data/upstream/licenses/vllm-apache-2.0/LICENSE",
+    "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "license_url": "https://github.com/vllm-project/vllm/blob/c1c04896c1aa7db80c5c6d6872fdcedfa1b3a7f2/LICENSE"
+  },
+  "vllm/models/kimi_k3/nvidia/model.py": {
+    "path": "data/upstream/sources/90ba458733513c8e/model.py",
+    "sha256": "90ba458733513c8e76c61b55380902a0a38b209fc638ae4acfdbb4930d704fea",
+    "url": "https://github.com/vllm-project/vllm/blob/c1c04896c1aa7db80c5c6d6872fdcedfa1b3a7f2/vllm/models/kimi_k3/nvidia/model.py",
+    "license": "Apache-2.0",
+    "license_path": "data/upstream/licenses/vllm-apache-2.0/LICENSE",
+    "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "license_url": "https://github.com/vllm-project/vllm/blob/c1c04896c1aa7db80c5c6d6872fdcedfa1b3a7f2/LICENSE"
+  },
+  "vllm/models/step5/nvidia/model.py": {
+    "path": "data/upstream/sources/d6c64295f71cf5d6/model.py",
+    "sha256": "d6c64295f71cf5d638ff4f9362d841b9512c46d2dbd0f1489ac82958f202c0ac",
+    "url": "https://github.com/vllm-project/vllm/blob/c1c04896c1aa7db80c5c6d6872fdcedfa1b3a7f2/vllm/models/step5/nvidia/model.py",
+    "license": "Apache-2.0",
+    "license_path": "data/upstream/licenses/vllm-apache-2.0/LICENSE",
+    "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "license_url": "https://github.com/vllm-project/vllm/blob/c1c04896c1aa7db80c5c6d6872fdcedfa1b3a7f2/LICENSE"
   }
 }

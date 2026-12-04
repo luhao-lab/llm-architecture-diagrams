@@ -14,7 +14,7 @@ from pathlib import Path
 import re
 
 from llm_architecture_diagrams.rendering.graph import Box, Canvas, SpecError, draw_graph, palette, validate_spec
-from llm_architecture_diagrams.rendering.figure import FigureCanvas, compact_detail, compact_graph_height, details_height, draw_compact_detail, source_display_label
+from llm_architecture_diagrams.rendering.figure import FigureCanvas, compact_detail, compact_graph_height, details_height, draw_compact_detail, source_footer_label
 from llm_architecture_diagrams.core.semantic_graph import architecture_ir, module_graph
 from llm_architecture_diagrams.execution.cost import PHASES, compare_models, phase_report, pretty_bytes
 from llm_architecture_diagrams.rendering.primitives import (TEAL, INK, MUTED, WHITE, LINE, arrow, box_label,
@@ -35,7 +35,7 @@ def title(c, spec, label, description=None):
 def footer(c,spec,extra=None):
     y=c.height-49
     c.wire([(MARGIN,y),(c.width-MARGIN,y)],LINE,1,False)
-    fit_text(c,MARGIN,y+20,"Sources: " + " · ".join(source_display_label(s) for s in spec["sources"]),
+    fit_text(c,MARGIN,y+20,source_footer_label(spec["sources"]),
              c.width-2*MARGIN,11,400,MUTED,"start")
     if extra:
         fit_text(c,MARGIN,y+37,extra,c.width-2*MARGIN,11,400,MUTED,"start")

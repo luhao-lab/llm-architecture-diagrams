@@ -24,7 +24,7 @@ FAMILY_DIMENSIONS = {
 
 def validate_activation(config,kind=None):
     kind = kind or config.get('model_type')
-    expected = 'relu2' if kind == 'nemotron_h_puzzle' else 'gelu_pytorch_tanh' if kind in GELU_FAMILIES else 'swigluoai' if kind=='minimax_m3_vl' else 'silu'
+    expected = 'situ' if kind == 'ernie5_5_moe' else 'relu2' if kind == 'nemotron_h_puzzle' else 'gelu_pytorch_tanh' if kind in GELU_FAMILIES else 'swigluoai' if kind=='minimax_m3_vl' else 'silu'
     for field in ('hidden_act', 'hidden_activation'):
         if field in config and config[field] != expected:
             raise SpecError(f'{kind}: {field}={config[field]!r} differs from reviewed {expected!r} activation')

@@ -5,6 +5,20 @@ import re
 
 
 ZH = {
+    'C128 HCA + DSA + mHC + Multi-Router Latent MoE': 'C128 HCA、DSA、mHC 与双路由 Latent MoE',
+    'Text backbone · C128 HCA + DSA + mHC + Latent MoE': '文本主干 · C128 HCA、DSA、mHC 与 Latent MoE',
+    'C128 HCA · gated shared-KV attention': 'C128 HCA · 门控共享 KV 注意力',
+    'HCA learned C128 compressor': 'HCA 可学习 C128 压缩器',
+    'DSA · sparse absorbed MLA': 'DSA · 权重吸收式稀疏 MLA',
+    'Lightning indexer · older tokens': 'Lightning Indexer · 窗口以外历史',
+    'Multi-router latent MoE · SiTU-GLU': '双路由 Latent MoE · SiTU-GLU',
+    'Dense SiTU-GLU': '稠密 SiTU-GLU',
+    'VHA': 'VHA（Virtual Head Attention）',
+    'SiTU-GLU': 'SiTU-GLU',
+    'Text target inference backbone, fixed official NVIDIA plugin and inherited vLLM 0.32.0 forward. Training, MTP and actual serving allocation are outside scope.': '固定官方 NVIDIA 插件及 vLLM 0.32.0 实现的文本主干推理。训练、MTP 与实际服务显存分配在本次范围之外。',
+    'Pinned Baidu vLLM-ERNIE forward': '固定 Baidu vLLM-ERNIE Forward 源码',
+    'Pinned vLLM implementation (review pending)': '固定 vLLM 实现（待审阅）',
+
     'CED + CSA2 + Single-Pass mHC + Engram': '因果 Encoder-Decoder + CSA2 + Single-Pass mHC + Engram',
     'CSA2': 'CSA2（压缩稀疏注意力 2）',
     'CSA2 cross-layer reuse': 'CSA2 跨层复用',

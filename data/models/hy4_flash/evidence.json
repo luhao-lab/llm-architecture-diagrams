@@ -10,5 +10,35 @@
     "dsa": "context",
     "moe": "context",
     "engram": "context"
-  }
+  },
+  "source_snapshot": {
+    "path": "data/upstream/sources/f6a02f545e22bfe8/model.py",
+    "sha256": "f6a02f545e22bfe8e79c88f586fd03e0cd1454c242dc82b75e7738d8542747c1",
+    "url": "https://github.com/vllm-project/vllm/blob/c1c04896c1aa7db80c5c6d6872fdcedfa1b3a7f2/vllm/models/hy_v4_flash/nvidia/model.py",
+    "license": "Apache-2.0",
+    "license_path": "data/upstream/licenses/vllm-apache-2.0/LICENSE",
+    "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "license_url": "https://github.com/vllm-project/vllm/blob/c1c04896c1aa7db80c5c6d6872fdcedfa1b3a7f2/LICENSE"
+  },
+  "supplemental_snapshots": [
+    {
+      "path": "data/upstream/sources/502fd7caccf9b67c/attention.py",
+      "sha256": "502fd7caccf9b67c3700905864ab4e0e9ac079cc8f4f2b2f10f3199a58e5d463",
+      "url": "https://github.com/vllm-project/vllm/blob/c1c04896c1aa7db80c5c6d6872fdcedfa1b3a7f2/vllm/models/hy_v4_flash/nvidia/attention.py",
+      "license": "Apache-2.0",
+      "license_path": "data/upstream/licenses/vllm-apache-2.0/LICENSE",
+      "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "license_url": "https://github.com/vllm-project/vllm/blob/c1c04896c1aa7db80c5c6d6872fdcedfa1b3a7f2/LICENSE"
+    },
+    {
+      "path": "data/upstream/sources/9826359ec2217f36/configs.py",
+      "sha256": "9826359ec2217f368ceb6c5f0460e07af18a9c24f78ef90df0dbdc77cc4e7e7c",
+      "url": "https://github.com/vllm-project/vllm/blob/c1c04896c1aa7db80c5c6d6872fdcedfa1b3a7f2/vllm/models/hy_v4_flash/configs.py",
+      "license": "Apache-2.0",
+      "license_path": "data/upstream/licenses/vllm-apache-2.0/LICENSE",
+      "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "license_url": "https://github.com/vllm-project/vllm/blob/c1c04896c1aa7db80c5c6d6872fdcedfa1b3a7f2/LICENSE"
+    }
+  ],
+  "bind_supplemental_sources": true
 }

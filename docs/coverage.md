@@ -1,6 +1,6 @@
 # Source-backed coverage
 
-The December 4, 2026 overview cohort is recorded in [coverage_audit.json](../data/coverage_audit.json). Of the original 43 overviews, 40 model records have fixed source references, including a related-family K3 reference for K3.1. 37 model records now specify a checked-in MIT or Apache-2.0 implementation snapshot. Three additional implementations have fixed URLs and observed digests and remain reference-only pending license confirmation. Three have no located model-specific forward in the reviewed material.
+The December 4, 2026 overview cohort is recorded in [coverage_audit.json](../data/coverage_audit.json). Of the original 43 overviews, 41 model records have fixed MIT or Apache-2.0 implementations. Two still lack a matched model-specific forward. One snapshotted implementation has an unavailable official config (Muse Spark Open).
 
 ## What a full source-backed atlas covers
 
@@ -136,15 +136,19 @@ The official overview reports 8B/16B active prefill/decode and 890 bytes global 
 
 The [five clean-room reconstruction tasks](../benchmarks/diagram_to_code/v41/README.md) pass 15/15 after clarifying Engram mask polarity (first-round 12/15). The [geometry report](../benchmarks/visual/v41_2026-12-05.json) covers the revised overview. The scope excludes the training implementation, vision and DSpark drafting path.
 
-Remaining original overviews (8):
+## Eighth coverage cohort · v0.11
+
+[ERNIE 5.5 Flash-Base](../data/models/ernie_5_5_flash/) is promoted using the official [Baidu vLLM-ERNIE plugin](https://github.com/baidu/vLLM-ERNIE/tree/ba322a5634f91d3e6f96ae711df72ddaf3c38b6e) and its declared vLLM 0.32.0 dependency, pinned at `5df63a7203cdb9328d824a27b682e77c7b9928be`. The checkpoint config is exact; the [official model page](https://ernie.baidu.com/release/ernie-5-5-flash-base/) reports 128K training context and 1M inference context. The 43-layer NVIDIA text target runs 37 C128 HCA and six DSA layers (zero-based 7,14,21,28,35,42). The trailing MTP ratio is excluded. Distinct KV and index caches are owned by each DSA layer; two reusable Top-K work buffers are not shared attention information. HCA has no learned indexer. The absorbed sparse MLA cache stores 512 normalized latent dimensions plus 64 RoPE dimensions per token. Virtual Head Attention (VHA) and a sigmoid output gate follow both attention branches. Each of 42 MoE layers uses two full-hidden sigmoid routers, original-score normalized Top-10 weights with expert-specific scale, routed 2048-dimensional experts, one full-hidden shared expert, and SiTU-GLU. A learned final HC head follows 86 independent mHC wrappers.
+
+The [six targeted regression checks](../tests/test_ernie55.py) passed locally, including CPU extraction of the exact router and SiTU methods and a reduced mathematical MLA/VHA equivalence. These are source/semantic checks, not independently reconstructed image-only tests or GPU benchmarks. The [render review](../benchmarks/visual/ernie55_2026-12-05.json) passed geometry checks. Training backward, MTP, concrete serving allocations and actual throughput remain unverified.
+
+Remaining original overviews (7):
 
 | Evidence gap | Models |
 | --- | --- |
-| Exact config and official source available; forward review pending | ERNIE 5.5 Flash ([official vLLM plugin](https://github.com/baidu/vLLM-ERNIE/tree/ba322a5634f91d3e6f96ae711df72ddaf3c38b6e)) |
-| Source available; exact config unavailable | Muse Spark Open |
-| Both model-specific config and forward unavailable | MiniMax M4 |
-| Fixed model-specific source reference; redistribution terms pending | Kimi K3, Step 5 Preview |
-| Related-family reference; exact Gated DSA forward pending | Kimi K3.1 Pro |
-| Exact config available; no reviewed model-specific forward located | LongCat 2.5, Hy4 Flash |
+| Exact config, Apache-2.0 model-specific forward now pinned; inherited forward review pending | [HY4 Flash](https://github.com/vllm-project/vllm/blob/c1c04896c1aa7db80c5c6d6872fdcedfa1b3a7f2/vllm/models/hy_v4_flash/nvidia/model.py), [Kimi K3](https://github.com/vllm-project/vllm/blob/c1c04896c1aa7db80c5c6d6872fdcedfa1b3a7f2/vllm/models/kimi_k3/nvidia/model.py), [Kimi K3.1](https://github.com/vllm-project/vllm/blob/c1c04896c1aa7db80c5c6d6872fdcedfa1b3a7f2/vllm/models/kimi_k3/nvidia/dsa.py), [Step 5 Preview](https://github.com/vllm-project/vllm/blob/c1c04896c1aa7db80c5c6d6872fdcedfa1b3a7f2/vllm/models/step5/nvidia/model.py) |
+| Source available, exact official config gated; third-party MLX export is not an exact official snapshot | Muse Spark Open |
+| Both model-specific config and forward unavailable in reviewed official sources | MiniMax M4 |
+| Exact config, no confirmed matching forward; SGLang has related LongCat Flash source and config alias | LongCat 2.5 |
 
-The December 5 source recheck found the official ERNIE plugin under Apache-2.0 and checked in eight fixed Python files. The Muse BF16 and NVFP4 repositories remain gated, LongCat's configured `auto_map` points to an absent model file, and Hy4 Flash's repository contains training wrappers and patches. Kimi K3.1's checkpoint has configuration and processing code but no model-specific forward. These evidence gaps are recorded in the audit.
+The candidate vLLM sources are independently licensed Apache-2.0 files. This resolves the source retrieval and redistribution bottlenecks for four model records. Original K3 and StepFun model-specific reference identities remain in the intake audit. The [SGLang LongCat parser](https://github.com/sgl-project/sglang/blob/a75edb3f140162849602fef387507b17949d0264/python/sglang/srt/hf_transformers/config.py) recognizes `LongcatCausalLM`, but exact LongCat 2.5 operator compatibility remains unconfirmed. [MLX Muse Spark export](https://huggingface.co/mlx-community/Muse-Spark-Open-816B-A42B-3bit/blob/main/config.json) is a related third-party reference only. Continue the source-specific review before promoting those four overviews.

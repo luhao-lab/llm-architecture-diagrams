@@ -12,7 +12,7 @@
 - **机制子图**：逐步展开关键计算，标注数学算子、状态、缓存与源码证据。
 - **执行与对比**：训练、Prefill、Decode，逻辑状态容量、已建模计算量和相关模型比较。
 
-当前覆盖 **27 个模型家族、76 个模型**，其中 68 个完整源码图册，8 个架构概览。概览明确标注机制和执行证据的覆盖范围。每个模型均提供 SVG、统一页幅矢量 PDF 和 canonical IR。[完整源码图册覆盖标准](docs/coverage.md#what-a-full-source-backed-atlas-covers)。
+当前覆盖 **27 个模型家族、76 个模型**，其中 69 个完整源码图册，7 个架构概览。概览明确标注机制和执行证据的覆盖范围。每个模型均提供 SVG、统一页幅矢量 PDF 和 canonical IR。[完整源码图册覆盖标准](docs/coverage.md#what-a-full-source-backed-atlas-covers)。
 
 [所有模型](https://luhao-lab.github.io/llm-architecture-diagrams/?lang=zh) · [机制索引](https://luhao-lab.github.io/llm-architecture-diagrams/mechanisms.html?lang=zh) · [模型数据目录](data/catalog.json)
 
@@ -50,7 +50,7 @@ python -m http.server 8000 --directory dist
 
 ## 实现与验证
 
-[绘图引擎](src/llm_architecture_diagrams/) 分为架构语义、模型适配、源码分析、证据、渲染、执行分析和网站生成。68 个完整图册均绑定架构、配置与源码版本，其中 64 个通过适配器重建，4 个固定人工审阅的源码规范，共核对 1,232 项配置事实（1,118 项来自精确配置，114 项来自适配快照）。小规模测试的版本与当前架构一致时才展示对应验证状态，早期看图写代码结果保留为历史证据。每个模型的数据集中放在 [data/models](data/models/)，共用的固定源码存于 [data/upstream](data/upstream/)。
+[绘图引擎](src/llm_architecture_diagrams/) 分为架构语义、模型适配、源码分析、证据、渲染、执行分析和网站生成。69 个完整图册均绑定架构、配置与源码版本，其中 65 个通过适配器重建，4 个固定人工审阅的源码规范，共核对 1,273 项配置事实（1,159 项来自精确配置，114 项来自适配快照）。小规模测试的版本与当前架构一致时才展示对应验证状态，早期看图写代码结果保留为历史证据。每个模型的数据集中放在 [data/models](data/models/)，共用的固定源码存于 [data/upstream](data/upstream/)。
 
 | 核验 | 已记录结果 |
 | --- | --- |

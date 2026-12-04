@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.11.0 — 2026-12-05
+
+- Promote ERNIE 5.5 Flash-Base: 69 full atlases, seven overviews, and 1,273 matched configuration facts. Pin the official Baidu NVIDIA forward and its declared vLLM 0.32.0 dependency.
+- Model 37 C128 HCA and six DSA target layers, Q-latent output gate and VHA, per-layer latent/index cache, 86 mHC wrappers, double-router latent MoE and SiTU-GLU.
+- Verify cache ownership and boundaries at lengths 127/128/129/256, logical arithmetic, mechanism geometry, exact source-extracted CPU router/SiTU and a reduced MLA/VHA equivalence.
+- Recover model-specific Apache-2.0 vLLM snapshots for Hy4 Flash, Kimi K3/K3.1 and Step 5. Keep overview status until their inherited forward paths are reviewed.
+
 ## 0.10.0 — 2026-12-05
 
 - Promote DeepSeek V4.1 Flash-1017; 68 full source-backed atlases, eight overviews, and 1,232 matched configuration facts.

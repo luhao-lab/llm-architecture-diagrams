@@ -14,9 +14,13 @@
   "config_revision": "364b3b03fed2477aa0953fe855a2c4c8c48ee3cc",
   "status": "overview-reviewed",
   "scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
-  "notes": "",
+  "notes": "Pinned Apache-2.0 vLLM Step5 forward; source-specific attention/index/serving dependencies and exact config review pending. Original StepFun inference file remains external under StepFun Model License.",
   "repository_created": "2026-09-20",
   "repository_date_source": "https://huggingface.co/api/models/stepfun-ai/Step-5-Preview",
   "model_repository": "stepfun-ai/Step-5-Preview",
-  "coverage": "overview"
+  "coverage": "overview",
+  "source_file": "data/upstream/sources/d6c64295f71cf5d6/model.py",
+  "source_sha256": "d6c64295f71cf5d638ff4f9362d841b9512c46d2dbd0f1489ac82958f202c0ac",
+  "source_url": "https://github.com/vllm-project/vllm/blob/c1c04896c1aa7db80c5c6d6872fdcedfa1b3a7f2/vllm/models/step5/nvidia/model.py",
+  "notes_zh": "已固定 Apache-2.0 vLLM Step5 forward，待核对注意力、索引、serving 依赖及精确配置。官方 StepFun 文件保留外链。"
 }

@@ -1,6 +1,6 @@
 # Roadmap
 
-The current release supports 76 models across 27 families, including 68 full source-backed atlases and eight architecture overviews. The [coverage audit](docs/coverage.md) documents 35 upgraded backbones. Version 0.10 adds DeepSeek V4.1 Flash-1017: CSA2 bank/index reuse, Single-Pass mHC and Engram, with independent image reconstruction improving from 12/15 to 15/15. The official Apache-2.0 Baidu vLLM-ERNIE implementation is now pinned for ERNIE 5.5 Flash; review its inherited attention/serving paths and source-specific routing next. The remaining seven overviews await exact configuration, model-specific forward or redistribution evidence.
+The current release supports 76 models across 27 families, including 69 full source-backed atlases and seven architecture overviews. The [coverage audit](docs/coverage.md) documents 36 upgraded backbones. Version 0.11 adds ERNIE 5.5 Flash with the official Baidu vLLM-ERNIE implementation and pinned vLLM 0.32.0 dependencies. The next cohort has four model-specific Apache-2.0 vLLM implementations ready for forward review: Hy4 Flash, Kimi K3, Kimi K3.1 Pro and Step 5 Preview. LongCat 2.5 still needs an exact forward match; Muse Spark Open and MiniMax M4 need verified official checkpoint evidence.
 
 | Priority | Work | Acceptance |
 | --- | --- | --- |

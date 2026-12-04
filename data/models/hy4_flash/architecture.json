@@ -366,6 +366,21 @@
       "label": "Model overview",
       "url": "https://huggingface.co/tencent/Hy4-flash/blob/1e3e4005da28b6ef7f53c1298b09c8e00bfc659e/README.md",
       "sha256": "0f10bfef5fad95cde1bb6e1fab42c7a39ae95455c038aa98511ac569453bd90b"
+    },
+    {
+      "label": "Pinned vLLM implementation (review pending)",
+      "url": "https://github.com/vllm-project/vllm/blob/c1c04896c1aa7db80c5c6d6872fdcedfa1b3a7f2/vllm/models/hy_v4_flash/nvidia/model.py",
+      "sha256": "f6a02f545e22bfe8e79c88f586fd03e0cd1454c242dc82b75e7738d8542747c1"
+    },
+    {
+      "label": "Pinned vLLM implementation (review pending)",
+      "url": "https://github.com/vllm-project/vllm/blob/c1c04896c1aa7db80c5c6d6872fdcedfa1b3a7f2/vllm/models/hy_v4_flash/nvidia/attention.py",
+      "sha256": "502fd7caccf9b67c3700905864ab4e0e9ac079cc8f4f2b2f10f3199a58e5d463"
+    },
+    {
+      "label": "Pinned vLLM implementation (review pending)",
+      "url": "https://github.com/vllm-project/vllm/blob/c1c04896c1aa7db80c5c6d6872fdcedfa1b3a7f2/vllm/models/hy_v4_flash/configs.py",
+      "sha256": "9826359ec2217f368ceb6c5f0460e07af18a9c24f78ef90df0dbdc77cc4e7e7c"
     }
   ],
   "footnote": "Architecture overview · operator and execution contracts are pending"

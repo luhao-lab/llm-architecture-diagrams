@@ -85,6 +85,8 @@ def operator_facts(spec, raw, status):
                 fields.update(heads=('swa_num_attention_heads',),kv_heads=('swa_num_key_value_heads',),head_dim=('swa_head_dim',))
         if model_kind=='glm5_next_text' and cost.get('kind')=='moe':
             fields['width']=('moe_intermediate_size',)
+        if model_kind=='ernie5_5_moe' and cost.get('kind')=='mla':
+            fields.update(heads=('hybrid_mla_num_attention_heads',),qrank=('hybrid_mla_q_lora_rank',),kvrank=('hybrid_mla_kv_lora_rank',),nope=('hybrid_mla_qk_nope_head_dim',),rope=('hybrid_mla_qk_rope_head_dim',),value_dim=('hybrid_mla_v_head_dim',))
         if model_kind=='kimi_linear' and cost.get('kind')=='moe':fields['topk']=('num_experts_per_token',)
         if model_kind=='minimax_m3_vl':
             if cost.get('kind')=='ffn':fields['width']=('dense_intermediate_size',)
@@ -133,6 +135,13 @@ def operator_facts(spec, raw, status):
                 derived.extend([('layers',sum(layer_types[i]==typ for i in order),'layer_types','count executed visits'),('parameter_layers',layer_types.count(typ),'layer_types','count physical layers')])
             if cost.get('kind')=='ffn':derived.extend([('layers',len(order),'num_hidden_layers','count executed visits'),('parameter_layers',l,'num_hidden_layers','count physical layers')])
             if cost.get('kind')=='mhc':derived.extend([('layers',2*(end-start)*repeat,'num_hidden_layers','two wrappers per core visit'),('parameter_layers',2*(end-start),'num_hidden_layers','two wrappers per physical core layer'),('streams',mhc['streams'],'num_hidden_layers','top-level mhc.streams')])
+        if model_kind=='ernie5_5_moe':
+            l=config['num_hidden_layers'];ratios=config['compress_ratios'][:l];kind=cost.get('kind')
+            if kind in {'shared_mqa','kv_compressor','mla','dsa_indexer'}:
+                derived.append(('layers',ratios.count(128) if kind in {'shared_mqa','kv_compressor'} else ratios.count(-2),'compress_ratios','count exact target-layer ratios'))
+            if kind=='mla':derived.append(('topk',config['index_topk']+config['sliding_window'],'index_topk','older Top-K + local window'))
+            if kind=='mhc':derived.append(('layers',2*l,'num_hidden_layers','two wrappers per layer'))
+            if kind in {'moe','ffn'}:derived.append(('layers',l-config['first_k_dense_replace'] if kind=='moe' else config['first_k_dense_replace'],'first_k_dense_replace','count decoder FFN types'))
         if model_kind=='deepseek_v4':
             from collections import Counter
             counts=Counter(config['compress_ratios'][:config['num_hidden_layers']])

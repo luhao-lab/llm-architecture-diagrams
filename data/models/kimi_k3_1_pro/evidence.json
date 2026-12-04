@@ -11,5 +11,26 @@
     "mla": "context",
     "moe": "context",
     "attnres": "context"
-  }
+  },
+  "source_snapshot": {
+    "path": "data/upstream/sources/90ba458733513c8e/model.py",
+    "sha256": "90ba458733513c8e76c61b55380902a0a38b209fc638ae4acfdbb4930d704fea",
+    "url": "https://github.com/vllm-project/vllm/blob/c1c04896c1aa7db80c5c6d6872fdcedfa1b3a7f2/vllm/models/kimi_k3/nvidia/model.py",
+    "license": "Apache-2.0",
+    "license_path": "data/upstream/licenses/vllm-apache-2.0/LICENSE",
+    "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "license_url": "https://github.com/vllm-project/vllm/blob/c1c04896c1aa7db80c5c6d6872fdcedfa1b3a7f2/LICENSE"
+  },
+  "supplemental_snapshots": [
+    {
+      "path": "data/upstream/sources/e2df26f32f4fc1ad/dsa.py",
+      "sha256": "e2df26f32f4fc1ada7c05a81872b36bb6d8750f0354676057df9ebabe13cc938",
+      "url": "https://github.com/vllm-project/vllm/blob/c1c04896c1aa7db80c5c6d6872fdcedfa1b3a7f2/vllm/models/kimi_k3/nvidia/dsa.py",
+      "license": "Apache-2.0",
+      "license_path": "data/upstream/licenses/vllm-apache-2.0/LICENSE",
+      "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "license_url": "https://github.com/vllm-project/vllm/blob/c1c04896c1aa7db80c5c6d6872fdcedfa1b3a7f2/LICENSE"
+    }
+  ],
+  "bind_supplemental_sources": true
 }

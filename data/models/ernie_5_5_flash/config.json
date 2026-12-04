@@ -1,0 +1,275 @@
+{
+  "activation_situ_beta": 4.0,
+  "activation_situ_linear_beta": 25.0,
+  "add_full_attention_sink_bias": true,
+  "architectures": [
+    "Ernie5_5_MoeForCausalLM"
+  ],
+  "attention_bias": false,
+  "bos_token_id": 1,
+  "compress_ratios": [
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    -2,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    -2,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    -2,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    -2,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    -2,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    -2,
+    -2
+  ],
+  "compress_rope_theta": 160000.0,
+  "csa_dense_mode": true,
+  "enable_hyper_connections": true,
+  "eos_token_id": 2,
+  "experimental_attention_variant": "dsv4_hybrid",
+  "first_k_dense_replace": 1,
+  "gated_attn_act": "sigmoid",
+  "gated_attn_use_q_lora": true,
+  "gated_linear_unit": true,
+  "hc_eps": 1e-06,
+  "hc_mult": 4,
+  "hc_sinkhorn_iters": 20,
+  "hca_rope_type": "yarn",
+  "head_dim": 512,
+  "hidden_act": "situ",
+  "hidden_size": 4096,
+  "hybrid_mla_attention": "mqa_dsa",
+  "hybrid_mla_kv_lora_rank": 512,
+  "hybrid_mla_num_attention_heads": 64,
+  "hybrid_mla_num_key_value_heads": 64,
+  "hybrid_mla_q_lora_rank": 1024,
+  "hybrid_mla_qk_nope_head_dim": 192,
+  "hybrid_mla_qk_rope_head_dim": 64,
+  "hybrid_mla_v_head_dim": 256,
+  "index_head_dim": 128,
+  "index_n_heads": 64,
+  "index_topk": 2048,
+  "intermediate_size": 14336,
+  "kv_lora_rank": 512,
+  "latent_moe_use_norm": true,
+  "max_position_embeddings": 1048576,
+  "model_type": "ernie5_5_moe",
+  "moe_group_experts": false,
+  "moe_intermediate_size": 2048,
+  "moe_latent_size": 2048,
+  "moe_layer_freq": 1,
+  "moe_shared_expert_gate": false,
+  "moe_split_feature_routing": true,
+  "moe_token_dispatcher_type": "deepep",
+  "mqa_split_kv_b_proj": true,
+  "mtp_shared_last_layer": true,
+  "multimax": "lm_head",
+  "n_group": 1,
+  "n_routed_experts": 512,
+  "n_shared_experts": 1,
+  "norm_topk_prob": true,
+  "num_attention_heads": 64,
+  "num_experts_per_tok": 10,
+  "num_hidden_layers": 43,
+  "num_key_value_heads": 1,
+  "num_nextn_predict_layers": 1,
+  "o_groups": 8,
+  "o_lora_rank": 1024,
+  "pad_token_id": 0,
+  "q_lora_rank": 1024,
+  "qk_nope_head_dim": 448,
+  "qk_norm_type": "per_head",
+  "qk_pos_emb_head_dim": 64,
+  "qk_rope_head_dim": 64,
+  "rms_norm_eps": 1e-06,
+  "rope_interleave": true,
+  "rope_scaling": {
+    "beta_fast": 32,
+    "beta_slow": 1,
+    "factor": 16,
+    "original_max_position_embeddings": 65536,
+    "type": "yarn"
+  },
+  "rope_theta": 8000000,
+  "rope_type": "rope",
+  "rotary_base": 8000000,
+  "rotary_percent": 1.0,
+  "routed_scaling_factor": 3.0,
+  "routed_scaling_factor_learnable": true,
+  "scoring_func": "sigmoid",
+  "sliding_window": 128,
+  "tie_word_embeddings": false,
+  "topk_group": 1,
+  "topk_method": "noaux_tc",
+  "torch_dtype": "bfloat16",
+  "transformers_version": "4.46.1",
+  "use_attn_merger": true,
+  "use_bias": false,
+  "use_cache": true,
+  "use_dense_mtp": false,
+  "use_fast_hadamard": true,
+  "use_gated_attn": true,
+  "use_mla": false,
+  "use_qk_norm": true,
+  "use_vha_attention": true,
+  "v_head_dim": 512,
+  "vocab_size": 201216,
+  "quantization_config": {
+    "activation_scheme": "dynamic",
+    "fmt": "e4m3",
+    "quant_method": "fp8",
+    "scale_fmt": "ue8m0",
+    "weight_block_size": [
+      128,
+      128
+    ]
+  },
+  "_diagram": {
+    "name": "ERNIE-5.5-Flash-Base",
+    "subtitle": "Text backbone · C128 HCA + DSA + mHC + Latent MoE",
+    "parameters": "280B / 14B active",
+    "source_label": "Pinned Baidu vLLM-ERNIE forward",
+    "source_url": "https://github.com/baidu/vLLM-ERNIE/blob/ba322a5634f91d3e6f96ae711df72ddaf3c38b6e/src/vllm_ernie/models/ernie5_5/nvidia/model.py",
+    "source_sha256": "5ed1b6d243472f75cc13154a84f89a61e8db79ef875f49312812e69f40fe4473",
+    "config_label": "Model config",
+    "config_url": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Base/blob/028544b2ffceea189b2d8768ed2b9d09b06f2343/config.json",
+    "supplemental_sources": [
+      {
+        "label": "Baidu plugin · config.py",
+        "url": "https://github.com/baidu/vLLM-ERNIE/blob/ba322a5634f91d3e6f96ae711df72ddaf3c38b6e/src/vllm_ernie/models/ernie5_5/config.py",
+        "sha256": "f16d057b11bd8b8e920259657b41651d003908f99ff8aff4a94118a4912c343d"
+      },
+      {
+        "label": "Baidu plugin · mhc.py",
+        "url": "https://github.com/baidu/vLLM-ERNIE/blob/ba322a5634f91d3e6f96ae711df72ddaf3c38b6e/src/vllm_ernie/models/ernie5_5/mhc.py",
+        "sha256": "02d9cf6c7789d77e655e0c2aea57e64c72ae03e717543e965a36bb83d3aab9f5"
+      },
+      {
+        "label": "Baidu plugin · mhc_kernels.py",
+        "url": "https://github.com/baidu/vLLM-ERNIE/blob/ba322a5634f91d3e6f96ae711df72ddaf3c38b6e/src/vllm_ernie/models/ernie5_5/mhc_kernels.py",
+        "sha256": "2882c6e84ac83d06175fe6e440c058a4797438a1d2cf289c6857557160814d5c"
+      },
+      {
+        "label": "Baidu plugin · attention.py",
+        "url": "https://github.com/baidu/vLLM-ERNIE/blob/ba322a5634f91d3e6f96ae711df72ddaf3c38b6e/src/vllm_ernie/models/ernie5_5/nvidia/attention.py",
+        "sha256": "c01daadbef2df1263e158d7139f4046d1cbcadc6e7e088249c231fb4362989f5"
+      },
+      {
+        "label": "Baidu plugin · moe.py",
+        "url": "https://github.com/baidu/vLLM-ERNIE/blob/ba322a5634f91d3e6f96ae711df72ddaf3c38b6e/src/vllm_ernie/models/ernie5_5/nvidia/moe.py",
+        "sha256": "da723ed088ed7ed1552edf7756f5a85dd6989b1bfd41b34d7e4653609d591d74"
+      },
+      {
+        "label": "Baidu plugin · flashindexer.py",
+        "url": "https://github.com/baidu/vLLM-ERNIE/blob/ba322a5634f91d3e6f96ae711df72ddaf3c38b6e/src/vllm_ernie/models/ernie5_5/nvidia/flashindexer.py",
+        "sha256": "e56618630aaf5d7ecafa7dde2fe405caaaa5a9b54264c323786f16ce7980f1fb"
+      },
+      {
+        "label": "Baidu plugin · indexer_fused_topk.py",
+        "url": "https://github.com/baidu/vLLM-ERNIE/blob/ba322a5634f91d3e6f96ae711df72ddaf3c38b6e/src/vllm_ernie/models/ernie5_5/nvidia/indexer_fused_topk.py",
+        "sha256": "301682f866ae6a0c6c8e66141d644a6282c6c01746d076536ac8e1191fcaba2c"
+      },
+      {
+        "label": "vLLM 0.32.0 · tilelang_kernels.py",
+        "url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/vllm/model_executor/kernels/mhc/tilelang_kernels.py",
+        "sha256": "61a384a091344d8207a04b2b7c74d30a81626eec4c068cf1dd034699cbfc34b5"
+      },
+      {
+        "label": "vLLM 0.32.0 · activation.py",
+        "url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/vllm/model_executor/layers/activation.py",
+        "sha256": "bebeddbd4997f49f54471ee31ac42b22c3c11dfe25244e55d20c36f390489c05"
+      },
+      {
+        "label": "vLLM 0.32.0 · mla_attention.py",
+        "url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/vllm/model_executor/layers/attention/mla_attention.py",
+        "sha256": "de56c230eb97012b4fdf4c2aaef51f9659908017dc52066395468269c414691f"
+      },
+      {
+        "label": "vLLM 0.32.0 · moe_runner.py",
+        "url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/vllm/model_executor/layers/fused_moe/runner/moe_runner.py",
+        "sha256": "20b69fe514bebd6723a1378f89a564c8fec4144c30244101f629c3f32c188183"
+      },
+      {
+        "label": "vLLM 0.32.0 · sparse_attn_indexer.py",
+        "url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/vllm/model_executor/layers/sparse_attn_indexer.py",
+        "sha256": "75d14da5e2b8c237f7fc0a807d2b72677660a945c70d23825da3517801d9ca10"
+      },
+      {
+        "label": "vLLM 0.32.0 · attention.py",
+        "url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/vllm/models/deepseek_v4/attention.py",
+        "sha256": "896da67731ead60c3278625173005d8e586c22290c20e7348249212124c29dba"
+      },
+      {
+        "label": "vLLM 0.32.0 · compressor.py",
+        "url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/vllm/models/deepseek_v4/compressor.py",
+        "sha256": "5a20631846031656185b50d60787750dd6080700bcc339c298ce15be39bd2303"
+      },
+      {
+        "label": "vLLM 0.32.0 · flashinfer_sparse.py",
+        "url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/vllm/models/deepseek_v4/nvidia/flashinfer_sparse.py",
+        "sha256": "f9add43cb828118e141db6b925d7f756524226cd91ede0ab6fe26b1b1c78b1de"
+      },
+      {
+        "label": "vLLM 0.32.0 · flashmla.py",
+        "url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/vllm/models/deepseek_v4/nvidia/flashmla.py",
+        "sha256": "28f636943e330702ce1d02ad1a6a242237bbce2503ee55f167274afa7d1ca0fe"
+      },
+      {
+        "label": "vLLM 0.32.0 · o_proj.py",
+        "url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/vllm/models/deepseek_v4/nvidia/ops/o_proj.py",
+        "sha256": "f2893ee6458eef50a371aae835b03fe1296f60f604236ab56235235637836e91"
+      },
+      {
+        "label": "vLLM 0.32.0 · sparse_attn_compress_cutedsl.py",
+        "url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/vllm/models/deepseek_v4/nvidia/ops/sparse_attn_compress_cutedsl.py",
+        "sha256": "e7c2437865490d300a6ebd81c520792d1f153c0c0ead67f849265cfb240c15be"
+      },
+      {
+        "label": "vLLM 0.32.0 · sparse_mla.py",
+        "url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/vllm/models/deepseek_v4/sparse_mla.py",
+        "sha256": "e28e8f75f27cc2e2262d63e2ff767496e070a45cc9c37c9108d0ca557ba20067"
+      },
+      {
+        "label": "vLLM 0.32.0 · flashmla_sparse.py",
+        "url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/vllm/v1/attention/backends/mla/flashmla_sparse.py",
+        "sha256": "f7831e570e6d69b890d93830b3010a1a63eabd0a92315e1590e404127edc522d"
+      },
+      {
+        "label": "vLLM 0.32.0 · indexer.py",
+        "url": "https://github.com/vllm-project/vllm/blob/5df63a7203cdb9328d824a27b682e77c7b9928be/vllm/v1/attention/backends/mla/indexer.py",
+        "sha256": "aabcb7f2e78b1136072edc87223b0d6e3bbd359b91dda5e1d0c86cba22f98f0e"
+      }
+    ]
+  }
+}

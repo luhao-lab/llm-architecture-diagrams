@@ -587,6 +587,9 @@ def from_config(config:dict,name=None):
     kind=c.get("model_type",config.get("model_type"))
     from llm_architecture_diagrams.adapters.compatibility import validate_activation
     validate_activation(c,kind=kind)
+    if kind == "ernie5_5_moe":
+        from llm_architecture_diagrams.adapters.ernie55 import build as ernie_build
+        return ernie_build(config,name)
     if kind in {"kimi_linear","deepseek_v4","deepseek_v41_text"} or config.get("model_type")=="sensenova_loop":
         from llm_architecture_diagrams.adapters.frontier import build as frontier_build
         return frontier_build(config,name)

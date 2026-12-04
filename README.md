@@ -12,12 +12,12 @@ Understand large language models through source-backed architecture diagrams, fr
 - **Mechanisms** — progressively detailed dataflows with mathematical operators, state and cache contracts, and source references.
 - **Execution** — training, prefill and decode, logical state capacity, modeled arithmetic and comparisons with a related model.
 
-Each model has original SVG diagrams, a uniform-page-size vector PDF and a machine-readable canonical IR. The bilingual website includes model search, mechanism navigation and comparison. The atlas covers **76 models across 27 families**, with 68 full source-backed atlases and eight architecture overviews. Overviews have explicitly limited mechanism detail and execution evidence. See the [full-atlas coverage contract](docs/coverage.md#what-a-full-source-backed-atlas-covers).
+Each model has original SVG diagrams, a uniform-page-size vector PDF and a machine-readable canonical IR. The bilingual website includes model search, mechanism navigation and comparison. The atlas covers **76 models across 27 families**, with 69 full source-backed atlases and seven architecture overviews. Overviews have explicitly limited mechanism detail and execution evidence. See the [full-atlas coverage contract](docs/coverage.md#what-a-full-source-backed-atlas-covers).
 
 | Representative families | Mechanisms |
 | --- | --- |
 | Qwen4, Qwen3.8 | QSA, Gated DeltaNet, Gated Residual, PLE, MoE |
-| DeepSeek V3.2 / V4 | DSA, compressed attention, mHC |
+| DeepSeek V3.2 / V4 / V4.1, ERNIE 5.5 | DSA, compressed attention, CSA2, mHC, VHA, latent MoE |
 | GLM, Kimi | Sparse attention, index reuse, recurrent attention, MoE |
 | MiniMax M4 / M3 / M2.5 | MSA2, MSA, MoE |
 | Nemotron, Inkling, SenseNova | Mamba-2, heterogeneous layers, loop architectures |
@@ -71,7 +71,7 @@ tests/                          Semantic, geometry and publication regressions
 docs/                           Developer documentation
 ```
 
-All 68 full atlases carry version-bound architecture contracts, including 64 adapter replays and four explicit source specifications, with 1,232 matched configuration facts (1,118 exact-config and 114 adapted-snapshot facts). Reduced benchmark status is published only for matching model and runner identities. The engine validates reviewed configuration and source links, compiles a canonical dataflow graph, contracts connected subgraphs into readable modules, renders vector diagrams and checks geometry before publication. [Engine design](docs/architecture.md) · [Data format](docs/data-format.md)
+All 69 full atlases carry version-bound architecture contracts, including 65 adapter replays and four explicit source specifications, with 1,273 matched configuration facts (1,159 exact-config and 114 adapted-snapshot facts). Reduced benchmark status is published only for matching model and runner identities. The engine validates reviewed configuration and source links, compiles a canonical dataflow graph, contracts connected subgraphs into readable modules, renders vector diagrams and checks geometry before publication. [Engine design](docs/architecture.md) · [Data format](docs/data-format.md)
 
 | Evidence | Recorded result |
 | --- | --- |

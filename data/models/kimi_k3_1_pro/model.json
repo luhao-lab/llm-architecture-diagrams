@@ -15,10 +15,13 @@
   "config_revision": "80aff651e9b2d2f5b9f70f92a0a7a77054418e16",
   "status": "overview-reviewed",
   "scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
-  "notes": "K3.1 gated DSA is specified in its official model card; K3 source is used for the shared KDA/AttnRes lineage.",
-  "notes_zh": "K3.1 的门控 DSA 来自官方模型概述，KDA 和 Attention Residual 复用 K3 系列公开源码作为参考。",
+  "notes": "Pinned Apache-2.0 vLLM K3.1 DSA implementation and shared K3 backbone with explicit per-layer DSA selection. Exact checkpoint mapping and remaining operators pending.",
+  "notes_zh": "已固定 Apache-2.0 vLLM K3.1 专用 DSA 和共享 K3 主干，待验证配置映射及其余算子。",
   "repository_created": "2026-11-02",
   "repository_date_source": "https://huggingface.co/api/models/moonshotai/Kimi-K3.1-Pro",
   "model_repository": "moonshotai/Kimi-K3.1-Pro",
-  "coverage": "overview"
+  "coverage": "overview",
+  "source_file": "data/upstream/sources/90ba458733513c8e/model.py",
+  "source_sha256": "90ba458733513c8e76c61b55380902a0a38b209fc638ae4acfdbb4930d704fea",
+  "source_url": "https://github.com/vllm-project/vllm/blob/c1c04896c1aa7db80c5c6d6872fdcedfa1b3a7f2/vllm/models/kimi_k3/nvidia/model.py"
 }
