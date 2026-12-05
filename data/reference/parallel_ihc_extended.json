@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "variants": [
+    {
+      "id": "cohere2-parallel-decoder",
+      "family": "parallel_decoder",
+      "title": "Command A Plus · Parallel residual branches",
+      "module": "parallel_ihc.py",
+      "symbols": ["UnbiasedLayerNorm", "ParallelDecoderLayer"],
+      "models": ["command_a_plus"],
+      "parameters": {"hidden_size": 4096, "layer_norm_eps": 1e-5, "norm": "centered FP32, learned gain without bias", "branch_order": "parallel"},
+      "math": "u=LayerNorm(x); y=x+Attention(u)+FFN(u)",
+      "source_paths": ["data/upstream/sources/d77da5304fb60153/modeling_cohere2_moe.py", "data/models/command_a_plus/config.raw.json"],
+      "test_paths": ["tests/test_reference_parallel_ihc.py"],
+      "scope": "Exact pinned decoder branch sequencing and centered norm, both branches read the same normalized hidden. Reference graph composes shared GQA and SwiGLU as reduced illustrative branch modules.",
+      "limitations": "Block-level source parity uses independent linear attention fixture and source dense MLP, not the complete Cohere2 sparse MoE, attention or checkpoint.",
+      "validation": {"method": "test_cohere2_parallel_residual_and_centered_norm", "cases": ["FP32 output and all used gradients", "BF16 forward"]},
+      "example": {"factory": "parallel_ihc:parallel_example", "input_names": ["x", "cos", "sin", "mask", "past_key", "past_value"], "leaf_types": ["attention:GQA", "decoder:SwiGLU", "parallel_ihc:UnbiasedLayerNorm"], "state_names": ["past_key", "past_value", "output.1", "output.2"]}
+    },
+    {
+      "id": "hy4-independent-hc",
+      "family": "ihc",
+      "title": "HY-V4 · Independent hyper-connection",
+      "module": "parallel_ihc.py",
+      "symbols": ["fp32_hc_projection", "IndependentHCRouter", "independent_hc_merge", "IndependentHCSublayer"],
+      "models": ["hy4"],
+      "parameters": {"hidden_size": 6144, "streams": 4, "hc_eps": 1e-6, "magnitude": 2.0, "comb": "identity; no Sinkhorn"},
+      "math": "m=W vec(X)/RMS(vec(X)); pre=sigmoid(m_pre*s_pre+b_pre)+eps; post=M*sigmoid(m_post*s_post+b_post)+eps; h=sum_i(pre_i X_i); X'_i=X_i+post_i f(h)",
+      "source_paths": ["data/upstream/sources/420085fc0a53a8b3/modeling_hy_v4_vl.py", "data/models/hy4/config.json"],
+      "test_paths": ["tests/test_reference_parallel_ihc.py"],
+      "scope": "FP32 router normalization/gates, independent residual stream merge, without DeepSeek mHC's comb matrix; branch collapse follows actual source dtype.",
+      "limitations": "Unquantized reduced source router and merge, not entire HY4 decoder/DSA/MLA schedule or serving kernel.",
+      "validation": {"method": "test_hy4_independent_hyper_connection", "cases": ["FP32 post, collapsed output, merge and all gradients", "BF16 outputs"]},
+      "example": {"target": "parallel_ihc:IndependentHCRouter", "args": [12, 4], "inputs": [{"name": "residual", "shape": [2, 3, 4, 12]}], "leaf_operations": ["parallel_ihc:fp32_hc_projection"]}
+    }
+  ]
+}

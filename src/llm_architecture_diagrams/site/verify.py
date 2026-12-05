@@ -58,6 +58,11 @@ def verify(root, expected_ids=None, expected_specs=None, expected_renderer=None)
     for path in root.rglob('*.html'):
         parser=PageLinks();parser.feed(path.read_text());pages[path.resolve()]=parser
     expected_pages={root/'index.html',root/'compare.html',root/'mechanisms.html'}|{root/'models'/slug/'index.html' for slug in ids}
+    from llm_architecture_diagrams.reference.extended_publication import (
+        load as load_extended, expected_pages as extended_pages, verify as verify_extended,
+    )
+    extended = load_extended()
+    expected_pages |= extended_pages(root, extended)
     assert set(pages)=={path.resolve() for path in expected_pages}, 'Missing or unexpected website pages'
     for p,parser in pages.items():
         for link in parser.links:
@@ -67,6 +72,19 @@ def verify(root, expected_ids=None, expected_specs=None, expected_renderer=None)
             if target.is_dir():target=target/'index.html'
             assert target.is_file(),(p,link)
             if url.fragment and target in pages:assert unquote(url.fragment) in pages[target].ids,(p,link)
+    from llm_architecture_diagrams.reference.publication import load_decoder
+    dense, _ = load_decoder()
+    full_reference_ids = {row["model"] for row in dense["models"]}
+    full_reference_ids.update(
+        model for variant in extended["variants"] if variant.get("coverage") == "full_reference" for model in variant["models"]
+    )
+    for slug in ids:
+        model_path = root/"models"/slug/"index.html"
+        model_page = pages[model_path.resolve()]
+        assert ("standard-model-reference" in model_page.ids) == (slug in full_reference_ids), (slug, "executable primary model view mismatch")
+        if slug in full_reference_ids:
+            markup = model_path.read_text()
+            assert markup.index('id="standard-model-reference"') < markup.index('id="architecture"'), (slug, "generated primary graph must precede the preserved legacy atlas")
     for model in catalog:
         folder=root/'models'/model['id'];m=json.loads((folder/'manifest.json').read_text())
         views=[v for group in m['views'].values() for v in group];assert len(views)==model['views']
@@ -88,6 +106,9 @@ def verify(root, expected_ids=None, expected_specs=None, expected_renderer=None)
             assert {(p.rect.width,p.rect.height) for p in pdf}=={(1640,1320)}
             for p in pdf:assert p.get_xobjects()
         total+=len(views)
+    from llm_architecture_diagrams.reference.publication import verify as verify_references
+    verify_references(root)
+    verify_extended(root, extended)
     assert total==q['total_views']
     print(f'{len(catalog)} models, {total} views, {len(pages)} HTML pages, all local links and fixed vector PDF formats valid')
 

@@ -1,0 +1,1119 @@
+{
+  "version": 1,
+  "scope": "Additional source-backed FFN component bindings; no complete model claim.",
+  "variants": [
+    {
+      "id": "additional_affine_6144_3072_7_0",
+      "family": "ffn",
+      "title": "ClippedSwiGLU \u00b7 6144 \u2192 3072 \u2192 6144",
+      "module": "ffn.py",
+      "symbols": [
+        "ClippedSwiGLU"
+      ],
+      "models": [
+        "minimax_m3",
+        "minimax_m3_1_flash"
+      ],
+      "math": "g=min(W_gate x, L); u=clip(W_up x, -L, L); y=W_down((g \u2299 sigmoid(\u03b1g)) \u2299 (u+1))",
+      "parameters": {
+        "hidden_size": 6144,
+        "intermediate_size": 3072,
+        "bias": false,
+        "parameter_count": 56623104,
+        "alpha": 1.702,
+        "limit": 7.0,
+        "up_offset": 1.0
+      },
+      "source_paths": [
+        "data/models/minimax_m3/config.json",
+        "data/models/minimax_m3/config.raw.json",
+        "data/models/minimax_m3_1_flash/config.json",
+        "data/models/minimax_m3_1_flash/config.raw.json",
+        "data/upstream/sources/1a2a6d18239f047d/modeling_minimax_m3_vl.py"
+      ],
+      "test_paths": [
+        "tests/test_reference_additional_ffn.py"
+      ],
+      "scope": "Only the named dense/shared/routed-expert MLP branch; packed projections are split into gate/up weights.",
+      "limitations": "No router, expert aggregation, residual, full-model, actual checkpoint or production kernel parity. Ling bindings cover only listed positive-clipping layers.",
+      "validation": {
+        "scope": "Pinned source AST Forward; reduced FP32 forward, input and all parameter gradients, BF16 forward; actual configuration Meta parameter construction.",
+        "cases": [
+          {
+            "model": "minimax_m3",
+            "source_class": "MiniMaxM3VLDenseMLP",
+            "branch": "shared expert",
+            "source_layout": "affine",
+            "layers_with_limit": null,
+            "fp32_forward_input_parameter_grad_max_abs": 2.384185791015625e-07,
+            "bf16_forward_max_abs": 0.0,
+            "real_config_meta_parameter_count": 56623104
+          },
+          {
+            "model": "minimax_m3_1_flash",
+            "source_class": "MiniMaxM3VLDenseMLP",
+            "branch": "shared expert",
+            "source_layout": "affine",
+            "layers_with_limit": null,
+            "fp32_forward_input_parameter_grad_max_abs": 2.384185791015625e-07,
+            "bf16_forward_max_abs": 0.0,
+            "real_config_meta_parameter_count": 56623104
+          }
+        ]
+      },
+      "example": {
+        "target": "ffn:ClippedSwiGLU",
+        "args": [
+          12,
+          16
+        ],
+        "kwargs": {
+          "alpha": 1.702,
+          "limit": 7.0,
+          "up_offset": 1.0
+        },
+        "inputs": [
+          {
+            "name": "x",
+            "shape": [
+              2,
+              3,
+              12
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "additional_post_2560_768_4",
+      "family": "ffn",
+      "title": "PostActivationClippedSwiGLU \u00b7 2560 \u2192 768 \u2192 2560",
+      "module": "additional_ffn.py",
+      "symbols": [
+        "PostActivationClippedSwiGLU"
+      ],
+      "models": [
+        "ling_3_2_air"
+      ],
+      "math": "g=min(SiLU(W_gate x), L); u=clip(W_up x, -L, L); y=W_down(g \u2299 u)",
+      "parameters": {
+        "hidden_size": 2560,
+        "intermediate_size": 768,
+        "bias": false,
+        "parameter_count": 5898240,
+        "limit": 4
+      },
+      "source_paths": [
+        "data/models/ling_3_2_air/config.json",
+        "data/models/ling_3_2_air/config.raw.json",
+        "data/upstream/sources/5d86ace917478cba/modeling_bailing_moe_v3_vl.py",
+        "data/upstream/sources/7a0d4c326a7ee01b/configuration_bailing_moe_v3_vl.py"
+      ],
+      "test_paths": [
+        "tests/test_reference_additional_ffn.py"
+      ],
+      "scope": "Only the named dense/shared/routed-expert MLP branch; packed projections are split into gate/up weights.",
+      "limitations": "No router, expert aggregation, residual, full-model, actual checkpoint or production kernel parity. Ling bindings cover only listed positive-clipping layers.",
+      "validation": {
+        "scope": "Pinned source AST Forward; reduced FP32 forward, input and all parameter gradients, BF16 forward; actual configuration Meta parameter construction.",
+        "cases": [
+          {
+            "model": "ling_3_2_air",
+            "source_class": "BailingMoeV3MLP",
+            "branch": "individual clipped routed expert",
+            "source_layout": "post",
+            "layers_with_limit": [
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41
+            ],
+            "fp32_forward_input_parameter_grad_max_abs": 0.0,
+            "bf16_forward_max_abs": 0.0,
+            "real_config_meta_parameter_count": 5898240
+          }
+        ]
+      },
+      "example": {
+        "target": "additional_ffn:PostActivationClippedSwiGLU",
+        "args": [
+          12,
+          16
+        ],
+        "kwargs": {
+          "limit": 4
+        },
+        "inputs": [
+          {
+            "name": "x",
+            "shape": [
+              2,
+              3,
+              12
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "additional_post_4096_1280_10",
+      "family": "ffn",
+      "title": "PostActivationClippedSwiGLU \u00b7 4096 \u2192 1280 \u2192 4096",
+      "module": "additional_ffn.py",
+      "symbols": [
+        "PostActivationClippedSwiGLU"
+      ],
+      "models": [
+        "ling_3_1_flash"
+      ],
+      "math": "g=min(SiLU(W_gate x), L); u=clip(W_up x, -L, L); y=W_down(g \u2299 u)",
+      "parameters": {
+        "hidden_size": 4096,
+        "intermediate_size": 1280,
+        "bias": false,
+        "parameter_count": 15728640,
+        "limit": 10
+      },
+      "source_paths": [
+        "data/models/ling_3_1_flash/config.json",
+        "data/models/ling_3_1_flash/config.raw.json",
+        "data/upstream/sources/0825ff7b97b41a70/modeling_bailing_moe_v3.py"
+      ],
+      "test_paths": [
+        "tests/test_reference_additional_ffn.py"
+      ],
+      "scope": "Only the named dense/shared/routed-expert MLP branch; packed projections are split into gate/up weights.",
+      "limitations": "No router, expert aggregation, residual, full-model, actual checkpoint or production kernel parity. Ling bindings cover only listed positive-clipping layers.",
+      "validation": {
+        "scope": "Pinned source AST Forward; reduced FP32 forward, input and all parameter gradients, BF16 forward; actual configuration Meta parameter construction.",
+        "cases": [
+          {
+            "model": "ling_3_1_flash",
+            "source_class": "BailingMoeV3MLP",
+            "branch": "individual clipped routed expert",
+            "source_layout": "post",
+            "layers_with_limit": [
+              65,
+              66,
+              67,
+              68,
+              69,
+              70,
+              71
+            ],
+            "fp32_forward_input_parameter_grad_max_abs": 0.0,
+            "bf16_forward_max_abs": 0.0,
+            "real_config_meta_parameter_count": 15728640
+          }
+        ]
+      },
+      "example": {
+        "target": "additional_ffn:PostActivationClippedSwiGLU",
+        "args": [
+          12,
+          16
+        ],
+        "kwargs": {
+          "limit": 10
+        },
+        "inputs": [
+          {
+            "name": "x",
+            "shape": [
+              2,
+              3,
+              12
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "additional_relu2_4096_5376",
+      "family": "ffn",
+      "title": "ReLU2FFN \u00b7 4096 \u2192 5376 \u2192 4096",
+      "module": "ffn.py",
+      "symbols": [
+        "ReLU2FFN"
+      ],
+      "models": [
+        "nemotron_3_5_bolt"
+      ],
+      "math": "u=W_up x; y=W_down(ReLU(u)^2)",
+      "parameters": {
+        "hidden_size": 4096,
+        "intermediate_size": 5376,
+        "bias": false,
+        "parameter_count": 44040192
+      },
+      "source_paths": [
+        "data/models/nemotron_3_5_bolt/config.json",
+        "data/models/nemotron_3_5_bolt/config.raw.json",
+        "data/upstream/sources/0fc818c10506c91b/configuration_nemotron_h.py",
+        "data/upstream/sources/e1cb5fc02e887983/modeling_nemotron_h.py"
+      ],
+      "test_paths": [
+        "tests/test_reference_additional_ffn.py"
+      ],
+      "scope": "Only the named dense/shared/routed-expert MLP branch; packed projections are split into gate/up weights.",
+      "limitations": "No router, expert aggregation, residual, full-model, actual checkpoint or production kernel parity. Ling bindings cover only listed positive-clipping layers.",
+      "validation": {
+        "scope": "Pinned source AST Forward; reduced FP32 forward, input and all parameter gradients, BF16 forward; actual configuration Meta parameter construction.",
+        "cases": [
+          {
+            "model": "nemotron_3_5_bolt",
+            "source_class": "NemotronHMLP",
+            "branch": "shared expert (not latent)",
+            "source_layout": "relu2",
+            "layers_with_limit": null,
+            "fp32_forward_input_parameter_grad_max_abs": 0.0,
+            "bf16_forward_max_abs": 0.0,
+            "real_config_meta_parameter_count": 44040192
+          }
+        ]
+      },
+      "example": {
+        "target": "ffn:ReLU2FFN",
+        "args": [
+          12,
+          16
+        ],
+        "kwargs": {},
+        "inputs": [
+          {
+            "name": "x",
+            "shape": [
+              2,
+              3,
+              12
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "additional_swiglu_2048_7680",
+      "family": "ffn",
+      "title": "SwiGLU \u00b7 2048 \u2192 7680 \u2192 2048",
+      "module": "decoder.py",
+      "symbols": [
+        "SwiGLU"
+      ],
+      "models": [
+        "lfm3_1_7b"
+      ],
+      "math": "g=W_gate x; u=W_up x; y=W_down(SiLU(g) \u2299 u)",
+      "parameters": {
+        "hidden_size": 2048,
+        "intermediate_size": 7680,
+        "bias": false,
+        "parameter_count": 47185920
+      },
+      "source_paths": [
+        "data/models/lfm3_1_7b/config.json",
+        "data/models/lfm3_1_7b/config.raw.json",
+        "data/upstream/sources/e8cd5254ea99ce6b/modeling_lfm3.py"
+      ],
+      "test_paths": [
+        "tests/test_reference_additional_ffn.py"
+      ],
+      "scope": "Only the named dense/shared/routed-expert MLP branch; packed projections are split into gate/up weights.",
+      "limitations": "No router, expert aggregation, residual, full-model, actual checkpoint or production kernel parity. Ling bindings cover only listed positive-clipping layers.",
+      "validation": {
+        "scope": "Pinned source AST Forward; reduced FP32 forward, input and all parameter gradients, BF16 forward; actual configuration Meta parameter construction.",
+        "cases": [
+          {
+            "model": "lfm3_1_7b",
+            "source_class": "Lfm3MLP",
+            "branch": "dense text MLP",
+            "source_layout": "w123",
+            "layers_with_limit": null,
+            "fp32_forward_input_parameter_grad_max_abs": 0.0,
+            "bf16_forward_max_abs": 0.0,
+            "real_config_meta_parameter_count": 47185920
+          }
+        ]
+      },
+      "example": {
+        "target": "decoder:SwiGLU",
+        "args": [
+          12,
+          16
+        ],
+        "kwargs": {},
+        "inputs": [
+          {
+            "name": "x",
+            "shape": [
+              2,
+              3,
+              12
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "additional_swiglu_2304_9216",
+      "family": "ffn",
+      "title": "SwiGLU \u00b7 2304 \u2192 9216 \u2192 2304",
+      "module": "decoder.py",
+      "symbols": [
+        "SwiGLU"
+      ],
+      "models": [
+        "kimi_linear"
+      ],
+      "math": "g=W_gate x; u=W_up x; y=W_down(SiLU(g) \u2299 u)",
+      "parameters": {
+        "hidden_size": 2304,
+        "intermediate_size": 9216,
+        "bias": false,
+        "parameter_count": 63700992
+      },
+      "source_paths": [
+        "data/models/kimi_linear/config.json",
+        "data/models/kimi_linear/config.raw.json",
+        "data/upstream/sources/de8607248bb5fdcf/modeling_kimi.py"
+      ],
+      "test_paths": [
+        "tests/test_reference_additional_ffn.py"
+      ],
+      "scope": "Only the named dense/shared/routed-expert MLP branch; packed projections are split into gate/up weights.",
+      "limitations": "No router, expert aggregation, residual, full-model, actual checkpoint or production kernel parity. Ling bindings cover only listed positive-clipping layers.",
+      "validation": {
+        "scope": "Pinned source AST Forward; reduced FP32 forward, input and all parameter gradients, BF16 forward; actual configuration Meta parameter construction.",
+        "cases": [
+          {
+            "model": "kimi_linear",
+            "source_class": "KimiMLP",
+            "branch": "initial dense layer",
+            "source_layout": "separate",
+            "layers_with_limit": null,
+            "fp32_forward_input_parameter_grad_max_abs": 0.0,
+            "bf16_forward_max_abs": 0.0,
+            "real_config_meta_parameter_count": 63700992
+          }
+        ]
+      },
+      "example": {
+        "target": "decoder:SwiGLU",
+        "args": [
+          12,
+          16
+        ],
+        "kwargs": {},
+        "inputs": [
+          {
+            "name": "x",
+            "shape": [
+              2,
+              3,
+              12
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "additional_swiglu_3072_8192",
+      "family": "ffn",
+      "title": "SwiGLU \u00b7 3072 \u2192 8192 \u2192 3072",
+      "module": "decoder.py",
+      "symbols": [
+        "SwiGLU"
+      ],
+      "models": [
+        "phi_4_multimodal"
+      ],
+      "math": "g=W_gate x; u=W_up x; y=W_down(SiLU(g) \u2299 u)",
+      "parameters": {
+        "hidden_size": 3072,
+        "intermediate_size": 8192,
+        "bias": false,
+        "parameter_count": 75497472
+      },
+      "source_paths": [
+        "data/models/phi_4_multimodal/config.json",
+        "data/models/phi_4_multimodal/config.raw.json",
+        "data/upstream/sources/e2b44eb7a66d6cc5/modeling_phi4mm.py"
+      ],
+      "test_paths": [
+        "tests/test_reference_additional_ffn.py"
+      ],
+      "scope": "Only the named dense/shared/routed-expert MLP branch; packed projections are split into gate/up weights.",
+      "limitations": "No router, expert aggregation, residual, full-model, actual checkpoint or production kernel parity. Ling bindings cover only listed positive-clipping layers.",
+      "validation": {
+        "scope": "Pinned source AST Forward; reduced FP32 forward, input and all parameter gradients, BF16 forward; actual configuration Meta parameter construction.",
+        "cases": [
+          {
+            "model": "phi_4_multimodal",
+            "source_class": "Phi4MMMLP",
+            "branch": "dense text MLP",
+            "source_layout": "packed",
+            "layers_with_limit": null,
+            "fp32_forward_input_parameter_grad_max_abs": 9.313225746154785e-10,
+            "bf16_forward_max_abs": 0.0,
+            "real_config_meta_parameter_count": 75497472
+          }
+        ]
+      },
+      "example": {
+        "target": "decoder:SwiGLU",
+        "args": [
+          12,
+          16
+        ],
+        "kwargs": {},
+        "inputs": [
+          {
+            "name": "x",
+            "shape": [
+              2,
+              3,
+              12
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "additional_swiglu_3072_12288",
+      "family": "ffn",
+      "title": "SwiGLU \u00b7 3072 \u2192 12288 \u2192 3072",
+      "module": "decoder.py",
+      "symbols": [
+        "SwiGLU"
+      ],
+      "models": [
+        "trinity_large"
+      ],
+      "math": "g=W_gate x; u=W_up x; y=W_down(SiLU(g) \u2299 u)",
+      "parameters": {
+        "hidden_size": 3072,
+        "intermediate_size": 12288,
+        "bias": false,
+        "parameter_count": 113246208
+      },
+      "source_paths": [
+        "data/models/trinity_large/config.json",
+        "data/models/trinity_large/config.raw.json",
+        "data/upstream/sources/866315c526f7ba36/modeling_afmoe.py"
+      ],
+      "test_paths": [
+        "tests/test_reference_additional_ffn.py"
+      ],
+      "scope": "Only the named dense/shared/routed-expert MLP branch; packed projections are split into gate/up weights.",
+      "limitations": "No router, expert aggregation, residual, full-model, actual checkpoint or production kernel parity. Ling bindings cover only listed positive-clipping layers.",
+      "validation": {
+        "scope": "Pinned source AST Forward; reduced FP32 forward, input and all parameter gradients, BF16 forward; actual configuration Meta parameter construction.",
+        "cases": [
+          {
+            "model": "trinity_large",
+            "source_class": "AfmoeMLP",
+            "branch": "initial dense layer",
+            "source_layout": "separate",
+            "layers_with_limit": null,
+            "fp32_forward_input_parameter_grad_max_abs": 0.0,
+            "bf16_forward_max_abs": 0.0,
+            "real_config_meta_parameter_count": 113246208
+          }
+        ]
+      },
+      "example": {
+        "target": "decoder:SwiGLU",
+        "args": [
+          12,
+          16
+        ],
+        "kwargs": {},
+        "inputs": [
+          {
+            "name": "x",
+            "shape": [
+              2,
+              3,
+              12
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "additional_swiglu_4096_2048",
+      "family": "ffn",
+      "title": "SwiGLU \u00b7 4096 \u2192 2048 \u2192 4096",
+      "module": "decoder.py",
+      "symbols": [
+        "SwiGLU"
+      ],
+      "models": [
+        "mimo_v2_6_flash",
+        "mistral_small_4"
+      ],
+      "math": "g=W_gate x; u=W_up x; y=W_down(SiLU(g) \u2299 u)",
+      "parameters": {
+        "hidden_size": 4096,
+        "intermediate_size": 2048,
+        "bias": false,
+        "parameter_count": 25165824
+      },
+      "source_paths": [
+        "data/models/mimo_v2_6_flash/config.json",
+        "data/models/mimo_v2_6_flash/config.raw.json",
+        "data/models/mistral_small_4/config.json",
+        "data/models/mistral_small_4/config.raw.json",
+        "data/upstream/sources/96da6d980a63dba1/modeling_mistral4.py",
+        "data/upstream/sources/a8c3cb3aae473bcc/modeling_mimo_v2.py"
+      ],
+      "test_paths": [
+        "tests/test_reference_additional_ffn.py"
+      ],
+      "scope": "Only the named dense/shared/routed-expert MLP branch; packed projections are split into gate/up weights.",
+      "limitations": "No router, expert aggregation, residual, full-model, actual checkpoint or production kernel parity. Ling bindings cover only listed positive-clipping layers.",
+      "validation": {
+        "scope": "Pinned source AST Forward; reduced FP32 forward, input and all parameter gradients, BF16 forward; actual configuration Meta parameter construction.",
+        "cases": [
+          {
+            "model": "mistral_small_4",
+            "source_class": "Mistral4MLP",
+            "branch": "shared expert",
+            "source_layout": "separate",
+            "layers_with_limit": null,
+            "fp32_forward_input_parameter_grad_max_abs": 0.0,
+            "bf16_forward_max_abs": 0.0,
+            "real_config_meta_parameter_count": 25165824
+          },
+          {
+            "model": "mimo_v2_6_flash",
+            "source_class": "MiMoV2MLP",
+            "branch": "individual routed expert",
+            "source_layout": "separate",
+            "layers_with_limit": null,
+            "fp32_forward_input_parameter_grad_max_abs": 0.0,
+            "bf16_forward_max_abs": 0.0,
+            "real_config_meta_parameter_count": 25165824
+          }
+        ]
+      },
+      "example": {
+        "target": "decoder:SwiGLU",
+        "args": [
+          12,
+          16
+        ],
+        "kwargs": {},
+        "inputs": [
+          {
+            "name": "x",
+            "shape": [
+              2,
+              3,
+              12
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "additional_swiglu_4096_12288",
+      "family": "ffn",
+      "title": "SwiGLU \u00b7 4096 \u2192 12288 \u2192 4096",
+      "module": "decoder.py",
+      "symbols": [
+        "SwiGLU"
+      ],
+      "models": [
+        "sensenova_loop_9b"
+      ],
+      "math": "g=W_gate x; u=W_up x; y=W_down(SiLU(g) \u2299 u)",
+      "parameters": {
+        "hidden_size": 4096,
+        "intermediate_size": 12288,
+        "bias": false,
+        "parameter_count": 150994944
+      },
+      "source_paths": [
+        "data/models/sensenova_loop_9b/config.json",
+        "data/models/sensenova_loop_9b/config.raw.json",
+        "data/upstream/sources/26e11d3522aa730c/modeling_sensenova_loop.py",
+        "data/upstream/sources/d0c8561d91e31e50/modeling_qwen3_5.py"
+      ],
+      "test_paths": [
+        "tests/test_reference_additional_ffn.py"
+      ],
+      "scope": "Only the named dense/shared/routed-expert MLP branch; packed projections are split into gate/up weights.",
+      "limitations": "No router, expert aggregation, residual, full-model, actual checkpoint or production kernel parity. Ling bindings cover only listed positive-clipping layers.",
+      "validation": {
+        "scope": "Pinned source AST Forward; reduced FP32 forward, input and all parameter gradients, BF16 forward; actual configuration Meta parameter construction.",
+        "cases": [
+          {
+            "model": "sensenova_loop_9b",
+            "source_class": "Qwen3_5MLP",
+            "branch": "inherited dense text MLP (shared physical weights)",
+            "source_layout": "separate",
+            "layers_with_limit": null,
+            "fp32_forward_input_parameter_grad_max_abs": 0.0,
+            "bf16_forward_max_abs": 0.0,
+            "real_config_meta_parameter_count": 150994944
+          }
+        ]
+      },
+      "example": {
+        "target": "decoder:SwiGLU",
+        "args": [
+          12,
+          16
+        ],
+        "kwargs": {},
+        "inputs": [
+          {
+            "name": "x",
+            "shape": [
+              2,
+              3,
+              12
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "additional_swiglu_4096_16384",
+      "family": "ffn",
+      "title": "SwiGLU \u00b7 4096 \u2192 16384 \u2192 4096",
+      "module": "decoder.py",
+      "symbols": [
+        "SwiGLU"
+      ],
+      "models": [
+        "command_a_plus"
+      ],
+      "math": "g=W_gate x; u=W_up x; y=W_down(SiLU(g) \u2299 u)",
+      "parameters": {
+        "hidden_size": 4096,
+        "intermediate_size": 16384,
+        "bias": false,
+        "parameter_count": 201326592
+      },
+      "source_paths": [
+        "data/models/command_a_plus/config.json",
+        "data/models/command_a_plus/config.raw.json",
+        "data/upstream/sources/d77da5304fb60153/modeling_cohere2_moe.py"
+      ],
+      "test_paths": [
+        "tests/test_reference_additional_ffn.py"
+      ],
+      "scope": "Only the named dense/shared/routed-expert MLP branch; packed projections are split into gate/up weights.",
+      "limitations": "No router, expert aggregation, residual, full-model, actual checkpoint or production kernel parity. Ling bindings cover only listed positive-clipping layers.",
+      "validation": {
+        "scope": "Pinned source AST Forward; reduced FP32 forward, input and all parameter gradients, BF16 forward; actual configuration Meta parameter construction.",
+        "cases": [
+          {
+            "model": "command_a_plus",
+            "source_class": "Cohere2MoeMLP",
+            "branch": "shared expert",
+            "source_layout": "separate",
+            "layers_with_limit": null,
+            "fp32_forward_input_parameter_grad_max_abs": 0.0,
+            "bf16_forward_max_abs": 0.0,
+            "real_config_meta_parameter_count": 201326592
+          }
+        ]
+      },
+      "example": {
+        "target": "decoder:SwiGLU",
+        "args": [
+          12,
+          16
+        ],
+        "kwargs": {},
+        "inputs": [
+          {
+            "name": "x",
+            "shape": [
+              2,
+              3,
+              12
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "additional_swiglu_5120_8192",
+      "family": "ffn",
+      "title": "SwiGLU \u00b7 5120 \u2192 8192 \u2192 5120",
+      "module": "decoder.py",
+      "symbols": [
+        "SwiGLU"
+      ],
+      "models": [
+        "llama_4_maverick"
+      ],
+      "math": "g=W_gate x; u=W_up x; y=W_down(SiLU(g) \u2299 u)",
+      "parameters": {
+        "hidden_size": 5120,
+        "intermediate_size": 8192,
+        "bias": false,
+        "parameter_count": 125829120
+      },
+      "source_paths": [
+        "data/models/llama_4_maverick/config.json",
+        "data/models/llama_4_maverick/config.raw.json",
+        "data/upstream/sources/92d16ea4cd206e33/modeling_llama4.py"
+      ],
+      "test_paths": [
+        "tests/test_reference_additional_ffn.py"
+      ],
+      "scope": "Only the named dense/shared/routed-expert MLP branch; packed projections are split into gate/up weights.",
+      "limitations": "No router, expert aggregation, residual, full-model, actual checkpoint or production kernel parity. Ling bindings cover only listed positive-clipping layers.",
+      "validation": {
+        "scope": "Pinned source AST Forward; reduced FP32 forward, input and all parameter gradients, BF16 forward; actual configuration Meta parameter construction.",
+        "cases": [
+          {
+            "model": "llama_4_maverick",
+            "source_class": "Llama4TextMLP",
+            "branch": "shared expert",
+            "source_layout": "separate",
+            "layers_with_limit": null,
+            "fp32_forward_input_parameter_grad_max_abs": 0.0,
+            "bf16_forward_max_abs": 0.0,
+            "real_config_meta_parameter_count": 125829120
+          }
+        ]
+      },
+      "example": {
+        "target": "decoder:SwiGLU",
+        "args": [
+          12,
+          16
+        ],
+        "kwargs": {},
+        "inputs": [
+          {
+            "name": "x",
+            "shape": [
+              2,
+              3,
+              12
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "additional_swiglu_5120_16384",
+      "family": "ffn",
+      "title": "SwiGLU \u00b7 5120 \u2192 16384 \u2192 5120",
+      "module": "decoder.py",
+      "symbols": [
+        "SwiGLU"
+      ],
+      "models": [
+        "llama_4_maverick"
+      ],
+      "math": "g=W_gate x; u=W_up x; y=W_down(SiLU(g) \u2299 u)",
+      "parameters": {
+        "hidden_size": 5120,
+        "intermediate_size": 16384,
+        "bias": false,
+        "parameter_count": 251658240
+      },
+      "source_paths": [
+        "data/models/llama_4_maverick/config.json",
+        "data/models/llama_4_maverick/config.raw.json",
+        "data/upstream/sources/92d16ea4cd206e33/modeling_llama4.py"
+      ],
+      "test_paths": [
+        "tests/test_reference_additional_ffn.py"
+      ],
+      "scope": "Only the named dense/shared/routed-expert MLP branch; packed projections are split into gate/up weights.",
+      "limitations": "No router, expert aggregation, residual, full-model, actual checkpoint or production kernel parity. Ling bindings cover only listed positive-clipping layers.",
+      "validation": {
+        "scope": "Pinned source AST Forward; reduced FP32 forward, input and all parameter gradients, BF16 forward; actual configuration Meta parameter construction.",
+        "cases": [
+          {
+            "model": "llama_4_maverick",
+            "source_class": "Llama4TextMLP",
+            "branch": "dense text MLP",
+            "source_layout": "separate",
+            "layers_with_limit": null,
+            "fp32_forward_input_parameter_grad_max_abs": 0.0,
+            "bf16_forward_max_abs": 0.0,
+            "real_config_meta_parameter_count": 251658240
+          }
+        ]
+      },
+      "example": {
+        "target": "decoder:SwiGLU",
+        "args": [
+          12,
+          16
+        ],
+        "kwargs": {},
+        "inputs": [
+          {
+            "name": "x",
+            "shape": [
+              2,
+              3,
+              12
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "additional_swiglu_5120_17920",
+      "family": "ffn",
+      "title": "SwiGLU \u00b7 5120 \u2192 17920 \u2192 5120",
+      "module": "decoder.py",
+      "symbols": [
+        "SwiGLU"
+      ],
+      "models": [
+        "phi_4"
+      ],
+      "math": "g=W_gate x; u=W_up x; y=W_down(SiLU(g) \u2299 u)",
+      "parameters": {
+        "hidden_size": 5120,
+        "intermediate_size": 17920,
+        "bias": false,
+        "parameter_count": 275251200
+      },
+      "source_paths": [
+        "data/models/phi_4/config.json",
+        "data/models/phi_4/config.raw.json",
+        "data/upstream/sources/050b56e3b54c889c/modeling_phi3.py"
+      ],
+      "test_paths": [
+        "tests/test_reference_additional_ffn.py"
+      ],
+      "scope": "Only the named dense/shared/routed-expert MLP branch; packed projections are split into gate/up weights.",
+      "limitations": "No router, expert aggregation, residual, full-model, actual checkpoint or production kernel parity. Ling bindings cover only listed positive-clipping layers.",
+      "validation": {
+        "scope": "Pinned source AST Forward; reduced FP32 forward, input and all parameter gradients, BF16 forward; actual configuration Meta parameter construction.",
+        "cases": [
+          {
+            "model": "phi_4",
+            "source_class": "Phi3MLP",
+            "branch": "dense text MLP",
+            "source_layout": "packed",
+            "layers_with_limit": null,
+            "fp32_forward_input_parameter_grad_max_abs": 9.313225746154785e-10,
+            "bf16_forward_max_abs": 0.0,
+            "real_config_meta_parameter_count": 275251200
+          }
+        ]
+      },
+      "example": {
+        "target": "decoder:SwiGLU",
+        "args": [
+          12,
+          16
+        ],
+        "kwargs": {},
+        "inputs": [
+          {
+            "name": "x",
+            "shape": [
+              2,
+              3,
+              12
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "additional_swiglu_6144_2048",
+      "family": "ffn",
+      "title": "SwiGLU \u00b7 6144 \u2192 2048 \u2192 6144",
+      "module": "decoder.py",
+      "symbols": [
+        "SwiGLU"
+      ],
+      "models": [
+        "mimo_v2_6_pro"
+      ],
+      "math": "g=W_gate x; u=W_up x; y=W_down(SiLU(g) \u2299 u)",
+      "parameters": {
+        "hidden_size": 6144,
+        "intermediate_size": 2048,
+        "bias": false,
+        "parameter_count": 37748736
+      },
+      "source_paths": [
+        "data/models/mimo_v2_6_pro/config.json",
+        "data/models/mimo_v2_6_pro/config.raw.json",
+        "data/upstream/sources/a8c3cb3aae473bcc/modeling_mimo_v2.py"
+      ],
+      "test_paths": [
+        "tests/test_reference_additional_ffn.py"
+      ],
+      "scope": "Only the named dense/shared/routed-expert MLP branch; packed projections are split into gate/up weights.",
+      "limitations": "No router, expert aggregation, residual, full-model, actual checkpoint or production kernel parity. Ling bindings cover only listed positive-clipping layers.",
+      "validation": {
+        "scope": "Pinned source AST Forward; reduced FP32 forward, input and all parameter gradients, BF16 forward; actual configuration Meta parameter construction.",
+        "cases": [
+          {
+            "model": "mimo_v2_6_pro",
+            "source_class": "MiMoV2MLP",
+            "branch": "individual routed expert",
+            "source_layout": "separate",
+            "layers_with_limit": null,
+            "fp32_forward_input_parameter_grad_max_abs": 0.0,
+            "bf16_forward_max_abs": 0.0,
+            "real_config_meta_parameter_count": 37748736
+          }
+        ]
+      },
+      "example": {
+        "target": "decoder:SwiGLU",
+        "args": [
+          12,
+          16
+        ],
+        "kwargs": {},
+        "inputs": [
+          {
+            "name": "x",
+            "shape": [
+              2,
+              3,
+              12
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "additional_swiglu_6144_24576",
+      "family": "ffn",
+      "title": "SwiGLU \u00b7 6144 \u2192 24576 \u2192 6144",
+      "module": "decoder.py",
+      "symbols": [
+        "SwiGLU"
+      ],
+      "models": [
+        "mistral_large_4"
+      ],
+      "math": "g=W_gate x; u=W_up x; y=W_down(SiLU(g) \u2299 u)",
+      "parameters": {
+        "hidden_size": 6144,
+        "intermediate_size": 24576,
+        "bias": false,
+        "parameter_count": 452984832
+      },
+      "source_paths": [
+        "data/models/mistral_large_4/config.json",
+        "data/models/mistral_large_4/config.raw.json",
+        "data/upstream/sources/bd87d2cd069c2309/modeling_mistral_large4.py"
+      ],
+      "test_paths": [
+        "tests/test_reference_additional_ffn.py"
+      ],
+      "scope": "Only the named dense/shared/routed-expert MLP branch; packed projections are split into gate/up weights.",
+      "limitations": "No router, expert aggregation, residual, full-model, actual checkpoint or production kernel parity. Ling bindings cover only listed positive-clipping layers.",
+      "validation": {
+        "scope": "Pinned source AST Forward; reduced FP32 forward, input and all parameter gradients, BF16 forward; actual configuration Meta parameter construction.",
+        "cases": [
+          {
+            "model": "mistral_large_4",
+            "source_class": "MistralLarge4TextMLP",
+            "branch": "initial dense layer",
+            "source_layout": "separate",
+            "layers_with_limit": null,
+            "fp32_forward_input_parameter_grad_max_abs": 0.0,
+            "bf16_forward_max_abs": 0.0,
+            "real_config_meta_parameter_count": 452984832
+          }
+        ]
+      },
+      "example": {
+        "target": "decoder:SwiGLU",
+        "args": [
+          12,
+          16
+        ],
+        "kwargs": {},
+        "inputs": [
+          {
+            "name": "x",
+            "shape": [
+              2,
+              3,
+              12
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "additional_swiglu_6656_19968",
+      "family": "ffn",
+      "title": "SwiGLU \u00b7 6656 \u2192 19968 \u2192 6656",
+      "module": "decoder.py",
+      "symbols": [
+        "SwiGLU"
+      ],
+      "models": [
+        "muse_glimmer"
+      ],
+      "math": "g=W_gate x; u=W_up x; y=W_down(SiLU(g) \u2299 u)",
+      "parameters": {
+        "hidden_size": 6656,
+        "intermediate_size": 19968,
+        "bias": false,
+        "parameter_count": 398721024
+      },
+      "source_paths": [
+        "data/models/muse_glimmer/config.json",
+        "data/models/muse_glimmer/config.raw.json",
+        "data/upstream/sources/0bdd4135a84c2e8a/modeling_muse_glimmer.py"
+      ],
+      "test_paths": [
+        "tests/test_reference_additional_ffn.py"
+      ],
+      "scope": "Only the named dense/shared/routed-expert MLP branch; packed projections are split into gate/up weights.",
+      "limitations": "No router, expert aggregation, residual, full-model, actual checkpoint or production kernel parity. Ling bindings cover only listed positive-clipping layers.",
+      "validation": {
+        "scope": "Pinned source AST Forward; reduced FP32 forward, input and all parameter gradients, BF16 forward; actual configuration Meta parameter construction.",
+        "cases": [
+          {
+            "model": "muse_glimmer",
+            "source_class": "MuseGlimmerTextMLP",
+            "branch": "dense text MLP",
+            "source_layout": "separate",
+            "layers_with_limit": null,
+            "fp32_forward_input_parameter_grad_max_abs": 0.0,
+            "bf16_forward_max_abs": 0.0,
+            "real_config_meta_parameter_count": 398721024
+          }
+        ]
+      },
+      "example": {
+        "target": "decoder:SwiGLU",
+        "args": [
+          12,
+          16
+        ],
+        "kwargs": {},
+        "inputs": [
+          {
+            "name": "x",
+            "shape": [
+              2,
+              3,
+              12
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "variants": [
+    {
+      "id": "deepseek-v32-dsa-decoder",
+      "family": "Composed DSA decoder",
+      "title": "DeepSeek V3.2 · complete MLA + DSA + MoE text decoder",
+      "module": "dsa_model.py",
+      "symbols": ["build_dsa_model","DSADecoderLM","DSADecoderLayer","normalize_dsa_config"],
+      "models": ["deepseek_v3_2"],
+      "coverage": "full_reference",
+      "builder": "dsa_model:build_dsa_model",
+      "parameters": {"hidden_size":7168,"parameter_layers":61,"execution_layers":61,"dense_layers":3,"moe_layers":58,"index_owner_layers":61,"index_reader_layers":0,"q_lora_rank":1536,"kv_lora_rank":512,"qk_rope_head_dim":64,"index_head_dim":128,"index_heads":64,"index_topk":2048,"logical_bf16_state_bytes_per_token":85888},
+      "source_paths": ["data/upstream/sources/9b9d9ea1a8a78588/modeling_deepseek_v32.py","data/upstream/sources/314ca0c706d70966/configuration_deepseek_v32.py","data/models/deepseek_v3_2/config.raw.json","data/reference/sources/modeling_rope_utils.py"],
+      "test_paths": ["tests/test_reference_dsa_model.py","tests/test_reference_attention_extended.py","src/llm_architecture_diagrams/reference/sparse_validation.py"],
+      "scope": "Complete token IDs to all logits, composed pre-norm blocks, pinned YaRN, DSA with one lightweight index key per layer, dense first 3 and MoE remaining layers.",
+      "limitations": "Reduced synthetic CPU source Forward bodies with independent mask/cache adapters, actual raw configuration meta construction. Contiguous unpadded text only, no MTP, auxiliary loss, checkpoint, FP8 or production sparse kernel.",
+      "validation": {"covers":["FP32/BF16 all logits","prefill","cached chunks","one-token decode","FP32 all parameter gradients","compressed latent/rotary/index cache","chunk consistency","actual config Meta construction and ownership"]},
+      "example":{"factory":"dsa_model:deepseek_v32_example","input_names":["input_ids","position_ids","visible","states"],"constant_inputs":["states"],"leaf_types":["dsa_model:DSADecoderLayer","model_zoo:YarnRotaryEmbedding","primitives:RMSNorm"],"state_names":["output.1"]}
+    },
+    {
+      "id":"glm5-dsa-decoder",
+      "family":"Composed DSA decoder",
+      "title":"GLM-5 · complete MLA + DSA + MoE text decoder",
+      "module":"dsa_model.py",
+      "symbols":["build_dsa_model","DSADecoderLM","DSADecoderLayer","normalize_dsa_config"],
+      "models":["glm_5"],
+      "coverage":"full_reference",
+      "builder":"dsa_model:build_dsa_model",
+      "parameters":{"hidden_size":6144,"parameter_layers":78,"execution_layers":78,"dense_layers":3,"moe_layers":75,"index_owner_layers":78,"index_reader_layers":0,"q_lora_rank":2048,"kv_lora_rank":512,"qk_rope_head_dim":64,"index_head_dim":128,"index_heads":32,"index_topk":2048,"logical_bf16_state_bytes_per_token":109824},
+      "source_paths":["data/upstream/sources/f3313b7c1273f198/modeling_glm_moe_dsa.py","data/upstream/sources/7c0a9b46d820e795/configuration_glm_moe_dsa.py","data/models/glm_5/config.raw.json"],
+      "test_paths":["tests/test_reference_dsa_model.py","tests/test_reference_attention_extended.py","src/llm_architecture_diagrams/reference/sparse_validation.py"],
+      "scope":"Complete text logits, GLM-specific interleaved index RoPE, normalized default owner schedule, independently owned latent/rotary/index state.",
+      "limitations":"Reduced synthetic CPU source Forward bodies with independent mask/cache adapters, actual raw config meta construction. Contiguous unpadded text only; excludes indexer training loss, MTP, checkpoint, FP8 and production sparse kernels.",
+      "validation":{"covers":["FP32/BF16 all logits","prefill","cached chunks","one-token decode","FP32 all parameter gradients","compressed latent/rotary/index cache","chunk consistency","actual config Meta construction and ownership"]},
+      "example":{"factory":"dsa_model:glm5_example","input_names":["input_ids","position_ids","visible","states"],"constant_inputs":["states"],"leaf_types":["dsa_model:DSADecoderLayer","model_zoo:YarnRotaryEmbedding","primitives:RotaryEmbedding","primitives:RMSNorm"],"state_names":["output.1"]}
+    },
+    {
+      "id":"glm53-shared-dsa-decoder",
+      "family":"Composed DSA decoder",
+      "title":"GLM-5.3 · complete decoder with DSA index sharing",
+      "module":"dsa_model.py",
+      "symbols":["build_dsa_model","DSADecoderLM","DSADecoderLayer","normalize_dsa_config"],
+      "models":["glm_5_3"],
+      "coverage":"full_reference",
+      "builder":"dsa_model:build_dsa_model",
+      "parameters":{"hidden_size":6144,"parameter_layers":78,"execution_layers":78,"dense_layers":3,"moe_layers":75,"index_owner_layers":21,"index_reader_layers":57,"q_lora_rank":2048,"kv_lora_rank":512,"qk_rope_head_dim":64,"index_head_dim":128,"index_heads":32,"index_topk":2048,"logical_bf16_state_bytes_per_token":95232,"topk_lifetime":"step; shared with subsequent consumers"},
+      "source_paths":["data/upstream/sources/f3313b7c1273f198/modeling_glm_moe_dsa.py","data/upstream/sources/7c0a9b46d820e795/configuration_glm_moe_dsa.py","data/models/glm_5_3/config.raw.json"],
+      "test_paths":["tests/test_reference_dsa_model.py","tests/test_reference_attention_extended.py","src/llm_architecture_diagrams/reference/sparse_validation.py"],
+      "scope":"Complete text logits with exact config's 21 full and 57 shared index layers. Readers have no index parameters/per-sequence index state but own their MLA states. Execute owner selection and pass the same indices within current forward only.",
+      "limitations":"Reduced 3-layer owner/reader/owner forward checked, actual 78-layer constructor and ownership on Meta. Contiguous unpadded text only; excludes MTP, training indexer loss, real checkpoint and production kernels.",
+      "validation":{"covers":["FP32/BF16 all logits","prefill","cached chunks","one-token decode","FP32 all parameter gradients","compressed latent/rotary/index cache","shared index reader has no allocation","chunk consistency","actual raw config Meta construction and ownership"]},
+      "example":{"factory":"dsa_model:glm53_example","input_names":["input_ids","position_ids","visible","states"],"constant_inputs":["states"],"leaf_types":["dsa_model:DSADecoderLayer","model_zoo:YarnRotaryEmbedding","primitives:RotaryEmbedding","primitives:RMSNorm"],"state_names":["output.1"]}
+    }
+  ]
+}

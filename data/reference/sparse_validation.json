@@ -1,0 +1,314 @@
+{
+  "scope": "Pinned upstream eager router/expert/MoE and DeepSeek full MLA forward, synthetic reduced weights and inputs; FP32 output and gradients, BF16 forward, prepared RoPE factors and mask, logical compressed cache. Absorbed MLA is mathematical FP32 parity against expanded source, not a production kernel.",
+  "bindings": {
+    "moe": [
+      {
+        "model": "qwen3_30b_a3b",
+        "source_sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+        "config_sha256": "cb184fc24be68e71fe9b8bb45783ebd2b1b3c9423d2f6c06b34ba84a75ada1c6",
+        "source_url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py",
+        "configuration_status": "exact"
+      },
+      {
+        "model": "qwen3_235b_a22b",
+        "source_sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+        "config_sha256": "3e266cc46897e33c32fc3ec9fecb2166584d3dd8b9d2c9fc68ef7a722813cada",
+        "source_url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py",
+        "configuration_status": "exact"
+      },
+      {
+        "model": "deepseek_v3",
+        "source_sha256": "5d7d49e04ff97409400f186879f3464beb6bd2c5a4a562426ebb6e142a331a2e",
+        "config_sha256": "f84b12e19adf784f3ccdc860eb26cbc4f54f4d1fe61bebf434a10c57bbd20632",
+        "source_url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_deepseek_v3.py",
+        "configuration_status": "adapted"
+      },
+      {
+        "model": "deepseek_v3_1",
+        "source_sha256": "5d7d49e04ff97409400f186879f3464beb6bd2c5a4a562426ebb6e142a331a2e",
+        "config_sha256": "7489a4f4b41b71efbb610629dff80a3c27492858927f3803a04d62069399f2c2",
+        "source_url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v3/modeling_deepseek_v3.py",
+        "configuration_status": "exact"
+      },
+      {
+        "model": "deepseek_v3_2",
+        "source_sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+        "config_sha256": "3ff39d3d8afe0054985dd5a2c91090cfd7e56c12b47b255093ebf765490b3478",
+        "source_url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py",
+        "configuration_status": "exact"
+      },
+      {
+        "model": "glm_4_5",
+        "source_sha256": "84e05b3778f689a36f0e3af61fb4f29a9c6ca709b2788ef386b3afe992cfe413",
+        "config_sha256": "4fc6a5309b611892bbe2e1291e2d238e8abdd64a4850cb4cce996f47065c7faf",
+        "source_url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/glm4_moe/modeling_glm4_moe.py",
+        "configuration_status": "exact"
+      },
+      {
+        "model": "glm_5",
+        "source_sha256": "f3313b7c1273f1989c68e45735d810541ca2249389051f41d192b036b38d5e4a",
+        "config_sha256": "e066fa7695bb270dc5dd36fcc883859161a327654d54efa7949b95af59e52efd",
+        "source_url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/glm_moe_dsa/modeling_glm_moe_dsa.py",
+        "configuration_status": "exact"
+      },
+      {
+        "model": "glm_5_3",
+        "source_sha256": "f3313b7c1273f1989c68e45735d810541ca2249389051f41d192b036b38d5e4a",
+        "config_sha256": "bad72d455548a4c01577a08105ead7be003c7d491be2101ca3490e56c10565d2",
+        "source_url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/glm_moe_dsa/modeling_glm_moe_dsa.py",
+        "configuration_status": "exact"
+      }
+    ],
+    "mla": [
+      {
+        "model": "deepseek_v3_1",
+        "source_sha256": "5d7d49e04ff97409400f186879f3464beb6bd2c5a4a562426ebb6e142a331a2e",
+        "config_sha256": "7489a4f4b41b71efbb610629dff80a3c27492858927f3803a04d62069399f2c2",
+        "source_url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v3/modeling_deepseek_v3.py",
+        "configuration_status": "exact"
+      }
+    ]
+  },
+  "source_files": {
+    "attention.py": "5f3357fb8b43a9b4134942468315efa2ea87d44fb26f2b6a7701e68415ac35d3",
+    "decoder.py": "ff1fd4b45d68458aa90836c21a2a1041657a7b1bc5f035bf451756bfd8d541f7",
+    "mla.py": "f1afe703f989c79b8e3b1a552b6fd807bb91b8d94a88fe216cb00620bf364187",
+    "moe.py": "221cf17671277d039920e8dc9c7ad145d71577aeea9fbace6ae86efc4b8e7646",
+    "primitives.py": "5b3d04e0f888bccab3bc050b06de8679ff700918827c2028e5d2ca02344d9b39",
+    "sparse_catalog.py": "075ba8784a7824285f1ee0348e456f11d507012679031e5dda51dde44385f711"
+  },
+  "validator_sha256": "739f32a659cbfaab3b9ebd292266275b86a6173e61f4231bcc3b77c1d503f1f4",
+  "oracle_helper_sha256": "c3218fd78e0b99d78aa284a789ddf6369b3980865ab6f45329d052b4145f2f18",
+  "evidence": [
+    {
+      "path": "data/reference/sources/configuration_deepseek_v3.py",
+      "sha256": "2fac92bbd0e5f6a4cc54c96af9558373b01bbc84ba801d3ba93f00bba36b4603",
+      "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v3/configuration_deepseek_v3.py"
+    },
+    {
+      "path": "data/reference/sources/modeling_rope_utils.py",
+      "sha256": "5b3fbc516d1448db9d8b4bc0539377e07729b4c9c2fd58a1a7dde2a54284bcca",
+      "url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/modeling_rope_utils.py"
+    }
+  ],
+  "torch_version": "2.6.0.dev20241112",
+  "cases": [
+    {
+      "model": "qwen3_30b_a3b",
+      "mechanism": "moe",
+      "case": "normalized_fp32",
+      "passed": true,
+      "max_abs_error": 2.9802322387695312e-08
+    },
+    {
+      "model": "qwen3_30b_a3b",
+      "mechanism": "moe",
+      "case": "unnormalized_fp32",
+      "passed": true,
+      "max_abs_error": 7.450580596923828e-09
+    },
+    {
+      "model": "qwen3_30b_a3b",
+      "mechanism": "moe",
+      "case": "normalized_bf16",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "model": "qwen3_235b_a22b",
+      "mechanism": "moe",
+      "case": "normalized_fp32",
+      "passed": true,
+      "max_abs_error": 2.9802322387695312e-08
+    },
+    {
+      "model": "qwen3_235b_a22b",
+      "mechanism": "moe",
+      "case": "unnormalized_fp32",
+      "passed": true,
+      "max_abs_error": 7.450580596923828e-09
+    },
+    {
+      "model": "qwen3_235b_a22b",
+      "mechanism": "moe",
+      "case": "normalized_bf16",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "model": "deepseek_v3",
+      "mechanism": "moe",
+      "case": "normalized_fp32",
+      "passed": true,
+      "max_abs_error": 1.7881393432617188e-07
+    },
+    {
+      "model": "deepseek_v3",
+      "mechanism": "moe",
+      "case": "unnormalized_fp32",
+      "passed": true,
+      "max_abs_error": 2.9802322387695312e-08
+    },
+    {
+      "model": "deepseek_v3",
+      "mechanism": "moe",
+      "case": "normalized_bf16",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "model": "deepseek_v3_1",
+      "mechanism": "moe",
+      "case": "normalized_fp32",
+      "passed": true,
+      "max_abs_error": 1.7881393432617188e-07
+    },
+    {
+      "model": "deepseek_v3_1",
+      "mechanism": "moe",
+      "case": "unnormalized_fp32",
+      "passed": true,
+      "max_abs_error": 2.9802322387695312e-08
+    },
+    {
+      "model": "deepseek_v3_1",
+      "mechanism": "moe",
+      "case": "normalized_bf16",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "model": "deepseek_v3_2",
+      "mechanism": "moe",
+      "case": "normalized_fp32",
+      "passed": true,
+      "max_abs_error": 1.7881393432617188e-07
+    },
+    {
+      "model": "deepseek_v3_2",
+      "mechanism": "moe",
+      "case": "unnormalized_fp32",
+      "passed": true,
+      "max_abs_error": 2.9802322387695312e-08
+    },
+    {
+      "model": "deepseek_v3_2",
+      "mechanism": "moe",
+      "case": "normalized_bf16",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "model": "glm_4_5",
+      "mechanism": "moe",
+      "case": "normalized_fp32",
+      "passed": true,
+      "max_abs_error": 1.7881393432617188e-07
+    },
+    {
+      "model": "glm_4_5",
+      "mechanism": "moe",
+      "case": "unnormalized_fp32",
+      "passed": true,
+      "max_abs_error": 2.9802322387695312e-08
+    },
+    {
+      "model": "glm_4_5",
+      "mechanism": "moe",
+      "case": "normalized_bf16",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "model": "glm_5",
+      "mechanism": "moe",
+      "case": "normalized_fp32",
+      "passed": true,
+      "max_abs_error": 1.7881393432617188e-07
+    },
+    {
+      "model": "glm_5",
+      "mechanism": "moe",
+      "case": "unnormalized_fp32",
+      "passed": true,
+      "max_abs_error": 2.9802322387695312e-08
+    },
+    {
+      "model": "glm_5",
+      "mechanism": "moe",
+      "case": "normalized_bf16",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "model": "glm_5_3",
+      "mechanism": "moe",
+      "case": "normalized_fp32",
+      "passed": true,
+      "max_abs_error": 1.7881393432617188e-07
+    },
+    {
+      "model": "glm_5_3",
+      "mechanism": "moe",
+      "case": "unnormalized_fp32",
+      "passed": true,
+      "max_abs_error": 2.9802322387695312e-08
+    },
+    {
+      "model": "glm_5_3",
+      "mechanism": "moe",
+      "case": "normalized_bf16",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "model": "deepseek_v3_1",
+      "mechanism": "mla",
+      "case": "prefill_expanded",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "model": "deepseek_v3_1",
+      "mechanism": "mla",
+      "case": "decode_expanded",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "model": "deepseek_v3_1",
+      "mechanism": "mla",
+      "case": "chunk_expanded",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "model": "deepseek_v3_1",
+      "mechanism": "mla",
+      "case": "direct_q_split_rope",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "model": "deepseek_v3_1",
+      "mechanism": "mla",
+      "case": "prefill_absorbed",
+      "passed": true,
+      "max_abs_error": 1.1920928955078125e-07
+    },
+    {
+      "model": "deepseek_v3_1",
+      "mechanism": "mla",
+      "case": "decode_absorbed",
+      "passed": true,
+      "max_abs_error": 5.960464477539063e-08
+    },
+    {
+      "model": "deepseek_v3_1",
+      "mechanism": "mla",
+      "case": "expanded_bf16",
+      "passed": true,
+      "max_abs_error": 0.0
+    }
+  ]
+}

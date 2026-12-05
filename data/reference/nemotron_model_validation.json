@@ -1,0 +1,60 @@
+{
+  "scope": "Actual original full LM Forward over all exact layer types at reduced hidden/head/expert dimensions; synthetic CPU weights; independent original-source arithmetic; logical cache fixture; no real checkpoint or production kernels.",
+  "cases": [
+    {
+      "model": "nemotron_3_5_lightning",
+      "case": "full-depth-reduced-text-backbone",
+      "dtype": "float32",
+      "layers": 52,
+      "checks": 755,
+      "max_abs_error": 3.650784492492676e-07,
+      "passed": true,
+      "source_path": "data/upstream/sources/a49ac88809f5935d/modeling_nemotron_h.py",
+      "source_sha256": "a49ac88809f5935d2a25224e0f38c808dfb82a7d5129a8f5e41e6866b3d0a133"
+    },
+    {
+      "model": "nemotron_3_ultra",
+      "case": "full-depth-reduced-text-backbone",
+      "dtype": "float32",
+      "layers": 108,
+      "checks": 1654,
+      "max_abs_error": 7.897615432739258e-07,
+      "passed": true,
+      "source_path": "data/upstream/sources/a49ac88809f5935d/modeling_nemotron_h.py",
+      "source_sha256": "a49ac88809f5935d2a25224e0f38c808dfb82a7d5129a8f5e41e6866b3d0a133"
+    },
+    {
+      "model": "nemotron_3_nano",
+      "case": "full-depth-reduced-text-backbone",
+      "dtype": "float32",
+      "layers": 52,
+      "checks": 755,
+      "max_abs_error": 3.650784492492676e-07,
+      "passed": true,
+      "source_path": "data/upstream/sources/e469efaf59df2a3a/modeling_nemotron_h.py",
+      "source_sha256": "e469efaf59df2a3a3d2b373fac5fb09cc3e9298a523c793bf650c54bedb05894"
+    },
+    {
+      "model": "nemotron_3_5_super_vl",
+      "case": "full-depth-reduced-text-backbone",
+      "dtype": "float32",
+      "layers": 88,
+      "checks": 1354,
+      "max_abs_error": 2.2351741790771484e-07,
+      "passed": true,
+      "source_path": "data/upstream/sources/a49ac88809f5935d/modeling_nemotron_h.py",
+      "source_sha256": "a49ac88809f5935d2a25224e0f38c808dfb82a7d5129a8f5e41e6866b3d0a133"
+    },
+    {
+      "model": "nemotron_3_5_lightning",
+      "case": "full-depth-reduced-text-backbone",
+      "dtype": "bfloat16",
+      "layers": 52,
+      "checks": 239,
+      "max_abs_error": 0.005859375,
+      "passed": true,
+      "source_path": "data/upstream/sources/a49ac88809f5935d/modeling_nemotron_h.py",
+      "source_sha256": "a49ac88809f5935d2a25224e0f38c808dfb82a7d5129a8f5e41e6866b3d0a133"
+    }
+  ]
+}

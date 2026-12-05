@@ -1,0 +1,186 @@
+{
+  "variants": [
+    {
+      "id": "qwen3-30b-moe-decoder", "family": "Composed MoE decoder", "title": "Qwen3 30B-A3B · QK-Norm GQA + MoE",
+      "module": "model_zoo.py", "symbols": ["build_source_decoder", "SourceDecoderLM", "is_moe_layer", "KVLayout"],
+      "models": ["qwen3_30b_a3b"], "coverage": "full_reference", "builder": "model_zoo:build_source_decoder",
+      "parameters": {"hidden_size": 2048, "parameter_layers": 48, "execution_layers": 48, "attention_heads": 32, "kv_heads": 4, "head_dim": 128, "expert_count": 128, "top_k": 8, "expert_width": 768, "moe_layers": 48, "logical_bf16_state_bytes_per_token": 98304},
+      "source_paths": ["data/upstream/sources/dc3c5db0fef900d7/modeling_qwen3_moe.py", "data/models/qwen3_30b_a3b/config.raw.json"],
+      "test_paths": ["tests/test_reference_models.py", "src/llm_architecture_diagrams/reference/model_validation.py"],
+      "scope": "Complete contiguous text token-to-all-logits model using the pinned Qwen3 MoE attention, FFN, layer, model and LM forward bodies, with synthetic reduced weights.",
+      "limitations": "No checkpoint, auxiliary router loss, padding, serving kernel, or production speed validation. Graph fixture uses three reduced layers; real layer count and storage are from configuration.",
+      "validation": {"fp32_max_abs_error": 3.5762786865234375e-7, "bf16_forward_cache_chunk_max_abs_error": 0.0, "mixed_dense_moe_schedule_max_abs_error": 3.5762786865234375e-7, "covers": ["prefill", "decode", "chunk logits", "KV", "parameter gradients"]},
+      "example": {"factory": "model_zoo:example_qwen3_30b", "input_names": ["input_ids", "position_ids", "attention_mask", "caches"], "state_names": ["caches", "output.1"], "leaf_types": ["decoder:DecoderStack"]}
+    },
+    {
+      "id": "qwen3-235b-moe-decoder", "family": "Composed MoE decoder", "title": "Qwen3 235B-A22B · QK-Norm GQA + MoE",
+      "module": "model_zoo.py", "symbols": ["build_source_decoder", "SourceDecoderLM", "is_moe_layer", "KVLayout"],
+      "models": ["qwen3_235b_a22b"], "coverage": "full_reference", "builder": "model_zoo:build_source_decoder",
+      "parameters": {"hidden_size": 4096, "parameter_layers": 94, "execution_layers": 94, "attention_heads": 64, "kv_heads": 4, "head_dim": 128, "expert_count": 128, "top_k": 8, "expert_width": 1536, "moe_layers": 94, "logical_bf16_state_bytes_per_token": 192512},
+      "source_paths": ["data/upstream/sources/dc3c5db0fef900d7/modeling_qwen3_moe.py", "data/models/qwen3_235b_a22b/config.raw.json"],
+      "test_paths": ["tests/test_reference_models.py", "src/llm_architecture_diagrams/reference/model_validation.py"],
+      "scope": "Complete contiguous text token-to-all-logits model under reduced synthetic weights; reuses the same mechanisms as Qwen3 30B with independent source/config binding.",
+      "limitations": "No checkpoint, loss, padding or production kernel. Graph uses a three-layer reduced fixture.",
+      "validation": {"fp32_max_abs_error": 3.5762786865234375e-7, "covers": ["prefill", "decode", "chunk logits", "KV", "parameter gradients"]},
+      "example": {"factory": "model_zoo:example_qwen3_235b", "input_names": ["input_ids", "position_ids", "attention_mask", "caches"], "state_names": ["caches", "output.1"], "leaf_types": ["decoder:DecoderStack"]}
+    },
+    {
+      "id": "deepseek-v31-mla-decoder", "family": "Composed MoE decoder", "title": "DeepSeek V3.1 · compressed MLA + grouped sigmoid MoE",
+      "module": "model_zoo.py", "symbols": ["build_source_decoder", "SourceDecoderLM", "KVLayout", "yarn_frequencies", "YarnRotaryEmbedding"],
+      "models": ["deepseek_v3_1"], "coverage": "full_reference", "builder": "model_zoo:build_source_decoder",
+      "parameters": {"hidden_size": 7168, "parameter_layers": 61, "execution_layers": 61, "dense_layers": 3, "moe_layers": 58, "attention_heads": 128, "q_rank": 1536, "kv_rank": 512, "qk_content_dim": 128, "qk_rotary_dim": 64, "value_dim": 128, "expert_count": 256, "top_k": 8, "one_shared_expert": true, "logical_bf16_compressed_state_bytes_per_token": 70272},
+      "source_paths": ["data/upstream/sources/5d7d49e04ff97409/modeling_deepseek_v3.py", "data/models/deepseek_v3_1/config.raw.json", "data/reference/sources/modeling_rope_utils.py", "data/reference/sources/configuration_deepseek_v3.py"],
+      "test_paths": ["tests/test_reference_models.py", "src/llm_architecture_diagrams/reference/model_validation.py"],
+      "scope": "Complete text logits with YaRN position factors, compressed latent and rotary K state, dense first layers and MoE later layers. Expanded MLA and absorbed FP32 arithmetic both tested against pinned upstream.",
+      "limitations": "No DSA (V3.2 is different); no MTP, loss, checkpoint, quantized or distributed serving. Three-layer reduced graph.",
+      "validation": {"fp32_max_abs_error": 2.384185791015625e-7, "absorbed_fp32_max_abs_error": 3.5762786865234375e-7, "bf16_max_abs_error": 1.8189894035458565e-12, "covers": ["prefill", "decode", "gradients", "compressed state", "chunk consistency"]},
+      "example": {"factory": "model_zoo:example_deepseek_v31", "input_names": ["input_ids", "position_ids", "attention_mask", "caches"], "state_names": ["caches", "output.1"], "leaf_types": ["decoder:DecoderStack"]}
+    },
+    {
+      "id": "glm45-moe-decoder", "family": "Composed MoE decoder", "title": "GLM-4.5 · partial-RoPE GQA + MoE",
+      "module": "model_zoo.py", "symbols": ["build_source_decoder", "SourceDecoderLM", "is_moe_layer", "KVLayout"],
+      "models": ["glm_4_5"], "coverage": "full_reference", "builder": "model_zoo:build_source_decoder",
+      "parameters": {"hidden_size": 5120, "parameter_layers": 92, "execution_layers": 92, "dense_layers": 3, "moe_layers": 89, "attention_heads": 96, "kv_heads": 8, "head_dim": 128, "rotary_dim": 64, "qk_norm": true, "expert_count": 160, "top_k": 8, "logical_bf16_state_bytes_per_token": 376832},
+      "source_paths": ["data/upstream/sources/84e05b3778f689a3/modeling_glm4_moe.py", "data/models/glm_4_5/config.raw.json"],
+      "test_paths": ["tests/test_reference_models.py", "src/llm_architecture_diagrams/reference/model_validation.py"],
+      "scope": "Complete reduced text logits, independently checked source partial RoPE, QK normalization, independent output bias policy, grouped sigmoid routing and two residual branches.",
+      "limitations": "No MTP, loss, checkpoint or production kernel. Three-layer reduced graph.",
+      "validation": {"fp32_max_abs_error": 3.5762786865234375e-7, "covers": ["prefill", "decode", "gradients", "KV", "chunk consistency"]},
+      "example": {"factory": "model_zoo:example_glm45", "input_names": ["input_ids", "position_ids", "attention_mask", "caches"], "state_names": ["caches", "output.1"], "leaf_types": ["decoder:DecoderStack"]}
+    },
+    {
+      "id": "glm45-air-moe-decoder", "family": "Composed MoE decoder", "title": "GLM-4.5-Air · partial-RoPE GQA without QK-Norm",
+      "module": "model_zoo.py", "symbols": ["build_source_decoder", "SourceDecoderLM", "is_moe_layer", "KVLayout"],
+      "models": ["glm_4_5_air"], "coverage": "full_reference", "builder": "model_zoo:build_source_decoder",
+      "parameters": {"hidden_size": 4096, "parameter_layers": 46, "execution_layers": 46, "dense_layers": 1, "moe_layers": 45, "attention_heads": 96, "kv_heads": 8, "head_dim": 128, "rotary_dim": 64, "qk_norm": false, "expert_count": 128, "top_k": 8, "logical_bf16_state_bytes_per_token": 188416},
+      "source_paths": ["data/upstream/sources/84e05b3778f689a3/modeling_glm4_moe.py", "data/models/glm_4_5_air/config.raw.json"],
+      "test_paths": ["tests/test_reference_models.py", "src/llm_architecture_diagrams/reference/model_validation.py"],
+      "scope": "Complete reduced text logits with QK-Norm omitted as specified by Air configuration.",
+      "limitations": "No MTP, loss, checkpoint or production kernel. Three-layer reduced graph.",
+      "validation": {"fp32_max_abs_error": 3.5762786865234375e-7, "bf16_max_abs_error": 0.0, "covers": ["prefill", "decode", "gradients", "KV", "chunk consistency"]},
+      "example": {"factory": "model_zoo:example_glm45_air", "input_names": ["input_ids", "position_ids", "attention_mask", "caches"], "state_names": ["caches", "output.1"], "leaf_types": ["decoder:DecoderStack"]}
+    },
+    {
+      "id": "glm47-moe-decoder", "family": "Composed MoE decoder", "title": "GLM-4.7 · partial-RoPE GQA + MoE",
+      "module": "model_zoo.py", "symbols": ["build_source_decoder", "SourceDecoderLM", "is_moe_layer", "KVLayout"],
+      "models": ["glm_4_7"], "coverage": "full_reference", "builder": "model_zoo:build_source_decoder",
+      "parameters": {"hidden_size": 5120, "parameter_layers": 92, "execution_layers": 92, "dense_layers": 3, "moe_layers": 89, "attention_heads": 96, "kv_heads": 8, "head_dim": 128, "rotary_dim": 64, "qk_norm": true, "expert_count": 160, "top_k": 8, "logical_bf16_state_bytes_per_token": 376832},
+      "source_paths": ["data/upstream/sources/84e05b3778f689a3/modeling_glm4_moe.py", "data/models/glm_4_7/config.raw.json"],
+      "test_paths": ["tests/test_reference_models.py", "src/llm_architecture_diagrams/reference/model_validation.py"],
+      "scope": "Complete reduced text logits, same source mechanism as GLM-4.5 with its independently pinned configuration.",
+      "limitations": "No MTP, loss, checkpoint or production kernel. Three-layer reduced graph.",
+      "validation": {"fp32_max_abs_error": 3.5762786865234375e-7, "covers": ["prefill", "decode", "gradients", "KV", "chunk consistency"]},
+      "example": {"factory": "model_zoo:example_glm47", "input_names": ["input_ids", "position_ids", "attention_mask", "caches"], "state_names": ["caches", "output.1"], "leaf_types": ["decoder:DecoderStack"]}
+    },
+    {
+      "id": "inkling-attnres", "family": "Attention residual", "title": "Inkling 2 · Block Attention Residual",
+      "module": "blocks.py", "symbols": ["depth_attention", "BlockAttentionResidual"],
+      "models": ["inkling_2_small", "inkling_2_mini"], "coverage": "component",
+      "parameters": {"attention_axis": "block history (within each token)", "normalize_keys": true, "normalize_values": true, "query_count": "learned 1 or multiple"},
+      "source_paths": ["data/upstream/sources/51293e5fbaf310df/modeling_inkling2.py", "data/upstream/sources/ce9e8398b96e2fd0/modeling_inkling2_loop.py"],
+      "test_paths": ["tests/test_reference_models.py"], "scope": "Exact normalized key/value residual history attention from source, including independently checked FP32 gradients.",
+      "limitations": "Only depth mixer; not complete Inkling model or relative attention/FFN implementation.",
+      "validation": "Pinned source forward for 1/3 learned queries; independent FP32 gradient test passed.",
+      "example": {"target": "blocks:BlockAttentionResidual", "args": [12, 2], "inputs": [{"name": "block_states", "shape": [2, 3, 4, 12]}, {"name": "partial_block_state", "shape": [2, 3, 12]}]}
+    },
+    {
+      "id": "inkling-message-attention", "family": "Attention residual", "title": "Inkling 2 Mini · previous-pass Message Attention",
+      "module": "blocks.py", "symbols": ["MessageAttentionResidual", "depth_attention"],
+      "models": ["inkling_2_mini"], "coverage": "component",
+      "parameters": {"core_layers": 12, "queries_per_core_layer": 4, "hidden_size": 2304, "messages": ["Q", "K", "V", "FFN"]},
+      "source_paths": ["data/upstream/sources/ce9e8398b96e2fd0/modeling_inkling2_loop.py"],
+      "test_paths": ["tests/test_reference_models.py"], "scope": "Learned four-message extraction from previous-pass block residuals.",
+      "limitations": "Does not include mechanism-specific message injection.",
+      "validation": "Pinned source message attention output and independent FP32 gradients passed.",
+      "example": {"target": "blocks:MessageAttentionResidual", "args": [12, 2], "inputs": [{"name": "block_states", "shape": [2, 3, 4, 12]}, {"name": "partial_block_state", "shape": [2, 3, 12]}, 1], "input_names": ["block_states", "partial_block_state", "core_index"], "opaque": true}
+    },
+    {
+      "id": "inkling-message-gate", "family": "Loop transformer", "title": "Inkling 2 Mini · signed forget / message gates",
+      "module": "blocks.py", "symbols": ["MessageGate"],
+      "models": ["inkling_2_mini"], "coverage": "component",
+      "parameters": {"hidden_size": 2304, "gate_rank": 64, "gate": "tanh, FP32", "formula": "(1-f)*hidden + g*message"},
+      "source_paths": ["data/upstream/sources/ce9e8398b96e2fd0/modeling_inkling2_loop.py"],
+      "test_paths": ["tests/test_reference_models.py"], "scope": "Exact learned message gate including FP32 forget/write gate projections.",
+      "limitations": "Not a sigmoid mixture; output remains float32 as upstream. No full Inkling block parity.",
+      "validation": "Pinned source FP32/BF16 forward and independent FP32 gradients passed.",
+      "example": {"target": "blocks:MessageGate", "args": [12, 4], "inputs": [{"name": "hidden_states", "shape": [2, 3, 12]}, {"name": "message", "shape": [2, 3, 12]}]}
+    },
+    {
+      "id": "inkling-reset-loop", "family": "Loop transformer", "title": "Inkling 2 Mini · reset-and-message schedule",
+      "module": "blocks.py", "symbols": ["InklingResetLoop", "loop_plan", "loop_execution_plan", "LoopInvocation"],
+      "models": ["inkling_2_mini"], "coverage": "component",
+      "parameters": {"parameter_layers": 24, "execution_layers": 48, "prelude_layers": 6, "shared_core_layers": 12, "passes": 3, "coda_layers": 6, "persistent_cache_slots": 48},
+      "source_paths": ["data/upstream/sources/ce9e8398b96e2fd0/modeling_inkling2_loop.py", "data/models/inkling_2_mini/config.json"],
+      "test_paths": ["tests/test_reference_models.py"], "scope": "Source loop execution schedule including reset to pre-loop state and distinct cache slot per repeated invocation; actual source model forward exercised with injected layer fixture.",
+      "limitations": "Schedule fixture only; not a complete token-to-logits Inkling model. Per-execution state shapes depend on actual mixer layers.",
+      "validation": "Pinned original schedule vs six-layer fixture, state slot parity across ten invocations; independent reviewer also verified sixteen invocations, gradients and second stateful call.",
+      "example": {"factory": "blocks:example_inkling_reset", "input_names": ["hidden"], "state_names": ["output.2"], "opaque": true}
+    },
+    {
+      "id": "deepseek-v4-mhc", "family": "Hyper-connections", "title": "DeepSeek V4 · mHC sublayer",
+      "module": "blocks.py", "symbols": ["HCMixer", "hc_collapse", "hc_expand", "MHCSublayer"],
+      "models": ["deepseek_v4_flash", "deepseek_v4_pro"], "coverage": "component",
+      "parameters": {"hc_mult": 4, "sinkhorn_iters": 20, "pre": "sigmoid+eps", "post": "2*sigmoid", "comb": "row/column normalize"},
+      "source_paths": ["data/upstream/sources/ce962f1face79d4f/model.py", "data/upstream/sources/59b325083d710397/kernel.py"],
+      "test_paths": ["tests/test_reference_models.py"], "scope": "Mixer equations and collapse/expand schedule from source V4 Block forward (attention and FFN injected).",
+      "limitations": "Sinkhorn against scalar translation of kernel, not executed TileLang. No attention/MoE/full model coverage from this test.",
+      "validation": "Pinned source Block.forward parity with kernel arithmetic oracle and fixture attention/FFN passed.",
+      "example": {"factory": "blocks:example_mhc", "input_names": ["x"], "leaf_types": ["blocks:HCMixer"]}
+    },
+    {
+      "id": "deepseek-v41-single-pass-mhc", "family": "Hyper-connections", "title": "DeepSeek V4.1 · Single-Pass mHC",
+      "module": "blocks.py", "symbols": ["HCMixer", "hc_collapse", "hc_expand", "SinglePassMHCSublayer"],
+      "models": ["deepseek_v4_1_flash"], "coverage": "component",
+      "parameters": {"hc_mult": 4, "sinkhorn_iters": 20, "pre_mix_owner": "previous sublayer", "post_comb_owner": "current sublayer"},
+      "source_paths": ["data/upstream/sources/e5decd76fe70fd56/model.py", "data/upstream/sources/1236c3507019ed17/kernel.py"],
+      "test_paths": ["tests/test_reference_models.py"], "scope": "Exact V4.1 pre-mix carry, current post/comb, attention-to-FFN handoff, final output carry.",
+      "limitations": "Block schedule fixture with injected attention and FFN. No production TileLang kernel execution.",
+      "validation": "Pinned Block.forward with finite-Sinkhorn scalar oracle passed both output and carried pre-mix.",
+      "example": {"factory": "blocks:example_single_pass_mhc", "input_names": ["x", "pre"], "state_names": ["pre", "output.1"], "leaf_types": ["blocks:HCMixer"]}
+    },
+    {
+      "id": "deepseek-v41-engram-hash", "family": "Engram", "title": "DeepSeek V4.1 · stateful N-gram hashing",
+      "module": "blocks.py", "symbols": ["EngramHash"],
+      "models": ["deepseek_v4_1_flash"], "coverage": "component",
+      "parameters": {"ngram_max": 4, "hash_heads_per_ngram": 8, "engram_layers": [1, 14], "hash_columns": 24, "logical_tail_state_int64_per_sequence": 3},
+      "source_paths": ["data/upstream/sources/11f35ecbead8150c/engram.py", "data/models/deepseek_v4_1_flash/config.json"],
+      "test_paths": ["tests/test_reference_models.py"], "scope": "Exact XOR hash IDs, per-layer primes/offsets, pad/dead-token masking and contiguous chunk state equivalence.",
+      "limitations": "Supplied tokenizer map, multipliers, primes, offsets are inputs. Upstream tokenizer normalization and exact full-tokenizer table generation not run; tail is a reference replacement for upstream full token cache.",
+      "validation": "Pinned NgramHashState.forward exact integer equality at four chunk boundaries; independent reviewer additional DEAD/span and tail tests passed.",
+      "example": {"factory": "blocks:example_engram_hash", "input_names": ["input_ids", "state", "token_mask"], "state_names": ["state", "output.1"], "opaque": true}
+    },
+    {
+      "id": "deepseek-v41-engram-memory", "family": "Engram", "title": "DeepSeek V4.1 · signed-sqrt gated hash embedding",
+      "module": "blocks.py", "symbols": ["EngramMemory"],
+      "models": ["deepseek_v4_1_flash"], "coverage": "component",
+      "parameters": {"embedding_rows": [384006168, 384016682], "hash_columns": 24, "hash_embedding_dim": 256, "hidden_size": 5120, "hc_copies": 4, "gate": "sigmoid(signed_sqrt(normalized_dot))"},
+      "source_paths": ["data/upstream/sources/e5decd76fe70fd56/model.py", "data/models/deepseek_v4_1_flash/config.json"],
+      "test_paths": ["tests/test_reference_models.py"], "scope": "Pinned source Engram write: hash lookup, Wkv, per-copy normalized dot, signed-sqrt gate and residual injection.",
+      "limitations": "Local unfused table and projection, no distributed sharding or model checkpoint; excludes tokenizer hash setup.",
+      "validation": "Pinned Forward parity, mask passthrough; independent FP32 input/parameter gradients and BF16 forward passed.",
+      "example": {"target": "blocks:EngramMemory", "args": [64, 4, 6, 12, 3], "inputs": [{"name": "x", "shape": [2, 3, 3, 12]}, {"name": "hash_ids", "shape": [2, 3, 4], "dtype": "int64", "fill": "ids", "high": 64}, {"name": "token_mask", "shape": [2, 3], "dtype": "bool", "fill": "ones"}]}
+    },
+    {
+      "id": "gemma4-ple-table", "family": "Per-layer embedding", "title": "Gemma 4 E4B · token + contextual PLE",
+      "module": "blocks.py", "symbols": ["PerLayerEmbedding"],
+      "models": ["gemma4_e4b"], "coverage": "component",
+      "parameters": {"per_layer_dim": 256, "table_width": "num_layers * 256", "identity_scale": "sqrt(P)", "context_scale": "1/sqrt(D)", "mix_scale": "1/sqrt(2)"},
+      "source_paths": ["data/upstream/sources/9485fcd93164ece7/modeling_gemma4.py", "data/models/gemma4_e4b/config.json"],
+      "test_paths": ["tests/test_reference_models.py"], "scope": "Pinned token-ID PLE lookup, normalized context projection and combination.",
+      "limitations": "Text input_ids path only; reverse-embedding lookup and multimodal fallback not covered.",
+      "validation": "Pinned source get_per_layer_inputs + project_per_layer_inputs, FP32 and BF16 forward passed.",
+      "example": {"target": "blocks:PerLayerEmbedding", "args": [32, 12, 3, 4], "inputs": [{"name": "input_ids", "shape": [2, 3], "dtype": "int64", "fill": "ids", "high": 32}, {"name": "inputs_embeds", "shape": [2, 3, 12]}]}
+    },
+    {
+      "id": "gemma4-ple-injection", "family": "Per-layer embedding", "title": "Gemma 4 E4B · PLE residual injection",
+      "module": "blocks.py", "symbols": ["PerLayerResidual"],
+      "models": ["gemma4_e4b"], "coverage": "component",
+      "parameters": {"per_layer_dim": 256, "activation": "gelu_pytorch_tanh", "gate": "elementwise"},
+      "source_paths": ["data/upstream/sources/9485fcd93164ece7/modeling_gemma4.py", "data/models/gemma4_e4b/config.json"],
+      "test_paths": ["tests/test_reference_models.py"], "scope": "Pinned decoder PLE residual arithmetic, after FFN and before layer scalar.",
+      "limitations": "Only PLE contribution, not complete Gemma4 decoder.",
+      "validation": "Pinned source decoder layer with zero-attention and zero-FFN fixture, FP32/BF16 passed.",
+      "example": {"target": "blocks:PerLayerResidual", "args": [12, 4], "inputs": [{"name": "x", "shape": [2, 3, 12]}, {"name": "per_layer_input", "shape": [2, 3, 4]}]}
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "scope": "Reduced FP32 CPU tensors; exact pinned eager attention and forward methods; caller-supplied RoPE factors, mask and logical cache; output, attention weights, cache and gradients.",
+  "source_sha256": "5f3357fb8b43a9b4134942468315efa2ea87d44fb26f2b6a7701e68415ac35d3",
+  "primitives_sha256": "5b3d04e0f888bccab3bc050b06de8679ff700918827c2028e5d2ca02344d9b39",
+  "validator_sha256": "943567ae1b3969c538111c1e86dec412a3a3d9850a9f0b58e889558658702ceb",
+  "oracle_helper_sha256": "c3218fd78e0b99d78aa284a789ddf6369b3980865ab6f45329d052b4145f2f18",
+  "torch_version": "2.6.0.dev20241112",
+  "bindings": [
+    {
+      "model": "llama_3_1_8b",
+      "source_sha256": "372c7cbc56a0d265b43ab5acf96b0e3bc4cdd01010ef64106558206e51258432",
+      "config_sha256": "2a391768ab39090960f8ff58294c7ca495eb9d82bf44e8488ae90ebf0baec002",
+      "source_url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/llama/modeling_llama.py",
+      "hidden_size": 4096,
+      "num_attention_heads": 32,
+      "num_key_value_heads": 8,
+      "head_dim": 128,
+      "bias": false,
+      "qk_norm_eps": null,
+      "dropout": 0.0
+    },
+    {
+      "model": "qwen3_4b",
+      "source_sha256": "49acd3901cf143ef59bdedecde6dde2389b3b2b36e82edfda7d0bd8e2f2b14d4",
+      "config_sha256": "966188fdbdd8f15abad19d7c1c3b60a6b935cf39363c8cd794c4046ddd106f96",
+      "source_url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3/modeling_qwen3.py",
+      "hidden_size": 2560,
+      "num_attention_heads": 32,
+      "num_key_value_heads": 8,
+      "head_dim": 128,
+      "bias": false,
+      "qk_norm_eps": 1e-06,
+      "dropout": 0.0
+    }
+  ],
+  "cases": [
+    {
+      "model": "llama_3_1_8b",
+      "case": "core_kv_heads_4",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "model": "llama_3_1_8b",
+      "case": "core_kv_heads_2",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "model": "llama_3_1_8b",
+      "case": "core_kv_heads_1",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "model": "llama_3_1_8b",
+      "case": "forward_past_0_training_False",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "model": "llama_3_1_8b",
+      "case": "forward_past_4_training_False",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "model": "llama_3_1_8b",
+      "case": "forward_past_0_training_True",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "model": "qwen3_4b",
+      "case": "core_kv_heads_4",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "model": "qwen3_4b",
+      "case": "core_kv_heads_2",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "model": "qwen3_4b",
+      "case": "core_kv_heads_1",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "model": "qwen3_4b",
+      "case": "forward_past_0_training_False",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "model": "qwen3_4b",
+      "case": "forward_past_4_training_False",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "model": "qwen3_4b",
+      "case": "forward_past_0_training_True",
+      "passed": true,
+      "max_abs_error": 0.0
+    }
+  ]
+}

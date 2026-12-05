@@ -1,0 +1,352 @@
+{
+  "scope": "Pinned source method extraction through model and LM head with synthetic weights, explicit prepared additive causal mask, dynamic cache fixture, all logits. FP32 outputs/cache/parameter gradients and BF16 forward; independently reconstructed default/Llama3 RoPE frequency computation.",
+  "source_files": {
+    "attention.py": "5f3357fb8b43a9b4134942468315efa2ea87d44fb26f2b6a7701e68415ac35d3",
+    "decoder.py": "ff1fd4b45d68458aa90836c21a2a1041657a7b1bc5f035bf451756bfd8d541f7",
+    "primitives.py": "5b3d04e0f888bccab3bc050b06de8679ff700918827c2028e5d2ca02344d9b39",
+    "validation.py": "943567ae1b3969c538111c1e86dec412a3a3d9850a9f0b58e889558658702ceb",
+    "catalog.py": "8438e2cc431d8e1e29f010ae8fa7ba7a500c87966bb8bb915a9279a528ce9c72"
+  },
+  "validator_sha256": "54d5bb50d3fd57e0416d08a5d1ab97a0d67f56d3ba387105338aba0c877fd0be",
+  "oracle_helper_sha256": "c3218fd78e0b99d78aa284a789ddf6369b3980865ab6f45329d052b4145f2f18",
+  "rope_evidence": {
+    "path": "data/reference/sources/modeling_rope_utils.py",
+    "sha256": "5b3fbc516d1448db9d8b4bc0539377e07729b4c9c2fd58a1a7dde2a54284bcca",
+    "source_url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/modeling_rope_utils.py"
+  },
+  "torch_version": "2.6.0.dev20241112",
+  "bindings": [
+    {
+      "model": "llama_3_1_8b",
+      "source_sha256": "372c7cbc56a0d265b43ab5acf96b0e3bc4cdd01010ef64106558206e51258432",
+      "config_sha256": "2a391768ab39090960f8ff58294c7ca495eb9d82bf44e8488ae90ebf0baec002",
+      "source_url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/llama/modeling_llama.py",
+      "layers": 32,
+      "hidden_size": 4096,
+      "intermediate_size": 14336,
+      "vocab_size": 128256,
+      "tie_word_embeddings": false,
+      "rope_theta": 500000.0,
+      "rope_type": "llama3",
+      "rms_norm_eps": 1e-05,
+      "qk_norm": false,
+      "attention_bias": false,
+      "attention_dropout": 0.0,
+      "mlp_bias": false
+    },
+    {
+      "model": "llama_3_2_3b",
+      "source_sha256": "372c7cbc56a0d265b43ab5acf96b0e3bc4cdd01010ef64106558206e51258432",
+      "config_sha256": "bfb5534921217247e4789465c9aebcea1ecbed15b9d4bf0a1f0d6907c478fe0d",
+      "source_url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_llama.py",
+      "layers": 28,
+      "hidden_size": 3072,
+      "intermediate_size": 8192,
+      "vocab_size": 128256,
+      "tie_word_embeddings": true,
+      "rope_theta": 500000.0,
+      "rope_type": "llama3",
+      "rms_norm_eps": 1e-05,
+      "qk_norm": false,
+      "attention_bias": false,
+      "attention_dropout": 0.0,
+      "mlp_bias": false
+    },
+    {
+      "model": "qwen3_4b",
+      "source_sha256": "49acd3901cf143ef59bdedecde6dde2389b3b2b36e82edfda7d0bd8e2f2b14d4",
+      "config_sha256": "966188fdbdd8f15abad19d7c1c3b60a6b935cf39363c8cd794c4046ddd106f96",
+      "source_url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3/modeling_qwen3.py",
+      "layers": 36,
+      "hidden_size": 2560,
+      "intermediate_size": 9728,
+      "vocab_size": 151936,
+      "tie_word_embeddings": true,
+      "rope_theta": 1000000,
+      "rope_type": "default",
+      "rms_norm_eps": 1e-06,
+      "qk_norm": true,
+      "attention_bias": false,
+      "attention_dropout": 0.0,
+      "mlp_bias": false
+    },
+    {
+      "model": "qwen3_8b",
+      "source_sha256": "49acd3901cf143ef59bdedecde6dde2389b3b2b36e82edfda7d0bd8e2f2b14d4",
+      "config_sha256": "8c59206929231cfd801eee627f1b393735e936b6ab34f73c5c95a730fa3f04c7",
+      "source_url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_qwen3.py",
+      "layers": 36,
+      "hidden_size": 4096,
+      "intermediate_size": 12288,
+      "vocab_size": 151936,
+      "tie_word_embeddings": false,
+      "rope_theta": 1000000,
+      "rope_type": "default",
+      "rms_norm_eps": 1e-06,
+      "qk_norm": true,
+      "attention_bias": false,
+      "attention_dropout": 0.0,
+      "mlp_bias": false
+    },
+    {
+      "model": "qwen3_14b",
+      "source_sha256": "49acd3901cf143ef59bdedecde6dde2389b3b2b36e82edfda7d0bd8e2f2b14d4",
+      "config_sha256": "1ff33c5bf0dbb877663366e3e089c4c45480d09a0ff777e292ea54521022acae",
+      "source_url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3/modeling_qwen3.py",
+      "layers": 40,
+      "hidden_size": 5120,
+      "intermediate_size": 17408,
+      "vocab_size": 151936,
+      "tie_word_embeddings": false,
+      "rope_theta": 1000000,
+      "rope_type": "default",
+      "rms_norm_eps": 1e-06,
+      "qk_norm": true,
+      "attention_bias": false,
+      "attention_dropout": 0.0,
+      "mlp_bias": false
+    }
+  ],
+  "cases": [
+    {
+      "model": "llama_3_1_8b",
+      "case": "rope_frequencies_and_long_positions",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "model": "llama_3_1_8b",
+      "case": "swiglu_output_and_gradients",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "model": "llama_3_1_8b",
+      "case": "token_to_logits_prefill_and_gradients",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "model": "llama_3_1_8b",
+      "case": "token_to_logits_cached_chunk_and_gradients",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "model": "llama_3_1_8b",
+      "case": "token_to_logits_decode_and_gradients",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "model": "llama_3_1_8b",
+      "case": "token_to_logits_training_dropout_and_gradients",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "model": "llama_3_1_8b",
+      "case": "token_to_logits_bf16_forward",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "model": "llama_3_1_8b",
+      "case": "prefill_chunk_decode_equivalence",
+      "passed": true,
+      "max_abs_error": 2.384185791015625e-07
+    },
+    {
+      "model": "llama_3_2_3b",
+      "case": "rope_frequencies_and_long_positions",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "model": "llama_3_2_3b",
+      "case": "swiglu_output_and_gradients",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "model": "llama_3_2_3b",
+      "case": "token_to_logits_prefill_and_gradients",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "model": "llama_3_2_3b",
+      "case": "token_to_logits_cached_chunk_and_gradients",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "model": "llama_3_2_3b",
+      "case": "token_to_logits_decode_and_gradients",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "model": "llama_3_2_3b",
+      "case": "token_to_logits_training_dropout_and_gradients",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "model": "llama_3_2_3b",
+      "case": "token_to_logits_bf16_forward",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "model": "llama_3_2_3b",
+      "case": "prefill_chunk_decode_equivalence",
+      "passed": true,
+      "max_abs_error": 1.9073486328125e-06
+    },
+    {
+      "model": "qwen3_4b",
+      "case": "rope_frequencies_and_long_positions",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "model": "qwen3_4b",
+      "case": "swiglu_output_and_gradients",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "model": "qwen3_4b",
+      "case": "token_to_logits_prefill_and_gradients",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "model": "qwen3_4b",
+      "case": "token_to_logits_cached_chunk_and_gradients",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "model": "qwen3_4b",
+      "case": "token_to_logits_decode_and_gradients",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "model": "qwen3_4b",
+      "case": "token_to_logits_training_dropout_and_gradients",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "model": "qwen3_4b",
+      "case": "token_to_logits_bf16_forward",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "model": "qwen3_4b",
+      "case": "prefill_chunk_decode_equivalence",
+      "passed": true,
+      "max_abs_error": 1.9073486328125e-06
+    },
+    {
+      "model": "qwen3_8b",
+      "case": "rope_frequencies_and_long_positions",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "model": "qwen3_8b",
+      "case": "swiglu_output_and_gradients",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "model": "qwen3_8b",
+      "case": "token_to_logits_prefill_and_gradients",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "model": "qwen3_8b",
+      "case": "token_to_logits_cached_chunk_and_gradients",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "model": "qwen3_8b",
+      "case": "token_to_logits_decode_and_gradients",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "model": "qwen3_8b",
+      "case": "token_to_logits_training_dropout_and_gradients",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "model": "qwen3_8b",
+      "case": "token_to_logits_bf16_forward",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "model": "qwen3_8b",
+      "case": "prefill_chunk_decode_equivalence",
+      "passed": true,
+      "max_abs_error": 2.384185791015625e-07
+    },
+    {
+      "model": "qwen3_14b",
+      "case": "rope_frequencies_and_long_positions",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "model": "qwen3_14b",
+      "case": "swiglu_output_and_gradients",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "model": "qwen3_14b",
+      "case": "token_to_logits_prefill_and_gradients",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "model": "qwen3_14b",
+      "case": "token_to_logits_cached_chunk_and_gradients",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "model": "qwen3_14b",
+      "case": "token_to_logits_decode_and_gradients",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "model": "qwen3_14b",
+      "case": "token_to_logits_training_dropout_and_gradients",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "model": "qwen3_14b",
+      "case": "token_to_logits_bf16_forward",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "model": "qwen3_14b",
+      "case": "prefill_chunk_decode_equivalence",
+      "passed": true,
+      "max_abs_error": 2.384185791015625e-07
+    }
+  ]
+}

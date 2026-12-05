@@ -6,3 +6,12 @@ license are preserved in data/upstream/. Model configurations are public
 factual architecture metadata. Model scopes and source references appear in
 data/models/ and the generated atlas. No model checkpoints or private
 learning records are included.
+
+The standard PyTorch reference validation also includes
+data/reference/sources/modeling_rope_utils.py from Hugging Face Transformers,
+commit c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c. Its Apache-2.0 copyright
+and license header are retained; the exact snapshot digest is recorded in
+data/reference/decoder_validation.json.
+The MLA validation also retains the Apache-2.0 source
+data/reference/sources/configuration_deepseek_v3.py from the same Transformers
+commit; its exact digest is recorded in data/reference/sparse_validation.json.
