@@ -50,6 +50,8 @@
 
 本地复跑旧 `benchmark --suite all` 的 12 份报告合计 **164/164** case 均通过。已交付试点的 83 个源码数值检查全部再现。另行执行固定 `transformers==5.3.0` 的历史 miniature runtime smoke suite：11 个通过，DeepSeek V3.2 一项因该已安装版本未注册对应 model type 而 unavailable；新 DeepSeek V3.2 标准参考自己的原始源码 Forward 对照不依赖该安装注册表。原始试点完整测试曾有 2 项环境异常（限制 loopback HTTP server.bind），保留测试而不为本地限制掩盖或跳过。
 
+最终本地完整回归执行 255 项，253 项通过、2 项仍因上述 loopback 沙箱限制而报错，没有 assertion failure；静态构建/双语页面/冻结 IR 复现专项 17/17 通过。首次 GitHub PR 的独立 CPU numerical-reference job 使用正式 `torch==2.6.0` 执行 101/101 参考测试并通过，历史数值 suite 和固定 runtime 检查均通过。静态无 PyTorch job 暴露一个测试辅助函数的默认 dtype 在 class import 时提前求值的问题，已改为在实际执行时解析 dtype，并在无 PyTorch 与有 PyTorch 环境分别复核。生产发布仍以修复后最新提交 CI 为最终质量门。
+
 完整旧模型 Adapter 没有整体删除：只有当标准实现及其图与原图册全部证据完成对照后，才可以逐个删除已替代的独立手写逻辑。当前渲染器中没有用布局标签偷偷创建计算边；旧图册在完整参考模型页面作为可追溯源证据保留。
 
 没有运行真实 checkpoint、异构 GPU kernel、FP4/FP8/QAT、Tensor Parallel 通信或服务端分页/滑动缓存实测。以 reduced Linear/Conv hooks 记录的 FLOP 子集不是 token-to-logits 所有数学运算，更不是硬件延迟、训练反向与 activation 成本。平台真实容量需以部署器布局、量化存储和 profiler 为准。

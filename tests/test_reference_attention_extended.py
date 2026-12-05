@@ -80,7 +80,10 @@ class ExtendedAttentionTests(unittest.TestCase):
     def compare(self, a, b, *, bf16=False):
         torch.testing.assert_close(a, b, rtol=.02 if bf16 else 3e-5, atol=.012 if bf16 else 2e-5)
 
-    def rope(self, batch, seq, width, offset=0, dtype=torch.float32):
+    def rope(self, batch, seq, width, offset=0, dtype=None):
+        # This class is skipped in the static-site CI job, where torch is
+        # deliberately optional. Do not resolve torch at class definition time.
+        dtype = torch.float32 if dtype is None else dtype
         p = torch.arange(offset, offset + seq).float()
         angle = p[:, None] * torch.tensor([.2, .43])[:width // 2]
         angle = torch.cat((angle, angle), dim=-1)[None].expand(batch, -1, -1)
