@@ -25,6 +25,39 @@ Each model has original SVG diagrams, a uniform-page-size vector PDF and a machi
 
 [Browse all models](https://luhao-lab.github.io/llm-architecture-diagrams/) · [Mechanism index](https://luhao-lab.github.io/llm-architecture-diagrams/mechanisms.html) · [Model dataset](data/catalog.json)
 
+## Executable PyTorch reference library
+
+The standard reference layer is distinct from the legacy atlas coverage. It shares mathematical operators and mechanisms, assembles reviewed text model definitions, and generates genuine FX/Meta graphs and explicitly bounded runtime contracts. See the [reference model coverage matrix](data/reference/coverage.json), [design and evidence contract](docs/reference-architecture.md) and [mechanism index](https://luhao-lab.github.io/llm-architecture-diagrams/mechanisms.html). Unregistered models are not silently substituted by similar architectures.
+
+```python
+import torch
+from llm_architecture_diagrams.reference.models import build_model, registered_models
+
+print(sorted(registered_models()))
+# Original dimensions without allocating checkpoint-sized weights.
+meta_model = build_model("mistral_7b_v03")  # defaults to device="meta"
+
+# Deliberately reduced synthetic CPU experiment, not a real checkpoint.
+model = build_model("mistral_7b_v03", device="cpu", config_overrides={
+    "hidden_size": 24, "num_attention_heads": 4, "num_key_value_heads": 2,
+    "head_dim": 8, "intermediate_size": 32, "num_hidden_layers": 2,
+    "vocab_size": 64, "pad_token_id": None,
+}).eval()
+logits, cache = model.forward_tokens(torch.tensor([[1, 2, 3]]))
+next_logits, updated = model.forward_tokens(torch.tensor([[4]]), cache)
+```
+
+The numerical suite runs pinned source methods on separate synthetic parameters and inputs. Real-configuration Meta checks, reduced FP32/BF16 execution, and production-checkpoint/kernel validation are distinct evidence levels. Mechanism pages display executable source, graph scope, reusable parameterizations, state I/O and validation limits. A dynamic boundary graph is never advertised as a fully expanded operator graph.
+
+```bash
+python -m pip install -e '.[numerical]'
+python -m unittest discover -s tests -p 'test_reference*.py' -v
+python -m llm_architecture_diagrams.reference.coverage
+python -m llm_architecture_diagrams.reference.unified_compile
+llm-diagrams build-site
+llm-diagrams verify
+```
+
 ## Quick start
 
 Python 3.10+ is supported. Clone the repository to obtain the versioned model dataset and source evidence.

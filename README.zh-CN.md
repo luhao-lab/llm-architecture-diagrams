@@ -16,6 +16,38 @@
 
 [所有模型](https://luhao-lab.github.io/llm-architecture-diagrams/?lang=zh) · [机制索引](https://luhao-lab.github.io/llm-architecture-diagrams/mechanisms.html?lang=zh) · [模型数据目录](data/catalog.json)
 
+## 可执行标准 PyTorch 库
+
+标准实现与原有图册覆盖是两套不同的验收维度。标准库用共享计算机制组合经过源码核对的模型，从真实 `forward` 提取 FX / Meta 计算图及明确限定的动态算子执行契约。[模型及机制覆盖矩阵](data/reference/coverage.json) · [标准实现设计与证据规范](docs/reference-architecture.md)。未登记完整参考实现的模型不会被名称相似的架构静默替代。
+
+```python
+import torch
+from llm_architecture_diagrams.reference.models import build_model, registered_models
+
+print(sorted(registered_models()))
+meta_model = build_model("mistral_7b_v03")  # Meta 设备，真实配置的权重形状
+
+# 缩小 CPU 机制实验，不加载真实 Checkpoint。
+model = build_model("mistral_7b_v03", device="cpu", config_overrides={
+    "hidden_size": 24, "num_attention_heads": 4, "num_key_value_heads": 2,
+    "head_dim": 8, "intermediate_size": 32, "num_hidden_layers": 2,
+    "vocab_size": 64, "pad_token_id": None,
+}).eval()
+logits, cache = model.forward_tokens(torch.tensor([[1, 2, 3]]))
+next_logits, updated = model.forward_tokens(torch.tensor([[4]]), cache)
+```
+
+数值测试使用同一组独立合成参数和输入，执行固定原始源码方法作为对照。明确区分真实配置 Meta Shape 验证、缩小 CPU FP32/BF16 数值验证、真实 Checkpoint 和生产 Kernel 验证。机制页面展示可执行代码、自动图、参数、状态读写及验证范围；动态调用边界图不冒充算子全展开图。
+
+```bash
+python -m pip install -e '.[numerical]'
+python -m unittest discover -s tests -p 'test_reference*.py' -v
+python -m llm_architecture_diagrams.reference.coverage
+python -m llm_architecture_diagrams.reference.unified_compile
+llm-diagrams build-site
+llm-diagrams verify
+```
+
 ## 快速开始
 
 使用 Python 3.10+，先克隆仓库获取固定版本的模型数据及源码证据。

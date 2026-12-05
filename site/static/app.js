@@ -272,6 +272,47 @@ if (typeof document !== 'undefined') {
 
   const languageButtons = Array.from(document.querySelectorAll('[data-language]'));
   const pageLinks = Array.from(document.querySelectorAll('[data-page-link]'), element => ({element, href:element.getAttribute('href')}));
+  function bindReferenceComparison(leftId, rightId, groupSelector, variantAttribute) {
+    const left = document.getElementById(leftId);
+    const right = document.getElementById(rightId);
+    if (!left || !right) return;
+    function update() {
+      const selected = [left.value, right.value];
+      for (const group of document.querySelectorAll(groupSelector)) {
+        for (const card of group.querySelectorAll(`[${variantAttribute}]`)) {
+          const position = selected.indexOf(card.getAttribute(variantAttribute));
+          card.hidden = position === -1;
+          card.style.order = position;
+        }
+      }
+      for (const option of left.options) option.disabled = option.value === right.value;
+      for (const option of right.options) option.disabled = option.value === left.value;
+    }
+    left.addEventListener('change', update);
+    right.addEventListener('change', update);
+    // Model pages deep-link to specific registered bindings rather than the
+    // default pair. Make/select that binding before navigating its anchor.
+    if (leftId === 'extended-left') {
+      const selectHash = () => {
+        const anchor = decodeURIComponent(window.location.hash.slice(1));
+        if (Array.from(left.options).some(option => option.value === anchor)) {
+          left.value = anchor;
+          if (right.value === anchor) {
+            right.value = Array.from(right.options).find(option => option.value !== anchor).value;
+          }
+          update();
+          requestAnimationFrame(() => document.getElementById(anchor)?.scrollIntoView());
+        }
+      };
+      window.addEventListener('hashchange', selectHash);
+      selectHash();
+    }
+    update();
+  }
+  bindReferenceComparison('reference-left', 'reference-right', '[data-reference-comparison]', 'data-reference-variant');
+  bindReferenceComparison('sparse-left', 'sparse-right', '[data-sparse-comparison]', 'data-sparse-variant');
+  bindReferenceComparison('extended-left', 'extended-right', '[data-extended-comparison]', 'data-extended-option');
+
   const readmeLink = document.querySelector('[data-readme-link]');
   function applyLanguage() {
     document.documentElement.lang = text('en','zh-CN');

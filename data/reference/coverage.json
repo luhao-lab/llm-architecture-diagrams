@@ -1,0 +1,3659 @@
+{
+  "schema_version": 1,
+  "scope": "Source/config-bound model and mechanism coverage. Full reference means executable text token-to-logits within each binding's validation scope; it does not mean training loss, real checkpoints, multimodal towers or serving kernels. Legacy full atlas and reference coverage are independent. Family counts are grouping IDs, not a claim that every legacy mechanism was migrated.",
+  "summary": {
+    "models": 76,
+    "legacy_full_atlas": 69,
+    "legacy_overviews": 7,
+    "reference_full_models": 31,
+    "reference_component_only_models": 38,
+    "reference_models_with_binding": 69,
+    "reference_not_migrated_models": 7,
+    "registered_mechanism_families": 29
+  },
+  "models": [
+    {
+      "model": "qwen4_35b_a3b",
+      "name": "Qwen4-35B-A3B",
+      "legacy_atlas": "full",
+      "configuration_status": "adapted",
+      "configuration_url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/configs/qwen4_35b_a3b.json",
+      "configuration_sha256": "e7a7aa3c2acb6c8f54695e6098522a6b0200af9a9376c4a909965b2985bc5dbc",
+      "configuration_digest_verified": true,
+      "source_url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_qwen4_moe.py",
+      "source_sha256": "c9631783e2a1ed9719a325a7a681f19b4e53b3763eaf943bc18d40e5ee0ed164",
+      "source_snapshot_url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_qwen4_moe.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Text backbone; only publicly evidenced forward and logical cost/state. Additional evidenced vision input path; MTP forward unavailable in the snapshot.",
+      "legacy_mechanisms": [
+        "QSA",
+        "Gated DeltaNet",
+        "Gated residual",
+        "N-gram embedding",
+        "MoE"
+      ],
+      "reference_status": "component",
+      "bindings": [
+        {
+          "family": "delta-rule-step",
+          "variant": "delta_rule_scalar_step",
+          "title": "Gated DeltaNet · scalar-decay write/read",
+          "status": "component",
+          "origin": "recurrent_extended.json",
+          "scope": "One token after Q/K L2 normalization and Q scale; shared recurrence used by real mixer. Corrects the decayed memory before writing."
+        },
+        {
+          "family": "causal-conv",
+          "variant": "recurrent_causal_conv",
+          "title": "Causal depthwise convolution · fixed state",
+          "status": "component",
+          "origin": "recurrent_extended.json",
+          "scope": "Depthwise causal FIR; retain the last kernel-width raw projected samples, not activated outputs."
+        },
+        {
+          "family": "gdn",
+          "variant": "gdn_sigmoid",
+          "title": "Gated DeltaNet · sigmoid output gate",
+          "status": "component",
+          "origin": "recurrent_extended.json",
+          "scope": "Qwen packed QKV, group-wise value heads, scalar exp-decay, beta correction, norm-then-output gate. Real-config projection/state geometry in model_specs."
+        },
+        {
+          "family": "moe",
+          "variant": "qwen_gated_shared_moe",
+          "title": "MoE + sigmoid-gated shared expert",
+          "status": "component",
+          "origin": "routing_extended.json",
+          "scope": "Complete text routed FFN branch with gated always-active shared expert. Pilot SoftmaxRouter, ExpertBank, SparseMoE, SwiGLU reused."
+        }
+      ],
+      "remaining": "Assemble and independently verify entire text backbone; component coverage is not full model parity"
+    },
+    {
+      "model": "minimax_m4",
+      "name": "MiniMax M4",
+      "legacy_atlas": "overview",
+      "configuration_status": "unavailable",
+      "configuration_url": null,
+      "configuration_sha256": null,
+      "configuration_digest_verified": false,
+      "source_url": null,
+      "source_sha256": null,
+      "source_snapshot_url": null,
+      "source_digest_verified": false,
+      "legacy_scope": "Text-backbone technical-report overview. Operator-level validation and execution costs are pending.",
+      "legacy_mechanisms": [
+        "MoE",
+        "MSA2",
+        "MSA"
+      ],
+      "reference_status": "not_migrated",
+      "bindings": [],
+      "remaining": "2026-12-05: public model-specific checkpoint config and forward could not be located; candidate HF API returned 401."
+    },
+    {
+      "model": "amazon_ergo",
+      "name": "Amazon Ergo",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/Amazon-FMR/Ergo/blob/6c3135eb42c8ef2ae46eb693e1a503f57432ff26/config.json",
+      "configuration_sha256": "898f80bc1fd903ea427308eba3c1f0a67bc30f6e58cf31455ccbdf76ec9538f5",
+      "configuration_digest_verified": true,
+      "source_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/ergo/modeling_ergo.py",
+      "source_sha256": "239e1fad0d0c5c3cb9194a1fca183b4fd9f8e071a749bdfd747f48e551448567",
+      "source_snapshot_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/ergo/modeling_ergo.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Reviewed text-backbone forward with exact checkpoint config and fixed source snapshots. Multimodal encoders, auxiliary training heads and serving kernels are outside this scope.",
+      "legacy_mechanisms": [
+        "GQA",
+        "MoE",
+        "Gated Residual"
+      ],
+      "reference_status": "component",
+      "bindings": [
+        {
+          "family": "ffn",
+          "variant": "relu2_ffn",
+          "title": "ReLU² MLP · non-gated",
+          "status": "component",
+          "origin": "routing_extended.json",
+          "scope": "Nemotron dense, shared and routed MLP inner arithmetic; Ergo leading dense layers only."
+        }
+      ],
+      "remaining": "Assemble and independently verify entire text backbone; component coverage is not full model parity"
+    },
+    {
+      "model": "olmicro_2_7b",
+      "name": "Olmicro 2.7B Base",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/allenai/olmicro-2.7b-base/blob/7a7826f1f95306b8e8f11da69a4ae6905dceab89/config.json",
+      "configuration_sha256": "5945b9c4e4ce239790f21ca05e4479ad1407caf9383274c501fa1a40ced47d67",
+      "configuration_digest_verified": true,
+      "source_url": "https://huggingface.co/allenai/olmicro-2.7b-base/blob/7a7826f1f95306b8e8f11da69a4ae6905dceab89/modeling_olmicro.py",
+      "source_sha256": "52ca5783cbb2e2d0889dc0b09ab3629d83df81fb70b0f0da3d207f28112a06b1",
+      "source_snapshot_url": "https://huggingface.co/allenai/olmicro-2.7b-base/blob/7a7826f1f95306b8e8f11da69a4ae6905dceab89/modeling_olmicro.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Source-reviewed text backbone, tensor flow and declared logical state; production kernels, auxiliary heads and multimodal encoders excluded.",
+      "legacy_mechanisms": [
+        "GQA",
+        "Gated DeltaNet"
+      ],
+      "reference_status": "component",
+      "bindings": [
+        {
+          "family": "delta-rule-step",
+          "variant": "delta_rule_scalar_step",
+          "title": "Gated DeltaNet · scalar-decay write/read",
+          "status": "component",
+          "origin": "recurrent_extended.json",
+          "scope": "One token after Q/K L2 normalization and Q scale; shared recurrence used by real mixer. Corrects the decayed memory before writing."
+        },
+        {
+          "family": "causal-conv",
+          "variant": "recurrent_causal_conv",
+          "title": "Causal depthwise convolution · fixed state",
+          "status": "component",
+          "origin": "recurrent_extended.json",
+          "scope": "Depthwise causal FIR; retain the last kernel-width raw projected samples, not activated outputs."
+        },
+        {
+          "family": "gdn",
+          "variant": "olmicro_split_gdn",
+          "title": "Olmicro · separate Q/K/V convolution GDN",
+          "status": "component",
+          "origin": "recurrent_extended.json",
+          "scope": "Pinned native PyTorch fallback differs from packed Qwen: separate projected conv state, K−1 history, doubled beta, norm epsilon 1e-5."
+        }
+      ],
+      "remaining": "Assemble and independently verify entire text backbone; component coverage is not full model parity"
+    },
+    {
+      "model": "inkling_2_mini",
+      "name": "Inkling 2 Mini",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini/blob/fcd43a4241eb71e9f56f5f4d4bb125438cc613d9/config.json",
+      "configuration_sha256": "a7a349601f0984c4abf999c480ef775d8567d21f5f84b4e8a3e035b44f288dc2",
+      "configuration_digest_verified": true,
+      "source_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/inkling2_loop/modeling_inkling2_loop.py",
+      "source_sha256": "ce9e8398b96e2fd0a4afb4eab5dd182dc4eda810f9e849a3ba7fb3cc29fd387d",
+      "source_snapshot_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/inkling2_loop/modeling_inkling2_loop.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Reviewed text-backbone forward with exact checkpoint config and fixed source snapshots. Multimodal encoders, auxiliary training heads and serving kernels are outside this scope.",
+      "legacy_mechanisms": [
+        "Loop Transformer",
+        "Attention Residual",
+        "GQA",
+        "MoE"
+      ],
+      "reference_status": "component",
+      "bindings": [
+        {
+          "family": "Attention residual",
+          "variant": "inkling-attnres",
+          "title": "Inkling 2 · Block Attention Residual",
+          "status": "component",
+          "origin": "model_extended.json",
+          "scope": "Exact normalized key/value residual history attention from source, including independently checked FP32 gradients."
+        },
+        {
+          "family": "Attention residual",
+          "variant": "inkling-message-attention",
+          "title": "Inkling 2 Mini · previous-pass Message Attention",
+          "status": "component",
+          "origin": "model_extended.json",
+          "scope": "Learned four-message extraction from previous-pass block residuals."
+        },
+        {
+          "family": "Loop transformer",
+          "variant": "inkling-message-gate",
+          "title": "Inkling 2 Mini · signed forget / message gates",
+          "status": "component",
+          "origin": "model_extended.json",
+          "scope": "Exact learned message gate including FP32 forget/write gate projections."
+        },
+        {
+          "family": "Loop transformer",
+          "variant": "inkling-reset-loop",
+          "title": "Inkling 2 Mini · reset-and-message schedule",
+          "status": "component",
+          "origin": "model_extended.json",
+          "scope": "Source loop execution schedule including reset to pre-loop state and distinct cache slot per repeated invocation; actual source model forward exercised with injected layer fixture."
+        }
+      ],
+      "remaining": "Assemble and independently verify entire text backbone; component coverage is not full model parity"
+    },
+    {
+      "model": "deepseek_v4_1_flash",
+      "name": "DeepSeek-V4.1-Flash-1017",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/08c8657f02291e11b6f6b63e0e16014f8e748518/config.json",
+      "configuration_sha256": "8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879",
+      "configuration_digest_verified": true,
+      "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/08c8657f02291e11b6f6b63e0e16014f8e748518/inference/model.py",
+      "source_sha256": "e5decd76fe70fd56ef2f10124d245c6f64fb6a0003cc9068a1d3182a168b8d2d",
+      "source_snapshot_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/08c8657f02291e11b6f6b63e0e16014f8e748518/inference/model.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Reviewed pinned inference-only text backbone. Training implementation, multimodal encoders, auxiliary heads and serving kernels are outside this scope.",
+      "legacy_mechanisms": [
+        "CSA2",
+        "mHC",
+        "Engram",
+        "MoE"
+      ],
+      "reference_status": "component",
+      "bindings": [
+        {
+          "family": "KV compression pooling",
+          "variant": "v41-csa2-pool",
+          "title": "DeepSeek V4.1 CSA2 · ratio 2 or projection-only ratio 1",
+          "status": "component",
+          "origin": "attention_extended.json",
+          "scope": "The owner produces unrotated latent; index owner consumes it before RoPE, then main KV is rotated and stored. Consumers read same compressed state."
+        },
+        {
+          "family": "Compressed index selection",
+          "variant": "v41-hierarchical-index",
+          "title": "DeepSeek V4.1 · hierarchical candidate blocks and position Top-K",
+          "status": "component",
+          "origin": "attention_extended.json",
+          "scope": "Candidate mask is step-local, visible compressed groups obey group-end causality, index reuse is not KV ownership."
+        },
+        {
+          "family": "Compressed sparse attention",
+          "variant": "compressed-shared-kv-core",
+          "title": "Selected-slot shared K=V attention · window plus compressed bank",
+          "status": "component",
+          "origin": "attention_extended.json",
+          "scope": "Shared float math kernel only; V4, V4.1 and ERNIE HCA share this selected-slot attention core. ERNIE output VHA and gate are not represented by the core."
+        },
+        {
+          "family": "Compressed sparse attention",
+          "variant": "v4-window-projection",
+          "title": "DeepSeek V4/V4.1 · projected shared KV, inverse RoPE, grouped low-rank O",
+          "status": "component",
+          "origin": "attention_extended.json",
+          "scope": "Projection and attention path with either local window or an external compressed bank; reuse indexer's precomputed Q residual without reprojecting."
+        },
+        {
+          "family": "Hyper-connections",
+          "variant": "deepseek-v41-single-pass-mhc",
+          "title": "DeepSeek V4.1 · Single-Pass mHC",
+          "status": "component",
+          "origin": "model_extended.json",
+          "scope": "Exact V4.1 pre-mix carry, current post/comb, attention-to-FFN handoff, final output carry."
+        },
+        {
+          "family": "Engram",
+          "variant": "deepseek-v41-engram-hash",
+          "title": "DeepSeek V4.1 · stateful N-gram hashing",
+          "status": "component",
+          "origin": "model_extended.json",
+          "scope": "Exact XOR hash IDs, per-layer primes/offsets, pad/dead-token masking and contiguous chunk state equivalence."
+        },
+        {
+          "family": "Engram",
+          "variant": "deepseek-v41-engram-memory",
+          "title": "DeepSeek V4.1 · signed-sqrt gated hash embedding",
+          "status": "component",
+          "origin": "model_extended.json",
+          "scope": "Pinned source Engram write: hash lookup, Wkv, per-copy normalized dot, signed-sqrt gate and residual injection."
+        },
+        {
+          "family": "moe",
+          "variant": "deepseek_v4_score_moe",
+          "title": "Score-selected √Softplus MoE · DeepSeek V4/V4.1",
+          "status": "component",
+          "origin": "routing_extended.json",
+          "scope": "V4 after first 3 hash layers and V4.1 text backbone: corrected scores choose IDs; gather raw scores then normalize according to version. FP32 routing weights applied before expert down projection; FP32 aggregation then cast."
+        },
+        {
+          "family": "ffn",
+          "variant": "deepseek_pre_down_weighted_expert",
+          "title": "Clamped SwiGLU · pre-down weighting",
+          "status": "component",
+          "origin": "routing_extended.json",
+          "scope": "DeepSeek V4/V4.1 Expert.forward with unquantized w1/w3/w2. Routing weights multiply the FP32 activation prior to casting back to input dtype and down projection, unlike most post-down weighted MoEs."
+        }
+      ],
+      "remaining": "Assemble and independently verify entire text backbone; component coverage is not full model parity"
+    },
+    {
+      "model": "deepseek_v4_pro",
+      "name": "DeepSeek-V4-Pro",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/b5968e9190ef611bbf34a7229255be88a0e937c1/config.json",
+      "configuration_sha256": "5fe4568daee51c208cb8a79538eaeda090ae011ade1dee2c386aa95f569c810e",
+      "configuration_digest_verified": true,
+      "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/b5968e9190ef611bbf34a7229255be88a0e937c1/inference/model.py",
+      "source_sha256": "ce962f1face79d4f633d36436576214057a7e11443c9789935e1deb5c6cd1d71",
+      "source_snapshot_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/b5968e9190ef611bbf34a7229255be88a0e937c1/inference/model.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Reviewed pinned inference-only text backbone. Training implementation, multimodal encoders, auxiliary heads and serving kernels are outside this scope.",
+      "legacy_mechanisms": [
+        "mHC",
+        "CSA",
+        "HCA",
+        "MoE"
+      ],
+      "reference_status": "component",
+      "bindings": [
+        {
+          "family": "KV compression pooling",
+          "variant": "v4-csa-pool",
+          "title": "DeepSeek V4 CSA · overlapping 4-token pooling",
+          "status": "component",
+          "origin": "attention_extended.json",
+          "scope": "One featurewise softmax-weighted pooled vector at each completed group; the first group's previous half is masked; bounded decode state."
+        },
+        {
+          "family": "KV compression pooling",
+          "variant": "v4-hca-pool",
+          "title": "DeepSeek V4 HCA · non-overlapping 128-token pooling",
+          "status": "component",
+          "origin": "attention_extended.json",
+          "scope": "Featurewise learned gate plus positional bias, all completed groups available in HCA (no learned HCA top-k)."
+        },
+        {
+          "family": "Compressed sparse attention",
+          "variant": "compressed-shared-kv-core",
+          "title": "Selected-slot shared K=V attention · window plus compressed bank",
+          "status": "component",
+          "origin": "attention_extended.json",
+          "scope": "Shared float math kernel only; V4, V4.1 and ERNIE HCA share this selected-slot attention core. ERNIE output VHA and gate are not represented by the core."
+        },
+        {
+          "family": "Compressed sparse attention",
+          "variant": "v4-window-projection",
+          "title": "DeepSeek V4/V4.1 · projected shared KV, inverse RoPE, grouped low-rank O",
+          "status": "component",
+          "origin": "attention_extended.json",
+          "scope": "Projection and attention path with either local window or an external compressed bank; reuse indexer's precomputed Q residual without reprojecting."
+        },
+        {
+          "family": "Hyper-connections",
+          "variant": "deepseek-v4-mhc",
+          "title": "DeepSeek V4 · mHC sublayer",
+          "status": "component",
+          "origin": "model_extended.json",
+          "scope": "Mixer equations and collapse/expand schedule from source V4 Block forward (attention and FFN injected)."
+        },
+        {
+          "family": "moe",
+          "variant": "deepseek_v4_hash_moe",
+          "title": "Hash-selected √Softplus MoE · DeepSeek V4",
+          "status": "component",
+          "origin": "routing_extended.json",
+          "scope": "First three V4 text layers: fixed token-ID table determines expert IDs, but projection and sqrt-softplus weights remain input-dependent. FP32 pre-down weighting, shared clipped expert."
+        },
+        {
+          "family": "moe",
+          "variant": "deepseek_v4_score_moe",
+          "title": "Score-selected √Softplus MoE · DeepSeek V4/V4.1",
+          "status": "component",
+          "origin": "routing_extended.json",
+          "scope": "V4 after first 3 hash layers and V4.1 text backbone: corrected scores choose IDs; gather raw scores then normalize according to version. FP32 routing weights applied before expert down projection; FP32 aggregation then cast."
+        },
+        {
+          "family": "ffn",
+          "variant": "deepseek_pre_down_weighted_expert",
+          "title": "Clamped SwiGLU · pre-down weighting",
+          "status": "component",
+          "origin": "routing_extended.json",
+          "scope": "DeepSeek V4/V4.1 Expert.forward with unquantized w1/w3/w2. Routing weights multiply the FP32 activation prior to casting back to input dtype and down projection, unlike most post-down weighted MoEs."
+        }
+      ],
+      "remaining": "Assemble and independently verify entire text backbone; component coverage is not full model parity"
+    },
+    {
+      "model": "kimi_k3_1_pro",
+      "name": "Kimi-K3.1-Pro",
+      "legacy_atlas": "overview",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/80aff651e9b2d2f5b9f70f92a0a7a77054418e16/config.json",
+      "configuration_sha256": "d95037631e3f23bf527a9f476f25209b231b46853a84877b9c56d5672b8d1202",
+      "configuration_digest_verified": true,
+      "source_url": "https://github.com/vllm-project/vllm/blob/c1c04896c1aa7db80c5c6d6872fdcedfa1b3a7f2/vllm/models/kimi_k3/nvidia/model.py",
+      "source_sha256": "90ba458733513c8e76c61b55380902a0a38b209fc638ae4acfdbb4930d704fea",
+      "source_snapshot_url": "https://github.com/vllm-project/vllm/blob/c1c04896c1aa7db80c5c6d6872fdcedfa1b3a7f2/vllm/models/kimi_k3/nvidia/model.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
+      "legacy_mechanisms": [
+        "DSA",
+        "MoE",
+        "KDA",
+        "Attention Residual"
+      ],
+      "reference_status": "not_migrated",
+      "bindings": [],
+      "remaining": "2026-12-05: Pinned Apache-2.0 vLLM K3.1 DSA implementation and shared K3 backbone with explicit per-layer DSA selection. Exact checkpoint mapping and remaining operators pending."
+    },
+    {
+      "model": "glm_5_3_flash",
+      "name": "GLM-5.3-Flash",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/zai-org/GLM-5.3-Flash/blob/46a050bec13002ad29ee795c16e61cf4fa3c4a9c/config.json",
+      "configuration_sha256": "bb8f01c42cb92a52ca72e65afb4d5bd8d11aef083cd210e8de25dfb904f23e9f",
+      "configuration_digest_verified": true,
+      "source_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/glm5_next/modeling_glm5_next.py",
+      "source_sha256": "ae1346cc65049a5e10707e3a4a8db6cc2a04f47c4d73d2ab4c56cdf9a29a7044",
+      "source_snapshot_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/glm5_next/modeling_glm5_next.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Reviewed text-backbone forward with exact checkpoint config and fixed source snapshots. Multimodal encoders, auxiliary training heads and serving kernels are outside this scope.",
+      "legacy_mechanisms": [
+        "KDA",
+        "MLA",
+        "DSA",
+        "mHC",
+        "MoE"
+      ],
+      "reference_status": "component",
+      "bindings": [
+        {
+          "family": "delta-rule-step",
+          "variant": "delta_rule_keywise_step",
+          "title": "KDA · key-channel-decay write/read",
+          "status": "component",
+          "origin": "recurrent_extended.json",
+          "scope": "One token after Q/K L2 normalization and Q scale; shared recurrence used by real mixer. Corrects the decayed memory before writing."
+        },
+        {
+          "family": "causal-conv",
+          "variant": "recurrent_causal_conv",
+          "title": "Causal depthwise convolution · fixed state",
+          "status": "component",
+          "origin": "recurrent_extended.json",
+          "scope": "Depthwise causal FIR; retain the last kernel-width raw projected samples, not activated outputs."
+        },
+        {
+          "family": "kda",
+          "variant": "glm_keywise_kda",
+          "title": "GLM 5.3 Flash · Kimi Delta Attention",
+          "status": "component",
+          "origin": "recurrent_extended.json",
+          "scope": "GLM's source-backed KDA wrapper: key-channel safe decay, packed convolution, two low-rank gate projections and sigmoid gated norm."
+        }
+      ],
+      "remaining": "Assemble and independently verify entire text backbone; component coverage is not full model parity"
+    },
+    {
+      "model": "minimax_m3_1_flash",
+      "name": "MiniMax-M3.1-Flash",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash/blob/ce7f4df87d2e05262f5775f373dac4772f134041/config.json",
+      "configuration_sha256": "df6a3668e2de5b8dc0e883e3767495ad17af7e4d69fabe9683088be015fda9ab",
+      "configuration_digest_verified": true,
+      "source_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/minimax_m3_vl/modeling_minimax_m3_vl.py",
+      "source_sha256": "1a2a6d18239f047df13b996d3375aa8b1a480d977dac5f4c954b1eaaf3d95bf9",
+      "source_snapshot_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/minimax_m3_vl/modeling_minimax_m3_vl.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Reviewed text-backbone forward with exact checkpoint config and fixed source snapshots. Multimodal encoders, auxiliary training heads and serving kernels are outside this scope.",
+      "legacy_mechanisms": [
+        "GQA",
+        "Block-sparse Attention",
+        "MoE"
+      ],
+      "reference_status": "component",
+      "bindings": [
+        {
+          "family": "ffn",
+          "variant": "additional_affine_6144_3072_7_0",
+          "title": "ClippedSwiGLU · 6144 → 3072 → 6144",
+          "status": "component",
+          "origin": "additional_ffn_extended.json",
+          "scope": "Only the named dense/shared/routed-expert MLP branch; packed projections are split into gate/up weights."
+        }
+      ],
+      "remaining": "Assemble and independently verify entire text backbone; component coverage is not full model parity"
+    },
+    {
+      "model": "sensenova_loop_9b",
+      "name": "SenseNova-Loop-9B",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/sensenova/SenseNova-Loop-9B/blob/ca05fa026b14e19a897afaa0c38d07809e84aabb/config.json",
+      "configuration_sha256": "614dbd44b3a7fba8cd3adf5118b91ee40d51765b874de9dfadf67ea4e16ba68e",
+      "configuration_digest_verified": true,
+      "source_url": "https://huggingface.co/sensenova/SenseNova-Loop-9B/blob/ca05fa026b14e19a897afaa0c38d07809e84aabb/modeling_sensenova_loop.py",
+      "source_sha256": "26e11d3522aa730c0ba031340ce42632bc2834da8cc0b6804006bb207d979a5b",
+      "source_snapshot_url": "https://huggingface.co/sensenova/SenseNova-Loop-9B/blob/ca05fa026b14e19a897afaa0c38d07809e84aabb/modeling_sensenova_loop.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Reviewed text-backbone forward with exact checkpoint config and fixed source snapshots. Multimodal encoders, auxiliary training heads and serving kernels are outside this scope.",
+      "legacy_mechanisms": [
+        "Loop Transformer",
+        "mHC",
+        "GDN",
+        "GQA"
+      ],
+      "reference_status": "component",
+      "bindings": [
+        {
+          "family": "ffn",
+          "variant": "additional_swiglu_4096_12288",
+          "title": "SwiGLU · 4096 → 12288 → 4096",
+          "status": "component",
+          "origin": "additional_ffn_extended.json",
+          "scope": "Only the named dense/shared/routed-expert MLP branch; packed projections are split into gate/up weights."
+        },
+        {
+          "family": "Loop transformer",
+          "variant": "sensenova-loop-virtual-schedule",
+          "title": "SenseNova Loop 9B · sequential shared-weight visits",
+          "status": "component",
+          "origin": "sensenova_extended.json",
+          "scope": "Original source execution_plan and _VisitCache mapping checked at all 56 real-config visits; same parameter-layer identity and independent KV/recurrent state ownership, independently checked logical bytes. Injected-state synthetic loop fixture executes, returns states and matches source schedule with FP32 output/state/parameter gradients."
+        },
+        {
+          "family": "Hyper-connections",
+          "variant": "sensenova-mhc-prepost-log-sinkhorn",
+          "title": "SenseNova Loop 9B · FP32 mHC router and log-Sinkhorn",
+          "status": "component",
+          "origin": "sensenova_extended.json",
+          "scope": "Pinned original MHCRouter class and merge independently executed with synthetic weights, including exact initialization and FP32 parameter retention, FP32/BF16 (CPU autocast), input/weight/bias gradients; stream enter/leave and actual-config router shapes verified. Tested 2/4 streams, learned and fixed-identity mix, and nonunit pre_scale. Real checkpoint selects two streams and learned mix."
+        }
+      ],
+      "remaining": "Assemble and independently verify entire text backbone; component coverage is not full model parity"
+    },
+    {
+      "model": "hy4",
+      "name": "Hy4",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/tencent/Hy4/blob/d5189e504c89ca3bcf58a2d1b58e5a9f2ecdbe3d/config.json",
+      "configuration_sha256": "dab00b0f4c9265f650eabccc1033bd6aa29080cf1459856a9f2a06ae074d7714",
+      "configuration_digest_verified": true,
+      "source_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/hy_v4_vl/modeling_hy_v4_vl.py",
+      "source_sha256": "420085fc0a53a8b3b1174fc8864a81ed2728a9285e4071f229b3e9247ee57928",
+      "source_snapshot_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/hy_v4_vl/modeling_hy_v4_vl.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Reviewed text-backbone forward with exact checkpoint config and fixed source snapshots. Multimodal encoders, auxiliary training heads and serving kernels are outside this scope.",
+      "legacy_mechanisms": [
+        "MLA",
+        "DSA",
+        "Hyper-Connection",
+        "MoE"
+      ],
+      "reference_status": "component",
+      "bindings": [
+        {
+          "family": "ihc",
+          "variant": "hy4-independent-hc",
+          "title": "HY-V4 · Independent hyper-connection",
+          "status": "component",
+          "origin": "parallel_ihc_extended.json",
+          "scope": "FP32 router normalization/gates, independent residual stream merge, without DeepSeek mHC's comb matrix; branch collapse follows actual source dtype."
+        },
+        {
+          "family": "ffn",
+          "variant": "clipped_swiglu_hy",
+          "title": "Clamped SwiGLU · HY-V4",
+          "status": "component",
+          "origin": "routing_extended.json",
+          "scope": "Routed expert input clipping before SiLU, not shared SwiGLU. Explicit clip before activation and projection down."
+        }
+      ],
+      "remaining": "Assemble and independently verify entire text backbone; component coverage is not full model parity"
+    },
+    {
+      "model": "mimo_v2_6_pro",
+      "name": "MiMo-V2.6-Pro-RL",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL/blob/c8cea722e6b03e0358b9e0ae3684b6d9c6fa01e8/config.json",
+      "configuration_sha256": "a9dc00e2a0c2c172efd198f42e81e41c95472021b57c65366c06587d44038b62",
+      "configuration_digest_verified": true,
+      "source_url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL/blob/c8cea722e6b03e0358b9e0ae3684b6d9c6fa01e8/modeling_mimo_v2.py",
+      "source_sha256": "a8c3cb3aae473bcc15f023010547c919f15eba6546e6ed7efb61a8937b12f3ad",
+      "source_snapshot_url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL/blob/c8cea722e6b03e0358b9e0ae3684b6d9c6fa01e8/modeling_mimo_v2.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Reviewed MiMo text inference forward. The pinned router rejects training mode; training views are logical forward estimates. Multimodal encoders and hardware kernels excluded.",
+      "legacy_mechanisms": [
+        "GQA",
+        "Attention Sink",
+        "MoE"
+      ],
+      "reference_status": "component",
+      "bindings": [
+        {
+          "family": "ffn",
+          "variant": "additional_swiglu_6144_2048",
+          "title": "SwiGLU · 6144 → 2048 → 6144",
+          "status": "component",
+          "origin": "additional_ffn_extended.json",
+          "scope": "Only the named dense/shared/routed-expert MLP branch; packed projections are split into gate/up weights."
+        }
+      ],
+      "remaining": "Assemble and independently verify entire text backbone; component coverage is not full model parity"
+    },
+    {
+      "model": "nemotron_3_5_super_vl",
+      "name": "Nemotron-3.5-Super-VL",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16/blob/fb0ee0bc6b3f70342afd8d84cb80dbadbaa8a1fe/config.json",
+      "configuration_sha256": "be121eafe4c174c8bc7204da2cd063baa0392c0adfd41dd82fc9e0bba5b0f9a0",
+      "configuration_digest_verified": true,
+      "source_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/nemotron_h/modeling_nemotron_h.py",
+      "source_sha256": "a49ac88809f5935d2a25224e0f38c808dfb82a7d5129a8f5e41e6866b3d0a133",
+      "source_snapshot_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/nemotron_h/modeling_nemotron_h.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Reviewed text-backbone forward with exact checkpoint config and fixed source snapshots. Multimodal encoders, auxiliary training heads and serving kernels are outside this scope.",
+      "legacy_mechanisms": [
+        "GQA",
+        "MoE",
+        "Mamba-2",
+        "LatentMoE"
+      ],
+      "reference_status": "full_reference",
+      "bindings": [
+        {
+          "family": "nemotron_h_text_backbone",
+          "variant": "model_nemotron_3_5_super_vl",
+          "title": "Nemotron-3.5-Super-VL · Text token-to-logits",
+          "status": "full_reference",
+          "origin": "nemotron_model_extended.json",
+          "scope": "Exact pinned Nemotron-H text backbone: single pre-norm residual SSM, NoPE attention, or dense/routed FFN branches; distinct convolution/FP32 recurrent versus logical KV state. Independent original source LM Forward tested through all source-defined layer types and depth at reduced dimensions. Real-config Meta allocation and logical state plan verified."
+        },
+        {
+          "family": "causal-conv",
+          "variant": "recurrent_causal_conv",
+          "title": "Causal depthwise convolution · fixed state",
+          "status": "component",
+          "origin": "recurrent_extended.json",
+          "scope": "Depthwise causal FIR; retain the last kernel-width raw projected samples, not activated outputs."
+        },
+        {
+          "family": "mamba2",
+          "variant": "mamba2_state_step",
+          "title": "Mamba2 · selective state step",
+          "status": "component",
+          "origin": "recurrent_extended.json",
+          "scope": "One selective SSM update after grouped B/C expansion; exp(dt*A) decay, dt*B*x write, C read, D skip."
+        },
+        {
+          "family": "mamba2",
+          "variant": "nemotron_mamba2_mixer",
+          "title": "Nemotron-H · selective SSM mixer",
+          "status": "component",
+          "origin": "recurrent_extended.json",
+          "scope": "Nemotron-H text mixer: projected gate/x/B/C/dt; depthwise conv; selective SSM and D skip; gated grouped norm."
+        },
+        {
+          "family": "ffn",
+          "variant": "relu2_ffn",
+          "title": "ReLU² MLP · non-gated",
+          "status": "component",
+          "origin": "routing_extended.json",
+          "scope": "Nemotron dense, shared and routed MLP inner arithmetic; Ergo leading dense layers only."
+        },
+        {
+          "family": "moe",
+          "variant": "nemotron_latent_moe",
+          "title": "Latent MoE · Nemotron-H",
+          "status": "component",
+          "origin": "routing_extended.json",
+          "scope": "Route on original hidden, down-project once, dispatch latent ReLU² experts, up-project aggregate, add shared full-width MLP."
+        }
+      ],
+      "remaining": null
+    },
+    {
+      "model": "muse_spark_open",
+      "name": "Muse Spark Open",
+      "legacy_atlas": "overview",
+      "configuration_status": "unavailable",
+      "configuration_url": null,
+      "configuration_sha256": null,
+      "configuration_digest_verified": false,
+      "source_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/muse_spark/modeling_muse_spark.py",
+      "source_sha256": "ddaa24bdf430072dc59ec42b788ec786fa4705ce78b50b41152239e36cf808fa",
+      "source_snapshot_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/muse_spark/modeling_muse_spark.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
+      "legacy_mechanisms": [
+        "GQA",
+        "MoE"
+      ],
+      "reference_status": "not_migrated",
+      "bindings": [],
+      "remaining": "2026-12-05: BF16/NVFP4 official checkpoints require approval. Third-party MLX quantized export exposes a config, but exact official base bytes are unverified."
+    },
+    {
+      "model": "mistral_large_4",
+      "name": "Mistral-Large-4-1T-A52B",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/blob/6c0166e17ab8a3d504ff1553804abec9fb0993dc/config.json",
+      "configuration_sha256": "3081fb94f5001f34a21e08437df710bb0b6423beada9184b566a8f5b1ee46277",
+      "configuration_digest_verified": true,
+      "source_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/mistral_large4/modeling_mistral_large4.py",
+      "source_sha256": "bd87d2cd069c2309d7f100d23d34626d14008cc7f3b992fd9311e4f175b887df",
+      "source_snapshot_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/mistral_large4/modeling_mistral_large4.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Reviewed text-backbone forward with exact checkpoint config and fixed source snapshots. Multimodal encoders, auxiliary training heads and serving kernels are outside this scope.",
+      "legacy_mechanisms": [
+        "MLA",
+        "DSA",
+        "KV Sharing",
+        "MoE"
+      ],
+      "reference_status": "component",
+      "bindings": [
+        {
+          "family": "ffn",
+          "variant": "additional_swiglu_6144_24576",
+          "title": "SwiGLU · 6144 → 24576 → 6144",
+          "status": "component",
+          "origin": "additional_ffn_extended.json",
+          "scope": "Only the named dense/shared/routed-expert MLP branch; packed projections are split into gate/up weights."
+        }
+      ],
+      "remaining": "Assemble and independently verify entire text backbone; component coverage is not full model parity"
+    },
+    {
+      "model": "gemma4_26b_a4b",
+      "name": "Gemma 4 26B-A4B",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/google/gemma-4-26B-A4B/blob/24548b62aa021d562695c04aaf7758a1ea47990b/config.json",
+      "configuration_sha256": "0364256c5de7863a22b5dd666043d542d42b681c02fd83eb67dc7b483d859e96",
+      "configuration_digest_verified": true,
+      "source_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/gemma4/modeling_gemma4.py",
+      "source_sha256": "9485fcd93164ece7ec077e39c608459ad7cd02227922459f4c0516dca426f53f",
+      "source_snapshot_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/gemma4/modeling_gemma4.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Reviewed text-backbone forward with exact checkpoint config and fixed source snapshots. Multimodal encoders, auxiliary training heads and serving kernels are outside this scope.",
+      "legacy_mechanisms": [
+        "GQA",
+        "MoE"
+      ],
+      "reference_status": "component",
+      "bindings": [
+        {
+          "family": "Gemma4 GQA",
+          "variant": "gemma4-k-equals-v",
+          "title": "Gemma4 global attention · tied raw K/V projection",
+          "status": "component",
+          "origin": "attention_extended.json",
+          "scope": "Only the raw projection is shared; K applies learned normalization + RoPE, V applies gain-free normalization; two numerically different state tensors."
+        },
+        {
+          "family": "ffn",
+          "variant": "geglu_tanh",
+          "title": "GeGLU · tanh GELU",
+          "status": "component",
+          "origin": "routing_extended.json",
+          "scope": "Gemma2/3/4 dense MLP Forward; Gemma4 layer-dependent MLP width remains a Block configuration choice."
+        }
+      ],
+      "remaining": "Assemble and independently verify entire text backbone; component coverage is not full model parity"
+    },
+    {
+      "model": "ernie_5_5_flash",
+      "name": "ERNIE-5.5-Flash-Base",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Base/blob/028544b2ffceea189b2d8768ed2b9d09b06f2343/config.json",
+      "configuration_sha256": "89e8fb64b12d57b9d6965c63497e14fd58c771ac2e58a3be66778e72e6c84555",
+      "configuration_digest_verified": true,
+      "source_url": "https://github.com/baidu/vLLM-ERNIE/blob/ba322a5634f91d3e6f96ae711df72ddaf3c38b6e/src/vllm_ernie/models/ernie5_5/nvidia/model.py",
+      "source_sha256": "5ed1b6d243472f75cc13154a84f89a61e8db79ef875f49312812e69f40fe4473",
+      "source_snapshot_url": "https://github.com/baidu/vLLM-ERNIE/blob/ba322a5634f91d3e6f96ae711df72ddaf3c38b6e/src/vllm_ernie/models/ernie5_5/nvidia/model.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Text target inference backbone, fixed official NVIDIA plugin and inherited vLLM 0.32.0 forward. Training, MTP and actual serving allocation are outside scope.",
+      "legacy_mechanisms": [
+        "MLA",
+        "DSA",
+        "HCA",
+        "MoE",
+        "mHC",
+        "VHA",
+        "SiTU-GLU"
+      ],
+      "reference_status": "component",
+      "bindings": [
+        {
+          "family": "Compressed sparse attention",
+          "variant": "compressed-shared-kv-core",
+          "title": "Selected-slot shared K=V attention · window plus compressed bank",
+          "status": "component",
+          "origin": "attention_extended.json",
+          "scope": "Shared float math kernel only; V4, V4.1 and ERNIE HCA share this selected-slot attention core. ERNIE output VHA and gate are not represented by the core."
+        },
+        {
+          "family": "Compressed sparse attention",
+          "variant": "ernie-hca-gated-output",
+          "title": "ERNIE 5.5 Flash HCA · VHA + query-residual output gate",
+          "status": "component",
+          "origin": "attention_extended.json",
+          "scope": "Unquantized single-rank post-attention HCA head mixing and output projection; gate changes output, not score or state."
+        }
+      ],
+      "remaining": "Assemble and independently verify entire text backbone; component coverage is not full model parity"
+    },
+    {
+      "model": "step_5_preview",
+      "name": "Step-5-Preview",
+      "legacy_atlas": "overview",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/stepfun-ai/Step-5-Preview/blob/364b3b03fed2477aa0953fe855a2c4c8c48ee3cc/config.json",
+      "configuration_sha256": "e535c5c9e6385e5c39d55daf346fc0b42dd93496bf5e540ea442168b2524bb63",
+      "configuration_digest_verified": true,
+      "source_url": "https://github.com/vllm-project/vllm/blob/c1c04896c1aa7db80c5c6d6872fdcedfa1b3a7f2/vllm/models/step5/nvidia/model.py",
+      "source_sha256": "d6c64295f71cf5d638ff4f9362d841b9512c46d2dbd0f1489ac82958f202c0ac",
+      "source_snapshot_url": "https://github.com/vllm-project/vllm/blob/c1c04896c1aa7db80c5c6d6872fdcedfa1b3a7f2/vllm/models/step5/nvidia/model.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
+      "legacy_mechanisms": [
+        "GQA",
+        "MoE",
+        "CSA"
+      ],
+      "reference_status": "not_migrated",
+      "bindings": [],
+      "remaining": "2026-12-05: Pinned Apache-2.0 vLLM Step5 forward; source-specific attention/index/serving dependencies and exact config review pending. Original StepFun inference file remains external under StepFun Model License."
+    },
+    {
+      "model": "longcat_2_5",
+      "name": "LongCat-2.5",
+      "legacy_atlas": "overview",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/meituan-longcat/LongCat-2.5/blob/60032d966e6369b822f0e61d2eff01368d38b111/config.json",
+      "configuration_sha256": "3205affd35b93bf5f0dbb89315fa12ce8be04087b5a7e01d7b9455a9fe38d4e6",
+      "configuration_digest_verified": true,
+      "source_url": null,
+      "source_sha256": null,
+      "source_snapshot_url": null,
+      "source_digest_verified": false,
+      "legacy_scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
+      "legacy_mechanisms": [
+        "MLA",
+        "MoE"
+      ],
+      "reference_status": "not_migrated",
+      "bindings": [],
+      "remaining": "2026-12-05: checkpoint has config/license, no own forward; SGLang config parser aliases LongcatCausalLM to longcat_flash but exact 2.5 operator compatibility has not been established. Do not substitute the Flash forward without review."
+    },
+    {
+      "model": "ling_3_2_air",
+      "name": "Ling-3.2-air",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/inclusionAI/Ling-3.2-air/blob/ff099487f6f57165e6fa9386ad61fddfafc78b76/config.json",
+      "configuration_sha256": "4ec6b169201d9c543cb03fc9645dbbfad391eb34b7b3e189cc058ae80c2ec7c1",
+      "configuration_digest_verified": true,
+      "source_url": "https://huggingface.co/inclusionAI/Ling-3.2-air/blob/ff099487f6f57165e6fa9386ad61fddfafc78b76/modeling_bailing_moe_v3_vl.py",
+      "source_sha256": "5d86ace917478cba64eec013e7328d5d4b8168df8da5290639379ca35d6f7864",
+      "source_snapshot_url": "https://huggingface.co/inclusionAI/Ling-3.2-air/blob/ff099487f6f57165e6fa9386ad61fddfafc78b76/modeling_bailing_moe_v3_vl.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Reviewed text-backbone forward with exact checkpoint config and fixed source snapshots. Multimodal encoders, auxiliary training heads and serving kernels are outside this scope.",
+      "legacy_mechanisms": [
+        "KDA",
+        "MLA",
+        "MoE"
+      ],
+      "reference_status": "component",
+      "bindings": [
+        {
+          "family": "ffn",
+          "variant": "additional_post_2560_768_4",
+          "title": "PostActivationClippedSwiGLU · 2560 → 768 → 2560",
+          "status": "component",
+          "origin": "additional_ffn_extended.json",
+          "scope": "Only the named dense/shared/routed-expert MLP branch; packed projections are split into gate/up weights."
+        }
+      ],
+      "remaining": "Assemble and independently verify entire text backbone; component coverage is not full model parity"
+    },
+    {
+      "model": "deepseek_v4_flash",
+      "name": "DeepSeek-V4-Flash",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/blob/60d8d70770c6776ff598c94bb586a859a38244f1/config.json",
+      "configuration_sha256": "b628e63398a645abc711d92207f8737dd8140f7a4ef1e0a5b3616019e0ddd818",
+      "configuration_digest_verified": true,
+      "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/blob/60d8d70770c6776ff598c94bb586a859a38244f1/inference/model.py",
+      "source_sha256": "ce962f1face79d4f633d36436576214057a7e11443c9789935e1deb5c6cd1d71",
+      "source_snapshot_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/blob/60d8d70770c6776ff598c94bb586a859a38244f1/inference/model.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Reviewed pinned inference-only text backbone. Training implementation, multimodal encoders, auxiliary heads and serving kernels are outside this scope.",
+      "legacy_mechanisms": [
+        "mHC",
+        "CSA",
+        "HCA",
+        "MoE"
+      ],
+      "reference_status": "component",
+      "bindings": [
+        {
+          "family": "KV compression pooling",
+          "variant": "v4-csa-pool",
+          "title": "DeepSeek V4 CSA · overlapping 4-token pooling",
+          "status": "component",
+          "origin": "attention_extended.json",
+          "scope": "One featurewise softmax-weighted pooled vector at each completed group; the first group's previous half is masked; bounded decode state."
+        },
+        {
+          "family": "KV compression pooling",
+          "variant": "v4-hca-pool",
+          "title": "DeepSeek V4 HCA · non-overlapping 128-token pooling",
+          "status": "component",
+          "origin": "attention_extended.json",
+          "scope": "Featurewise learned gate plus positional bias, all completed groups available in HCA (no learned HCA top-k)."
+        },
+        {
+          "family": "Compressed sparse attention",
+          "variant": "compressed-shared-kv-core",
+          "title": "Selected-slot shared K=V attention · window plus compressed bank",
+          "status": "component",
+          "origin": "attention_extended.json",
+          "scope": "Shared float math kernel only; V4, V4.1 and ERNIE HCA share this selected-slot attention core. ERNIE output VHA and gate are not represented by the core."
+        },
+        {
+          "family": "Compressed sparse attention",
+          "variant": "v4-window-projection",
+          "title": "DeepSeek V4/V4.1 · projected shared KV, inverse RoPE, grouped low-rank O",
+          "status": "component",
+          "origin": "attention_extended.json",
+          "scope": "Projection and attention path with either local window or an external compressed bank; reuse indexer's precomputed Q residual without reprojecting."
+        },
+        {
+          "family": "Hyper-connections",
+          "variant": "deepseek-v4-mhc",
+          "title": "DeepSeek V4 · mHC sublayer",
+          "status": "component",
+          "origin": "model_extended.json",
+          "scope": "Mixer equations and collapse/expand schedule from source V4 Block forward (attention and FFN injected)."
+        },
+        {
+          "family": "moe",
+          "variant": "deepseek_v4_hash_moe",
+          "title": "Hash-selected √Softplus MoE · DeepSeek V4",
+          "status": "component",
+          "origin": "routing_extended.json",
+          "scope": "First three V4 text layers: fixed token-ID table determines expert IDs, but projection and sqrt-softplus weights remain input-dependent. FP32 pre-down weighting, shared clipped expert."
+        },
+        {
+          "family": "moe",
+          "variant": "deepseek_v4_score_moe",
+          "title": "Score-selected √Softplus MoE · DeepSeek V4/V4.1",
+          "status": "component",
+          "origin": "routing_extended.json",
+          "scope": "V4 after first 3 hash layers and V4.1 text backbone: corrected scores choose IDs; gather raw scores then normalize according to version. FP32 routing weights applied before expert down projection; FP32 aggregation then cast."
+        },
+        {
+          "family": "ffn",
+          "variant": "deepseek_pre_down_weighted_expert",
+          "title": "Clamped SwiGLU · pre-down weighting",
+          "status": "component",
+          "origin": "routing_extended.json",
+          "scope": "DeepSeek V4/V4.1 Expert.forward with unquantized w1/w3/w2. Routing weights multiply the FP32 activation prior to casting back to input dtype and down projection, unlike most post-down weighted MoEs."
+        }
+      ],
+      "remaining": "Assemble and independently verify entire text backbone; component coverage is not full model parity"
+    },
+    {
+      "model": "kimi_k3",
+      "name": "Kimi-K3",
+      "legacy_atlas": "overview",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/moonshotai/Kimi-K3/blob/0352df43ab9ad7b90c37b473adbcdda2d4a7a66b/config.json",
+      "configuration_sha256": "9710e121a58d03ac92c8d6da287a19541994319afbbe6d6202af001ffd379213",
+      "configuration_digest_verified": true,
+      "source_url": "https://github.com/vllm-project/vllm/blob/c1c04896c1aa7db80c5c6d6872fdcedfa1b3a7f2/vllm/models/kimi_k3/nvidia/model.py",
+      "source_sha256": "90ba458733513c8e76c61b55380902a0a38b209fc638ae4acfdbb4930d704fea",
+      "source_snapshot_url": "https://github.com/vllm-project/vllm/blob/c1c04896c1aa7db80c5c6d6872fdcedfa1b3a7f2/vllm/models/kimi_k3/nvidia/model.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
+      "legacy_mechanisms": [
+        "MLA",
+        "MoE",
+        "KDA",
+        "Attention Residual"
+      ],
+      "reference_status": "not_migrated",
+      "bindings": [],
+      "remaining": "2026-12-05: Pinned Apache-2.0 vLLM K3 text backbone. KDA, NoPE MLA, AttnRes, latent MoE and wrapper dependencies require separate review."
+    },
+    {
+      "model": "kimi_linear",
+      "name": "Kimi-Linear-48B-A3B",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Base/blob/3b171c17bfc4ee348599b6781a2ca8715c21c8dc/config.json",
+      "configuration_sha256": "732c453928a14df15ad7b7bf8c626a02236d10eee80ce63a36aa05df73bc17eb",
+      "configuration_digest_verified": true,
+      "source_url": "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Base/blob/3b171c17bfc4ee348599b6781a2ca8715c21c8dc/modeling_kimi.py",
+      "source_sha256": "de8607248bb5fdcf1bc46bd5a7afc810bdb4bdadd3fa0198dcbb8598a1c5f9f5",
+      "source_snapshot_url": "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Base/blob/3b171c17bfc4ee348599b6781a2ca8715c21c8dc/modeling_kimi.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Reviewed pinned inference-only text backbone. Training implementation, multimodal encoders, auxiliary heads and serving kernels are outside this scope.",
+      "legacy_mechanisms": [
+        "KDA",
+        "MLA",
+        "MoE"
+      ],
+      "reference_status": "component",
+      "bindings": [
+        {
+          "family": "ffn",
+          "variant": "additional_swiglu_2304_9216",
+          "title": "SwiGLU · 2304 → 9216 → 2304",
+          "status": "component",
+          "origin": "additional_ffn_extended.json",
+          "scope": "Only the named dense/shared/routed-expert MLP branch; packed projections are split into gate/up weights."
+        }
+      ],
+      "remaining": "Assemble and independently verify entire text backbone; component coverage is not full model parity"
+    },
+    {
+      "model": "minimax_m3",
+      "name": "MiniMax-M3",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/MiniMaxAI/MiniMax-M3/blob/8f11016727d9e05be3ca12d45ce8ad88ccb2bafe/config.json",
+      "configuration_sha256": "c9c97ce1e4eece60012d5a10ea87717458bfb1f19c2c7a615a3dbff83d090c6b",
+      "configuration_digest_verified": true,
+      "source_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/minimax_m3_vl/modeling_minimax_m3_vl.py",
+      "source_sha256": "1a2a6d18239f047df13b996d3375aa8b1a480d977dac5f4c954b1eaaf3d95bf9",
+      "source_snapshot_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/minimax_m3_vl/modeling_minimax_m3_vl.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Reviewed text-backbone forward with exact checkpoint config and fixed source snapshots. Multimodal encoders, auxiliary training heads and serving kernels are outside this scope.",
+      "legacy_mechanisms": [
+        "GQA",
+        "Block-sparse Attention",
+        "MoE"
+      ],
+      "reference_status": "component",
+      "bindings": [
+        {
+          "family": "ffn",
+          "variant": "additional_affine_6144_3072_7_0",
+          "title": "ClippedSwiGLU · 6144 → 3072 → 6144",
+          "status": "component",
+          "origin": "additional_ffn_extended.json",
+          "scope": "Only the named dense/shared/routed-expert MLP branch; packed projections are split into gate/up weights."
+        }
+      ],
+      "remaining": "Assemble and independently verify entire text backbone; component coverage is not full model parity"
+    },
+    {
+      "model": "inkling_2_small",
+      "name": "Inkling 2 Small",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/thinkingmachines/Inkling-2-Small/blob/885d78bfca61a7e9a498e33cfa7ad35850533b8c/config.json",
+      "configuration_sha256": "58211cb34baf5e71ef4cc12c2f17466775a0bfb2c23d5abae9ecc3bd44f770fb",
+      "configuration_digest_verified": true,
+      "source_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/inkling2/modeling_inkling2.py",
+      "source_sha256": "51293e5fbaf310dfeeda7b83681934e304458b8d141a330b0b2d45cc1bedb202",
+      "source_snapshot_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/inkling2/modeling_inkling2.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Reviewed text-backbone forward with exact checkpoint config and fixed source snapshots. Multimodal encoders, auxiliary training heads and serving kernels are outside this scope.",
+      "legacy_mechanisms": [
+        "Attention Residual",
+        "GQA",
+        "MoE"
+      ],
+      "reference_status": "component",
+      "bindings": [
+        {
+          "family": "Attention residual",
+          "variant": "inkling-attnres",
+          "title": "Inkling 2 · Block Attention Residual",
+          "status": "component",
+          "origin": "model_extended.json",
+          "scope": "Exact normalized key/value residual history attention from source, including independently checked FP32 gradients."
+        }
+      ],
+      "remaining": "Assemble and independently verify entire text backbone; component coverage is not full model parity"
+    },
+    {
+      "model": "hy4_flash",
+      "name": "Hy4-flash",
+      "legacy_atlas": "overview",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/tencent/Hy4-flash/blob/1e3e4005da28b6ef7f53c1298b09c8e00bfc659e/config.json",
+      "configuration_sha256": "7d5bc3f3c80dce47e3b55c10fb39f9f1d9ccf7bd230c21f0527d7daac649753e",
+      "configuration_digest_verified": true,
+      "source_url": "https://github.com/vllm-project/vllm/blob/c1c04896c1aa7db80c5c6d6872fdcedfa1b3a7f2/vllm/models/hy_v4_flash/nvidia/model.py",
+      "source_sha256": "f6a02f545e22bfe8e79c88f586fd03e0cd1454c242dc82b75e7738d8542747c1",
+      "source_snapshot_url": "https://github.com/vllm-project/vllm/blob/c1c04896c1aa7db80c5c6d6872fdcedfa1b3a7f2/vllm/models/hy_v4_flash/nvidia/model.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Text-backbone architecture overview from published configuration and model materials. Operator-level validation and execution costs are pending.",
+      "legacy_mechanisms": [
+        "DSA",
+        "MoE",
+        "Engram"
+      ],
+      "reference_status": "not_migrated",
+      "bindings": [],
+      "remaining": "2026-12-05: Pinned model-specific vLLM Flash forward, hybrid MLA, and config. Inherited common/base implementations and checkpoint alignment pending."
+    },
+    {
+      "model": "mimo_v2_6_flash",
+      "name": "MiMo-V2.6-Flash-RL",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL/blob/9ab15d2b55a7c40b0886b26ca22ef3b52f1d9f92/config.json",
+      "configuration_sha256": "61bea4a0f7a0dd8969f8cae528761e26b697dd12ff63e98804c3f0945492e621",
+      "configuration_digest_verified": true,
+      "source_url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL/blob/9ab15d2b55a7c40b0886b26ca22ef3b52f1d9f92/modeling_mimo_v2.py",
+      "source_sha256": "a8c3cb3aae473bcc15f023010547c919f15eba6546e6ed7efb61a8937b12f3ad",
+      "source_snapshot_url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL/blob/9ab15d2b55a7c40b0886b26ca22ef3b52f1d9f92/modeling_mimo_v2.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Reviewed MiMo text inference forward. The pinned router rejects training mode; training views are logical forward estimates. Multimodal encoders and hardware kernels excluded.",
+      "legacy_mechanisms": [
+        "GQA",
+        "Attention Sink",
+        "MoE"
+      ],
+      "reference_status": "component",
+      "bindings": [
+        {
+          "family": "ffn",
+          "variant": "additional_swiglu_4096_2048",
+          "title": "SwiGLU · 4096 → 2048 → 4096",
+          "status": "component",
+          "origin": "additional_ffn_extended.json",
+          "scope": "Only the named dense/shared/routed-expert MLP branch; packed projections are split into gate/up weights."
+        }
+      ],
+      "remaining": "Assemble and independently verify entire text backbone; component coverage is not full model parity"
+    },
+    {
+      "model": "mistral_small_4",
+      "name": "Mistral-Small-4",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/mistralai/Mistral-Small-4-119B-2603/blob/7ecb947bde3885a67436a956c76681660eb32456/config.json",
+      "configuration_sha256": "113ea221dcf0dc7adc2af52ad84933a5830b663b679a4753a78a98f757de8737",
+      "configuration_digest_verified": true,
+      "source_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/mistral4/modeling_mistral4.py",
+      "source_sha256": "96da6d980a63dba1882921f5a725c70df52538e60fb6113e9adf2ae5a69e03d1",
+      "source_snapshot_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/mistral4/modeling_mistral4.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Reviewed text-backbone forward with exact checkpoint config and fixed source snapshots. Multimodal encoders, auxiliary training heads and serving kernels are outside this scope.",
+      "legacy_mechanisms": [
+        "MLA",
+        "MoE"
+      ],
+      "reference_status": "component",
+      "bindings": [
+        {
+          "family": "ffn",
+          "variant": "additional_swiglu_4096_2048",
+          "title": "SwiGLU · 4096 → 2048 → 4096",
+          "status": "component",
+          "origin": "additional_ffn_extended.json",
+          "scope": "Only the named dense/shared/routed-expert MLP branch; packed projections are split into gate/up weights."
+        }
+      ],
+      "remaining": "Assemble and independently verify entire text backbone; component coverage is not full model parity"
+    },
+    {
+      "model": "nemotron_3_ultra",
+      "name": "Nemotron-3-Ultra",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4/blob/02462641f13d3af838b904f48195b9bb8a1e4ebc/config.json",
+      "configuration_sha256": "0c939f324c8910f5ebdafbe2a56d7e4e074c50042a3b4f26326bf71a3fe33929",
+      "configuration_digest_verified": true,
+      "source_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/nemotron_h/modeling_nemotron_h.py",
+      "source_sha256": "a49ac88809f5935d2a25224e0f38c808dfb82a7d5129a8f5e41e6866b3d0a133",
+      "source_snapshot_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/nemotron_h/modeling_nemotron_h.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Reviewed text-backbone forward with exact checkpoint config and fixed source snapshots. Multimodal encoders, auxiliary training heads and serving kernels are outside this scope.",
+      "legacy_mechanisms": [
+        "GQA",
+        "MoE",
+        "Mamba-2",
+        "LatentMoE"
+      ],
+      "reference_status": "full_reference",
+      "bindings": [
+        {
+          "family": "nemotron_h_text_backbone",
+          "variant": "model_nemotron_3_ultra",
+          "title": "Nemotron-3-Ultra · Text token-to-logits",
+          "status": "full_reference",
+          "origin": "nemotron_model_extended.json",
+          "scope": "Exact pinned Nemotron-H text backbone: single pre-norm residual SSM, NoPE attention, or dense/routed FFN branches; distinct convolution/FP32 recurrent versus logical KV state. Independent original source LM Forward tested through all source-defined layer types and depth at reduced dimensions. Real-config Meta allocation and logical state plan verified."
+        },
+        {
+          "family": "causal-conv",
+          "variant": "recurrent_causal_conv",
+          "title": "Causal depthwise convolution · fixed state",
+          "status": "component",
+          "origin": "recurrent_extended.json",
+          "scope": "Depthwise causal FIR; retain the last kernel-width raw projected samples, not activated outputs."
+        },
+        {
+          "family": "mamba2",
+          "variant": "mamba2_state_step",
+          "title": "Mamba2 · selective state step",
+          "status": "component",
+          "origin": "recurrent_extended.json",
+          "scope": "One selective SSM update after grouped B/C expansion; exp(dt*A) decay, dt*B*x write, C read, D skip."
+        },
+        {
+          "family": "mamba2",
+          "variant": "nemotron_mamba2_mixer",
+          "title": "Nemotron-H · selective SSM mixer",
+          "status": "component",
+          "origin": "recurrent_extended.json",
+          "scope": "Nemotron-H text mixer: projected gate/x/B/C/dt; depthwise conv; selective SSM and D skip; gated grouped norm."
+        },
+        {
+          "family": "ffn",
+          "variant": "relu2_ffn",
+          "title": "ReLU² MLP · non-gated",
+          "status": "component",
+          "origin": "routing_extended.json",
+          "scope": "Nemotron dense, shared and routed MLP inner arithmetic; Ergo leading dense layers only."
+        },
+        {
+          "family": "moe",
+          "variant": "nemotron_latent_moe",
+          "title": "Latent MoE · Nemotron-H",
+          "status": "component",
+          "origin": "routing_extended.json",
+          "scope": "Route on original hidden, down-project once, dispatch latent ReLU² experts, up-project aggregate, add shared full-width MLP."
+        }
+      ],
+      "remaining": null
+    },
+    {
+      "model": "nemotron_3_5_lightning",
+      "name": "Nemotron-3.5-Lightning",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-Base-BF16/blob/434456c9a6753f29d24e23c95d622aaf17111b3b/config.json",
+      "configuration_sha256": "a3827a0f5e311547b40943dc081e3ff2f8a277466e8c1a3df2291e8db8a7617c",
+      "configuration_digest_verified": true,
+      "source_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/nemotron_h/modeling_nemotron_h.py",
+      "source_sha256": "a49ac88809f5935d2a25224e0f38c808dfb82a7d5129a8f5e41e6866b3d0a133",
+      "source_snapshot_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/nemotron_h/modeling_nemotron_h.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Reviewed text-backbone forward with exact checkpoint config and fixed source snapshots. Multimodal encoders, auxiliary training heads and serving kernels are outside this scope.",
+      "legacy_mechanisms": [
+        "GQA",
+        "MoE",
+        "Mamba-2"
+      ],
+      "reference_status": "full_reference",
+      "bindings": [
+        {
+          "family": "nemotron_h_text_backbone",
+          "variant": "model_nemotron_3_5_lightning",
+          "title": "Nemotron-3.5-Lightning · Text token-to-logits",
+          "status": "full_reference",
+          "origin": "nemotron_model_extended.json",
+          "scope": "Exact pinned Nemotron-H text backbone: single pre-norm residual SSM, NoPE attention, or dense/routed FFN branches; distinct convolution/FP32 recurrent versus logical KV state. Independent original source LM Forward tested through all source-defined layer types and depth at reduced dimensions. Real-config Meta allocation and logical state plan verified."
+        },
+        {
+          "family": "causal-conv",
+          "variant": "recurrent_causal_conv",
+          "title": "Causal depthwise convolution · fixed state",
+          "status": "component",
+          "origin": "recurrent_extended.json",
+          "scope": "Depthwise causal FIR; retain the last kernel-width raw projected samples, not activated outputs."
+        },
+        {
+          "family": "mamba2",
+          "variant": "mamba2_state_step",
+          "title": "Mamba2 · selective state step",
+          "status": "component",
+          "origin": "recurrent_extended.json",
+          "scope": "One selective SSM update after grouped B/C expansion; exp(dt*A) decay, dt*B*x write, C read, D skip."
+        },
+        {
+          "family": "mamba2",
+          "variant": "nemotron_mamba2_mixer",
+          "title": "Nemotron-H · selective SSM mixer",
+          "status": "component",
+          "origin": "recurrent_extended.json",
+          "scope": "Nemotron-H text mixer: projected gate/x/B/C/dt; depthwise conv; selective SSM and D skip; gated grouped norm."
+        }
+      ],
+      "remaining": null
+    },
+    {
+      "model": "nemotron_3_5_bolt",
+      "name": "Nemotron-3.5-Bolt",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB/blob/e0590ed2f3a564fd99725d9d891cb09deb7cc201/config.json",
+      "configuration_sha256": "cf4e46f4d6d241e67a91ed949681531d3f378ca0a7e04e3f8af66324098d9587",
+      "configuration_digest_verified": true,
+      "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB/blob/e0590ed2f3a564fd99725d9d891cb09deb7cc201/modeling_nemotron_h.py",
+      "source_sha256": "e1cb5fc02e887983f0a445bf4c1a2604453b2cb2db4624c7004dcf663bbb1b6e",
+      "source_snapshot_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB/blob/e0590ed2f3a564fd99725d9d891cb09deb7cc201/modeling_nemotron_h.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Reviewed text-backbone forward with exact checkpoint config and fixed source snapshots. Multimodal encoders, auxiliary training heads and serving kernels are outside this scope.",
+      "legacy_mechanisms": [
+        "Mamba-2",
+        "GQA",
+        "MoE"
+      ],
+      "reference_status": "component",
+      "bindings": [
+        {
+          "family": "ffn",
+          "variant": "additional_relu2_4096_5376",
+          "title": "ReLU2FFN · 4096 → 5376 → 4096",
+          "status": "component",
+          "origin": "additional_ffn_extended.json",
+          "scope": "Only the named dense/shared/routed-expert MLP branch; packed projections are split into gate/up weights."
+        }
+      ],
+      "remaining": "Assemble and independently verify entire text backbone; component coverage is not full model parity"
+    },
+    {
+      "model": "gemma4_12b",
+      "name": "Gemma 4 12B",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/google/gemma-4-12B/blob/1a2c7729392586f5ecddae8807ee2ef741eabb9a/config.json",
+      "configuration_sha256": "14f38c5492ffc9cbcdf808647ca0c025bb5b9b4eb737526347134d500ace6098",
+      "configuration_digest_verified": true,
+      "source_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/gemma4_unified/modeling_gemma4_unified.py",
+      "source_sha256": "510d2cae9ad38f9cf6549f379e08979c1c29de4de6cbfe2151ce5ae92732ab1e",
+      "source_snapshot_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/gemma4_unified/modeling_gemma4_unified.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Source-reviewed text backbone, tensor flow and declared logical state; production kernels, auxiliary heads and multimodal encoders excluded.",
+      "legacy_mechanisms": [
+        "GQA",
+        "GeGLU",
+        "Shared K/V projection"
+      ],
+      "reference_status": "component",
+      "bindings": [
+        {
+          "family": "ffn",
+          "variant": "geglu_tanh",
+          "title": "GeGLU · tanh GELU",
+          "status": "component",
+          "origin": "routing_extended.json",
+          "scope": "Gemma2/3/4 dense MLP Forward; Gemma4 layer-dependent MLP width remains a Block configuration choice."
+        }
+      ],
+      "remaining": "Assemble and independently verify entire text backbone; component coverage is not full model parity"
+    },
+    {
+      "model": "gemma4_31b",
+      "name": "Gemma 4 31B",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/google/gemma-4-31B/blob/5bbc2fb1c1b2c611d06e3d9f23c170ba21659d89/config.json",
+      "configuration_sha256": "6a81841cad2b6ba06841e23c6afb5f0a27827bc12c64328ffa6338831a21267e",
+      "configuration_digest_verified": true,
+      "source_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/gemma4/modeling_gemma4.py",
+      "source_sha256": "9485fcd93164ece7ec077e39c608459ad7cd02227922459f4c0516dca426f53f",
+      "source_snapshot_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/gemma4/modeling_gemma4.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Source-reviewed text backbone, tensor flow and declared logical state; production kernels, auxiliary heads and multimodal encoders excluded.",
+      "legacy_mechanisms": [
+        "GQA",
+        "GeGLU",
+        "Shared K/V projection"
+      ],
+      "reference_status": "component",
+      "bindings": [
+        {
+          "family": "Gemma4 GQA",
+          "variant": "gemma4-k-equals-v",
+          "title": "Gemma4 global attention · tied raw K/V projection",
+          "status": "component",
+          "origin": "attention_extended.json",
+          "scope": "Only the raw projection is shared; K applies learned normalization + RoPE, V applies gain-free normalization; two numerically different state tensors."
+        }
+      ],
+      "remaining": "Assemble and independently verify entire text backbone; component coverage is not full model parity"
+    },
+    {
+      "model": "gemma4_e4b",
+      "name": "Gemma 4 E4B",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/google/gemma-4-E4B/blob/11b8250ef59eb3ebc5dae7b21144d7b84f2c06dd/config.json",
+      "configuration_sha256": "f27a045f32c39fb9cd930204920de6b0962810cf09929a8810901ffaec780f20",
+      "configuration_digest_verified": true,
+      "source_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/gemma4/modeling_gemma4.py",
+      "source_sha256": "9485fcd93164ece7ec077e39c608459ad7cd02227922459f4c0516dca426f53f",
+      "source_snapshot_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/gemma4/modeling_gemma4.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Reviewed text-backbone forward with exact checkpoint config and fixed source snapshots. Multimodal encoders, auxiliary training heads and serving kernels are outside this scope.",
+      "legacy_mechanisms": [
+        "GQA",
+        "KV Sharing",
+        "PLE"
+      ],
+      "reference_status": "component",
+      "bindings": [
+        {
+          "family": "Gemma4 GQA",
+          "variant": "gemma4-kv-reader",
+          "title": "Gemma4 E4B · cross-layer KV reader",
+          "status": "component",
+          "origin": "attention_extended.json",
+          "scope": "Consumer uses owner's current, fully formed K/V; Q and O remain independent; no duplicate allocation."
+        },
+        {
+          "family": "Per-layer embedding",
+          "variant": "gemma4-ple-table",
+          "title": "Gemma 4 E4B · token + contextual PLE",
+          "status": "component",
+          "origin": "model_extended.json",
+          "scope": "Pinned token-ID PLE lookup, normalized context projection and combination."
+        },
+        {
+          "family": "Per-layer embedding",
+          "variant": "gemma4-ple-injection",
+          "title": "Gemma 4 E4B · PLE residual injection",
+          "status": "component",
+          "origin": "model_extended.json",
+          "scope": "Pinned decoder PLE residual arithmetic, after FFN and before layer scalar."
+        }
+      ],
+      "remaining": "Assemble and independently verify entire text backbone; component coverage is not full model parity"
+    },
+    {
+      "model": "muse_glimmer",
+      "name": "Muse Glimmer 30B",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/meta-models/Muse-Glimmer-30B/blob/1297fd7dfeac4598948a5d15886968435c81c2b7/config.json",
+      "configuration_sha256": "5a9df2d8a385b3d361ab6ae68d73586f4e775033933bd0cd863fb7f3820e6a14",
+      "configuration_digest_verified": true,
+      "source_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/muse_glimmer/modeling_muse_glimmer.py",
+      "source_sha256": "0bdd4135a84c2e8a985b8f967cb3b7d69eadea74a155db03725578f718e66825",
+      "source_snapshot_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/muse_glimmer/modeling_muse_glimmer.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Source-reviewed text backbone, tensor flow and declared logical state; production kernels, auxiliary heads and multimodal encoders excluded.",
+      "legacy_mechanisms": [
+        "GQA",
+        "Gated GQA"
+      ],
+      "reference_status": "component",
+      "bindings": [
+        {
+          "family": "ffn",
+          "variant": "additional_swiglu_6656_19968",
+          "title": "SwiGLU · 6656 → 19968 → 6656",
+          "status": "component",
+          "origin": "additional_ffn_extended.json",
+          "scope": "Only the named dense/shared/routed-expert MLP branch; packed projections are split into gate/up weights."
+        }
+      ],
+      "remaining": "Assemble and independently verify entire text backbone; component coverage is not full model parity"
+    },
+    {
+      "model": "llama_4_maverick",
+      "name": "Llama 4 Maverick",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct/blob/86c5ecb6f2fbddf604c60120125fb202e09f2556/config.json",
+      "configuration_sha256": "cdc4f783d20b7188ce66dd11f9b31d1cd59403c7cd4ee187183d068d85f92ee7",
+      "configuration_digest_verified": true,
+      "source_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/llama4/modeling_llama4.py",
+      "source_sha256": "92d16ea4cd206e33401239e6ebd9704d9e810d8449176f3e98fc9ec8c12aa46d",
+      "source_snapshot_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/llama4/modeling_llama4.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Reviewed text-backbone forward with exact checkpoint config and fixed source snapshots. Multimodal encoders, auxiliary training heads and serving kernels are outside this scope.",
+      "legacy_mechanisms": [
+        "GQA",
+        "MoE"
+      ],
+      "reference_status": "component",
+      "bindings": [
+        {
+          "family": "ffn",
+          "variant": "additional_swiglu_5120_8192",
+          "title": "SwiGLU · 5120 → 8192 → 5120",
+          "status": "component",
+          "origin": "additional_ffn_extended.json",
+          "scope": "Only the named dense/shared/routed-expert MLP branch; packed projections are split into gate/up weights."
+        },
+        {
+          "family": "ffn",
+          "variant": "additional_swiglu_5120_16384",
+          "title": "SwiGLU · 5120 → 16384 → 5120",
+          "status": "component",
+          "origin": "additional_ffn_extended.json",
+          "scope": "Only the named dense/shared/routed-expert MLP branch; packed projections are split into gate/up weights."
+        }
+      ],
+      "remaining": "Assemble and independently verify entire text backbone; component coverage is not full model parity"
+    },
+    {
+      "model": "ling_3_1_flash",
+      "name": "Ling-3.1-flash",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/inclusionAI/Ling-3.1-flash/blob/c252f7838ab7192c982ec503f3a32b32bad0bd1f/config.json",
+      "configuration_sha256": "7b1732fd23b932c203bf77ded8f3af00e16895fa126e8b34d6bdffe1258de256",
+      "configuration_digest_verified": true,
+      "source_url": "https://huggingface.co/inclusionAI/Ling-3.1-flash/blob/c252f7838ab7192c982ec503f3a32b32bad0bd1f/modeling_bailing_moe_v3.py",
+      "source_sha256": "0825ff7b97b41a70410fcbcd100f23b85df830eea209ffe46d11586ca6970bfd",
+      "source_snapshot_url": "https://huggingface.co/inclusionAI/Ling-3.1-flash/blob/c252f7838ab7192c982ec503f3a32b32bad0bd1f/modeling_bailing_moe_v3.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Reviewed text-backbone forward with exact checkpoint config and fixed source snapshots. Multimodal encoders, auxiliary training heads and serving kernels are outside this scope.",
+      "legacy_mechanisms": [
+        "KDA",
+        "MLA",
+        "MoE"
+      ],
+      "reference_status": "component",
+      "bindings": [
+        {
+          "family": "ffn",
+          "variant": "additional_post_4096_1280_10",
+          "title": "PostActivationClippedSwiGLU · 4096 → 1280 → 4096",
+          "status": "component",
+          "origin": "additional_ffn_extended.json",
+          "scope": "Only the named dense/shared/routed-expert MLP branch; packed projections are split into gate/up weights."
+        }
+      ],
+      "remaining": "Assemble and independently verify entire text backbone; component coverage is not full model parity"
+    },
+    {
+      "model": "lfm3_1_7b",
+      "name": "LFM3-1.7B",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/LiquidAI/LFM3-1.7B/blob/f382538cba9c99c6706a608e91c567c7b530b751/config.json",
+      "configuration_sha256": "8c6ae8b8f6d88c87cfb98cf4b5e34e943d0ee07e24215c4121b3159a46e1399d",
+      "configuration_digest_verified": true,
+      "source_url": "https://huggingface.co/LiquidAI/LFM3-1.7B/blob/f382538cba9c99c6706a608e91c567c7b530b751/modeling_lfm3.py",
+      "source_sha256": "e8cd5254ea99ce6bd731b57b10908c2e8b5010ce8315341f895a38484885eeab",
+      "source_snapshot_url": "https://huggingface.co/LiquidAI/LFM3-1.7B/blob/f382538cba9c99c6706a608e91c567c7b530b751/modeling_lfm3.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Source-reviewed text backbone, tensor flow and declared logical state; production kernels, auxiliary heads and multimodal encoders excluded.",
+      "legacy_mechanisms": [
+        "GQA",
+        "Gated GQA"
+      ],
+      "reference_status": "component",
+      "bindings": [
+        {
+          "family": "ffn",
+          "variant": "additional_swiglu_2048_7680",
+          "title": "SwiGLU · 2048 → 7680 → 2048",
+          "status": "component",
+          "origin": "additional_ffn_extended.json",
+          "scope": "Only the named dense/shared/routed-expert MLP branch; packed projections are split into gate/up weights."
+        }
+      ],
+      "remaining": "Assemble and independently verify entire text backbone; component coverage is not full model parity"
+    },
+    {
+      "model": "command_a_plus",
+      "name": "Command A+",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/CohereLabs/command-a-plus-05-2026-w4a4/blob/ebd2d72c0f9a84389c6b057136d38c435aea2700/config.json",
+      "configuration_sha256": "732f1fc1aaaceabdb0f82c6a0dd3b853d5edeb5671fb4d38996efc7eb3ea62d9",
+      "configuration_digest_verified": true,
+      "source_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/cohere2_moe/modeling_cohere2_moe.py",
+      "source_sha256": "d77da5304fb60153b44eb29e0aa65db4a3163ff39e15aa210642cf6cf39cc09a",
+      "source_snapshot_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/cohere2_moe/modeling_cohere2_moe.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Source-reviewed text backbone, tensor flow and declared logical state; production kernels, auxiliary heads and multimodal encoders excluded.",
+      "legacy_mechanisms": [
+        "GQA",
+        "MoE"
+      ],
+      "reference_status": "component",
+      "bindings": [
+        {
+          "family": "ffn",
+          "variant": "additional_swiglu_4096_16384",
+          "title": "SwiGLU · 4096 → 16384 → 4096",
+          "status": "component",
+          "origin": "additional_ffn_extended.json",
+          "scope": "Only the named dense/shared/routed-expert MLP branch; packed projections are split into gate/up weights."
+        },
+        {
+          "family": "parallel_decoder",
+          "variant": "cohere2-parallel-decoder",
+          "title": "Command A Plus · Parallel residual branches",
+          "status": "component",
+          "origin": "parallel_ihc_extended.json",
+          "scope": "Exact pinned decoder branch sequencing and centered norm, both branches read the same normalized hidden. Reference graph composes shared GQA and SwiGLU as reduced illustrative branch modules."
+        }
+      ],
+      "remaining": "Assemble and independently verify entire text backbone; component coverage is not full model parity"
+    },
+    {
+      "model": "granite_4_1_30b",
+      "name": "Granite-4.1-30B-Base",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/ibm-granite/granite-4.1-30b-base/blob/9bb22a92d17f4a51788c4750d32764ed068d94f2/config.json",
+      "configuration_sha256": "55d371a447a90537b838c5ff1f2845808fff000cb0d3e1412d9a1b3a38eb8fa0",
+      "configuration_digest_verified": true,
+      "source_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/granite/modeling_granite.py",
+      "source_sha256": "a3a2cf9347e9e73b132309eda39dc03f6819a5f9699b59b8983702ac1f01baf5",
+      "source_snapshot_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/granite/modeling_granite.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Source-reviewed text backbone, tensor flow and declared logical state; production kernels, auxiliary heads and multimodal encoders excluded.",
+      "legacy_mechanisms": [
+        "GQA"
+      ],
+      "reference_status": "full_reference",
+      "bindings": [
+        {
+          "family": "full_attention_decoder",
+          "variant": "model_granite_4_1_30b",
+          "title": "Granite-4.1-30B-Base · Token-to-logits",
+          "status": "full_reference",
+          "origin": "model_families_extended.json",
+          "scope": "Executable full text backbone from token IDs to all logits, with logical per-layer KV state. Shared GQA, RMSNorm, RoPE, DecoderStack, SwiGLU or routed expert bank. Pinned original eager Forward method parity."
+        }
+      ],
+      "remaining": null
+    },
+    {
+      "model": "trinity_large",
+      "name": "Trinity Large Preview",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/arcee-ai/Trinity-Large-Preview/blob/fe24811cce621d64a499aa22f6718c99d2fbee2d/config.json",
+      "configuration_sha256": "ab43bca1fa33c926a71c0156e3f673b84bc7928f0975450bdac7b8dc6e163c3a",
+      "configuration_digest_verified": true,
+      "source_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/afmoe/modeling_afmoe.py",
+      "source_sha256": "866315c526f7ba366086e7405ef3fe31f011dce4c4939fa4e1cf46fe488d9cd0",
+      "source_snapshot_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/afmoe/modeling_afmoe.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Source-reviewed text backbone, tensor flow and declared logical state; production kernels, auxiliary heads and multimodal encoders excluded.",
+      "legacy_mechanisms": [
+        "GQA",
+        "MoE",
+        "Gated GQA"
+      ],
+      "reference_status": "component",
+      "bindings": [
+        {
+          "family": "ffn",
+          "variant": "additional_swiglu_3072_12288",
+          "title": "SwiGLU · 3072 → 12288 → 3072",
+          "status": "component",
+          "origin": "additional_ffn_extended.json",
+          "scope": "Only the named dense/shared/routed-expert MLP branch; packed projections are split into gate/up weights."
+        }
+      ],
+      "remaining": "Assemble and independently verify entire text backbone; component coverage is not full model parity"
+    },
+    {
+      "model": "seed_oss_36b",
+      "name": "Seed-OSS-36B-Instruct",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct/blob/497f1dca95ebdec98e41d517b9f060ee753c902f/config.json",
+      "configuration_sha256": "09f91799169531b687cbd15e6338aee6105fcbb058193c04faa7ae0344506132",
+      "configuration_digest_verified": true,
+      "source_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/seed_oss/modeling_seed_oss.py",
+      "source_sha256": "ed84b1377162f471d367654933fd8cefbcaba79ae6532c337fa83a375c9cac2f",
+      "source_snapshot_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/seed_oss/modeling_seed_oss.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Source-reviewed text backbone, tensor flow and declared logical state; production kernels, auxiliary heads and multimodal encoders excluded.",
+      "legacy_mechanisms": [
+        "GQA",
+        "SwiGLU"
+      ],
+      "reference_status": "full_reference",
+      "bindings": [
+        {
+          "family": "full_attention_decoder",
+          "variant": "model_seed_oss_36b",
+          "title": "Seed-OSS-36B-Instruct · Token-to-logits",
+          "status": "full_reference",
+          "origin": "model_families_extended.json",
+          "scope": "Executable full text backbone from token IDs to all logits, with logical per-layer KV state. Shared GQA, RMSNorm, RoPE, DecoderStack, SwiGLU or routed expert bank. Pinned original eager Forward method parity."
+        }
+      ],
+      "remaining": null
+    },
+    {
+      "model": "phi_4_multimodal",
+      "name": "Phi-4-multimodal-instruct",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/microsoft/Phi-4-multimodal-instruct/blob/93f923e1a7727d1c4f446756212d9d3e8fcc5d81/config.json",
+      "configuration_sha256": "49e1c05f93d43d7f17715b779a2576235b019f587285d7d914e5b05156253f62",
+      "configuration_digest_verified": true,
+      "source_url": "https://huggingface.co/microsoft/Phi-4-multimodal-instruct/blob/93f923e1a7727d1c4f446756212d9d3e8fcc5d81/modeling_phi4mm.py",
+      "source_sha256": "e2b44eb7a66d6cc54524cee1ff9ba92d0658d435ea8900329ea0dbdb85c6439d",
+      "source_snapshot_url": "https://huggingface.co/microsoft/Phi-4-multimodal-instruct/blob/93f923e1a7727d1c4f446756212d9d3e8fcc5d81/modeling_phi4mm.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Reviewed text-backbone forward with exact checkpoint config and fixed source snapshots. Multimodal encoders, auxiliary training heads and serving kernels are outside this scope.",
+      "legacy_mechanisms": [
+        "GQA",
+        "RoPE",
+        "SwiGLU"
+      ],
+      "reference_status": "component",
+      "bindings": [
+        {
+          "family": "ffn",
+          "variant": "additional_swiglu_3072_8192",
+          "title": "SwiGLU · 3072 → 8192 → 3072",
+          "status": "component",
+          "origin": "additional_ffn_extended.json",
+          "scope": "Only the named dense/shared/routed-expert MLP branch; packed projections are split into gate/up weights."
+        }
+      ],
+      "remaining": "Assemble and independently verify entire text backbone; component coverage is not full model parity"
+    },
+    {
+      "model": "minicpm5_2b",
+      "name": "MiniCPM5-2B",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/openbmb/MiniCPM5-2B/blob/42433e90dad95123ab87729fd7011e7110629556/config.json",
+      "configuration_sha256": "59613157e5357d62bcb121e04cb90f2170b43d789b142380c12c3d4277d95180",
+      "configuration_digest_verified": true,
+      "source_url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/llama/modeling_llama.py",
+      "source_sha256": "372c7cbc56a0d265b43ab5acf96b0e3bc4cdd01010ef64106558206e51258432",
+      "source_snapshot_url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_llama.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Reviewed compatible text-backbone variant; auxiliary training and serving paths excluded.",
+      "legacy_mechanisms": [
+        "GQA",
+        "SwiGLU"
+      ],
+      "reference_status": "full_reference",
+      "bindings": [
+        {
+          "family": "full_attention_decoder",
+          "variant": "model_minicpm5_2b",
+          "title": "MiniCPM5-2B · Token-to-logits",
+          "status": "full_reference",
+          "origin": "model_families_extended.json",
+          "scope": "Executable full text backbone from token IDs to all logits, with logical per-layer KV state. Shared GQA, RMSNorm, RoPE, DecoderStack, SwiGLU or routed expert bank. Pinned original eager Forward method parity."
+        }
+      ],
+      "remaining": null
+    },
+    {
+      "model": "glm_5_3",
+      "name": "GLM-5.3",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/zai-org/GLM-5.3/blob/ba32f8c19c8738e2c57c71798c601d477a7bf844/config.json",
+      "configuration_sha256": "3ac72612095574542f7fff847ada8e59d9199dd8af44bdf625d7e02615572e69",
+      "configuration_digest_verified": true,
+      "source_url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/glm_moe_dsa/modeling_glm_moe_dsa.py",
+      "source_sha256": "f3313b7c1273f1989c68e45735d810541ca2249389051f41d192b036b38d5e4a",
+      "source_snapshot_url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_glm_moe_dsa.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Reviewed compatible text-backbone variant; auxiliary training and serving paths excluded.",
+      "legacy_mechanisms": [
+        "MLA",
+        "DSA",
+        "MoE"
+      ],
+      "reference_status": "full_reference",
+      "bindings": [
+        {
+          "family": "routing",
+          "variant": "63adb9d21dd7",
+          "title": "Shared sparse MoE",
+          "status": "component",
+          "origin": "sparse.json",
+          "scope": "Reviewed routed branch only"
+        },
+        {
+          "family": "DSA",
+          "variant": "glm-dsa-index-owner",
+          "title": "GLM5 · DSA index owner with interleaved RoPE",
+          "status": "component",
+          "origin": "attention_extended.json",
+          "scope": "Same shared DSA arithmetic as DeepSeek, with distinct index RoPE layout and actual GLM owner schedule."
+        },
+        {
+          "family": "DSA",
+          "variant": "glm-dsa-index-reader",
+          "title": "GLM5.3 · cross-layer index reuse",
+          "status": "component",
+          "origin": "attention_extended.json",
+          "scope": "Reader has its own compressed MLA state, but no indexer parameters or index key cache."
+        },
+        {
+          "family": "Composed DSA decoder",
+          "variant": "glm53-shared-dsa-decoder",
+          "title": "GLM-5.3 · complete decoder with DSA index sharing",
+          "status": "full_reference",
+          "origin": "dsa_model_extended.json",
+          "scope": "Complete text logits with exact config's 21 full and 57 shared index layers. Readers have no index parameters/per-sequence index state but own their MLA states. Execute owner selection and pass the same indices within current forward only."
+        }
+      ],
+      "remaining": null
+    },
+    {
+      "model": "qwen3_8_27b",
+      "name": "Qwen3.8-27B",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/Qwen/Qwen3.8-27B/blob/37561816e66b5b9153b1b64c10968c18c1e6f4a0/config.json",
+      "configuration_sha256": "191e0af232104ed8b65258cf3fb2b842e288008baca7633c11b82a1ac7203aab",
+      "configuration_digest_verified": true,
+      "source_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/qwen3_5/modeling_qwen3_5.py",
+      "source_sha256": "80ae053db19ba6e1e7e0a2a77de13e59e0f2617e10ea3b8908ec743eaba4b17b",
+      "source_snapshot_url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_qwen3_5.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Reviewed compatible text-backbone variant; auxiliary training and serving paths excluded.",
+      "legacy_mechanisms": [
+        "GQA",
+        "Gated DeltaNet",
+        "SwiGLU"
+      ],
+      "reference_status": "full_reference",
+      "bindings": [
+        {
+          "family": "GQA variants",
+          "variant": "qwen-output-gated-gqa",
+          "title": "Qwen3.5/3.8 · head-interleaved Q + output gate",
+          "status": "component",
+          "origin": "attention_extended.json",
+          "scope": "Dense full-attention layer only, not the intervening GDN layers."
+        },
+        {
+          "family": "Hybrid Qwen decoder",
+          "variant": "qwen38-27b-hybrid-decoder",
+          "title": "Qwen3.8 27B · GDN + gated GQA + dense FFN",
+          "status": "full_reference",
+          "origin": "hybrid_extended.json",
+          "scope": "Complete contiguous unpadded text, source dense FFN instead of MoE, original GDN and attention layer/math including swish output gate alias."
+        },
+        {
+          "family": "delta-rule-step",
+          "variant": "delta_rule_scalar_step",
+          "title": "Gated DeltaNet · scalar-decay write/read",
+          "status": "component",
+          "origin": "recurrent_extended.json",
+          "scope": "One token after Q/K L2 normalization and Q scale; shared recurrence used by real mixer. Corrects the decayed memory before writing."
+        },
+        {
+          "family": "causal-conv",
+          "variant": "recurrent_causal_conv",
+          "title": "Causal depthwise convolution · fixed state",
+          "status": "component",
+          "origin": "recurrent_extended.json",
+          "scope": "Depthwise causal FIR; retain the last kernel-width raw projected samples, not activated outputs."
+        },
+        {
+          "family": "gdn",
+          "variant": "gdn_silu",
+          "title": "Gated DeltaNet · silu output gate",
+          "status": "component",
+          "origin": "recurrent_extended.json",
+          "scope": "Qwen packed QKV, group-wise value heads, scalar exp-decay, beta correction, norm-then-output gate. Real-config projection/state geometry in model_specs."
+        }
+      ],
+      "remaining": null
+    },
+    {
+      "model": "qwen3_6_35b",
+      "name": "Qwen3.6-35B-A3B",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B/blob/345d467b117d1fd5eda9b879a5988de9ae5f47a7/config.json",
+      "configuration_sha256": "93a4693fa9d8392fbfccd4b3c9873f4bfdcb14fdede978b123d07d19675efe99",
+      "configuration_digest_verified": true,
+      "source_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+      "source_sha256": "0d8c4de0515f57c1adb3016303b1b79370570cd2efd24911b5771302a453c3d0",
+      "source_snapshot_url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_qwen3_5_moe_expansion.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Reviewed compatible text-backbone variant; auxiliary training and serving paths excluded.",
+      "legacy_mechanisms": [
+        "GQA",
+        "Gated DeltaNet",
+        "MoE"
+      ],
+      "reference_status": "full_reference",
+      "bindings": [
+        {
+          "family": "GQA variants",
+          "variant": "qwen-output-gated-gqa",
+          "title": "Qwen3.5/3.8 · head-interleaved Q + output gate",
+          "status": "component",
+          "origin": "attention_extended.json",
+          "scope": "Dense full-attention layer only, not the intervening GDN layers."
+        },
+        {
+          "family": "Hybrid Qwen decoder",
+          "variant": "qwen36-35b-hybrid-decoder",
+          "title": "Qwen3.6 35B-A3B · GDN + gated GQA + MoE",
+          "status": "full_reference",
+          "origin": "hybrid_extended.json",
+          "scope": "Complete contiguous unpadded text logits and distinct mixed state ownership; independently bound configuration shares Qwen3.5 execution implementation."
+        },
+        {
+          "family": "delta-rule-step",
+          "variant": "delta_rule_scalar_step",
+          "title": "Gated DeltaNet · scalar-decay write/read",
+          "status": "component",
+          "origin": "recurrent_extended.json",
+          "scope": "One token after Q/K L2 normalization and Q scale; shared recurrence used by real mixer. Corrects the decayed memory before writing."
+        },
+        {
+          "family": "causal-conv",
+          "variant": "recurrent_causal_conv",
+          "title": "Causal depthwise convolution · fixed state",
+          "status": "component",
+          "origin": "recurrent_extended.json",
+          "scope": "Depthwise causal FIR; retain the last kernel-width raw projected samples, not activated outputs."
+        },
+        {
+          "family": "gdn",
+          "variant": "gdn_silu",
+          "title": "Gated DeltaNet · silu output gate",
+          "status": "component",
+          "origin": "recurrent_extended.json",
+          "scope": "Qwen packed QKV, group-wise value heads, scalar exp-decay, beta correction, norm-then-output gate. Real-config projection/state geometry in model_specs."
+        }
+      ],
+      "remaining": null
+    },
+    {
+      "model": "qwen3_5_397b",
+      "name": "Qwen3.5-397B-A17B",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/Qwen/Qwen3.5-397B-A17B/blob/8472618112abcbd45acbcdc58436aff4233c23f7/config.json",
+      "configuration_sha256": "3ae7fa89c2f7d1354096418ddaf1331e9e0898a8ca11e804fb6dbaa087efb7da",
+      "configuration_digest_verified": true,
+      "source_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+      "source_sha256": "0d8c4de0515f57c1adb3016303b1b79370570cd2efd24911b5771302a453c3d0",
+      "source_snapshot_url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_qwen3_5_moe_expansion.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Reviewed compatible text-backbone variant; auxiliary training and serving paths excluded.",
+      "legacy_mechanisms": [
+        "GQA",
+        "Gated DeltaNet",
+        "MoE"
+      ],
+      "reference_status": "full_reference",
+      "bindings": [
+        {
+          "family": "GQA variants",
+          "variant": "qwen-output-gated-gqa",
+          "title": "Qwen3.5/3.8 · head-interleaved Q + output gate",
+          "status": "component",
+          "origin": "attention_extended.json",
+          "scope": "Dense full-attention layer only, not the intervening GDN layers."
+        },
+        {
+          "family": "Hybrid Qwen decoder",
+          "variant": "qwen35-397b-hybrid-decoder",
+          "title": "Qwen3.5 397B-A17B · GDN + gated GQA + MoE",
+          "status": "full_reference",
+          "origin": "hybrid_extended.json",
+          "scope": "Complete contiguous unpadded text token-to-all-logits reference; original GDN class, full gated attention, MoE including gated shared expert, layer/model/LM forwards executed under matched synthetic reduced weights."
+        },
+        {
+          "family": "delta-rule-step",
+          "variant": "delta_rule_scalar_step",
+          "title": "Gated DeltaNet · scalar-decay write/read",
+          "status": "component",
+          "origin": "recurrent_extended.json",
+          "scope": "One token after Q/K L2 normalization and Q scale; shared recurrence used by real mixer. Corrects the decayed memory before writing."
+        },
+        {
+          "family": "causal-conv",
+          "variant": "recurrent_causal_conv",
+          "title": "Causal depthwise convolution · fixed state",
+          "status": "component",
+          "origin": "recurrent_extended.json",
+          "scope": "Depthwise causal FIR; retain the last kernel-width raw projected samples, not activated outputs."
+        },
+        {
+          "family": "gdn",
+          "variant": "gdn_silu",
+          "title": "Gated DeltaNet · silu output gate",
+          "status": "component",
+          "origin": "recurrent_extended.json",
+          "scope": "Qwen packed QKV, group-wise value heads, scalar exp-decay, beta correction, norm-then-output gate. Real-config projection/state geometry in model_specs."
+        },
+        {
+          "family": "moe",
+          "variant": "qwen_gated_shared_moe",
+          "title": "MoE + sigmoid-gated shared expert",
+          "status": "component",
+          "origin": "routing_extended.json",
+          "scope": "Complete text routed FFN branch with gated always-active shared expert. Pilot SoftmaxRouter, ExpertBank, SparseMoE, SwiGLU reused."
+        }
+      ],
+      "remaining": null
+    },
+    {
+      "model": "qwen3_14b",
+      "name": "Qwen3-14B",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/Qwen/Qwen3-14B/blob/40c069824f4251a91eefaf281ebe4c544efd3e18/config.json",
+      "configuration_sha256": "e73c3664ca09b10a673fef0c22e8a6b456201d49bd4713c9691f775720e8857a",
+      "configuration_digest_verified": true,
+      "source_url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3/modeling_qwen3.py",
+      "source_sha256": "49acd3901cf143ef59bdedecde6dde2389b3b2b36e82edfda7d0bd8e2f2b14d4",
+      "source_snapshot_url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_qwen3.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Text backbone; no checkpoint weights or MTP training path",
+      "legacy_mechanisms": [
+        "GQA",
+        "QK norm",
+        "SwiGLU"
+      ],
+      "reference_status": "full_reference",
+      "bindings": [
+        {
+          "family": "full_attention_decoder",
+          "variant": "pilot-qwen3_14b",
+          "title": "Shared dense decoder",
+          "status": "full_reference",
+          "origin": "decoder.json",
+          "scope": "Token-to-logits, logical KV, reduced pinned source checks"
+        }
+      ],
+      "remaining": null
+    },
+    {
+      "model": "qwen3_235b_a22b",
+      "name": "Qwen3-235B-A22B",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/Qwen/Qwen3-235B-A22B/blob/8efa61729e24bd65b1d152b5ab5409052aa80e65/config.json",
+      "configuration_sha256": "0ecd5d6fe6f2db6739e4e36ab06b88ebe7bd013ef31b9583f43796059a2b23a4",
+      "configuration_digest_verified": true,
+      "source_url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py",
+      "source_sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+      "source_snapshot_url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_qwen3_moe.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Text backbone; no checkpoint weights or MTP training path",
+      "legacy_mechanisms": [
+        "GQA",
+        "MoE"
+      ],
+      "reference_status": "full_reference",
+      "bindings": [
+        {
+          "family": "routing",
+          "variant": "4af1bf2c9556",
+          "title": "Shared sparse MoE",
+          "status": "component",
+          "origin": "sparse.json",
+          "scope": "Reviewed routed branch only"
+        },
+        {
+          "family": "Composed MoE decoder",
+          "variant": "qwen3-235b-moe-decoder",
+          "title": "Qwen3 235B-A22B · QK-Norm GQA + MoE",
+          "status": "full_reference",
+          "origin": "model_extended.json",
+          "scope": "Complete contiguous text token-to-all-logits model under reduced synthetic weights; reuses the same mechanisms as Qwen3 30B with independent source/config binding."
+        }
+      ],
+      "remaining": null
+    },
+    {
+      "model": "qwen3_30b_a3b",
+      "name": "Qwen3-30B-A3B",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/Qwen/Qwen3-30B-A3B/blob/ad44e777bcd18fa416d9da3bd8f70d33ebb85d39/config.json",
+      "configuration_sha256": "2850ddb3bf7aecad20b611e2d44f3077fc8193f4827c93beddd4c02ad63c2297",
+      "configuration_digest_verified": true,
+      "source_url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py",
+      "source_sha256": "dc3c5db0fef900d7ca3b3b9d9abb143871403e14524baf3cc11121892fe12d88",
+      "source_snapshot_url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_qwen3_moe.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Text backbone; no checkpoint weights or MTP training path",
+      "legacy_mechanisms": [
+        "GQA",
+        "MoE"
+      ],
+      "reference_status": "full_reference",
+      "bindings": [
+        {
+          "family": "routing",
+          "variant": "ba3eee890bcf",
+          "title": "Shared sparse MoE",
+          "status": "component",
+          "origin": "sparse.json",
+          "scope": "Reviewed routed branch only"
+        },
+        {
+          "family": "Composed MoE decoder",
+          "variant": "qwen3-30b-moe-decoder",
+          "title": "Qwen3 30B-A3B · QK-Norm GQA + MoE",
+          "status": "full_reference",
+          "origin": "model_extended.json",
+          "scope": "Complete contiguous text token-to-all-logits model using the pinned Qwen3 MoE attention, FFN, layer, model and LM forward bodies, with synthetic reduced weights."
+        }
+      ],
+      "remaining": null
+    },
+    {
+      "model": "qwen3_4b",
+      "name": "Qwen3-4B",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/Qwen/Qwen3-4B/blob/1cfa9a7208912126459214e8b04321603b3df60c/config.json",
+      "configuration_sha256": "8ba006f74fecfaaeb392872a60f4a480e7ec9860153d2e1b769ec81f9a147f8a",
+      "configuration_digest_verified": true,
+      "source_url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/qwen3/modeling_qwen3.py",
+      "source_sha256": "49acd3901cf143ef59bdedecde6dde2389b3b2b36e82edfda7d0bd8e2f2b14d4",
+      "source_snapshot_url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_qwen3.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Text backbone; no checkpoint weights or MTP training path",
+      "legacy_mechanisms": [
+        "GQA",
+        "QK norm",
+        "SwiGLU"
+      ],
+      "reference_status": "full_reference",
+      "bindings": [
+        {
+          "family": "full_attention_decoder",
+          "variant": "pilot-qwen3_4b",
+          "title": "Shared dense decoder",
+          "status": "full_reference",
+          "origin": "decoder.json",
+          "scope": "Token-to-logits, logical KV, reduced pinned source checks"
+        }
+      ],
+      "remaining": null
+    },
+    {
+      "model": "qwen3_8_flash_next",
+      "name": "Qwen3.8-Flash-Next",
+      "legacy_atlas": "full",
+      "configuration_status": "adapted",
+      "configuration_url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/configs/qwen3_8_flash_next.json",
+      "configuration_sha256": "889658f2508e8c61d409b02e70e0d78d8d4452ec65aaafbe129805d213d2e74b",
+      "configuration_digest_verified": true,
+      "source_url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
+      "source_sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+      "source_snapshot_url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Text backbone; only publicly evidenced forward and logical cost/state. Additional evidenced vision input path; MTP forward unavailable in the snapshot.",
+      "legacy_mechanisms": [
+        "QSA",
+        "Gated DeltaNet",
+        "Gated residual",
+        "N-gram embedding",
+        "MoE"
+      ],
+      "reference_status": "component",
+      "bindings": [
+        {
+          "family": "delta-rule-step",
+          "variant": "delta_rule_scalar_step",
+          "title": "Gated DeltaNet · scalar-decay write/read",
+          "status": "component",
+          "origin": "recurrent_extended.json",
+          "scope": "One token after Q/K L2 normalization and Q scale; shared recurrence used by real mixer. Corrects the decayed memory before writing."
+        },
+        {
+          "family": "causal-conv",
+          "variant": "recurrent_causal_conv",
+          "title": "Causal depthwise convolution · fixed state",
+          "status": "component",
+          "origin": "recurrent_extended.json",
+          "scope": "Depthwise causal FIR; retain the last kernel-width raw projected samples, not activated outputs."
+        },
+        {
+          "family": "gdn",
+          "variant": "gdn_sigmoid",
+          "title": "Gated DeltaNet · sigmoid output gate",
+          "status": "component",
+          "origin": "recurrent_extended.json",
+          "scope": "Qwen packed QKV, group-wise value heads, scalar exp-decay, beta correction, norm-then-output gate. Real-config projection/state geometry in model_specs."
+        }
+      ],
+      "remaining": "Assemble and independently verify entire text backbone; component coverage is not full model parity"
+    },
+    {
+      "model": "qwen3_8_max",
+      "name": "Qwen3.8-Max",
+      "legacy_atlas": "full",
+      "configuration_status": "adapted",
+      "configuration_url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/configs/qwen3_8_max.json",
+      "configuration_sha256": "54afd57f76bf0e9ce0a3c540d0e70b6461756e84c82ec3c8b2f545cae2173899",
+      "configuration_digest_verified": true,
+      "source_url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_qwen3_5_moe.py",
+      "source_sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae",
+      "source_snapshot_url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_qwen3_5_moe.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Text backbone; only publicly evidenced forward and logical cost/state. Auxiliary training/serving implementation excluded.",
+      "legacy_mechanisms": [
+        "GQA",
+        "Gated DeltaNet",
+        "MoE"
+      ],
+      "reference_status": "component",
+      "bindings": [
+        {
+          "family": "GQA variants",
+          "variant": "qwen-output-gated-gqa",
+          "title": "Qwen3.5/3.8 · head-interleaved Q + output gate",
+          "status": "component",
+          "origin": "attention_extended.json",
+          "scope": "Dense full-attention layer only, not the intervening GDN layers."
+        },
+        {
+          "family": "delta-rule-step",
+          "variant": "delta_rule_scalar_step",
+          "title": "Gated DeltaNet · scalar-decay write/read",
+          "status": "component",
+          "origin": "recurrent_extended.json",
+          "scope": "One token after Q/K L2 normalization and Q scale; shared recurrence used by real mixer. Corrects the decayed memory before writing."
+        },
+        {
+          "family": "causal-conv",
+          "variant": "recurrent_causal_conv",
+          "title": "Causal depthwise convolution · fixed state",
+          "status": "component",
+          "origin": "recurrent_extended.json",
+          "scope": "Depthwise causal FIR; retain the last kernel-width raw projected samples, not activated outputs."
+        },
+        {
+          "family": "gdn",
+          "variant": "gdn_silu",
+          "title": "Gated DeltaNet · silu output gate",
+          "status": "component",
+          "origin": "recurrent_extended.json",
+          "scope": "Qwen packed QKV, group-wise value heads, scalar exp-decay, beta correction, norm-then-output gate. Real-config projection/state geometry in model_specs."
+        }
+      ],
+      "remaining": "Assemble and independently verify entire text backbone; component coverage is not full model parity"
+    },
+    {
+      "model": "qwen3_8b",
+      "name": "Qwen3-8B",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/Qwen/Qwen3-8B/blob/47719a242beab8f9aecc40ce3928b034dd5dd559/config.json",
+      "configuration_sha256": "f7c4eadfbbf522470667b797a3c89be2524832d2d599797248dc304fff447c30",
+      "configuration_digest_verified": true,
+      "source_url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_qwen3.py",
+      "source_sha256": "49acd3901cf143ef59bdedecde6dde2389b3b2b36e82edfda7d0bd8e2f2b14d4",
+      "source_snapshot_url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_qwen3.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Text backbone; only publicly evidenced forward and logical cost/state. Auxiliary training/serving implementation excluded.",
+      "legacy_mechanisms": [
+        "GQA",
+        "SwiGLU",
+        "QK norm"
+      ],
+      "reference_status": "full_reference",
+      "bindings": [
+        {
+          "family": "full_attention_decoder",
+          "variant": "pilot-qwen3_8b",
+          "title": "Shared dense decoder",
+          "status": "full_reference",
+          "origin": "decoder.json",
+          "scope": "Token-to-logits, logical KV, reduced pinned source checks"
+        }
+      ],
+      "remaining": null
+    },
+    {
+      "model": "deepseek_v3_2",
+      "name": "DeepSeek-V3.2",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2/blob/a7e62ac04ecb2c0a54d736dc46601c5606cf10a6/config.json",
+      "configuration_sha256": "c7fa8b191e9936d8e6a57d864baab82b792fae16a116416cdd3a75ba76bc5af1",
+      "configuration_digest_verified": true,
+      "source_url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py",
+      "source_sha256": "9b9d9ea1a8a785883cf80e3a36c4e7b14a38338cd6d80363f47d1f8c404b34f0",
+      "source_snapshot_url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_deepseek_v32.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Text backbone; no checkpoint weights or MTP training path",
+      "legacy_mechanisms": [
+        "MLA",
+        "DSA",
+        "MoE"
+      ],
+      "reference_status": "full_reference",
+      "bindings": [
+        {
+          "family": "routing",
+          "variant": "4556f7fa11ac",
+          "title": "Shared sparse MoE",
+          "status": "component",
+          "origin": "sparse.json",
+          "scope": "Reviewed routed branch only"
+        },
+        {
+          "family": "DSA",
+          "variant": "deepseek-v32-dsa",
+          "title": "DeepSeek V3.2 · MLA + token index owner",
+          "status": "component",
+          "origin": "attention_extended.json",
+          "scope": "Compressed MLA KV + independent index key state; score rectified per head, weighted sum, causal Top-K; use sparse choices to build eager mask."
+        },
+        {
+          "family": "Composed DSA decoder",
+          "variant": "deepseek-v32-dsa-decoder",
+          "title": "DeepSeek V3.2 · complete MLA + DSA + MoE text decoder",
+          "status": "full_reference",
+          "origin": "dsa_model_extended.json",
+          "scope": "Complete token IDs to all logits, composed pre-norm blocks, pinned YaRN, DSA with one lightweight index key per layer, dense first 3 and MoE remaining layers."
+        }
+      ],
+      "remaining": null
+    },
+    {
+      "model": "deepseek_v3",
+      "name": "DeepSeek-V3",
+      "legacy_atlas": "full",
+      "configuration_status": "adapted",
+      "configuration_url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/configs/deepseek_v3.json",
+      "configuration_sha256": "f84b12e19adf784f3ccdc860eb26cbc4f54f4d1fe61bebf434a10c57bbd20632",
+      "configuration_digest_verified": true,
+      "source_url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_deepseek_v3.py",
+      "source_sha256": "5d7d49e04ff97409400f186879f3464beb6bd2c5a4a562426ebb6e142a331a2e",
+      "source_snapshot_url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_deepseek_v3.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Text backbone; only publicly evidenced forward and logical cost/state. Auxiliary training/serving implementation excluded.",
+      "legacy_mechanisms": [
+        "MLA",
+        "MoE"
+      ],
+      "reference_status": "component",
+      "bindings": [
+        {
+          "family": "routing",
+          "variant": "4556f7fa11ac",
+          "title": "Shared sparse MoE",
+          "status": "component",
+          "origin": "sparse.json",
+          "scope": "Reviewed routed branch only"
+        }
+      ],
+      "remaining": "Assemble and independently verify entire text backbone; component coverage is not full model parity"
+    },
+    {
+      "model": "deepseek_v3_1",
+      "name": "DeepSeek-V3.1",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.1/blob/c0781d039fb7a1ba2abc4add0bdc293e92d2b8db/config.json",
+      "configuration_sha256": "3e5d192d745758862b0a3e6338ee181991db49933dbbd3185e1bde34944e7bad",
+      "configuration_digest_verified": true,
+      "source_url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/deepseek_v3/modeling_deepseek_v3.py",
+      "source_sha256": "5d7d49e04ff97409400f186879f3464beb6bd2c5a4a562426ebb6e142a331a2e",
+      "source_snapshot_url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_deepseek_v3.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Text backbone; no checkpoint weights or MTP training path",
+      "legacy_mechanisms": [
+        "MLA",
+        "MoE"
+      ],
+      "reference_status": "full_reference",
+      "bindings": [
+        {
+          "family": "routing",
+          "variant": "4556f7fa11ac",
+          "title": "Shared sparse MoE",
+          "status": "component",
+          "origin": "sparse.json",
+          "scope": "Reviewed routed branch only"
+        },
+        {
+          "family": "attention",
+          "variant": "pilot-mla",
+          "title": "Compressed MLA",
+          "status": "component",
+          "origin": "sparse.json",
+          "scope": "Full-attention MLA only"
+        },
+        {
+          "family": "Composed MoE decoder",
+          "variant": "deepseek-v31-mla-decoder",
+          "title": "DeepSeek V3.1 · compressed MLA + grouped sigmoid MoE",
+          "status": "full_reference",
+          "origin": "model_extended.json",
+          "scope": "Complete text logits with YaRN position factors, compressed latent and rotary K state, dense first layers and MoE later layers. Expanded MLA and absorbed FP32 arithmetic both tested against pinned upstream."
+        }
+      ],
+      "remaining": null
+    },
+    {
+      "model": "gpt_oss_120b",
+      "name": "gpt-oss-120b",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/openai/gpt-oss-120b/blob/b5c939de8f754692c1647ca79fbf85e8c1e70f8a/config.json",
+      "configuration_sha256": "933aeb666a3fd851133ddd7686414f369bc564c4185fb5704416550879f10566",
+      "configuration_digest_verified": true,
+      "source_url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py",
+      "source_sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+      "source_snapshot_url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_gpt_oss.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Text backbone; no checkpoint weights or MTP training path",
+      "legacy_mechanisms": [
+        "GQA",
+        "MoE",
+        "Sliding-window",
+        "Attention sink"
+      ],
+      "reference_status": "full_reference",
+      "bindings": [
+        {
+          "family": "GQA variants",
+          "variant": "gpt-oss-sink-gqa",
+          "title": "GPT-OSS · sliding/full GQA with a softmax sink",
+          "status": "component",
+          "origin": "attention_extended.json",
+          "scope": "The sink only adds probability mass to the softmax denominator; the weighted value sum excludes it."
+        },
+        {
+          "family": "gpt_oss_decoder",
+          "variant": "model_gpt_oss_120b",
+          "title": "GPT-OSS 120B · Token-to-logits",
+          "status": "full_reference",
+          "origin": "gpt_oss_model_extended.json",
+          "scope": "Complete text backbone with alternating full and sliding GQA, learned attention sink, half-width YaRN factor layout, FP32-gain RMSNorm, biased top-logit MoE with affine clipped SwiGLU, residuals and untied LM head. Exact per-layer logical KV read/write plan; reduced source-forward parity including source logits."
+        },
+        {
+          "family": "ffn",
+          "variant": "gpt_oss_affine_swiglu",
+          "title": "GPT-OSS · affine clipped SwiGLU",
+          "status": "component",
+          "origin": "routing_extended.json",
+          "scope": "GPT-OSS experts with transposed/interleaved packed weights mapped to three linear projections; preserves separate bias addition and affine GLU."
+        },
+        {
+          "family": "router",
+          "variant": "logit_topk_router",
+          "title": "Top-K logits → softmax · GPT-OSS",
+          "status": "component",
+          "origin": "routing_extended.json",
+          "scope": "Select by raw logits and softmax only the selected scores; retains source BF16 score precision."
+        }
+      ],
+      "remaining": null
+    },
+    {
+      "model": "gpt_oss_20b",
+      "name": "gpt-oss-20b",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/openai/gpt-oss-20b/blob/6cee5e81ee83917806bbde320786a8fb61efebee/config.json",
+      "configuration_sha256": "3a2a26ded679375b7928ddeca59764df7cea83220c1961035f6d6e232659e9ce",
+      "configuration_digest_verified": true,
+      "source_url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gpt_oss/modeling_gpt_oss.py",
+      "source_sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+      "source_snapshot_url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_gpt_oss.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Text backbone; no checkpoint weights or MTP training path",
+      "legacy_mechanisms": [
+        "GQA",
+        "MoE",
+        "Sliding-window",
+        "Attention sink"
+      ],
+      "reference_status": "full_reference",
+      "bindings": [
+        {
+          "family": "GQA variants",
+          "variant": "gpt-oss-sink-gqa",
+          "title": "GPT-OSS · sliding/full GQA with a softmax sink",
+          "status": "component",
+          "origin": "attention_extended.json",
+          "scope": "The sink only adds probability mass to the softmax denominator; the weighted value sum excludes it."
+        },
+        {
+          "family": "gpt_oss_decoder",
+          "variant": "model_gpt_oss_20b",
+          "title": "GPT-OSS 20B · Token-to-logits",
+          "status": "full_reference",
+          "origin": "gpt_oss_model_extended.json",
+          "scope": "Complete text backbone with alternating full and sliding GQA, learned attention sink, half-width YaRN factor layout, FP32-gain RMSNorm, biased top-logit MoE with affine clipped SwiGLU, residuals and untied LM head. Exact per-layer logical KV read/write plan; reduced source-forward parity including source logits."
+        },
+        {
+          "family": "ffn",
+          "variant": "gpt_oss_affine_swiglu",
+          "title": "GPT-OSS · affine clipped SwiGLU",
+          "status": "component",
+          "origin": "routing_extended.json",
+          "scope": "GPT-OSS experts with transposed/interleaved packed weights mapped to three linear projections; preserves separate bias addition and affine GLU."
+        },
+        {
+          "family": "router",
+          "variant": "logit_topk_router",
+          "title": "Top-K logits → softmax · GPT-OSS",
+          "status": "component",
+          "origin": "routing_extended.json",
+          "scope": "Select by raw logits and softmax only the selected scores; retains source BF16 score precision."
+        }
+      ],
+      "remaining": null
+    },
+    {
+      "model": "glm_5",
+      "name": "GLM-5",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/zai-org/GLM-5/blob/c183ef8c61faee82855eca1ed9bb3a9a7ce3b0b2/config.json",
+      "configuration_sha256": "308d3ceebe7bd9c2246d20550d5b793098dd03838d1e504f8236063ae152bcae",
+      "configuration_digest_verified": true,
+      "source_url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/glm_moe_dsa/modeling_glm_moe_dsa.py",
+      "source_sha256": "f3313b7c1273f1989c68e45735d810541ca2249389051f41d192b036b38d5e4a",
+      "source_snapshot_url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_glm_moe_dsa.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Text backbone; no checkpoint weights or MTP training path",
+      "legacy_mechanisms": [
+        "MLA",
+        "DSA",
+        "MoE"
+      ],
+      "reference_status": "full_reference",
+      "bindings": [
+        {
+          "family": "routing",
+          "variant": "63adb9d21dd7",
+          "title": "Shared sparse MoE",
+          "status": "component",
+          "origin": "sparse.json",
+          "scope": "Reviewed routed branch only"
+        },
+        {
+          "family": "DSA",
+          "variant": "glm-dsa-index-owner",
+          "title": "GLM5 · DSA index owner with interleaved RoPE",
+          "status": "component",
+          "origin": "attention_extended.json",
+          "scope": "Same shared DSA arithmetic as DeepSeek, with distinct index RoPE layout and actual GLM owner schedule."
+        },
+        {
+          "family": "Composed DSA decoder",
+          "variant": "glm5-dsa-decoder",
+          "title": "GLM-5 · complete MLA + DSA + MoE text decoder",
+          "status": "full_reference",
+          "origin": "dsa_model_extended.json",
+          "scope": "Complete text logits, GLM-specific interleaved index RoPE, normalized default owner schedule, independently owned latent/rotary/index state."
+        }
+      ],
+      "remaining": null
+    },
+    {
+      "model": "glm_4_5",
+      "name": "GLM-4.5",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/zai-org/GLM-4.5/blob/cbb2c7cfb52fa128a9660cb1a7a78e017899e115/config.json",
+      "configuration_sha256": "a5dbd07371a8a51b0013a63a7a70543a7094af1a9598812b537133e6da78dda7",
+      "configuration_digest_verified": true,
+      "source_url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/glm4_moe/modeling_glm4_moe.py",
+      "source_sha256": "84e05b3778f689a36f0e3af61fb4f29a9c6ca709b2788ef386b3afe992cfe413",
+      "source_snapshot_url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_glm4_moe.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Text backbone; no checkpoint weights or MTP training path",
+      "legacy_mechanisms": [
+        "GQA",
+        "MoE"
+      ],
+      "reference_status": "full_reference",
+      "bindings": [
+        {
+          "family": "routing",
+          "variant": "42b48c4dc641",
+          "title": "Shared sparse MoE",
+          "status": "component",
+          "origin": "sparse.json",
+          "scope": "Reviewed routed branch only"
+        },
+        {
+          "family": "GQA variants",
+          "variant": "glm4-partial-gqa",
+          "title": "GLM4 MoE · partial RoPE + optional QK RMSNorm",
+          "status": "component",
+          "origin": "attention_extended.json",
+          "scope": "Projection, optional Q/K norm, partial prefix half-split RoPE, dense GQA, logical K/V append and bias-free O projection."
+        },
+        {
+          "family": "Composed MoE decoder",
+          "variant": "glm45-moe-decoder",
+          "title": "GLM-4.5 · partial-RoPE GQA + MoE",
+          "status": "full_reference",
+          "origin": "model_extended.json",
+          "scope": "Complete reduced text logits, independently checked source partial RoPE, QK normalization, independent output bias policy, grouped sigmoid routing and two residual branches."
+        }
+      ],
+      "remaining": null
+    },
+    {
+      "model": "glm_4_5_air",
+      "name": "GLM-4.5-Air",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/zai-org/GLM-4.5-Air/blob/a24ceef6ce4f3536971efe9b778bdaa1bab18daa/config.json",
+      "configuration_sha256": "e59f21d7be4b4b917d80bb3a2d1211356d29cf3aeff93372523daf7d0ffb839d",
+      "configuration_digest_verified": true,
+      "source_url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/glm4_moe/modeling_glm4_moe.py",
+      "source_sha256": "84e05b3778f689a36f0e3af61fb4f29a9c6ca709b2788ef386b3afe992cfe413",
+      "source_snapshot_url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_glm4_moe.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Text backbone; no checkpoint weights or MTP training path",
+      "legacy_mechanisms": [
+        "GQA",
+        "MoE"
+      ],
+      "reference_status": "full_reference",
+      "bindings": [
+        {
+          "family": "GQA variants",
+          "variant": "glm4-partial-gqa",
+          "title": "GLM4 MoE · partial RoPE + optional QK RMSNorm",
+          "status": "component",
+          "origin": "attention_extended.json",
+          "scope": "Projection, optional Q/K norm, partial prefix half-split RoPE, dense GQA, logical K/V append and bias-free O projection."
+        },
+        {
+          "family": "Composed MoE decoder",
+          "variant": "glm45-air-moe-decoder",
+          "title": "GLM-4.5-Air · partial-RoPE GQA without QK-Norm",
+          "status": "full_reference",
+          "origin": "model_extended.json",
+          "scope": "Complete reduced text logits with QK-Norm omitted as specified by Air configuration."
+        }
+      ],
+      "remaining": null
+    },
+    {
+      "model": "glm_4_7",
+      "name": "GLM-4.7",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/zai-org/GLM-4.7/blob/602d01efcdd332c5238ca4bcede555defbe83eb7/config.json",
+      "configuration_sha256": "f713924a536ac1965d8af2a3144d3a0ce0acae94f0fbfd7407240cbafcb08c53",
+      "configuration_digest_verified": true,
+      "source_url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/glm4_moe/modeling_glm4_moe.py",
+      "source_sha256": "84e05b3778f689a36f0e3af61fb4f29a9c6ca709b2788ef386b3afe992cfe413",
+      "source_snapshot_url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_glm4_moe.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Text backbone; no checkpoint weights or MTP training path",
+      "legacy_mechanisms": [
+        "GQA",
+        "MoE"
+      ],
+      "reference_status": "full_reference",
+      "bindings": [
+        {
+          "family": "GQA variants",
+          "variant": "glm4-partial-gqa",
+          "title": "GLM4 MoE · partial RoPE + optional QK RMSNorm",
+          "status": "component",
+          "origin": "attention_extended.json",
+          "scope": "Projection, optional Q/K norm, partial prefix half-split RoPE, dense GQA, logical K/V append and bias-free O projection."
+        },
+        {
+          "family": "Composed MoE decoder",
+          "variant": "glm47-moe-decoder",
+          "title": "GLM-4.7 · partial-RoPE GQA + MoE",
+          "status": "full_reference",
+          "origin": "model_extended.json",
+          "scope": "Complete reduced text logits, same source mechanism as GLM-4.5 with its independently pinned configuration."
+        }
+      ],
+      "remaining": null
+    },
+    {
+      "model": "minimax_m2_5",
+      "name": "MiniMax-M2.5",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/MiniMaxAI/MiniMax-M2.5/blob/36f171c15db66576b4b40a4011eb77fe9ac770c2/config.json",
+      "configuration_sha256": "3372a31ecbdba614b309cfa5b3dfec33ceea3c580cb9612ff35345d92ced8618",
+      "configuration_digest_verified": true,
+      "source_url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/minimax_m2/modeling_minimax_m2.py",
+      "source_sha256": "d735307df382a41ec35d7deccd6a8aa1bec848f491996453e6e7f40fc7265282",
+      "source_snapshot_url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_minimax_m2.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Text backbone; no checkpoint weights or MTP training path",
+      "legacy_mechanisms": [
+        "MoE",
+        "QK norm"
+      ],
+      "reference_status": "full_reference",
+      "bindings": [
+        {
+          "family": "attention",
+          "variant": "minimax_full_width_qk_norm",
+          "title": "GQA · full-projection Q/K RMSNorm",
+          "status": "component",
+          "origin": "minimax_model_extended.json",
+          "scope": "Q and K are independently RMS-normalized across flattened projected width before splitting, not per-head RMSNorm; then partial prefix RoPE, shared GQA and logical KV caching."
+        },
+        {
+          "family": "full_attention_decoder",
+          "variant": "model_minimax_m2_5",
+          "title": "MiniMax M2.5 · Token-to-logits",
+          "status": "full_reference",
+          "origin": "minimax_model_extended.json",
+          "scope": "Complete main text backbone (MTP speculative modules explicitly excluded). Same reviewed computation as M2: full GQA, flattened-width Q/K RMSNorm, partial RoPE, sigmoid correction routing, SwiGLU experts. Missing attention dropout and jitter fields supplied only by pinned configuration class defaults."
+        },
+        {
+          "family": "router",
+          "variant": "sigmoid_correction_router",
+          "title": "Corrected sigmoid · MiniMax M2",
+          "status": "component",
+          "origin": "routing_extended.json",
+          "scope": "Ungrouped (no implicit grouped Top2 constraint) corrected sigmoid scores for token-choice Top-K, uncorrected scores for mixture weights."
+        }
+      ],
+      "remaining": null
+    },
+    {
+      "model": "minimax_m2",
+      "name": "MiniMax-M2",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/MiniMaxAI/MiniMax-M2/blob/2a6104622dd83ee7e424e7d218736021a56745bd/config.json",
+      "configuration_sha256": "03d0b726553f72ee799f30f52f77b9292b873714abda76ee7e2683953373db87",
+      "configuration_digest_verified": true,
+      "source_url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/minimax_m2/modeling_minimax_m2.py",
+      "source_sha256": "d735307df382a41ec35d7deccd6a8aa1bec848f491996453e6e7f40fc7265282",
+      "source_snapshot_url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_minimax_m2.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Text backbone; no checkpoint weights or MTP training path",
+      "legacy_mechanisms": [
+        "MoE",
+        "QK norm"
+      ],
+      "reference_status": "full_reference",
+      "bindings": [
+        {
+          "family": "attention",
+          "variant": "minimax_full_width_qk_norm",
+          "title": "GQA · full-projection Q/K RMSNorm",
+          "status": "component",
+          "origin": "minimax_model_extended.json",
+          "scope": "Q and K are independently RMS-normalized across flattened projected width before splitting, not per-head RMSNorm; then partial prefix RoPE, shared GQA and logical KV caching."
+        },
+        {
+          "family": "full_attention_decoder",
+          "variant": "model_minimax_m2",
+          "title": "MiniMax M2 · Token-to-logits",
+          "status": "full_reference",
+          "origin": "minimax_model_extended.json",
+          "scope": "Complete main text backbone (MTP speculative modules explicitly excluded). Full causal GQA, flattened-width Q/K RMSNorm, partial RoPE, sigmoid corrected router, routed SwiGLU, two residual additions, exact logical KV owner/layer and all logits."
+        },
+        {
+          "family": "router",
+          "variant": "sigmoid_correction_router",
+          "title": "Corrected sigmoid · MiniMax M2",
+          "status": "component",
+          "origin": "routing_extended.json",
+          "scope": "Ungrouped (no implicit grouped Top2 constraint) corrected sigmoid scores for token-choice Top-K, uncorrected scores for mixture weights."
+        }
+      ],
+      "remaining": null
+    },
+    {
+      "model": "nemotron_3_nano",
+      "name": "Nemotron 3 Nano (30B-A3B)",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-Base-BF16/blob/9cd006ec038eff4313b6dfb2cbb355584cdf51eb/config.json",
+      "configuration_sha256": "c78db134b3aecd82042b9a573bd0d71acabfee3f1b4d082fe78d1c1d317cebfb",
+      "configuration_digest_verified": true,
+      "source_url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_nemotron_h.py",
+      "source_sha256": "e469efaf59df2a3a3d2b373fac5fb09cc3e9298a523c793bf650c54bedb05894",
+      "source_snapshot_url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_nemotron_h.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Text backbone; only publicly evidenced forward and logical cost/state. Auxiliary training/serving implementation excluded.",
+      "legacy_mechanisms": [
+        "GQA",
+        "Mamba-2",
+        "MoE"
+      ],
+      "reference_status": "full_reference",
+      "bindings": [
+        {
+          "family": "nemotron_h_text_backbone",
+          "variant": "model_nemotron_3_nano",
+          "title": "Nemotron 3 Nano (30B-A3B) · Text token-to-logits",
+          "status": "full_reference",
+          "origin": "nemotron_model_extended.json",
+          "scope": "Exact pinned Nemotron-H text backbone: single pre-norm residual SSM, NoPE attention, or dense/routed FFN branches; distinct convolution/FP32 recurrent versus logical KV state. Independent original source LM Forward tested through all source-defined layer types and depth at reduced dimensions. Real-config Meta allocation and logical state plan verified."
+        },
+        {
+          "family": "causal-conv",
+          "variant": "recurrent_causal_conv",
+          "title": "Causal depthwise convolution · fixed state",
+          "status": "component",
+          "origin": "recurrent_extended.json",
+          "scope": "Depthwise causal FIR; retain the last kernel-width raw projected samples, not activated outputs."
+        },
+        {
+          "family": "mamba2",
+          "variant": "mamba2_state_step",
+          "title": "Mamba2 · selective state step",
+          "status": "component",
+          "origin": "recurrent_extended.json",
+          "scope": "One selective SSM update after grouped B/C expansion; exp(dt*A) decay, dt*B*x write, C read, D skip."
+        },
+        {
+          "family": "mamba2",
+          "variant": "nemotron_mamba2_mixer",
+          "title": "Nemotron-H · selective SSM mixer",
+          "status": "component",
+          "origin": "recurrent_extended.json",
+          "scope": "Nemotron-H text mixer: projected gate/x/B/C/dt; depthwise conv; selective SSM and D skip; gated grouped norm."
+        },
+        {
+          "family": "ffn",
+          "variant": "relu2_ffn",
+          "title": "ReLU² MLP · non-gated",
+          "status": "component",
+          "origin": "routing_extended.json",
+          "scope": "Nemotron dense, shared and routed MLP inner arithmetic; Ergo leading dense layers only."
+        }
+      ],
+      "remaining": null
+    },
+    {
+      "model": "llama_3_1_8b",
+      "name": "Llama 3.1 8B",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/unsloth/Meta-Llama-3.1-8B-Instruct/blob/a2856192dd7c25b842431f39c179a6c2c2f627d1/config.json",
+      "configuration_sha256": "073b48b1c601acd5e592000aaf13131055f26bb22e8fc71befced9b9213b6799",
+      "configuration_digest_verified": true,
+      "source_url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/llama/modeling_llama.py",
+      "source_sha256": "372c7cbc56a0d265b43ab5acf96b0e3bc4cdd01010ef64106558206e51258432",
+      "source_snapshot_url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_llama.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Text backbone; no checkpoint weights or MTP training path; public mirror configuration, reviewed text forward only",
+      "legacy_mechanisms": [
+        "GQA",
+        "SwiGLU"
+      ],
+      "reference_status": "full_reference",
+      "bindings": [
+        {
+          "family": "full_attention_decoder",
+          "variant": "pilot-llama_3_1_8b",
+          "title": "Shared dense decoder",
+          "status": "full_reference",
+          "origin": "decoder.json",
+          "scope": "Token-to-logits, logical KV, reduced pinned source checks"
+        }
+      ],
+      "remaining": null
+    },
+    {
+      "model": "llama_3_2_3b",
+      "name": "Llama 3.2 3B",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/project-free-llama/Llama-3.2-3B/blob/b5ad1fc554552663cba7169f6ae42f908344d8d6/config.json",
+      "configuration_sha256": "35f063e9f381e8678eea34bc56c3ecef3c6d10149f6b2cbdf27b8ee1bad3073d",
+      "configuration_digest_verified": true,
+      "source_url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_llama.py",
+      "source_sha256": "372c7cbc56a0d265b43ab5acf96b0e3bc4cdd01010ef64106558206e51258432",
+      "source_snapshot_url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_llama.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Text backbone; only publicly evidenced forward and logical cost/state. Configuration from a public mirror.",
+      "legacy_mechanisms": [
+        "GQA",
+        "SwiGLU"
+      ],
+      "reference_status": "full_reference",
+      "bindings": [
+        {
+          "family": "full_attention_decoder",
+          "variant": "pilot-llama_3_2_3b",
+          "title": "Shared dense decoder",
+          "status": "full_reference",
+          "origin": "decoder.json",
+          "scope": "Token-to-logits, logical KV, reduced pinned source checks"
+        }
+      ],
+      "remaining": null
+    },
+    {
+      "model": "gemma3_4b",
+      "name": "Gemma 3 (4B)",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/unsloth/gemma-3-4b-it/blob/bf46152c47f5dd20b896357cb51abc4c03b8ee8c/config.json",
+      "configuration_sha256": "6bed1ab02267c629a6937cf021c0c7bee97b5e2131d5c262e338aeac794db4df",
+      "configuration_digest_verified": true,
+      "source_url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/gemma3/modeling_gemma3.py",
+      "source_sha256": "511a2998e742678482114022f78d16a70e236361687dd3e8991c0b01bc4a3220",
+      "source_snapshot_url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_gemma3.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Text backbone; no checkpoint weights or MTP training path; public mirror configuration, reviewed text forward only",
+      "legacy_mechanisms": [
+        "GQA",
+        "Sliding-window",
+        "GeGLU"
+      ],
+      "reference_status": "component",
+      "bindings": [
+        {
+          "family": "ffn",
+          "variant": "geglu_tanh",
+          "title": "GeGLU · tanh GELU",
+          "status": "component",
+          "origin": "routing_extended.json",
+          "scope": "Gemma2/3/4 dense MLP Forward; Gemma4 layer-dependent MLP width remains a Block configuration choice."
+        }
+      ],
+      "remaining": "Assemble and independently verify entire text backbone; component coverage is not full model parity"
+    },
+    {
+      "model": "gemma2_9b_it",
+      "name": "Gemma 2 (9B)",
+      "legacy_atlas": "full",
+      "configuration_status": "adapted",
+      "configuration_url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/configs/gemma2_9b_it.json",
+      "configuration_sha256": "7b881c1a317cc0ff34d36efdbd3668c10a2e7e6d5acae600a07f62bdd74d2cf8",
+      "configuration_digest_verified": true,
+      "source_url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_gemma2.py",
+      "source_sha256": "79611ed9e2e55a2106c4c07da56d35cec98f919ea616bcfe14c9ecd3b8939b06",
+      "source_snapshot_url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_gemma2.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Text backbone; only publicly evidenced forward and logical cost/state. Configuration from a public mirror.",
+      "legacy_mechanisms": [
+        "GQA",
+        "Sliding-window",
+        "GeGLU"
+      ],
+      "reference_status": "component",
+      "bindings": [
+        {
+          "family": "ffn",
+          "variant": "geglu_tanh",
+          "title": "GeGLU · tanh GELU",
+          "status": "component",
+          "origin": "routing_extended.json",
+          "scope": "Gemma2/3/4 dense MLP Forward; Gemma4 layer-dependent MLP width remains a Block configuration choice."
+        }
+      ],
+      "remaining": "Assemble and independently verify entire text backbone; component coverage is not full model parity"
+    },
+    {
+      "model": "mistral_7b_v03",
+      "name": "Mistral 7B Instruct v0.3",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3/blob/c170c708c41dac9275d15a8fff4eca08d52bab71/config.json",
+      "configuration_sha256": "affafc6478ec0fd07a32f0ca57aa2fc57743f4d17d6730f86a96ac24d1507f99",
+      "configuration_digest_verified": true,
+      "source_url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/mistral/modeling_mistral.py",
+      "source_sha256": "28da84fbf15a182ed8dd0288035678d77ba0cdb263269f876e7c809e3f57d265",
+      "source_snapshot_url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_mistral.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Text backbone; no checkpoint weights or MTP training path",
+      "legacy_mechanisms": [
+        "GQA",
+        "SwiGLU"
+      ],
+      "reference_status": "full_reference",
+      "bindings": [
+        {
+          "family": "full_attention_decoder",
+          "variant": "model_mistral_7b_v03",
+          "title": "Mistral 7B Instruct v0.3 · Token-to-logits",
+          "status": "full_reference",
+          "origin": "model_families_extended.json",
+          "scope": "Executable full text backbone from token IDs to all logits, with logical per-layer KV state. Shared GQA, RMSNorm, RoPE, DecoderStack, SwiGLU or routed expert bank. Pinned original eager Forward method parity."
+        }
+      ],
+      "remaining": null
+    },
+    {
+      "model": "mixtral_8x22b",
+      "name": "Mixtral 8×22B",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/mistralai/Mixtral-8x22B-Instruct-v0.1/blob/cc88a6cc19fbd17d9f1c0ee0b0d70a748dce698d/config.json",
+      "configuration_sha256": "9c4a6138d84029ab666943613e3d5844d2ea8fd6149f44f77188c62e2915e0f5",
+      "configuration_digest_verified": true,
+      "source_url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/mixtral/modeling_mixtral.py",
+      "source_sha256": "fd6f8d14ccbf491387ebc04a850821a7fbc069c3f5edd30a8e4a6da6be9429b9",
+      "source_snapshot_url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_mixtral.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Text backbone; no checkpoint weights or MTP training path",
+      "legacy_mechanisms": [
+        "GQA",
+        "MoE"
+      ],
+      "reference_status": "full_reference",
+      "bindings": [
+        {
+          "family": "full_attention_decoder",
+          "variant": "model_mixtral_8x22b",
+          "title": "Mixtral 8×22B · Token-to-logits",
+          "status": "full_reference",
+          "origin": "model_families_extended.json",
+          "scope": "Executable full text backbone from token IDs to all logits, with logical per-layer KV state. Shared GQA, RMSNorm, RoPE, DecoderStack, SwiGLU or routed expert bank. Pinned original eager Forward method parity."
+        },
+        {
+          "family": "router",
+          "variant": "fp32_softmax_router",
+          "title": "Softmax → Top-K · FP32 Mixtral",
+          "status": "component",
+          "origin": "routing_extended.json",
+          "scope": "Unlike the Qwen3 router, normalized selected probabilities are not cast to BF16 logits dtype before expert mixing."
+        }
+      ],
+      "remaining": null
+    },
+    {
+      "model": "mixtral_8x7b",
+      "name": "Mixtral 8×7B",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1/blob/602298b38fe326f77cfaa480a57cd0494aaf3bfb/config.json",
+      "configuration_sha256": "9d56d04b36d0fd12ff54ae4c5bac769cc176e254e64ff71144614b6318b40793",
+      "configuration_digest_verified": true,
+      "source_url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/mixtral/modeling_mixtral.py",
+      "source_sha256": "fd6f8d14ccbf491387ebc04a850821a7fbc069c3f5edd30a8e4a6da6be9429b9",
+      "source_snapshot_url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_mixtral.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Text backbone; no checkpoint weights or MTP training path",
+      "legacy_mechanisms": [
+        "GQA",
+        "MoE"
+      ],
+      "reference_status": "full_reference",
+      "bindings": [
+        {
+          "family": "full_attention_decoder",
+          "variant": "model_mixtral_8x7b",
+          "title": "Mixtral 8×7B · Token-to-logits",
+          "status": "full_reference",
+          "origin": "model_families_extended.json",
+          "scope": "Executable full text backbone from token IDs to all logits, with logical per-layer KV state. Shared GQA, RMSNorm, RoPE, DecoderStack, SwiGLU or routed expert bank. Pinned original eager Forward method parity."
+        },
+        {
+          "family": "router",
+          "variant": "fp32_softmax_router",
+          "title": "Softmax → Top-K · FP32 Mixtral",
+          "status": "component",
+          "origin": "routing_extended.json",
+          "scope": "Unlike the Qwen3 router, normalized selected probabilities are not cast to BF16 logits dtype before expert mixing."
+        }
+      ],
+      "remaining": null
+    },
+    {
+      "model": "phi_4",
+      "name": "Phi-4",
+      "legacy_atlas": "full",
+      "configuration_status": "exact",
+      "configuration_url": "https://huggingface.co/microsoft/phi-4/blob/2db69c1c3e91a05d2c64a3185acfbaf36f744e25/config.json",
+      "configuration_sha256": "07eedad2c48798b6e3728e4a1b75e0e092019a375ba725a40e40c78d13664045",
+      "configuration_digest_verified": true,
+      "source_url": "https://github.com/huggingface/transformers/blob/c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c/src/transformers/models/phi3/modeling_phi3.py",
+      "source_sha256": "050b56e3b54c889c16c23db7bab5456dba640ff3bb188950233df27343217c60",
+      "source_snapshot_url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_phi3.py",
+      "source_digest_verified": true,
+      "legacy_scope": "Text backbone; no checkpoint weights or MTP training path",
+      "legacy_mechanisms": [
+        "Fused projection",
+        "SwiGLU",
+        "GQA"
+      ],
+      "reference_status": "component",
+      "bindings": [
+        {
+          "family": "ffn",
+          "variant": "additional_swiglu_5120_17920",
+          "title": "SwiGLU · 5120 → 17920 → 5120",
+          "status": "component",
+          "origin": "additional_ffn_extended.json",
+          "scope": "Only the named dense/shared/routed-expert MLP branch; packed projections are split into gate/up weights."
+        }
+      ],
+      "remaining": "Assemble and independently verify entire text backbone; component coverage is not full model parity"
+    }
+  ],
+  "mechanism_families": [
+    {
+      "family": "Attention residual",
+      "variants": [
+        "inkling-attnres",
+        "inkling-message-attention"
+      ],
+      "model_bindings": [
+        "inkling_2_mini",
+        "inkling_2_small"
+      ],
+      "full_model_bindings": []
+    },
+    {
+      "family": "Composed DSA decoder",
+      "variants": [
+        "deepseek-v32-dsa-decoder",
+        "glm5-dsa-decoder",
+        "glm53-shared-dsa-decoder"
+      ],
+      "model_bindings": [
+        "deepseek_v3_2",
+        "glm_5",
+        "glm_5_3"
+      ],
+      "full_model_bindings": [
+        "deepseek_v3_2",
+        "glm_5",
+        "glm_5_3"
+      ]
+    },
+    {
+      "family": "Composed MoE decoder",
+      "variants": [
+        "deepseek-v31-mla-decoder",
+        "glm45-air-moe-decoder",
+        "glm45-moe-decoder",
+        "glm47-moe-decoder",
+        "qwen3-235b-moe-decoder",
+        "qwen3-30b-moe-decoder"
+      ],
+      "model_bindings": [
+        "deepseek_v3_1",
+        "glm_4_5",
+        "glm_4_5_air",
+        "glm_4_7",
+        "qwen3_235b_a22b",
+        "qwen3_30b_a3b"
+      ],
+      "full_model_bindings": [
+        "deepseek_v3_1",
+        "glm_4_5",
+        "glm_4_5_air",
+        "glm_4_7",
+        "qwen3_235b_a22b",
+        "qwen3_30b_a3b"
+      ]
+    },
+    {
+      "family": "Compressed index selection",
+      "variants": [
+        "v41-hierarchical-index"
+      ],
+      "model_bindings": [
+        "deepseek_v4_1_flash"
+      ],
+      "full_model_bindings": []
+    },
+    {
+      "family": "Compressed sparse attention",
+      "variants": [
+        "compressed-shared-kv-core",
+        "ernie-hca-gated-output",
+        "v4-window-projection"
+      ],
+      "model_bindings": [
+        "deepseek_v4_1_flash",
+        "deepseek_v4_flash",
+        "deepseek_v4_pro",
+        "ernie_5_5_flash"
+      ],
+      "full_model_bindings": []
+    },
+    {
+      "family": "DSA",
+      "variants": [
+        "deepseek-v32-dsa",
+        "glm-dsa-index-owner",
+        "glm-dsa-index-reader"
+      ],
+      "model_bindings": [
+        "deepseek_v3_2",
+        "glm_5",
+        "glm_5_3"
+      ],
+      "full_model_bindings": []
+    },
+    {
+      "family": "Engram",
+      "variants": [
+        "deepseek-v41-engram-hash",
+        "deepseek-v41-engram-memory"
+      ],
+      "model_bindings": [
+        "deepseek_v4_1_flash"
+      ],
+      "full_model_bindings": []
+    },
+    {
+      "family": "GQA variants",
+      "variants": [
+        "glm4-partial-gqa",
+        "gpt-oss-sink-gqa",
+        "qwen-output-gated-gqa"
+      ],
+      "model_bindings": [
+        "glm_4_5",
+        "glm_4_5_air",
+        "glm_4_7",
+        "gpt_oss_120b",
+        "gpt_oss_20b",
+        "qwen3_5_397b",
+        "qwen3_6_35b",
+        "qwen3_8_27b",
+        "qwen3_8_max"
+      ],
+      "full_model_bindings": []
+    },
+    {
+      "family": "Gemma4 GQA",
+      "variants": [
+        "gemma4-k-equals-v",
+        "gemma4-kv-reader"
+      ],
+      "model_bindings": [
+        "gemma4_26b_a4b",
+        "gemma4_31b",
+        "gemma4_e4b"
+      ],
+      "full_model_bindings": []
+    },
+    {
+      "family": "Hybrid Qwen decoder",
+      "variants": [
+        "qwen35-397b-hybrid-decoder",
+        "qwen36-35b-hybrid-decoder",
+        "qwen38-27b-hybrid-decoder"
+      ],
+      "model_bindings": [
+        "qwen3_5_397b",
+        "qwen3_6_35b",
+        "qwen3_8_27b"
+      ],
+      "full_model_bindings": [
+        "qwen3_5_397b",
+        "qwen3_6_35b",
+        "qwen3_8_27b"
+      ]
+    },
+    {
+      "family": "Hyper-connections",
+      "variants": [
+        "deepseek-v4-mhc",
+        "deepseek-v41-single-pass-mhc",
+        "sensenova-mhc-prepost-log-sinkhorn"
+      ],
+      "model_bindings": [
+        "deepseek_v4_1_flash",
+        "deepseek_v4_flash",
+        "deepseek_v4_pro",
+        "sensenova_loop_9b"
+      ],
+      "full_model_bindings": []
+    },
+    {
+      "family": "KV compression pooling",
+      "variants": [
+        "v4-csa-pool",
+        "v4-hca-pool",
+        "v41-csa2-pool"
+      ],
+      "model_bindings": [
+        "deepseek_v4_1_flash",
+        "deepseek_v4_flash",
+        "deepseek_v4_pro"
+      ],
+      "full_model_bindings": []
+    },
+    {
+      "family": "Loop transformer",
+      "variants": [
+        "inkling-message-gate",
+        "inkling-reset-loop",
+        "sensenova-loop-virtual-schedule"
+      ],
+      "model_bindings": [
+        "inkling_2_mini",
+        "sensenova_loop_9b"
+      ],
+      "full_model_bindings": []
+    },
+    {
+      "family": "Per-layer embedding",
+      "variants": [
+        "gemma4-ple-injection",
+        "gemma4-ple-table"
+      ],
+      "model_bindings": [
+        "gemma4_e4b"
+      ],
+      "full_model_bindings": []
+    },
+    {
+      "family": "attention",
+      "variants": [
+        "minimax_full_width_qk_norm",
+        "pilot-mla"
+      ],
+      "model_bindings": [
+        "deepseek_v3_1",
+        "minimax_m2",
+        "minimax_m2_5"
+      ],
+      "full_model_bindings": []
+    },
+    {
+      "family": "causal-conv",
+      "variants": [
+        "recurrent_causal_conv"
+      ],
+      "model_bindings": [
+        "glm_5_3_flash",
+        "nemotron_3_5_lightning",
+        "nemotron_3_5_super_vl",
+        "nemotron_3_nano",
+        "nemotron_3_ultra",
+        "olmicro_2_7b",
+        "qwen3_5_397b",
+        "qwen3_6_35b",
+        "qwen3_8_27b",
+        "qwen3_8_flash_next",
+        "qwen3_8_max",
+        "qwen4_35b_a3b"
+      ],
+      "full_model_bindings": []
+    },
+    {
+      "family": "delta-rule-step",
+      "variants": [
+        "delta_rule_keywise_step",
+        "delta_rule_scalar_step"
+      ],
+      "model_bindings": [
+        "glm_5_3_flash",
+        "olmicro_2_7b",
+        "qwen3_5_397b",
+        "qwen3_6_35b",
+        "qwen3_8_27b",
+        "qwen3_8_flash_next",
+        "qwen3_8_max",
+        "qwen4_35b_a3b"
+      ],
+      "full_model_bindings": []
+    },
+    {
+      "family": "ffn",
+      "variants": [
+        "additional_affine_6144_3072_7_0",
+        "additional_post_2560_768_4",
+        "additional_post_4096_1280_10",
+        "additional_relu2_4096_5376",
+        "additional_swiglu_2048_7680",
+        "additional_swiglu_2304_9216",
+        "additional_swiglu_3072_12288",
+        "additional_swiglu_3072_8192",
+        "additional_swiglu_4096_12288",
+        "additional_swiglu_4096_16384",
+        "additional_swiglu_4096_2048",
+        "additional_swiglu_5120_16384",
+        "additional_swiglu_5120_17920",
+        "additional_swiglu_5120_8192",
+        "additional_swiglu_6144_2048",
+        "additional_swiglu_6144_24576",
+        "additional_swiglu_6656_19968",
+        "clipped_swiglu_hy",
+        "deepseek_pre_down_weighted_expert",
+        "geglu_tanh",
+        "gpt_oss_affine_swiglu",
+        "relu2_ffn"
+      ],
+      "model_bindings": [
+        "amazon_ergo",
+        "command_a_plus",
+        "deepseek_v4_1_flash",
+        "deepseek_v4_flash",
+        "deepseek_v4_pro",
+        "gemma2_9b_it",
+        "gemma3_4b",
+        "gemma4_12b",
+        "gemma4_26b_a4b",
+        "gpt_oss_120b",
+        "gpt_oss_20b",
+        "hy4",
+        "kimi_linear",
+        "lfm3_1_7b",
+        "ling_3_1_flash",
+        "ling_3_2_air",
+        "llama_4_maverick",
+        "mimo_v2_6_flash",
+        "mimo_v2_6_pro",
+        "minimax_m3",
+        "minimax_m3_1_flash",
+        "mistral_large_4",
+        "mistral_small_4",
+        "muse_glimmer",
+        "nemotron_3_5_bolt",
+        "nemotron_3_5_super_vl",
+        "nemotron_3_nano",
+        "nemotron_3_ultra",
+        "phi_4",
+        "phi_4_multimodal",
+        "sensenova_loop_9b",
+        "trinity_large"
+      ],
+      "full_model_bindings": []
+    },
+    {
+      "family": "full_attention_decoder",
+      "variants": [
+        "model_granite_4_1_30b",
+        "model_minicpm5_2b",
+        "model_minimax_m2",
+        "model_minimax_m2_5",
+        "model_mistral_7b_v03",
+        "model_mixtral_8x22b",
+        "model_mixtral_8x7b",
+        "model_seed_oss_36b",
+        "pilot-llama_3_1_8b",
+        "pilot-llama_3_2_3b",
+        "pilot-qwen3_14b",
+        "pilot-qwen3_4b",
+        "pilot-qwen3_8b"
+      ],
+      "model_bindings": [
+        "granite_4_1_30b",
+        "llama_3_1_8b",
+        "llama_3_2_3b",
+        "minicpm5_2b",
+        "minimax_m2",
+        "minimax_m2_5",
+        "mistral_7b_v03",
+        "mixtral_8x22b",
+        "mixtral_8x7b",
+        "qwen3_14b",
+        "qwen3_4b",
+        "qwen3_8b",
+        "seed_oss_36b"
+      ],
+      "full_model_bindings": [
+        "granite_4_1_30b",
+        "llama_3_1_8b",
+        "llama_3_2_3b",
+        "minicpm5_2b",
+        "minimax_m2",
+        "minimax_m2_5",
+        "mistral_7b_v03",
+        "mixtral_8x22b",
+        "mixtral_8x7b",
+        "qwen3_14b",
+        "qwen3_4b",
+        "qwen3_8b",
+        "seed_oss_36b"
+      ]
+    },
+    {
+      "family": "gdn",
+      "variants": [
+        "gdn_sigmoid",
+        "gdn_silu",
+        "olmicro_split_gdn"
+      ],
+      "model_bindings": [
+        "olmicro_2_7b",
+        "qwen3_5_397b",
+        "qwen3_6_35b",
+        "qwen3_8_27b",
+        "qwen3_8_flash_next",
+        "qwen3_8_max",
+        "qwen4_35b_a3b"
+      ],
+      "full_model_bindings": []
+    },
+    {
+      "family": "gpt_oss_decoder",
+      "variants": [
+        "model_gpt_oss_120b",
+        "model_gpt_oss_20b"
+      ],
+      "model_bindings": [
+        "gpt_oss_120b",
+        "gpt_oss_20b"
+      ],
+      "full_model_bindings": [
+        "gpt_oss_120b",
+        "gpt_oss_20b"
+      ]
+    },
+    {
+      "family": "ihc",
+      "variants": [
+        "hy4-independent-hc"
+      ],
+      "model_bindings": [
+        "hy4"
+      ],
+      "full_model_bindings": []
+    },
+    {
+      "family": "kda",
+      "variants": [
+        "glm_keywise_kda"
+      ],
+      "model_bindings": [
+        "glm_5_3_flash"
+      ],
+      "full_model_bindings": []
+    },
+    {
+      "family": "mamba2",
+      "variants": [
+        "mamba2_state_step",
+        "nemotron_mamba2_mixer"
+      ],
+      "model_bindings": [
+        "nemotron_3_5_lightning",
+        "nemotron_3_5_super_vl",
+        "nemotron_3_nano",
+        "nemotron_3_ultra"
+      ],
+      "full_model_bindings": []
+    },
+    {
+      "family": "moe",
+      "variants": [
+        "deepseek_v4_hash_moe",
+        "deepseek_v4_score_moe",
+        "nemotron_latent_moe",
+        "qwen_gated_shared_moe"
+      ],
+      "model_bindings": [
+        "deepseek_v4_1_flash",
+        "deepseek_v4_flash",
+        "deepseek_v4_pro",
+        "nemotron_3_5_super_vl",
+        "nemotron_3_ultra",
+        "qwen3_5_397b",
+        "qwen4_35b_a3b"
+      ],
+      "full_model_bindings": []
+    },
+    {
+      "family": "nemotron_h_text_backbone",
+      "variants": [
+        "model_nemotron_3_5_lightning",
+        "model_nemotron_3_5_super_vl",
+        "model_nemotron_3_nano",
+        "model_nemotron_3_ultra"
+      ],
+      "model_bindings": [
+        "nemotron_3_5_lightning",
+        "nemotron_3_5_super_vl",
+        "nemotron_3_nano",
+        "nemotron_3_ultra"
+      ],
+      "full_model_bindings": [
+        "nemotron_3_5_lightning",
+        "nemotron_3_5_super_vl",
+        "nemotron_3_nano",
+        "nemotron_3_ultra"
+      ]
+    },
+    {
+      "family": "parallel_decoder",
+      "variants": [
+        "cohere2-parallel-decoder"
+      ],
+      "model_bindings": [
+        "command_a_plus"
+      ],
+      "full_model_bindings": []
+    },
+    {
+      "family": "router",
+      "variants": [
+        "fp32_softmax_router",
+        "logit_topk_router",
+        "sigmoid_correction_router"
+      ],
+      "model_bindings": [
+        "gpt_oss_120b",
+        "gpt_oss_20b",
+        "minimax_m2",
+        "minimax_m2_5",
+        "mixtral_8x22b",
+        "mixtral_8x7b"
+      ],
+      "full_model_bindings": []
+    },
+    {
+      "family": "routing",
+      "variants": [
+        "42b48c4dc641",
+        "4556f7fa11ac",
+        "4af1bf2c9556",
+        "63adb9d21dd7",
+        "ba3eee890bcf"
+      ],
+      "model_bindings": [
+        "deepseek_v3",
+        "deepseek_v3_1",
+        "deepseek_v3_2",
+        "glm_4_5",
+        "glm_5",
+        "glm_5_3",
+        "qwen3_235b_a22b",
+        "qwen3_30b_a3b"
+      ],
+      "full_model_bindings": []
+    }
+  ]
+}

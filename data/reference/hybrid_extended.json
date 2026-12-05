@@ -1,0 +1,40 @@
+{
+  "variants": [
+    {
+      "id": "qwen35-397b-hybrid-decoder", "family": "Hybrid Qwen decoder", "title": "Qwen3.5 397B-A17B · GDN + gated GQA + MoE",
+      "module": "hybrid_model.py", "symbols": ["build_hybrid_decoder", "HybridDecoderLM", "GDNDecoderMixer", "RecurrentLayout"],
+      "models": ["qwen3_5_397b"], "coverage": "full_reference", "builder": "hybrid_model:build_hybrid_decoder", "config_key": "text_config",
+      "parameters": {"hidden_size": 4096, "parameter_layers": 60, "execution_layers": 60, "gdn_layers": 45, "gqa_layers": 15, "layer_pattern": ["GDN", "GDN", "GDN", "GQA"], "attention_heads": 32, "kv_heads": 2, "head_dim": 256, "rotary_dim": 64, "gdn_key_heads": 16, "gdn_value_heads": 64, "gdn_key_dim": 128, "gdn_value_dim": 128, "experts": 512, "top_k": 10, "shared_width": 1024, "logical_bf16_kv_bytes_per_token": 30720, "constant_conv_and_recurrent_state_bytes_per_sequence": 193167360},
+      "source_paths": ["data/upstream/sources/0d8c4de0515f57c1/modeling_qwen3_5_moe_expansion.py", "data/models/qwen3_5_397b/config.raw.json"],
+      "test_paths": ["tests/test_reference_hybrid.py", "src/llm_architecture_diagrams/reference/hybrid_validation.py"],
+      "scope": "Complete contiguous unpadded text token-to-all-logits reference; original GDN class, full gated attention, MoE including gated shared expert, layer/model/LM forwards executed under matched synthetic reduced weights.",
+      "limitations": "Text-only mRoPE equal axes; excludes multimodal embeddings, MTP, router loss, packed padding, production kernels and checkpoint loading. Graph is four-layer reduced fixture. Meta check uses actual dimensions and representative layer types without dynamic dispatch.",
+      "validation": {"fp32_max_abs_error": 1.5497207641601562e-6, "bf16_max_abs_error": 4.470348358154297e-8, "covers": ["all logits", "FP32 parameter gradients", "prefill", "KV", "convolution and FP32 recurrent state", "chunk continuation", "single-token decode"]},
+      "example": {"factory": "hybrid_model:example_qwen35_397b", "input_names": ["input_ids", "position_ids", "attention_mask", "caches"], "state_names": ["caches", "output.1"], "leaf_types": ["decoder:DecoderStack"]}
+    },
+    {
+      "id": "qwen36-35b-hybrid-decoder", "family": "Hybrid Qwen decoder", "title": "Qwen3.6 35B-A3B · GDN + gated GQA + MoE",
+      "module": "hybrid_model.py", "symbols": ["build_hybrid_decoder", "HybridDecoderLM", "GDNDecoderMixer", "RecurrentLayout"],
+      "models": ["qwen3_6_35b"], "coverage": "full_reference", "builder": "hybrid_model:build_hybrid_decoder", "config_key": "text_config",
+      "parameters": {"hidden_size": 2048, "parameter_layers": 40, "execution_layers": 40, "gdn_layers": 30, "gqa_layers": 10, "layer_pattern": ["GDN", "GDN", "GDN", "GQA"], "attention_heads": 16, "kv_heads": 2, "head_dim": 256, "rotary_dim": 64, "gdn_key_heads": 16, "gdn_value_heads": 32, "gdn_key_dim": 128, "gdn_value_dim": 128, "experts": 256, "top_k": 8, "shared_width": 512, "logical_bf16_kv_bytes_per_token": 20480, "constant_conv_and_recurrent_state_bytes_per_sequence": 64880640},
+      "source_paths": ["data/upstream/sources/0d8c4de0515f57c1/modeling_qwen3_5_moe_expansion.py", "data/models/qwen3_6_35b/config.raw.json"],
+      "test_paths": ["tests/test_reference_hybrid.py", "src/llm_architecture_diagrams/reference/hybrid_validation.py"],
+      "scope": "Complete contiguous unpadded text logits and distinct mixed state ownership; independently bound configuration shares Qwen3.5 execution implementation.",
+      "limitations": "No multimodal/packed-input path, MTP, loss, checkpoint, production fused kernel. Graph four-layer reduced fixture; actual-dimension representative-layer Meta shape check.",
+      "validation": {"fp32_max_abs_error": 1.5497207641601562e-6, "bf16_max_abs_error": 4.470348358154297e-8, "covers": ["all logits", "FP32 parameter gradients", "prefill", "KV", "convolution and recurrent state", "chunk continuation", "single-token decode"]},
+      "example": {"factory": "hybrid_model:example_qwen36_35b", "input_names": ["input_ids", "position_ids", "attention_mask", "caches"], "state_names": ["caches", "output.1"], "leaf_types": ["decoder:DecoderStack"]}
+    },
+    {
+      "id": "qwen38-27b-hybrid-decoder", "family": "Hybrid Qwen decoder", "title": "Qwen3.8 27B · GDN + gated GQA + dense FFN",
+      "module": "hybrid_model.py", "symbols": ["build_hybrid_decoder", "HybridDecoderLM", "GDNDecoderMixer", "RecurrentLayout"],
+      "models": ["qwen3_8_27b"], "coverage": "full_reference", "builder": "hybrid_model:build_hybrid_decoder", "config_key": "text_config",
+      "parameters": {"hidden_size": 5120, "parameter_layers": 64, "execution_layers": 64, "gdn_layers": 48, "gqa_layers": 16, "layer_pattern": ["GDN", "GDN", "GDN", "GQA"], "attention_heads": 24, "kv_heads": 4, "head_dim": 256, "rotary_dim": 64, "gdn_key_heads": 16, "gdn_value_heads": 48, "gdn_key_dim": 128, "gdn_value_dim": 128, "ffn_width": 17408, "logical_bf16_kv_bytes_per_token": 65536, "constant_conv_and_recurrent_state_bytes_per_sequence": 154927104},
+      "source_paths": ["data/upstream/sources/80ae053db19ba6e1/modeling_qwen3_5.py", "data/models/qwen3_8_27b/config.raw.json"],
+      "test_paths": ["tests/test_reference_hybrid.py", "src/llm_architecture_diagrams/reference/hybrid_validation.py"],
+      "scope": "Complete contiguous unpadded text, source dense FFN instead of MoE, original GDN and attention layer/math including swish output gate alias.",
+      "limitations": "No vision, MTP, loss, checkpoint, production kernel. Graph four-layer reduced fixture; actual-dimension representative-layer Meta shape check.",
+      "validation": {"fp32_max_abs_error": 1.519918441772461e-6, "bf16_max_abs_error": 5.960464477539063e-8, "covers": ["all logits", "FP32 parameter gradients", "prefill", "KV", "convolution and recurrent state", "chunk continuation", "single-token decode"]},
+      "example": {"factory": "hybrid_model:example_qwen38_27b", "input_names": ["input_ids", "position_ids", "attention_mask", "caches"], "state_names": ["caches", "output.1"], "leaf_types": ["decoder:DecoderStack"]}
+    }
+  ]
+}

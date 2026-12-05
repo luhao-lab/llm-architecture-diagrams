@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "variants": [
+    {
+      "id": "model_gpt_oss_20b",
+      "family": "gpt_oss_decoder",
+      "title": "GPT-OSS 20B · Token-to-logits",
+      "module": "gpt_oss_model.py",
+      "symbols": ["build_gpt_oss_model", "GptOssDecoderLM", "WindowDecoderStack", "HalfYarnRotaryEmbedding"],
+      "models": ["gpt_oss_20b"],
+      "coverage": "full_reference",
+      "builder": "gpt_oss_model:build_gpt_oss_model",
+      "parameters": {
+        "model_type": "gpt_oss",
+        "hidden_size": 2880,
+        "num_attention_heads": 64,
+        "num_key_value_heads": 8,
+        "head_dim": 64,
+        "intermediate_size": 2880,
+        "num_local_experts": 32,
+        "top_k_experts": 4,
+        "vocab_size": 201088,
+        "parameter_layers": 24,
+        "execution_layers": 24,
+        "sliding_layers": 12,
+        "full_layers": 12,
+        "sliding_window": 128,
+        "rope_theta": 150000,
+        "rope_type": "yarn",
+        "rope_factor": 32.0,
+        "rope_truncate": false,
+        "unique_parameters": 20914757184,
+        "logical_kv_bytes_per_token_bf16": 49152,
+        "logits_shape": [1, 2, 201088],
+        "cache_shape_per_tensor": [1, 8, 5, 64],
+        "mode": "real-config Meta parameters + verified stack shape contract",
+        "tie_word_embeddings": false
+      },
+      "source_paths": ["data/upstream/sources/c5e56488731c1964/modeling_gpt_oss.py", "data/upstream/sources/2904a99a87cdfe2f/configuration_gpt_oss.py", "data/reference/sources/modeling_rope_utils.py", "data/models/gpt_oss_20b/config.json"],
+      "test_paths": ["tests/test_reference_gpt_oss_model.py", "tests/test_reference_routing.py"],
+      "scope": "Complete text backbone with alternating full and sliding GQA, learned attention sink, half-width YaRN factor layout, FP32-gain RMSNorm, biased top-logit MoE with affine clipped SwiGLU, residuals and untied LM head. Exact per-layer logical KV read/write plan; reduced source-forward parity including source logits.",
+      "limitations": "Reduced synthetic FP32/BF16 CPU weights and explicit prepared full/sliding causal masks. Sliding layers retain full logical prefix tensor (not the original physical truncated cache allocation); no padding, actual checkpoint or MXFP4/serving kernels, first-class load-balancing/LM loss, or GPU performance validation. Real-config Meta shape uses a verified dynamic stack contract, not real 20B weight execution.",
+      "validation": {
+        "torch_version": "2.6.0.dev20241112",
+        "source_sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+        "cases": [
+          {"model": "gpt_oss_20b", "case": "prefill_fp32_gradient", "passed": true, "max_abs_error": 2.384185791015625e-07},
+          {"model": "gpt_oss_20b", "case": "cached_chunk_fp32_gradient", "passed": true, "max_abs_error": 2.384185791015625e-07},
+          {"model": "gpt_oss_20b", "case": "decode_bf16", "passed": true, "max_abs_error": 0.0},
+          {"model": "gpt_oss_20b", "case": "training_fp32_gradient", "passed": true, "max_abs_error": 3.5762786865234375e-07},
+          {"model": "gpt_oss_20b", "case": "chunk_consistency", "passed": true, "max_abs_error": 4.76837158203125e-07},
+          {"model": "gpt_oss_20b", "case": "real_rope_long_context_fp32", "passed": true, "max_abs_error": 0.0}
+        ]
+      },
+      "example": {"factory": "gpt_oss_model:example_gpt_oss_20b", "input_names": ["input_ids", "position_ids", "attention_mask", "caches"], "leaf_types": ["gpt_oss_model:WindowDecoderStack"], "state_names": ["caches", "output.1"]}
+    },
+    {
+      "id": "model_gpt_oss_120b",
+      "family": "gpt_oss_decoder",
+      "title": "GPT-OSS 120B · Token-to-logits",
+      "module": "gpt_oss_model.py",
+      "symbols": ["build_gpt_oss_model", "GptOssDecoderLM", "WindowDecoderStack", "HalfYarnRotaryEmbedding"],
+      "models": ["gpt_oss_120b"],
+      "coverage": "full_reference",
+      "builder": "gpt_oss_model:build_gpt_oss_model",
+      "parameters": {
+        "model_type": "gpt_oss",
+        "hidden_size": 2880,
+        "num_attention_heads": 64,
+        "num_key_value_heads": 8,
+        "head_dim": 64,
+        "intermediate_size": 2880,
+        "num_local_experts": 128,
+        "top_k_experts": 4,
+        "vocab_size": 201088,
+        "parameter_layers": 36,
+        "execution_layers": 36,
+        "sliding_layers": 18,
+        "full_layers": 18,
+        "sliding_window": 128,
+        "rope_theta": 150000,
+        "rope_type": "yarn",
+        "rope_factor": 32.0,
+        "rope_truncate": false,
+        "unique_parameters": 116829156672,
+        "logical_kv_bytes_per_token_bf16": 73728,
+        "logits_shape": [1, 2, 201088],
+        "cache_shape_per_tensor": [1, 8, 5, 64],
+        "mode": "real-config Meta parameters + verified stack shape contract",
+        "tie_word_embeddings": false
+      },
+      "source_paths": ["data/upstream/sources/c5e56488731c1964/modeling_gpt_oss.py", "data/upstream/sources/2904a99a87cdfe2f/configuration_gpt_oss.py", "data/reference/sources/modeling_rope_utils.py", "data/models/gpt_oss_120b/config.json"],
+      "test_paths": ["tests/test_reference_gpt_oss_model.py", "tests/test_reference_routing.py"],
+      "scope": "Complete text backbone with alternating full and sliding GQA, learned attention sink, half-width YaRN factor layout, FP32-gain RMSNorm, biased top-logit MoE with affine clipped SwiGLU, residuals and untied LM head. Exact per-layer logical KV read/write plan; reduced source-forward parity including source logits.",
+      "limitations": "Reduced synthetic FP32/BF16 CPU weights and explicit prepared full/sliding causal masks. Sliding layers retain full logical prefix tensor (not the original physical truncated cache allocation); no padding, actual checkpoint or MXFP4/serving kernels, first-class load-balancing/LM loss, or GPU performance validation. Real-config Meta shape uses a verified dynamic stack contract, not real 120B weight execution.",
+      "validation": {
+        "torch_version": "2.6.0.dev20241112",
+        "source_sha256": "c5e56488731c1964f70d2c216d48e45b24a61f68e744de5f96c6d5298d164ceb",
+        "cases": [
+          {"model": "gpt_oss_120b", "case": "prefill_fp32_gradient", "passed": true, "max_abs_error": 2.384185791015625e-07},
+          {"model": "gpt_oss_120b", "case": "cached_chunk_fp32_gradient", "passed": true, "max_abs_error": 2.384185791015625e-07},
+          {"model": "gpt_oss_120b", "case": "decode_bf16", "passed": true, "max_abs_error": 0.0},
+          {"model": "gpt_oss_120b", "case": "training_fp32_gradient", "passed": true, "max_abs_error": 3.5762786865234375e-07},
+          {"model": "gpt_oss_120b", "case": "chunk_consistency", "passed": true, "max_abs_error": 4.76837158203125e-07},
+          {"model": "gpt_oss_120b", "case": "real_rope_long_context_fp32", "passed": true, "max_abs_error": 0.0}
+        ]
+      },
+      "example": {"factory": "gpt_oss_model:example_gpt_oss_120b", "input_names": ["input_ids", "position_ids", "attention_mask", "caches"], "leaf_types": ["gpt_oss_model:WindowDecoderStack"], "state_names": ["caches", "output.1"]}
+    }
+  ]
+}

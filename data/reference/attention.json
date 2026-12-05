@@ -1,0 +1,1033 @@
+{
+  "schema_version": 1,
+  "mechanism": "grouped-query-attention",
+  "source_sha256": "5f3357fb8b43a9b4134942468315efa2ea87d44fb26f2b6a7701e68415ac35d3",
+  "primitives_sha256": "5b3d04e0f888bccab3bc050b06de8679ff700918827c2028e5d2ca02344d9b39",
+  "compiler_sha256": "44825defe2cc795ca7225c3a93ced7713a7b36d89019e16419e40ea0fb6d99c9",
+  "fx_compiler_sha256": "8ca079b11511f03162afec677c5da126f73d3bef7753d7c9967555517a7753f9",
+  "scenario": {
+    "batch": 1,
+    "query_tokens": 2,
+    "key_tokens": 5,
+    "bytes_per_element": 2
+  },
+  "variants": [
+    {
+      "name": "MHA",
+      "heads": 8,
+      "kv_heads": 8,
+      "head_dim": 64,
+      "group_size": 1,
+      "state_bytes_per_token": 2048,
+      "graph": {
+        "nodes": [
+          {
+            "id": "q",
+            "label": "Query",
+            "rank": 0,
+            "role": "normal",
+            "sub": "[1, 8, 2, 64]",
+            "lane": 0.16,
+            "width": 0.3
+          },
+          {
+            "id": "k",
+            "label": "Key",
+            "rank": 0,
+            "role": "normal",
+            "sub": "[1, 8, 5, 64]",
+            "lane": 0.5,
+            "width": 0.3
+          },
+          {
+            "id": "v",
+            "label": "Value",
+            "rank": 0,
+            "role": "normal",
+            "sub": "[1, 8, 5, 64]",
+            "lane": 0.84,
+            "width": 0.3
+          },
+          {
+            "id": "attention_mask",
+            "label": "Additive mask",
+            "rank": 2,
+            "role": "normal",
+            "sub": "[1, 1, 2, 5]",
+            "lane": 0.61,
+            "width": 0.27
+          },
+          {
+            "id": "repeat_kv",
+            "label": "Broadcast K to Q heads",
+            "rank": 1,
+            "role": "key",
+            "sub": "[1, 8, 5, 64] \u00b7 \u00d71",
+            "lane": 0.5,
+            "width": 0.3
+          },
+          {
+            "id": "repeat_kv_1",
+            "label": "Broadcast V to Q heads",
+            "rank": 1,
+            "role": "key",
+            "sub": "[1, 8, 5, 64] \u00b7 \u00d71",
+            "lane": 0.84,
+            "width": 0.3
+          },
+          {
+            "id": "qk_scores",
+            "label": "Scaled dot product QK\u1d40",
+            "rank": 2,
+            "role": "key",
+            "sub": "[1, 8, 2, 5] \u00b7 scale=0.125",
+            "lane": 0.3,
+            "width": 0.3
+          },
+          {
+            "id": "apply_mask",
+            "label": "Add attention mask",
+            "rank": 3,
+            "role": "key",
+            "sub": "[1, 8, 2, 5]",
+            "lane": 0.3,
+            "width": 0.3
+          },
+          {
+            "id": "attention_probabilities",
+            "label": "FP32 softmax \u2192 Q dtype",
+            "rank": 4,
+            "role": "key",
+            "sub": "[1, 8, 2, 5]",
+            "lane": 0.3,
+            "width": 0.3
+          },
+          {
+            "id": "weighted_values",
+            "label": "Weighted sum AV",
+            "rank": 5,
+            "role": "key",
+            "sub": "[1, 8, 2, 64]",
+            "lane": 0.68,
+            "width": 0.3
+          },
+          {
+            "id": "output_0_weighted_values",
+            "label": "Context",
+            "rank": 6,
+            "role": "normal",
+            "sub": "[1, 8, 2, 64]",
+            "lane": 0.68,
+            "width": 0.3
+          },
+          {
+            "id": "output_1_attention_probabilities",
+            "label": "Attention weights",
+            "rank": 6,
+            "role": "normal",
+            "sub": "[1, 8, 2, 5]",
+            "lane": 0.3,
+            "width": 0.3
+          }
+        ],
+        "edges": [
+          {
+            "from": "k",
+            "to": "repeat_kv",
+            "tensors": [
+              {
+                "name": "k",
+                "shape": [
+                  1,
+                  8,
+                  5,
+                  64
+                ]
+              }
+            ],
+            "id": "k->repeat_kv",
+            "kind": "data"
+          },
+          {
+            "from": "v",
+            "to": "repeat_kv_1",
+            "tensors": [
+              {
+                "name": "v",
+                "shape": [
+                  1,
+                  8,
+                  5,
+                  64
+                ]
+              }
+            ],
+            "id": "v->repeat_kv_1",
+            "kind": "data"
+          },
+          {
+            "from": "q",
+            "to": "qk_scores",
+            "tensors": [
+              {
+                "name": "q",
+                "shape": [
+                  1,
+                  8,
+                  2,
+                  64
+                ]
+              }
+            ],
+            "id": "q->qk_scores",
+            "kind": "data"
+          },
+          {
+            "from": "repeat_kv",
+            "to": "qk_scores",
+            "tensors": [
+              {
+                "name": "repeat_kv",
+                "shape": [
+                  1,
+                  8,
+                  5,
+                  64
+                ]
+              }
+            ],
+            "id": "repeat_kv->qk_scores",
+            "kind": "data"
+          },
+          {
+            "from": "qk_scores",
+            "to": "apply_mask",
+            "tensors": [
+              {
+                "name": "qk_scores",
+                "shape": [
+                  1,
+                  8,
+                  2,
+                  5
+                ]
+              }
+            ],
+            "id": "qk_scores->apply_mask",
+            "kind": "data"
+          },
+          {
+            "from": "attention_mask",
+            "to": "apply_mask",
+            "tensors": [
+              {
+                "name": "attention_mask",
+                "shape": [
+                  1,
+                  1,
+                  2,
+                  5
+                ]
+              }
+            ],
+            "id": "attention_mask->apply_mask",
+            "kind": "data"
+          },
+          {
+            "from": "apply_mask",
+            "to": "attention_probabilities",
+            "tensors": [
+              {
+                "name": "apply_mask",
+                "shape": [
+                  1,
+                  8,
+                  2,
+                  5
+                ]
+              }
+            ],
+            "id": "apply_mask->attention_probabilities",
+            "kind": "data"
+          },
+          {
+            "from": "q",
+            "to": "attention_probabilities",
+            "tensors": [
+              {
+                "name": "q",
+                "shape": [
+                  1,
+                  8,
+                  2,
+                  64
+                ]
+              }
+            ],
+            "kind": "control",
+            "label": "Q dtype",
+            "route": "left",
+            "id": "q->attention_probabilities"
+          },
+          {
+            "from": "attention_probabilities",
+            "to": "weighted_values",
+            "tensors": [
+              {
+                "name": "attention_probabilities",
+                "shape": [
+                  1,
+                  8,
+                  2,
+                  5
+                ]
+              }
+            ],
+            "id": "attention_probabilities->weighted_values",
+            "kind": "data"
+          },
+          {
+            "from": "repeat_kv_1",
+            "to": "weighted_values",
+            "tensors": [
+              {
+                "name": "repeat_kv_1",
+                "shape": [
+                  1,
+                  8,
+                  5,
+                  64
+                ]
+              }
+            ],
+            "id": "repeat_kv_1->weighted_values",
+            "kind": "data"
+          },
+          {
+            "from": "weighted_values",
+            "to": "output_0_weighted_values",
+            "tensors": [
+              {
+                "name": "weighted_values",
+                "shape": [
+                  1,
+                  8,
+                  2,
+                  64
+                ]
+              }
+            ],
+            "id": "weighted_values->output_0_weighted_values",
+            "kind": "data"
+          },
+          {
+            "from": "attention_probabilities",
+            "to": "output_1_attention_probabilities",
+            "tensors": [
+              {
+                "name": "attention_probabilities",
+                "shape": [
+                  1,
+                  8,
+                  2,
+                  5
+                ]
+              }
+            ],
+            "id": "attention_probabilities->output_1_attention_probabilities",
+            "kind": "data"
+          }
+        ],
+        "inputs": [
+          "q",
+          "k",
+          "v",
+          "attention_mask"
+        ],
+        "outputs": [
+          "output_0_weighted_values",
+          "output_1_attention_probabilities"
+        ]
+      },
+      "fx_code": "\ntorch.fx._symbolic_trace.wrap(\"llm_architecture_diagrams_reference_attention_repeat_kv\")\ntorch.fx._symbolic_trace.wrap(\"llm_architecture_diagrams_reference_attention_qk_scores\")\ntorch.fx._symbolic_trace.wrap(\"llm_architecture_diagrams_reference_attention_apply_mask\")\ntorch.fx._symbolic_trace.wrap(\"llm_architecture_diagrams_reference_attention_attention_probabilities\")\ntorch.fx._symbolic_trace.wrap(\"llm_architecture_diagrams_reference_attention_weighted_values\")\n\ndef forward(self, q, k, v, attention_mask):\n    repeat_kv = llm_architecture_diagrams_reference_attention_repeat_kv(k, 1);  k = None\n    repeat_kv_1 = llm_architecture_diagrams_reference_attention_repeat_kv(v, 1);  v = None\n    qk_scores = llm_architecture_diagrams_reference_attention_qk_scores(q, repeat_kv, 0.125);  repeat_kv = None\n    apply_mask = llm_architecture_diagrams_reference_attention_apply_mask(qk_scores, attention_mask);  qk_scores = attention_mask = None\n    attention_probabilities = llm_architecture_diagrams_reference_attention_attention_probabilities(apply_mask, q, 0.0, False);  apply_mask = q = None\n    weighted_values = llm_architecture_diagrams_reference_attention_weighted_values(attention_probabilities, repeat_kv_1);  repeat_kv_1 = None\n    return (weighted_values, attention_probabilities)\n    "
+    },
+    {
+      "name": "GQA",
+      "heads": 8,
+      "kv_heads": 2,
+      "head_dim": 64,
+      "group_size": 4,
+      "state_bytes_per_token": 512,
+      "graph": {
+        "nodes": [
+          {
+            "id": "q",
+            "label": "Query",
+            "rank": 0,
+            "role": "normal",
+            "sub": "[1, 8, 2, 64]",
+            "lane": 0.16,
+            "width": 0.3
+          },
+          {
+            "id": "k",
+            "label": "Key",
+            "rank": 0,
+            "role": "normal",
+            "sub": "[1, 2, 5, 64]",
+            "lane": 0.5,
+            "width": 0.3
+          },
+          {
+            "id": "v",
+            "label": "Value",
+            "rank": 0,
+            "role": "normal",
+            "sub": "[1, 2, 5, 64]",
+            "lane": 0.84,
+            "width": 0.3
+          },
+          {
+            "id": "attention_mask",
+            "label": "Additive mask",
+            "rank": 2,
+            "role": "normal",
+            "sub": "[1, 1, 2, 5]",
+            "lane": 0.61,
+            "width": 0.27
+          },
+          {
+            "id": "repeat_kv",
+            "label": "Broadcast K to Q heads",
+            "rank": 1,
+            "role": "key",
+            "sub": "[1, 8, 5, 64] \u00b7 \u00d74",
+            "lane": 0.5,
+            "width": 0.3
+          },
+          {
+            "id": "repeat_kv_1",
+            "label": "Broadcast V to Q heads",
+            "rank": 1,
+            "role": "key",
+            "sub": "[1, 8, 5, 64] \u00b7 \u00d74",
+            "lane": 0.84,
+            "width": 0.3
+          },
+          {
+            "id": "qk_scores",
+            "label": "Scaled dot product QK\u1d40",
+            "rank": 2,
+            "role": "key",
+            "sub": "[1, 8, 2, 5] \u00b7 scale=0.125",
+            "lane": 0.3,
+            "width": 0.3
+          },
+          {
+            "id": "apply_mask",
+            "label": "Add attention mask",
+            "rank": 3,
+            "role": "key",
+            "sub": "[1, 8, 2, 5]",
+            "lane": 0.3,
+            "width": 0.3
+          },
+          {
+            "id": "attention_probabilities",
+            "label": "FP32 softmax \u2192 Q dtype",
+            "rank": 4,
+            "role": "key",
+            "sub": "[1, 8, 2, 5]",
+            "lane": 0.3,
+            "width": 0.3
+          },
+          {
+            "id": "weighted_values",
+            "label": "Weighted sum AV",
+            "rank": 5,
+            "role": "key",
+            "sub": "[1, 8, 2, 64]",
+            "lane": 0.68,
+            "width": 0.3
+          },
+          {
+            "id": "output_0_weighted_values",
+            "label": "Context",
+            "rank": 6,
+            "role": "normal",
+            "sub": "[1, 8, 2, 64]",
+            "lane": 0.68,
+            "width": 0.3
+          },
+          {
+            "id": "output_1_attention_probabilities",
+            "label": "Attention weights",
+            "rank": 6,
+            "role": "normal",
+            "sub": "[1, 8, 2, 5]",
+            "lane": 0.3,
+            "width": 0.3
+          }
+        ],
+        "edges": [
+          {
+            "from": "k",
+            "to": "repeat_kv",
+            "tensors": [
+              {
+                "name": "k",
+                "shape": [
+                  1,
+                  2,
+                  5,
+                  64
+                ]
+              }
+            ],
+            "id": "k->repeat_kv",
+            "kind": "data"
+          },
+          {
+            "from": "v",
+            "to": "repeat_kv_1",
+            "tensors": [
+              {
+                "name": "v",
+                "shape": [
+                  1,
+                  2,
+                  5,
+                  64
+                ]
+              }
+            ],
+            "id": "v->repeat_kv_1",
+            "kind": "data"
+          },
+          {
+            "from": "q",
+            "to": "qk_scores",
+            "tensors": [
+              {
+                "name": "q",
+                "shape": [
+                  1,
+                  8,
+                  2,
+                  64
+                ]
+              }
+            ],
+            "id": "q->qk_scores",
+            "kind": "data"
+          },
+          {
+            "from": "repeat_kv",
+            "to": "qk_scores",
+            "tensors": [
+              {
+                "name": "repeat_kv",
+                "shape": [
+                  1,
+                  8,
+                  5,
+                  64
+                ]
+              }
+            ],
+            "id": "repeat_kv->qk_scores",
+            "kind": "data"
+          },
+          {
+            "from": "qk_scores",
+            "to": "apply_mask",
+            "tensors": [
+              {
+                "name": "qk_scores",
+                "shape": [
+                  1,
+                  8,
+                  2,
+                  5
+                ]
+              }
+            ],
+            "id": "qk_scores->apply_mask",
+            "kind": "data"
+          },
+          {
+            "from": "attention_mask",
+            "to": "apply_mask",
+            "tensors": [
+              {
+                "name": "attention_mask",
+                "shape": [
+                  1,
+                  1,
+                  2,
+                  5
+                ]
+              }
+            ],
+            "id": "attention_mask->apply_mask",
+            "kind": "data"
+          },
+          {
+            "from": "apply_mask",
+            "to": "attention_probabilities",
+            "tensors": [
+              {
+                "name": "apply_mask",
+                "shape": [
+                  1,
+                  8,
+                  2,
+                  5
+                ]
+              }
+            ],
+            "id": "apply_mask->attention_probabilities",
+            "kind": "data"
+          },
+          {
+            "from": "q",
+            "to": "attention_probabilities",
+            "tensors": [
+              {
+                "name": "q",
+                "shape": [
+                  1,
+                  8,
+                  2,
+                  64
+                ]
+              }
+            ],
+            "kind": "control",
+            "label": "Q dtype",
+            "route": "left",
+            "id": "q->attention_probabilities"
+          },
+          {
+            "from": "attention_probabilities",
+            "to": "weighted_values",
+            "tensors": [
+              {
+                "name": "attention_probabilities",
+                "shape": [
+                  1,
+                  8,
+                  2,
+                  5
+                ]
+              }
+            ],
+            "id": "attention_probabilities->weighted_values",
+            "kind": "data"
+          },
+          {
+            "from": "repeat_kv_1",
+            "to": "weighted_values",
+            "tensors": [
+              {
+                "name": "repeat_kv_1",
+                "shape": [
+                  1,
+                  8,
+                  5,
+                  64
+                ]
+              }
+            ],
+            "id": "repeat_kv_1->weighted_values",
+            "kind": "data"
+          },
+          {
+            "from": "weighted_values",
+            "to": "output_0_weighted_values",
+            "tensors": [
+              {
+                "name": "weighted_values",
+                "shape": [
+                  1,
+                  8,
+                  2,
+                  64
+                ]
+              }
+            ],
+            "id": "weighted_values->output_0_weighted_values",
+            "kind": "data"
+          },
+          {
+            "from": "attention_probabilities",
+            "to": "output_1_attention_probabilities",
+            "tensors": [
+              {
+                "name": "attention_probabilities",
+                "shape": [
+                  1,
+                  8,
+                  2,
+                  5
+                ]
+              }
+            ],
+            "id": "attention_probabilities->output_1_attention_probabilities",
+            "kind": "data"
+          }
+        ],
+        "inputs": [
+          "q",
+          "k",
+          "v",
+          "attention_mask"
+        ],
+        "outputs": [
+          "output_0_weighted_values",
+          "output_1_attention_probabilities"
+        ]
+      },
+      "fx_code": "\ntorch.fx._symbolic_trace.wrap(\"llm_architecture_diagrams_reference_attention_repeat_kv\")\ntorch.fx._symbolic_trace.wrap(\"llm_architecture_diagrams_reference_attention_qk_scores\")\ntorch.fx._symbolic_trace.wrap(\"llm_architecture_diagrams_reference_attention_apply_mask\")\ntorch.fx._symbolic_trace.wrap(\"llm_architecture_diagrams_reference_attention_attention_probabilities\")\ntorch.fx._symbolic_trace.wrap(\"llm_architecture_diagrams_reference_attention_weighted_values\")\n\ndef forward(self, q, k, v, attention_mask):\n    repeat_kv = llm_architecture_diagrams_reference_attention_repeat_kv(k, 4);  k = None\n    repeat_kv_1 = llm_architecture_diagrams_reference_attention_repeat_kv(v, 4);  v = None\n    qk_scores = llm_architecture_diagrams_reference_attention_qk_scores(q, repeat_kv, 0.125);  repeat_kv = None\n    apply_mask = llm_architecture_diagrams_reference_attention_apply_mask(qk_scores, attention_mask);  qk_scores = attention_mask = None\n    attention_probabilities = llm_architecture_diagrams_reference_attention_attention_probabilities(apply_mask, q, 0.0, False);  apply_mask = q = None\n    weighted_values = llm_architecture_diagrams_reference_attention_weighted_values(attention_probabilities, repeat_kv_1);  repeat_kv_1 = None\n    return (weighted_values, attention_probabilities)\n    "
+    },
+    {
+      "name": "MQA",
+      "heads": 8,
+      "kv_heads": 1,
+      "head_dim": 64,
+      "group_size": 8,
+      "state_bytes_per_token": 256,
+      "graph": {
+        "nodes": [
+          {
+            "id": "q",
+            "label": "Query",
+            "rank": 0,
+            "role": "normal",
+            "sub": "[1, 8, 2, 64]",
+            "lane": 0.16,
+            "width": 0.3
+          },
+          {
+            "id": "k",
+            "label": "Key",
+            "rank": 0,
+            "role": "normal",
+            "sub": "[1, 1, 5, 64]",
+            "lane": 0.5,
+            "width": 0.3
+          },
+          {
+            "id": "v",
+            "label": "Value",
+            "rank": 0,
+            "role": "normal",
+            "sub": "[1, 1, 5, 64]",
+            "lane": 0.84,
+            "width": 0.3
+          },
+          {
+            "id": "attention_mask",
+            "label": "Additive mask",
+            "rank": 2,
+            "role": "normal",
+            "sub": "[1, 1, 2, 5]",
+            "lane": 0.61,
+            "width": 0.27
+          },
+          {
+            "id": "repeat_kv",
+            "label": "Broadcast K to Q heads",
+            "rank": 1,
+            "role": "key",
+            "sub": "[1, 8, 5, 64] \u00b7 \u00d78",
+            "lane": 0.5,
+            "width": 0.3
+          },
+          {
+            "id": "repeat_kv_1",
+            "label": "Broadcast V to Q heads",
+            "rank": 1,
+            "role": "key",
+            "sub": "[1, 8, 5, 64] \u00b7 \u00d78",
+            "lane": 0.84,
+            "width": 0.3
+          },
+          {
+            "id": "qk_scores",
+            "label": "Scaled dot product QK\u1d40",
+            "rank": 2,
+            "role": "key",
+            "sub": "[1, 8, 2, 5] \u00b7 scale=0.125",
+            "lane": 0.3,
+            "width": 0.3
+          },
+          {
+            "id": "apply_mask",
+            "label": "Add attention mask",
+            "rank": 3,
+            "role": "key",
+            "sub": "[1, 8, 2, 5]",
+            "lane": 0.3,
+            "width": 0.3
+          },
+          {
+            "id": "attention_probabilities",
+            "label": "FP32 softmax \u2192 Q dtype",
+            "rank": 4,
+            "role": "key",
+            "sub": "[1, 8, 2, 5]",
+            "lane": 0.3,
+            "width": 0.3
+          },
+          {
+            "id": "weighted_values",
+            "label": "Weighted sum AV",
+            "rank": 5,
+            "role": "key",
+            "sub": "[1, 8, 2, 64]",
+            "lane": 0.68,
+            "width": 0.3
+          },
+          {
+            "id": "output_0_weighted_values",
+            "label": "Context",
+            "rank": 6,
+            "role": "normal",
+            "sub": "[1, 8, 2, 64]",
+            "lane": 0.68,
+            "width": 0.3
+          },
+          {
+            "id": "output_1_attention_probabilities",
+            "label": "Attention weights",
+            "rank": 6,
+            "role": "normal",
+            "sub": "[1, 8, 2, 5]",
+            "lane": 0.3,
+            "width": 0.3
+          }
+        ],
+        "edges": [
+          {
+            "from": "k",
+            "to": "repeat_kv",
+            "tensors": [
+              {
+                "name": "k",
+                "shape": [
+                  1,
+                  1,
+                  5,
+                  64
+                ]
+              }
+            ],
+            "id": "k->repeat_kv",
+            "kind": "data"
+          },
+          {
+            "from": "v",
+            "to": "repeat_kv_1",
+            "tensors": [
+              {
+                "name": "v",
+                "shape": [
+                  1,
+                  1,
+                  5,
+                  64
+                ]
+              }
+            ],
+            "id": "v->repeat_kv_1",
+            "kind": "data"
+          },
+          {
+            "from": "q",
+            "to": "qk_scores",
+            "tensors": [
+              {
+                "name": "q",
+                "shape": [
+                  1,
+                  8,
+                  2,
+                  64
+                ]
+              }
+            ],
+            "id": "q->qk_scores",
+            "kind": "data"
+          },
+          {
+            "from": "repeat_kv",
+            "to": "qk_scores",
+            "tensors": [
+              {
+                "name": "repeat_kv",
+                "shape": [
+                  1,
+                  8,
+                  5,
+                  64
+                ]
+              }
+            ],
+            "id": "repeat_kv->qk_scores",
+            "kind": "data"
+          },
+          {
+            "from": "qk_scores",
+            "to": "apply_mask",
+            "tensors": [
+              {
+                "name": "qk_scores",
+                "shape": [
+                  1,
+                  8,
+                  2,
+                  5
+                ]
+              }
+            ],
+            "id": "qk_scores->apply_mask",
+            "kind": "data"
+          },
+          {
+            "from": "attention_mask",
+            "to": "apply_mask",
+            "tensors": [
+              {
+                "name": "attention_mask",
+                "shape": [
+                  1,
+                  1,
+                  2,
+                  5
+                ]
+              }
+            ],
+            "id": "attention_mask->apply_mask",
+            "kind": "data"
+          },
+          {
+            "from": "apply_mask",
+            "to": "attention_probabilities",
+            "tensors": [
+              {
+                "name": "apply_mask",
+                "shape": [
+                  1,
+                  8,
+                  2,
+                  5
+                ]
+              }
+            ],
+            "id": "apply_mask->attention_probabilities",
+            "kind": "data"
+          },
+          {
+            "from": "q",
+            "to": "attention_probabilities",
+            "tensors": [
+              {
+                "name": "q",
+                "shape": [
+                  1,
+                  8,
+                  2,
+                  64
+                ]
+              }
+            ],
+            "kind": "control",
+            "label": "Q dtype",
+            "route": "left",
+            "id": "q->attention_probabilities"
+          },
+          {
+            "from": "attention_probabilities",
+            "to": "weighted_values",
+            "tensors": [
+              {
+                "name": "attention_probabilities",
+                "shape": [
+                  1,
+                  8,
+                  2,
+                  5
+                ]
+              }
+            ],
+            "id": "attention_probabilities->weighted_values",
+            "kind": "data"
+          },
+          {
+            "from": "repeat_kv_1",
+            "to": "weighted_values",
+            "tensors": [
+              {
+                "name": "repeat_kv_1",
+                "shape": [
+                  1,
+                  8,
+                  5,
+                  64
+                ]
+              }
+            ],
+            "id": "repeat_kv_1->weighted_values",
+            "kind": "data"
+          },
+          {
+            "from": "weighted_values",
+            "to": "output_0_weighted_values",
+            "tensors": [
+              {
+                "name": "weighted_values",
+                "shape": [
+                  1,
+                  8,
+                  2,
+                  64
+                ]
+              }
+            ],
+            "id": "weighted_values->output_0_weighted_values",
+            "kind": "data"
+          },
+          {
+            "from": "attention_probabilities",
+            "to": "output_1_attention_probabilities",
+            "tensors": [
+              {
+                "name": "attention_probabilities",
+                "shape": [
+                  1,
+                  8,
+                  2,
+                  5
+                ]
+              }
+            ],
+            "id": "attention_probabilities->output_1_attention_probabilities",
+            "kind": "data"
+          }
+        ],
+        "inputs": [
+          "q",
+          "k",
+          "v",
+          "attention_mask"
+        ],
+        "outputs": [
+          "output_0_weighted_values",
+          "output_1_attention_probabilities"
+        ]
+      },
+      "fx_code": "\ntorch.fx._symbolic_trace.wrap(\"llm_architecture_diagrams_reference_attention_repeat_kv\")\ntorch.fx._symbolic_trace.wrap(\"llm_architecture_diagrams_reference_attention_qk_scores\")\ntorch.fx._symbolic_trace.wrap(\"llm_architecture_diagrams_reference_attention_apply_mask\")\ntorch.fx._symbolic_trace.wrap(\"llm_architecture_diagrams_reference_attention_attention_probabilities\")\ntorch.fx._symbolic_trace.wrap(\"llm_architecture_diagrams_reference_attention_weighted_values\")\n\ndef forward(self, q, k, v, attention_mask):\n    repeat_kv = llm_architecture_diagrams_reference_attention_repeat_kv(k, 8);  k = None\n    repeat_kv_1 = llm_architecture_diagrams_reference_attention_repeat_kv(v, 8);  v = None\n    qk_scores = llm_architecture_diagrams_reference_attention_qk_scores(q, repeat_kv, 0.125);  repeat_kv = None\n    apply_mask = llm_architecture_diagrams_reference_attention_apply_mask(qk_scores, attention_mask);  qk_scores = attention_mask = None\n    attention_probabilities = llm_architecture_diagrams_reference_attention_attention_probabilities(apply_mask, q, 0.0, False);  apply_mask = q = None\n    weighted_values = llm_architecture_diagrams_reference_attention_weighted_values(attention_probabilities, repeat_kv_1);  repeat_kv_1 = None\n    return (weighted_values, attention_probabilities)\n    "
+    }
+  ]
+}

@@ -1,0 +1,325 @@
+{
+  "description": "Reduced CPU synthetic weights; source AST fallback forward; cache fixture; FP32 gradients; BF16 forward and selected state checks. No checkpoint/production kernel test.",
+  "cases": [
+    {
+      "model": "qwen3_8_max",
+      "case": "train",
+      "dtype": "float32",
+      "passed": true,
+      "checks": 11,
+      "max_abs_error": 5.21540641784668e-08,
+      "source_path": "data/upstream/sources/5b94f3aabcb4602c/modeling_qwen3_5_moe.py",
+      "source_sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+    },
+    {
+      "model": "qwen3_8_max",
+      "case": "cached",
+      "dtype": "float32",
+      "passed": true,
+      "checks": 12,
+      "max_abs_error": 4.493631422519684e-08,
+      "source_path": "data/upstream/sources/5b94f3aabcb4602c/modeling_qwen3_5_moe.py",
+      "source_sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae"
+    },
+    {
+      "model": "qwen3_5_397b",
+      "case": "train",
+      "dtype": "float32",
+      "passed": true,
+      "checks": 11,
+      "max_abs_error": 5.21540641784668e-08,
+      "source_path": "data/upstream/sources/0d8c4de0515f57c1/modeling_qwen3_5_moe_expansion.py",
+      "source_sha256": "0d8c4de0515f57c1adb3016303b1b79370570cd2efd24911b5771302a453c3d0"
+    },
+    {
+      "model": "qwen3_5_397b",
+      "case": "cached",
+      "dtype": "float32",
+      "passed": true,
+      "checks": 12,
+      "max_abs_error": 4.493631422519684e-08,
+      "source_path": "data/upstream/sources/0d8c4de0515f57c1/modeling_qwen3_5_moe_expansion.py",
+      "source_sha256": "0d8c4de0515f57c1adb3016303b1b79370570cd2efd24911b5771302a453c3d0"
+    },
+    {
+      "model": "qwen3_6_35b",
+      "case": "train",
+      "dtype": "float32",
+      "passed": true,
+      "checks": 11,
+      "max_abs_error": 5.21540641784668e-08,
+      "source_path": "data/upstream/sources/0d8c4de0515f57c1/modeling_qwen3_5_moe_expansion.py",
+      "source_sha256": "0d8c4de0515f57c1adb3016303b1b79370570cd2efd24911b5771302a453c3d0"
+    },
+    {
+      "model": "qwen3_6_35b",
+      "case": "cached",
+      "dtype": "float32",
+      "passed": true,
+      "checks": 12,
+      "max_abs_error": 4.493631422519684e-08,
+      "source_path": "data/upstream/sources/0d8c4de0515f57c1/modeling_qwen3_5_moe_expansion.py",
+      "source_sha256": "0d8c4de0515f57c1adb3016303b1b79370570cd2efd24911b5771302a453c3d0"
+    },
+    {
+      "model": "qwen3_8_27b",
+      "case": "train",
+      "dtype": "float32",
+      "passed": true,
+      "checks": 11,
+      "max_abs_error": 5.21540641784668e-08,
+      "source_path": "data/upstream/sources/80ae053db19ba6e1/modeling_qwen3_5.py",
+      "source_sha256": "80ae053db19ba6e1e7e0a2a77de13e59e0f2617e10ea3b8908ec743eaba4b17b"
+    },
+    {
+      "model": "qwen3_8_27b",
+      "case": "cached",
+      "dtype": "float32",
+      "passed": true,
+      "checks": 12,
+      "max_abs_error": 4.493631422519684e-08,
+      "source_path": "data/upstream/sources/80ae053db19ba6e1/modeling_qwen3_5.py",
+      "source_sha256": "80ae053db19ba6e1e7e0a2a77de13e59e0f2617e10ea3b8908ec743eaba4b17b"
+    },
+    {
+      "model": "qwen3_8_flash_next",
+      "case": "train",
+      "dtype": "float32",
+      "passed": true,
+      "checks": 11,
+      "max_abs_error": 1.1920928955078125e-07,
+      "source_path": "data/upstream/sources/4f54bb4265ef3e76/qwen_modeling.py",
+      "source_sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+    },
+    {
+      "model": "qwen3_8_flash_next",
+      "case": "cached",
+      "dtype": "float32",
+      "passed": true,
+      "checks": 12,
+      "max_abs_error": 1.4901161193847656e-07,
+      "source_path": "data/upstream/sources/4f54bb4265ef3e76/qwen_modeling.py",
+      "source_sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21"
+    },
+    {
+      "model": "qwen4_35b_a3b",
+      "case": "train",
+      "dtype": "float32",
+      "passed": true,
+      "checks": 11,
+      "max_abs_error": 1.1920928955078125e-07,
+      "source_path": "data/upstream/sources/c9631783e2a1ed97/modeling_qwen4_moe.py",
+      "source_sha256": "c9631783e2a1ed9719a325a7a681f19b4e53b3763eaf943bc18d40e5ee0ed164"
+    },
+    {
+      "model": "qwen4_35b_a3b",
+      "case": "cached",
+      "dtype": "float32",
+      "passed": true,
+      "checks": 12,
+      "max_abs_error": 1.4901161193847656e-07,
+      "source_path": "data/upstream/sources/c9631783e2a1ed97/modeling_qwen4_moe.py",
+      "source_sha256": "c9631783e2a1ed9719a325a7a681f19b4e53b3763eaf943bc18d40e5ee0ed164"
+    },
+    {
+      "model": "glm_5_3_flash",
+      "case": "train",
+      "dtype": "float32",
+      "passed": true,
+      "checks": 15,
+      "max_abs_error": 1.043081283569336e-07,
+      "source_path": "data/upstream/sources/ae1346cc65049a5e/modeling_glm5_next.py",
+      "source_sha256": "ae1346cc65049a5e10707e3a4a8db6cc2a04f47c4d73d2ab4c56cdf9a29a7044"
+    },
+    {
+      "model": "glm_5_3_flash",
+      "case": "cached",
+      "dtype": "float32",
+      "passed": true,
+      "checks": 12,
+      "max_abs_error": 1.1920928955078125e-07,
+      "source_path": "data/upstream/sources/ae1346cc65049a5e/modeling_glm5_next.py",
+      "source_sha256": "ae1346cc65049a5e10707e3a4a8db6cc2a04f47c4d73d2ab4c56cdf9a29a7044"
+    },
+    {
+      "model": "nemotron_3_5_lightning",
+      "case": "train",
+      "dtype": "float32",
+      "passed": true,
+      "checks": 10,
+      "max_abs_error": 5.960464477539063e-08,
+      "source_path": "data/upstream/sources/a49ac88809f5935d/modeling_nemotron_h.py",
+      "source_sha256": "a49ac88809f5935d2a25224e0f38c808dfb82a7d5129a8f5e41e6866b3d0a133"
+    },
+    {
+      "model": "nemotron_3_5_lightning",
+      "case": "cached",
+      "dtype": "float32",
+      "passed": true,
+      "checks": 12,
+      "max_abs_error": 1.1920928955078125e-07,
+      "source_path": "data/upstream/sources/a49ac88809f5935d/modeling_nemotron_h.py",
+      "source_sha256": "a49ac88809f5935d2a25224e0f38c808dfb82a7d5129a8f5e41e6866b3d0a133"
+    },
+    {
+      "model": "nemotron_3_ultra",
+      "case": "train",
+      "dtype": "float32",
+      "passed": true,
+      "checks": 10,
+      "max_abs_error": 5.960464477539063e-08,
+      "source_path": "data/upstream/sources/a49ac88809f5935d/modeling_nemotron_h.py",
+      "source_sha256": "a49ac88809f5935d2a25224e0f38c808dfb82a7d5129a8f5e41e6866b3d0a133"
+    },
+    {
+      "model": "nemotron_3_ultra",
+      "case": "cached",
+      "dtype": "float32",
+      "passed": true,
+      "checks": 12,
+      "max_abs_error": 1.1920928955078125e-07,
+      "source_path": "data/upstream/sources/a49ac88809f5935d/modeling_nemotron_h.py",
+      "source_sha256": "a49ac88809f5935d2a25224e0f38c808dfb82a7d5129a8f5e41e6866b3d0a133"
+    },
+    {
+      "model": "nemotron_3_nano",
+      "case": "train",
+      "dtype": "float32",
+      "passed": true,
+      "checks": 10,
+      "max_abs_error": 5.960464477539063e-08,
+      "source_path": "data/upstream/sources/e469efaf59df2a3a/modeling_nemotron_h.py",
+      "source_sha256": "e469efaf59df2a3a3d2b373fac5fb09cc3e9298a523c793bf650c54bedb05894"
+    },
+    {
+      "model": "nemotron_3_nano",
+      "case": "cached",
+      "dtype": "float32",
+      "passed": true,
+      "checks": 12,
+      "max_abs_error": 1.1920928955078125e-07,
+      "source_path": "data/upstream/sources/e469efaf59df2a3a/modeling_nemotron_h.py",
+      "source_sha256": "e469efaf59df2a3a3d2b373fac5fb09cc3e9298a523c793bf650c54bedb05894"
+    },
+    {
+      "model": "nemotron_3_5_super_vl",
+      "case": "train",
+      "dtype": "float32",
+      "passed": true,
+      "checks": 10,
+      "max_abs_error": 5.960464477539063e-08,
+      "source_path": "data/upstream/sources/a49ac88809f5935d/modeling_nemotron_h.py",
+      "source_sha256": "a49ac88809f5935d2a25224e0f38c808dfb82a7d5129a8f5e41e6866b3d0a133"
+    },
+    {
+      "model": "nemotron_3_5_super_vl",
+      "case": "cached",
+      "dtype": "float32",
+      "passed": true,
+      "checks": 12,
+      "max_abs_error": 1.1920928955078125e-07,
+      "source_path": "data/upstream/sources/a49ac88809f5935d/modeling_nemotron_h.py",
+      "source_sha256": "a49ac88809f5935d2a25224e0f38c808dfb82a7d5129a8f5e41e6866b3d0a133"
+    },
+    {
+      "model": "olmicro_2_7b",
+      "case": "train",
+      "dtype": "float32",
+      "passed": true,
+      "checks": 15,
+      "max_abs_error": 8.940696716308594e-08,
+      "source_path": "data/upstream/sources/52ca5783cbb2e2d0/modeling_olmicro.py",
+      "source_sha256": "52ca5783cbb2e2d0889dc0b09ab3629d83df81fb70b0f0da3d207f28112a06b1"
+    },
+    {
+      "model": "olmicro_2_7b",
+      "case": "cached",
+      "dtype": "float32",
+      "passed": true,
+      "checks": 12,
+      "max_abs_error": 8.940696716308594e-08,
+      "source_path": "data/upstream/sources/52ca5783cbb2e2d0/modeling_olmicro.py",
+      "source_sha256": "52ca5783cbb2e2d0889dc0b09ab3629d83df81fb70b0f0da3d207f28112a06b1"
+    },
+    {
+      "model": "qwen3_8_27b",
+      "case": "train",
+      "dtype": "bfloat16",
+      "passed": true,
+      "checks": 1,
+      "max_abs_error": 0.0,
+      "source_path": "data/upstream/sources/80ae053db19ba6e1/modeling_qwen3_5.py",
+      "source_sha256": "80ae053db19ba6e1e7e0a2a77de13e59e0f2617e10ea3b8908ec743eaba4b17b"
+    },
+    {
+      "model": "qwen4_35b_a3b",
+      "case": "train",
+      "dtype": "bfloat16",
+      "passed": true,
+      "checks": 1,
+      "max_abs_error": 0.0,
+      "source_path": "data/upstream/sources/c9631783e2a1ed97/modeling_qwen4_moe.py",
+      "source_sha256": "c9631783e2a1ed9719a325a7a681f19b4e53b3763eaf943bc18d40e5ee0ed164"
+    },
+    {
+      "model": "glm_5_3_flash",
+      "case": "train",
+      "dtype": "bfloat16",
+      "passed": true,
+      "checks": 1,
+      "max_abs_error": 0.0,
+      "source_path": "data/upstream/sources/ae1346cc65049a5e/modeling_glm5_next.py",
+      "source_sha256": "ae1346cc65049a5e10707e3a4a8db6cc2a04f47c4d73d2ab4c56cdf9a29a7044"
+    },
+    {
+      "model": "nemotron_3_5_lightning",
+      "case": "train",
+      "dtype": "bfloat16",
+      "passed": true,
+      "checks": 1,
+      "max_abs_error": 0.0,
+      "source_path": "data/upstream/sources/a49ac88809f5935d/modeling_nemotron_h.py",
+      "source_sha256": "a49ac88809f5935d2a25224e0f38c808dfb82a7d5129a8f5e41e6866b3d0a133"
+    },
+    {
+      "model": "olmicro_2_7b",
+      "case": "train",
+      "dtype": "bfloat16",
+      "passed": true,
+      "checks": 1,
+      "max_abs_error": 0.0,
+      "source_path": "data/upstream/sources/52ca5783cbb2e2d0/modeling_olmicro.py",
+      "source_sha256": "52ca5783cbb2e2d0889dc0b09ab3629d83df81fb70b0f0da3d207f28112a06b1"
+    },
+    {
+      "model": "qwen3_8_27b",
+      "case": "cached",
+      "dtype": "bfloat16",
+      "passed": true,
+      "checks": 12,
+      "max_abs_error": 1.4901161193847656e-08,
+      "source_path": "data/upstream/sources/80ae053db19ba6e1/modeling_qwen3_5.py",
+      "source_sha256": "80ae053db19ba6e1e7e0a2a77de13e59e0f2617e10ea3b8908ec743eaba4b17b"
+    },
+    {
+      "model": "glm_5_3_flash",
+      "case": "cached",
+      "dtype": "bfloat16",
+      "passed": true,
+      "checks": 12,
+      "max_abs_error": 1.4901161193847656e-08,
+      "source_path": "data/upstream/sources/ae1346cc65049a5e/modeling_glm5_next.py",
+      "source_sha256": "ae1346cc65049a5e10707e3a4a8db6cc2a04f47c4d73d2ab4c56cdf9a29a7044"
+    },
+    {
+      "model": "olmicro_2_7b",
+      "case": "cached",
+      "dtype": "bfloat16",
+      "passed": true,
+      "checks": 12,
+      "max_abs_error": 6.332993507385254e-08,
+      "source_path": "data/upstream/sources/52ca5783cbb2e2d0/modeling_olmicro.py",
+      "source_sha256": "52ca5783cbb2e2d0889dc0b09ab3629d83df81fb70b0f0da3d207f28112a06b1"
+    }
+  ]
+}

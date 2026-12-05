@@ -244,13 +244,63 @@ def state_scenario_panel(spec):
 <p class="state-caption">{translated("Declared logical state only. Fixed state uses its declared precision, and windowed or grouped buffers follow their capacity rules.","仅统计声明的逻辑状态。固定状态遵循声明精度，滑窗与分组缓存按照各自容量规则计算。")}</p>
 <script type="application/json" id="state-scenario-data">{data}</script></section>'''
 
-def model_page(item,spec,manifest,destination):
+def standard_model_reference(view):
+    if not view:
+        return ""
+    labels={
+        "parameter_layers":("Independent parameter layers","独立参数层"),
+        "execution_layers":("Executed layer calls","实际执行层数"),
+        "hidden_size":("Hidden size","隐藏维度"),
+        "unique_parameters":("Unique parameters","独立参数量"),
+        "num_attention_heads":("Query heads","Query 头数"),
+        "attention_heads":("Query heads","Query 头数"),
+        "num_key_value_heads":("KV heads","KV 头数"),
+        "kv_heads":("KV heads","KV 头数"),
+        "head_dim":("Head dimension","Head 维度"),
+        "kv_rank":("Compressed KV rank","压缩 KV rank"),
+        "logical_kv_bytes_per_token_bf16":("Logical BF16 KV bytes per token","每 Token 逻辑 BF16 KV 字节"),
+        "logical_bf16_state_bytes_per_token":("Logical BF16 state bytes per token","每 Token 逻辑 BF16 状态字节"),
+        "logical_bf16_compressed_state_bytes_per_token":("Logical compressed BF16 bytes per token","每 Token 逻辑压缩 BF16 字节"),
+    }
+    selected=[]
+    for key,value in view.get("parameters",{}).items():
+        if key in labels or isinstance(value,(int,float)) and ("bytes" in key or "layers" in key):
+            label, label_zh=labels.get(key,(key.replace("_"," "),key.replace("_"," ")))
+            rendered=f"{value:,}" if isinstance(value,(int,float)) else h(value)
+            selected.append(f'<div><b>{h(rendered)}</b><span>{translated(label,label_zh)}</span></div>')
+    facts=f'<div class="standard-model-facts">{"".join(selected)}</div>' if selected else ""
+    return f'''<section class="standard-full-model" id="standard-model-reference"><p class="standard-model-kicker">{translated("Executable reference · primary learning view","可执行标准实现 · 主学习视图")}</p><h2>{translated("Token → Logits: standard PyTorch composition","Token → Logits：标准 PyTorch 组合")}</h2><p>{translated(view["trace_scope"],view["trace_scope_zh"])}</p>
+{facts}<a class="standard-model-image" href="{h(view["svg"])}" target="_blank" rel="noopener"><img loading="lazy" src="{h(view["svg"])}" {translation_attr("alt", "Generated token-to-logits graph", "自动生成的 Token 到 Logits 计算图")}></a>
+<p class="reference-note">{h(view["scope"])} · {h(view["limitations"])}</p><div class="actions"><a class="action primary" data-page-link href="{h(view["href"])}">{translated("Learn source / compare variants","学习共享源码 / 对比变体")}</a><a class="action" href="{h(view["ir_href"])}">{translated("Graph IR","计算图 IR")}</a><a class="action" href="#architecture">{translated("Source-reviewed atlas","原始源码图册")}</a></div><p class="reference-note">{translated("The legacy source-reviewed diagram and atlas remain below for detailed evidence and cost analysis.","下方保留原始源码图册、详细证据与成本分析；本节提供可执行定义的学习入口。")}</p></section>'''
+
+
+def model_page(item,spec,manifest,destination,reference_models=(),sparse_refs=None,extended_refs=(),standard_view=None):
     cards=[];lookup={m['id']:m for m in spec['modules']+spec.get('learning_scopes',[])}
     for section,views in manifest['views'].items():
         for v in views:
             file=Path(v['file']).with_suffix('.svg').as_posix();anchor=view_anchor(v);label=v['label'];module=lookup.get(Path(file).stem)
             links=source_evidence(module) if module and section in {'mechanisms','additional scopes'} else ''
             caption=links+(claim_evidence(module) if module and section=='mechanisms' else '')
+            if standard_view and section=="architecture":
+                caption+=f'<p class="reference-note">{translated("Source-reviewed legacy atlas; compare the generated executable reference above.","此为已有源码核对图册；上方为可执行标准定义生成的计算图。")}</p>'
+            if item["id"] in reference_models:
+                reference = None
+                if section == "architecture":
+                    reference = ("standard-token-to-logits", "Executable PyTorch decoder", "可执行标准 PyTorch Decoder")
+                elif section == "mechanisms" and module:
+                    reference = {
+                        "gqa": ("standard-full-gqa", "Study the shared PyTorch GQA reference", "学习共享 PyTorch GQA 标准实现"),
+                        "dense": ("standard-swiglu", "Study the shared PyTorch SwiGLU reference", "学习共享 PyTorch SwiGLU 标准实现"),
+                    }.get(module["id"])
+                if reference:
+                    target, title, chinese = reference
+                    caption += f'<p class="reference-note"><a data-page-link href="../../mechanisms.html#{target}">{translated(title, chinese)}</a></p>'
+            if section == "mechanisms" and module and item["id"] in (sparse_refs or {}).get(module["id"], ()):
+                target, title, chinese = {
+                    "moe": ("standard-moe", "Study standard PyTorch MoE", "学习标准 PyTorch MoE"),
+                    "mla": ("standard-mla", "Study standard PyTorch MLA", "学习标准 PyTorch MLA"),
+                }[module["id"]]
+                caption += f'<p class="reference-note"><a data-page-link href="../../mechanisms.html#{target}">{translated(title, chinese)}</a></p>'
             alt=translation_attr('alt',spec['title']+' — '+label,spec['title']+' — '+zh(label))
             svg=ElementTree.parse(destination/file).getroot()
             dimensions=f'width="{h(svg.attrib["width"])}" height="{h(svg.attrib["height"])}"'
@@ -271,23 +321,30 @@ def model_page(item,spec,manifest,destination):
     if configuration.get('path'):
         sources.append(f'<li><a href="{REPO}/blob/main/{h(configuration["path"])}">{translated("Included configuration snapshot")}</a> · {translated(configuration["status"], "原始配置" if configuration["status"]=="exact" else "整理后的配置")}</li>')
     preview=model_preview(item,spec,manifest,len(cards))
+    standard_links=""
+    if extended_refs:
+        rows="".join(
+            f'<li><a data-page-link href="{h(link["href"])}">{h(link["title"])}</a> · {translated("Full text backbone","完整文本主干") if link["coverage"] == "full_reference" else translated("Executable fixture","可执行样本") if link["execution"] else translated("Registered scope","登记范围")}</li>'
+            for link in extended_refs
+        )
+        standard_links=f'''<details class="model-standard-links" open><summary>{translated("Shared PyTorch references","共享 PyTorch 标准实现")}</summary><p class="reference-note">{translated("These bindings cover the indicated mechanisms; they do not by themselves imply full-model or checkpoint validation.", "这些绑定只覆盖对应机制，不自动意味着整模型或 Checkpoint 已验证。")}</p><ul>{rows}</ul></details>'''
     evidence_links=f'<a href="canonical_ir.json">{translated("Canonical architecture IR")}</a>'
     if item.get('coverage')!='overview':
         evidence_links+=f' · <a href="execution.json">{translated("Execution contracts")}</a> · <a href="comparison.json">{translated("Analytical comparison data")}</a>'
     viewer=f'''<dialog id="diagram-viewer" aria-label="Diagram viewer"><div class="viewer-toolbar"><button type="button" data-zoom="fit">{translated('Fit width')}</button><button type="button" data-zoom="out" aria-label="Zoom out">−</button><button type="button" data-zoom="in" aria-label="Zoom in">+</button><output id="zoom-value">100%</output><button type="button" data-viewer-close>{translated('Close')}</button></div><div class="viewer-scroll"><img id="viewer-image" alt=""></div></dialog>'''
     return page(item['name'],f'''<div class="model-nav"><a data-page-link href="../../index.html">{translated('← All models')}</a></div>
-{preview}<div class="model-layout">{chapter_navigation(manifest)}
+{preview}{standard_model_reference(standard_view)}{standard_links}<div class="model-layout">{chapter_navigation(manifest)}
 <div>{''.join(cards)}<section class="sources" id="sources"><h3>{translated('Sources & scope')}</h3><ul>{''.join(sources)}</ul><p>{evidence_links}</p><p>{translated(item['scope'],item['scope_zh'])}</p></section></div></div>{viewer}''','../../')
 
 
-def mechanisms_page(models):
+def mechanisms_page(models, reference_panel=""):
     names=sorted({tag for model in models for tag in model['mechanisms']},key=str.casefold)
     groups=[]
     for name in names:
         matches=[model for model in models if name in model['mechanisms']]
         links=''.join(f'<li><a data-page-link href="models/{h(model["id"])}/">{h(model["name"])}</a><small>{translated(model["family"],model["family_zh"])}</small></li>' for model in matches)
         groups.append(f'<section class="mechanism-group"><h2>{translated(name)} <small>{len(matches)}</small></h2><ul>{links}</ul></section>')
-    return page('Mechanism index',f'''<h1>{translated('Mechanism index')}</h1><p class="lede">{translated('Explore models sharing the same architecture mechanism.')}</p><div class="mechanism-grid">{''.join(groups)}</div>''')
+    return page('Mechanism index',f'''<h1>{translated('Mechanism index')}</h1><p class="lede">{translated('Explore models sharing the same architecture mechanism.')}</p>{reference_panel}<div class="mechanism-grid">{''.join(groups)}</div>''')
 
 
 def home(models):
@@ -303,7 +360,7 @@ def home(models):
     views=sum(m['views'] for m in models)
     full=sum(m.get('coverage')!='overview' for m in models)
     watch=f'<section class="sources release-watch" id="release-watch"><h2>{translated("Release watch")}</h2><p>{translated("Waiting for model-specific architecture sources.")}</p><ul><li><a href="https://z.ai/blog/glm-5.4">GLM-5.4</a> · {translated("Loop Transformer; public implementation pending")}</li><li><a href="https://qwen.ai/blog/qwen4-max">Qwen4-Max</a> · {translated("Flagship model; public implementation pending")}</li></ul><a href="{REPO}/blob/main/ROADMAP.md">{translated("Coverage roadmap")}</a></section>'
-    return page('Model gallery',f'''<section class="hero"><div><h1>{translated('Explore LLM architectures.')}</h1><p class="lede">{translated('Follow the model from tokens to logits. Expand the important mechanisms, inspect state and cache contracts, and compare how modern language models work.')}</p></div><div class="stats"><div><strong>{len(models)}</strong><small>{translated('Models')}</small></div><div><strong>{len(families)}</strong><small>{translated('Families')}</small></div><div><strong>{views}</strong><small>{translated('Diagrams')}</small></div></div></section>
+    return page('Model gallery',f'''<section class="hero"><div><h1>{translated('Explore LLM architectures.')}</h1><p class="lede">{translated('Follow the model from tokens to logits. Expand the important mechanisms, inspect state and cache contracts, and compare how modern language models work.')}</p><p class="actions"><a class="action primary" data-page-link href="mechanisms.html#standard-library-index">{translated("Explore executable PyTorch library","学习可执行 PyTorch 机制库")}</a></p></div><div class="stats"><div><strong>{len(models)}</strong><small>{translated('Models')}</small></div><div><strong>{len(families)}</strong><small>{translated('Families')}</small></div><div><strong>{views}</strong><small>{translated('Diagrams')}</small></div></div></section>
 <p class="coverage-summary">{translated(f'{full} full atlases · {len(models)-full} architecture overviews',f'{full} 个完整图册 · {len(models)-full} 个架构概览')} · <a href="#release-watch">{translated('2 release watches','2 个待公开模型')}</a></p><div class="toolbar"><input type="search" id="search" {translation_attr('placeholder','Search models, mechanisms…')} {translation_attr('aria-label','Search models')}><select id="family" {translation_attr('aria-label','Filter by model family')}><option value="" data-zh="{h(zh('All families'))}">All families</option>{options(families)}</select><select id="mechanism" {translation_attr('aria-label','Filter by mechanism')}><option value="" data-zh="{h(zh('All mechanisms'))}">All mechanisms</option>{options(mechanisms)}</select><select id="coverage" {translation_attr('aria-label','Filter by diagram coverage')}><option value="" data-zh="全部图册">All coverage</option><option value="full" data-zh="完整图册">Full atlases</option><option value="overview" data-zh="架构概览">Architecture overviews</option></select><select id="sort" {translation_attr('aria-label','Sort models')}><option value="featured" data-zh="推荐顺序">Featured</option><option value="newest" data-zh="配置仓库创建日期（从新到旧）">Newest repository</option><option value="family" data-zh="模型家族">Family</option></select><a class="action" data-page-link href="compare.html">{translated('Compare two models')}</a></div><div id="count" class="results-count">{len(models)} models</div><div class="grid">{''.join(cards)}</div><p class="empty" id="empty">{translated('No models match these filters.')}</p>{watch}''')
 
 

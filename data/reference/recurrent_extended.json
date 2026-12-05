@@ -1,0 +1,1668 @@
+{
+  "schema_version": 1,
+  "variants": [
+    {
+      "id": "delta_rule_scalar_step",
+      "family": "delta-rule-step",
+      "title": "Gated DeltaNet · scalar-decay write/read",
+      "module": "recurrent.py",
+      "symbols": [
+        "DeltaRuleStep",
+        "GatedDeltaRule"
+      ],
+      "models": [
+        "qwen3_8_max",
+        "qwen3_5_397b",
+        "qwen3_6_35b",
+        "qwen3_8_27b",
+        "qwen3_8_flash_next",
+        "qwen4_35b_a3b",
+        "olmicro_2_7b"
+      ],
+      "parameters": {
+        "log_decay_shape": "[B,H]",
+        "state_shape": "[B,H,K,V]",
+        "dtype": "float32"
+      },
+      "source_paths": [
+        "data/models/olmicro_2_7b/config.json",
+        "data/models/qwen3_5_397b/config.json",
+        "data/models/qwen3_6_35b/config.json",
+        "data/models/qwen3_8_27b/config.json",
+        "data/models/qwen3_8_flash_next/config.json",
+        "data/models/qwen3_8_max/config.json",
+        "data/models/qwen4_35b_a3b/config.json",
+        "data/upstream/sources/0d8c4de0515f57c1/modeling_qwen3_5_moe_expansion.py",
+        "data/upstream/sources/4f54bb4265ef3e76/qwen_modeling.py",
+        "data/upstream/sources/52ca5783cbb2e2d0/modeling_olmicro.py",
+        "data/upstream/sources/5b94f3aabcb4602c/modeling_qwen3_5_moe.py",
+        "data/upstream/sources/80ae053db19ba6e1/modeling_qwen3_5.py",
+        "data/upstream/sources/c9631783e2a1ed97/modeling_qwen4_moe.py"
+      ],
+      "test_paths": [
+        "src/llm_architecture_diagrams/reference/recurrent_validation.py",
+        "tests/test_reference_recurrent.py"
+      ],
+      "scope": "One token after Q/K L2 normalization and Q scale; shared recurrence used by real mixer. Corrects the decayed memory before writing.",
+      "limitations": "Sequential reference on reduced contiguous CPU inputs and real-config Meta shape checks; no checkpoint load, fused kernel parity/performance, speculative rollback, packed or ragged batch.",
+      "validation": {
+        "status": "source-parity-reduced",
+        "cases": 19,
+        "passed": 19,
+        "max_abs_error": 1.4901161193847656e-07,
+        "report": "data/reference/recurrent_validation.json",
+        "details": "Original source fallback class forward, output/state and FP32 parameter/input gradients; selected BF16 cases."
+      },
+      "example": {
+        "target": "recurrent:DeltaRuleStep",
+        "kwargs": {
+          "keywise": false
+        },
+        "inputs": [
+          {
+            "name": "q",
+            "shape": [
+              2,
+              4,
+              3
+            ],
+            "fill": "randn"
+          },
+          {
+            "name": "k",
+            "shape": [
+              2,
+              4,
+              3
+            ],
+            "fill": "randn"
+          },
+          {
+            "name": "v",
+            "shape": [
+              2,
+              4,
+              5
+            ],
+            "fill": "randn"
+          },
+          {
+            "name": "g",
+            "shape": [
+              2,
+              4
+            ],
+            "fill": "negatives"
+          },
+          {
+            "name": "beta",
+            "shape": [
+              2,
+              4
+            ],
+            "fill": "positive"
+          },
+          {
+            "name": "state",
+            "shape": [
+              2,
+              4,
+              3,
+              5
+            ],
+            "fill": "randn"
+          }
+        ],
+        "leaf_operations": [
+          "recurrent:forget_delta_state",
+          "recurrent:delta_correction",
+          "recurrent:delta_write",
+          "recurrent:delta_read"
+        ],
+        "state_names": [
+          "state",
+          "output.1"
+        ]
+      }
+    },
+    {
+      "id": "delta_rule_keywise_step",
+      "family": "delta-rule-step",
+      "title": "KDA · key-channel-decay write/read",
+      "module": "recurrent.py",
+      "symbols": [
+        "DeltaRuleStep",
+        "GatedDeltaRule"
+      ],
+      "models": [
+        "glm_5_3_flash"
+      ],
+      "parameters": {
+        "log_decay_shape": "[B,H,K]",
+        "state_shape": "[B,H,K,V]",
+        "dtype": "float32"
+      },
+      "source_paths": [
+        "data/models/glm_5_3_flash/config.json",
+        "data/upstream/sources/ae1346cc65049a5e/modeling_glm5_next.py"
+      ],
+      "test_paths": [
+        "src/llm_architecture_diagrams/reference/recurrent_validation.py",
+        "tests/test_reference_recurrent.py"
+      ],
+      "scope": "One token after Q/K L2 normalization and Q scale; shared recurrence used by real mixer. Corrects the decayed memory before writing.",
+      "limitations": "Sequential reference on reduced contiguous CPU inputs and real-config Meta shape checks; no checkpoint load, fused kernel parity/performance, speculative rollback, packed or ragged batch.",
+      "validation": {
+        "status": "source-parity-reduced",
+        "cases": 4,
+        "passed": 4,
+        "max_abs_error": 1.1920928955078125e-07,
+        "report": "data/reference/recurrent_validation.json",
+        "details": "Original source fallback class forward, output/state and FP32 parameter/input gradients; selected BF16 cases."
+      },
+      "example": {
+        "target": "recurrent:DeltaRuleStep",
+        "kwargs": {
+          "keywise": true
+        },
+        "inputs": [
+          {
+            "name": "q",
+            "shape": [
+              2,
+              4,
+              3
+            ],
+            "fill": "randn"
+          },
+          {
+            "name": "k",
+            "shape": [
+              2,
+              4,
+              3
+            ],
+            "fill": "randn"
+          },
+          {
+            "name": "v",
+            "shape": [
+              2,
+              4,
+              5
+            ],
+            "fill": "randn"
+          },
+          {
+            "name": "g",
+            "shape": [
+              2,
+              4,
+              3
+            ],
+            "fill": "negatives"
+          },
+          {
+            "name": "beta",
+            "shape": [
+              2,
+              4
+            ],
+            "fill": "positive"
+          },
+          {
+            "name": "state",
+            "shape": [
+              2,
+              4,
+              3,
+              5
+            ],
+            "fill": "randn"
+          }
+        ],
+        "leaf_operations": [
+          "recurrent:forget_delta_state",
+          "recurrent:delta_correction",
+          "recurrent:delta_write",
+          "recurrent:delta_read"
+        ],
+        "state_names": [
+          "state",
+          "output.1"
+        ]
+      }
+    },
+    {
+      "id": "recurrent_causal_conv",
+      "family": "causal-conv",
+      "title": "Causal depthwise convolution · fixed state",
+      "module": "recurrent.py",
+      "symbols": [
+        "CausalDepthwiseConv1d"
+      ],
+      "models": [
+        "qwen3_8_max",
+        "qwen3_5_397b",
+        "qwen3_6_35b",
+        "qwen3_8_27b",
+        "qwen3_8_flash_next",
+        "qwen4_35b_a3b",
+        "glm_5_3_flash",
+        "nemotron_3_5_lightning",
+        "nemotron_3_ultra",
+        "nemotron_3_nano",
+        "nemotron_3_5_super_vl",
+        "olmicro_2_7b"
+      ],
+      "parameters": {
+        "kernel": 4,
+        "state": "[B,C,K] projected sample history (Olmicro K−1 per projection)",
+        "output": "[B,T,C]",
+        "state_layout": "layer-owned convolution state(s) and one FP32 recurrent state; no growth with sequence length",
+        "flop_scope": "2 FLOPs/MAC; linear+conv count excludes gates, norm, exp, padding and kernels; recurrence count is elementary arithmetic estimate"
+      },
+      "source_paths": [
+        "data/models/glm_5_3_flash/config.json",
+        "data/models/nemotron_3_5_lightning/config.json",
+        "data/models/nemotron_3_5_super_vl/config.json",
+        "data/models/nemotron_3_nano/config.json",
+        "data/models/nemotron_3_ultra/config.json",
+        "data/models/olmicro_2_7b/config.json",
+        "data/models/qwen3_5_397b/config.json",
+        "data/models/qwen3_6_35b/config.json",
+        "data/models/qwen3_8_27b/config.json",
+        "data/models/qwen3_8_flash_next/config.json",
+        "data/models/qwen3_8_max/config.json",
+        "data/models/qwen4_35b_a3b/config.json",
+        "data/upstream/sources/0d8c4de0515f57c1/modeling_qwen3_5_moe_expansion.py",
+        "data/upstream/sources/4f54bb4265ef3e76/qwen_modeling.py",
+        "data/upstream/sources/52ca5783cbb2e2d0/modeling_olmicro.py",
+        "data/upstream/sources/5b94f3aabcb4602c/modeling_qwen3_5_moe.py",
+        "data/upstream/sources/80ae053db19ba6e1/modeling_qwen3_5.py",
+        "data/upstream/sources/a49ac88809f5935d/modeling_nemotron_h.py",
+        "data/upstream/sources/ae1346cc65049a5e/modeling_glm5_next.py",
+        "data/upstream/sources/c9631783e2a1ed97/modeling_qwen4_moe.py",
+        "data/upstream/sources/e469efaf59df2a3a/modeling_nemotron_h.py"
+      ],
+      "test_paths": [
+        "src/llm_architecture_diagrams/reference/recurrent_validation.py",
+        "tests/test_reference_recurrent.py"
+      ],
+      "scope": "Depthwise causal FIR; retain the last kernel-width raw projected samples, not activated outputs.",
+      "limitations": "Sequential reference on reduced contiguous CPU inputs and real-config Meta shape checks; no checkpoint load, fused kernel parity/performance, speculative rollback, packed or ragged batch.",
+      "validation": {
+        "status": "source-parity-reduced",
+        "cases": 32,
+        "passed": 32,
+        "max_abs_error": 1.4901161193847656e-07,
+        "report": "data/reference/recurrent_validation.json",
+        "details": "Original source fallback class forward, output/state and FP32 parameter/input gradients; selected BF16 cases."
+      },
+      "example": {
+        "target": "recurrent:CausalDepthwiseConv1d",
+        "args": [
+          6,
+          4
+        ],
+        "kwargs": {
+          "bias": true
+        },
+        "inputs": [
+          {
+            "name": "x",
+            "shape": [
+              2,
+              3,
+              6
+            ],
+            "fill": "randn"
+          },
+          {
+            "name": "state",
+            "shape": [
+              2,
+              6,
+              4
+            ],
+            "fill": "randn"
+          }
+        ],
+        "leaf_operations": [
+          "recurrent:append_conv_history",
+          "recurrent:keep_conv_history",
+          "recurrent:convolve_history"
+        ],
+        "state_names": [
+          "state",
+          "output.1"
+        ]
+      }
+    },
+    {
+      "id": "gdn_silu",
+      "family": "gdn",
+      "title": "Gated DeltaNet · silu output gate",
+      "module": "recurrent.py",
+      "symbols": [
+        "GatedDeltaNet",
+        "GatedDeltaRule",
+        "GatedRMSNorm"
+      ],
+      "models": [
+        "qwen3_8_max",
+        "qwen3_5_397b",
+        "qwen3_6_35b",
+        "qwen3_8_27b"
+      ],
+      "parameters": {
+        "state_layout": "layer-owned convolution state(s) and one FP32 recurrent state; no growth with sequence length",
+        "flop_scope": "2 FLOPs/MAC; linear+conv count excludes gates, norm, exp, padding and kernels; recurrence count is elementary arithmetic estimate",
+        "output_gate": "silu",
+        "grouped_value_attention": "Each KV head serves Hv/Hk consecutive value heads",
+        "model_specs": {
+          "qwen3_8_max": {
+            "hidden_size": 8192,
+            "heads_k": 16,
+            "heads_v": 128,
+            "key_dim": 128,
+            "value_dim": 128,
+            "output_gate": "silu",
+            "conv_kernel": 4,
+            "recurrent_layers": 69,
+            "parameters_per_layer": 438387072,
+            "state_per_layer": [
+              {
+                "name": "convolution",
+                "owner": "layer-local causal conv",
+                "shape": [
+                  1,
+                  20480,
+                  4
+                ],
+                "dtype": "bfloat16",
+                "lifetime": "sequence",
+                "access": "read/write",
+                "bytes": 163840
+              },
+              {
+                "name": "recurrent",
+                "owner": "layer-local recurrence",
+                "shape": [
+                  1,
+                  128,
+                  128,
+                  128
+                ],
+                "dtype": "float32",
+                "lifetime": "sequence",
+                "access": "read/write",
+                "bytes": 8388608
+              }
+            ],
+            "state_bytes_per_layer_batch1_bf16_conv_fp32_recurrence": 8552448,
+            "state_bytes_all_layers_batch1_bf16_conv_fp32_recurrence": 590118912,
+            "linear_conv_flops_per_token_per_layer": 876773376,
+            "recurrence_arithmetic_estimate_per_token_per_layer": 14680064,
+            "shape_check": "real configuration, Meta BF16 x[B=1,T=2,D] and cached T=1; state FP32",
+            "source_path": "data/upstream/sources/5b94f3aabcb4602c/modeling_qwen3_5_moe.py",
+            "source_sha256": "5b94f3aabcb4602c6ce5c96b915b2ac058c74038bcb21d327499b5a00e17a2ae",
+            "source_url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_qwen3_5_moe.py",
+            "source_revision": null,
+            "config_path": "data/models/qwen3_8_max/config.json",
+            "config_revision": null
+          },
+          "qwen3_5_397b": {
+            "hidden_size": 4096,
+            "heads_k": 16,
+            "heads_v": 64,
+            "key_dim": 128,
+            "value_dim": 128,
+            "output_gate": "silu",
+            "conv_kernel": 4,
+            "recurrent_layers": 45,
+            "parameters_per_layer": 118014208,
+            "state_per_layer": [
+              {
+                "name": "convolution",
+                "owner": "layer-local causal conv",
+                "shape": [
+                  1,
+                  12288,
+                  4
+                ],
+                "dtype": "bfloat16",
+                "lifetime": "sequence",
+                "access": "read/write",
+                "bytes": 98304
+              },
+              {
+                "name": "recurrent",
+                "owner": "layer-local recurrence",
+                "shape": [
+                  1,
+                  64,
+                  128,
+                  128
+                ],
+                "dtype": "float32",
+                "lifetime": "sequence",
+                "access": "read/write",
+                "bytes": 4194304
+              }
+            ],
+            "state_bytes_per_layer_batch1_bf16_conv_fp32_recurrence": 4292608,
+            "state_bytes_all_layers_batch1_bf16_conv_fp32_recurrence": 193167360,
+            "linear_conv_flops_per_token_per_layer": 236027904,
+            "recurrence_arithmetic_estimate_per_token_per_layer": 7340032,
+            "shape_check": "real configuration, Meta BF16 x[B=1,T=2,D] and cached T=1; state FP32",
+            "source_path": "data/upstream/sources/0d8c4de0515f57c1/modeling_qwen3_5_moe_expansion.py",
+            "source_sha256": "0d8c4de0515f57c1adb3016303b1b79370570cd2efd24911b5771302a453c3d0",
+            "source_url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_qwen3_5_moe_expansion.py",
+            "source_revision": "a8007138aa16822b56ed839c3dfbc0e578250328",
+            "config_path": "data/models/qwen3_5_397b/config.json",
+            "config_revision": "8472618112abcbd45acbcdc58436aff4233c23f7"
+          },
+          "qwen3_6_35b": {
+            "hidden_size": 2048,
+            "heads_k": 16,
+            "heads_v": 32,
+            "key_dim": 128,
+            "value_dim": 128,
+            "output_gate": "silu",
+            "conv_kernel": 4,
+            "recurrent_layers": 30,
+            "parameters_per_layer": 33718464,
+            "state_per_layer": [
+              {
+                "name": "convolution",
+                "owner": "layer-local causal conv",
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ],
+                "dtype": "bfloat16",
+                "lifetime": "sequence",
+                "access": "read/write",
+                "bytes": 65536
+              },
+              {
+                "name": "recurrent",
+                "owner": "layer-local recurrence",
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ],
+                "dtype": "float32",
+                "lifetime": "sequence",
+                "access": "read/write",
+                "bytes": 2097152
+              }
+            ],
+            "state_bytes_per_layer_batch1_bf16_conv_fp32_recurrence": 2162688,
+            "state_bytes_all_layers_batch1_bf16_conv_fp32_recurrence": 64880640,
+            "linear_conv_flops_per_token_per_layer": 67436544,
+            "recurrence_arithmetic_estimate_per_token_per_layer": 3670016,
+            "shape_check": "real configuration, Meta BF16 x[B=1,T=2,D] and cached T=1; state FP32",
+            "source_path": "data/upstream/sources/0d8c4de0515f57c1/modeling_qwen3_5_moe_expansion.py",
+            "source_sha256": "0d8c4de0515f57c1adb3016303b1b79370570cd2efd24911b5771302a453c3d0",
+            "source_url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_qwen3_5_moe_expansion.py",
+            "source_revision": "a8007138aa16822b56ed839c3dfbc0e578250328",
+            "config_path": "data/models/qwen3_6_35b/config.json",
+            "config_revision": "345d467b117d1fd5eda9b879a5988de9ae5f47a7"
+          },
+          "qwen3_8_27b": {
+            "hidden_size": 5120,
+            "heads_k": 16,
+            "heads_v": 48,
+            "key_dim": 128,
+            "value_dim": 128,
+            "output_gate": "swish",
+            "conv_kernel": 4,
+            "recurrent_layers": 48,
+            "parameters_per_layer": 115876064,
+            "state_per_layer": [
+              {
+                "name": "convolution",
+                "owner": "layer-local causal conv",
+                "shape": [
+                  1,
+                  10240,
+                  4
+                ],
+                "dtype": "bfloat16",
+                "lifetime": "sequence",
+                "access": "read/write",
+                "bytes": 81920
+              },
+              {
+                "name": "recurrent",
+                "owner": "layer-local recurrence",
+                "shape": [
+                  1,
+                  48,
+                  128,
+                  128
+                ],
+                "dtype": "float32",
+                "lifetime": "sequence",
+                "access": "read/write",
+                "bytes": 3145728
+              }
+            ],
+            "state_bytes_per_layer_batch1_bf16_conv_fp32_recurrence": 3227648,
+            "state_bytes_all_layers_batch1_bf16_conv_fp32_recurrence": 154927104,
+            "linear_conv_flops_per_token_per_layer": 231751680,
+            "recurrence_arithmetic_estimate_per_token_per_layer": 5505024,
+            "shape_check": "real configuration, Meta BF16 x[B=1,T=2,D] and cached T=1; state FP32",
+            "source_path": "data/upstream/sources/80ae053db19ba6e1/modeling_qwen3_5.py",
+            "source_sha256": "80ae053db19ba6e1e7e0a2a77de13e59e0f2617e10ea3b8908ec743eaba4b17b",
+            "source_url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_qwen3_5.py",
+            "source_revision": null,
+            "config_path": "data/models/qwen3_8_27b/config.json",
+            "config_revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0"
+          }
+        }
+      },
+      "source_paths": [
+        "data/models/qwen3_5_397b/config.json",
+        "data/models/qwen3_6_35b/config.json",
+        "data/models/qwen3_8_27b/config.json",
+        "data/models/qwen3_8_max/config.json",
+        "data/upstream/sources/0d8c4de0515f57c1/modeling_qwen3_5_moe_expansion.py",
+        "data/upstream/sources/5b94f3aabcb4602c/modeling_qwen3_5_moe.py",
+        "data/upstream/sources/80ae053db19ba6e1/modeling_qwen3_5.py"
+      ],
+      "test_paths": [
+        "src/llm_architecture_diagrams/reference/recurrent_validation.py",
+        "tests/test_reference_recurrent.py"
+      ],
+      "scope": "Qwen packed QKV, group-wise value heads, scalar exp-decay, beta correction, norm-then-output gate. Real-config projection/state geometry in model_specs.",
+      "limitations": "Sequential reference on reduced contiguous CPU inputs and real-config Meta shape checks; no checkpoint load, fused kernel parity/performance, speculative rollback, packed or ragged batch.",
+      "validation": {
+        "status": "source-parity-reduced",
+        "cases": 10,
+        "passed": 10,
+        "max_abs_error": 5.21540641784668e-08,
+        "report": "data/reference/recurrent_validation.json",
+        "details": "Original source fallback class forward, output/state and FP32 parameter/input gradients; selected BF16 cases."
+      },
+      "example": {
+        "target": "recurrent:GatedDeltaNet",
+        "args": [
+          10,
+          2,
+          4,
+          3,
+          5,
+          4,
+          1e-06
+        ],
+        "kwargs": {
+          "output_gate": "silu"
+        },
+        "inputs": [
+          {
+            "name": "x",
+            "shape": [
+              2,
+              3,
+              10
+            ],
+            "fill": "randn"
+          },
+          {
+            "name": "conv_state",
+            "shape": [
+              2,
+              32,
+              4
+            ],
+            "fill": "randn"
+          },
+          {
+            "name": "recurrent_state",
+            "shape": [
+              2,
+              4,
+              3,
+              5
+            ],
+            "fill": "randn"
+          },
+          {
+            "name": "padding_mask",
+            "shape": [
+              2,
+              3
+            ],
+            "fill": "ones"
+          }
+        ],
+        "leaf_types": [
+          "recurrent:CausalDepthwiseConv1d",
+          "recurrent:GatedDeltaRule",
+          "recurrent:GatedRMSNorm"
+        ],
+        "state_names": [
+          "conv_state",
+          "recurrent_state",
+          "output.1",
+          "output.2"
+        ]
+      }
+    },
+    {
+      "id": "gdn_sigmoid",
+      "family": "gdn",
+      "title": "Gated DeltaNet · sigmoid output gate",
+      "module": "recurrent.py",
+      "symbols": [
+        "GatedDeltaNet",
+        "GatedDeltaRule",
+        "GatedRMSNorm"
+      ],
+      "models": [
+        "qwen3_8_flash_next",
+        "qwen4_35b_a3b"
+      ],
+      "parameters": {
+        "state_layout": "layer-owned convolution state(s) and one FP32 recurrent state; no growth with sequence length",
+        "flop_scope": "2 FLOPs/MAC; linear+conv count excludes gates, norm, exp, padding and kernels; recurrence count is elementary arithmetic estimate",
+        "output_gate": "sigmoid",
+        "grouped_value_attention": "Each KV head serves Hv/Hk consecutive value heads",
+        "model_specs": {
+          "qwen3_8_flash_next": {
+            "hidden_size": 2560,
+            "heads_k": 16,
+            "heads_v": 48,
+            "key_dim": 128,
+            "value_dim": 128,
+            "output_gate": "sigmoid",
+            "conv_kernel": 4,
+            "recurrent_layers": 36,
+            "parameters_per_layer": 57958624,
+            "state_per_layer": [
+              {
+                "name": "convolution",
+                "owner": "layer-local causal conv",
+                "shape": [
+                  1,
+                  10240,
+                  4
+                ],
+                "dtype": "bfloat16",
+                "lifetime": "sequence",
+                "access": "read/write",
+                "bytes": 81920
+              },
+              {
+                "name": "recurrent",
+                "owner": "layer-local recurrence",
+                "shape": [
+                  1,
+                  48,
+                  128,
+                  128
+                ],
+                "dtype": "float32",
+                "lifetime": "sequence",
+                "access": "read/write",
+                "bytes": 3145728
+              }
+            ],
+            "state_bytes_per_layer_batch1_bf16_conv_fp32_recurrence": 3227648,
+            "state_bytes_all_layers_batch1_bf16_conv_fp32_recurrence": 116195328,
+            "linear_conv_flops_per_token_per_layer": 115916800,
+            "recurrence_arithmetic_estimate_per_token_per_layer": 5505024,
+            "shape_check": "real configuration, Meta BF16 x[B=1,T=2,D] and cached T=1; state FP32",
+            "source_path": "data/upstream/sources/4f54bb4265ef3e76/qwen_modeling.py",
+            "source_sha256": "4f54bb4265ef3e76a4a088e80fc6d7a4517bbb7faa90d9d53f9cb830c1200b21",
+            "source_url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/qwen_modeling.py",
+            "source_revision": null,
+            "config_path": "data/models/qwen3_8_flash_next/config.json",
+            "config_revision": null
+          },
+          "qwen4_35b_a3b": {
+            "hidden_size": 2048,
+            "heads_k": 16,
+            "heads_v": 32,
+            "key_dim": 128,
+            "value_dim": 128,
+            "output_gate": "sigmoid",
+            "conv_kernel": 4,
+            "recurrent_layers": 30,
+            "parameters_per_layer": 33718464,
+            "state_per_layer": [
+              {
+                "name": "convolution",
+                "owner": "layer-local causal conv",
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ],
+                "dtype": "bfloat16",
+                "lifetime": "sequence",
+                "access": "read/write",
+                "bytes": 65536
+              },
+              {
+                "name": "recurrent",
+                "owner": "layer-local recurrence",
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ],
+                "dtype": "float32",
+                "lifetime": "sequence",
+                "access": "read/write",
+                "bytes": 2097152
+              }
+            ],
+            "state_bytes_per_layer_batch1_bf16_conv_fp32_recurrence": 2162688,
+            "state_bytes_all_layers_batch1_bf16_conv_fp32_recurrence": 64880640,
+            "linear_conv_flops_per_token_per_layer": 67436544,
+            "recurrence_arithmetic_estimate_per_token_per_layer": 3670016,
+            "shape_check": "real configuration, Meta BF16 x[B=1,T=2,D] and cached T=1; state FP32",
+            "source_path": "data/upstream/sources/c9631783e2a1ed97/modeling_qwen4_moe.py",
+            "source_sha256": "c9631783e2a1ed9719a325a7a681f19b4e53b3763eaf943bc18d40e5ee0ed164",
+            "source_url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_qwen4_moe.py",
+            "source_revision": null,
+            "config_path": "data/models/qwen4_35b_a3b/config.json",
+            "config_revision": null
+          }
+        }
+      },
+      "source_paths": [
+        "data/models/qwen3_8_flash_next/config.json",
+        "data/models/qwen4_35b_a3b/config.json",
+        "data/upstream/sources/4f54bb4265ef3e76/qwen_modeling.py",
+        "data/upstream/sources/c9631783e2a1ed97/modeling_qwen4_moe.py"
+      ],
+      "test_paths": [
+        "src/llm_architecture_diagrams/reference/recurrent_validation.py",
+        "tests/test_reference_recurrent.py"
+      ],
+      "scope": "Qwen packed QKV, group-wise value heads, scalar exp-decay, beta correction, norm-then-output gate. Real-config projection/state geometry in model_specs.",
+      "limitations": "Sequential reference on reduced contiguous CPU inputs and real-config Meta shape checks; no checkpoint load, fused kernel parity/performance, speculative rollback, packed or ragged batch.",
+      "validation": {
+        "status": "source-parity-reduced",
+        "cases": 5,
+        "passed": 5,
+        "max_abs_error": 1.4901161193847656e-07,
+        "report": "data/reference/recurrent_validation.json",
+        "details": "Original source fallback class forward, output/state and FP32 parameter/input gradients; selected BF16 cases."
+      },
+      "example": {
+        "target": "recurrent:GatedDeltaNet",
+        "args": [
+          10,
+          2,
+          4,
+          3,
+          5,
+          4,
+          1e-06
+        ],
+        "kwargs": {
+          "output_gate": "sigmoid"
+        },
+        "inputs": [
+          {
+            "name": "x",
+            "shape": [
+              2,
+              3,
+              10
+            ],
+            "fill": "randn"
+          },
+          {
+            "name": "conv_state",
+            "shape": [
+              2,
+              32,
+              4
+            ],
+            "fill": "randn"
+          },
+          {
+            "name": "recurrent_state",
+            "shape": [
+              2,
+              4,
+              3,
+              5
+            ],
+            "fill": "randn"
+          },
+          {
+            "name": "padding_mask",
+            "shape": [
+              2,
+              3
+            ],
+            "fill": "ones"
+          }
+        ],
+        "leaf_types": [
+          "recurrent:CausalDepthwiseConv1d",
+          "recurrent:GatedDeltaRule",
+          "recurrent:GatedRMSNorm"
+        ],
+        "state_names": [
+          "conv_state",
+          "recurrent_state",
+          "output.1",
+          "output.2"
+        ]
+      }
+    },
+    {
+      "id": "olmicro_split_gdn",
+      "family": "gdn",
+      "title": "Olmicro · separate Q/K/V convolution GDN",
+      "module": "recurrent.py",
+      "symbols": [
+        "OlmicroDeltaNet",
+        "GatedDeltaRule",
+        "CausalDepthwiseConv1d"
+      ],
+      "models": [
+        "olmicro_2_7b"
+      ],
+      "parameters": {
+        "state_layout": "layer-owned convolution state(s) and one FP32 recurrent state; no growth with sequence length",
+        "flop_scope": "2 FLOPs/MAC; linear+conv count excludes gates, norm, exp, padding and kernels; recurrence count is elementary arithmetic estimate",
+        "beta": "2*sigmoid(b) when allow_neg_eigval",
+        "normalization": "Input-dtype Q/K normalization before FP32 recurrence",
+        "model_specs": {
+          "olmicro_2_7b": {
+            "hidden_size": 1536,
+            "heads_k": 16,
+            "heads_v": 16,
+            "key_dim": 128,
+            "value_dim": 256,
+            "output_gate": "silu",
+            "allow_neg_eigval": true,
+            "conv_kernel": 4,
+            "recurrent_layers": 24,
+            "parameters_per_layer": 25248032,
+            "state_per_layer": [
+              {
+                "name": "convolution_q",
+                "owner": "layer-local causal conv",
+                "shape": [
+                  1,
+                  2048,
+                  3
+                ],
+                "dtype": "bfloat16",
+                "lifetime": "sequence",
+                "access": "read/write",
+                "bytes": 12288
+              },
+              {
+                "name": "convolution_k",
+                "owner": "layer-local causal conv",
+                "shape": [
+                  1,
+                  2048,
+                  3
+                ],
+                "dtype": "bfloat16",
+                "lifetime": "sequence",
+                "access": "read/write",
+                "bytes": 12288
+              },
+              {
+                "name": "convolution_v",
+                "owner": "layer-local causal conv",
+                "shape": [
+                  1,
+                  4096,
+                  3
+                ],
+                "dtype": "bfloat16",
+                "lifetime": "sequence",
+                "access": "read/write",
+                "bytes": 24576
+              },
+              {
+                "name": "recurrent",
+                "owner": "layer-local recurrence",
+                "shape": [
+                  1,
+                  16,
+                  128,
+                  256
+                ],
+                "dtype": "float32",
+                "lifetime": "sequence",
+                "access": "read/write",
+                "bytes": 2097152
+              }
+            ],
+            "state_bytes_per_layer_batch1_bf16_conv_fp32_recurrence": 2146304,
+            "state_bytes_all_layers_batch1_bf16_conv_fp32_recurrence": 51511296,
+            "linear_conv_flops_per_token_per_layer": 50495488,
+            "recurrence_arithmetic_estimate_per_token_per_layer": 3670016,
+            "shape_check": "real configuration, Meta BF16 x[B=1,T=2,D] and cached T=1; state FP32",
+            "source_path": "data/upstream/sources/52ca5783cbb2e2d0/modeling_olmicro.py",
+            "source_sha256": "52ca5783cbb2e2d0889dc0b09ab3629d83df81fb70b0f0da3d207f28112a06b1",
+            "source_url": "https://huggingface.co/allenai/olmicro-2.7b-base/blob/7a7826f1f95306b8e8f11da69a4ae6905dceab89/modeling_olmicro.py",
+            "source_revision": null,
+            "config_path": "data/models/olmicro_2_7b/config.json",
+            "config_revision": "7a7826f1f95306b8e8f11da69a4ae6905dceab89"
+          }
+        }
+      },
+      "source_paths": [
+        "data/models/olmicro_2_7b/config.json",
+        "data/upstream/sources/52ca5783cbb2e2d0/modeling_olmicro.py"
+      ],
+      "test_paths": [
+        "src/llm_architecture_diagrams/reference/recurrent_validation.py",
+        "tests/test_reference_recurrent.py"
+      ],
+      "scope": "Pinned native PyTorch fallback differs from packed Qwen: separate projected conv state, K−1 history, doubled beta, norm epsilon 1e-5.",
+      "limitations": "Sequential reference on reduced contiguous CPU inputs and real-config Meta shape checks; no checkpoint load, fused kernel parity/performance, speculative rollback, packed or ragged batch.",
+      "validation": {
+        "status": "source-parity-reduced",
+        "cases": 4,
+        "passed": 4,
+        "max_abs_error": 8.940696716308594e-08,
+        "report": "data/reference/recurrent_validation.json",
+        "details": "Original source fallback class forward, output/state and FP32 parameter/input gradients; selected BF16 cases."
+      },
+      "example": {
+        "target": "recurrent:OlmicroDeltaNet",
+        "args": [
+          10,
+          2,
+          4,
+          3,
+          5,
+          4
+        ],
+        "kwargs": {
+          "allow_neg_eigval": true
+        },
+        "inputs": [
+          {
+            "name": "x",
+            "shape": [
+              2,
+              3,
+              10
+            ],
+            "fill": "randn"
+          },
+          {
+            "name": "conv_state",
+            "items": [
+              {
+                "name": "q",
+                "shape": [
+                  2,
+                  6,
+                  3
+                ],
+                "fill": "randn"
+              },
+              {
+                "name": "k",
+                "shape": [
+                  2,
+                  6,
+                  3
+                ],
+                "fill": "randn"
+              },
+              {
+                "name": "v",
+                "shape": [
+                  2,
+                  20,
+                  3
+                ],
+                "fill": "randn"
+              }
+            ]
+          },
+          {
+            "name": "recurrent_state",
+            "shape": [
+              2,
+              4,
+              3,
+              5
+            ],
+            "fill": "randn"
+          },
+          {
+            "name": "padding_mask",
+            "shape": [
+              2,
+              3
+            ],
+            "fill": "ones"
+          }
+        ],
+        "leaf_types": [
+          "recurrent:CausalDepthwiseConv1d",
+          "recurrent:GatedDeltaRule",
+          "recurrent:GatedRMSNorm"
+        ],
+        "leaf_operations": [
+          "recurrent:mask_olmicro_padding"
+        ],
+        "state_names": [
+          "conv_state",
+          "recurrent_state",
+          "output.1",
+          "output.2"
+        ]
+      }
+    },
+    {
+      "id": "glm_keywise_kda",
+      "family": "kda",
+      "title": "GLM 5.3 Flash · Kimi Delta Attention",
+      "module": "recurrent.py",
+      "symbols": [
+        "KimiDeltaAttention",
+        "KeywiseForgetGate",
+        "GatedDeltaRule"
+      ],
+      "models": [
+        "glm_5_3_flash"
+      ],
+      "parameters": {
+        "state_layout": "layer-owned convolution state(s) and one FP32 recurrent state; no growth with sequence length",
+        "flop_scope": "2 FLOPs/MAC; linear+conv count excludes gates, norm, exp, padding and kernels; recurrence count is elementary arithmetic estimate",
+        "log_decay": "lower_bound * sigmoid(exp(A_log) * projected_gate)",
+        "model_specs": {
+          "glm_5_3_flash": {
+            "hidden_size": 4096,
+            "heads": 64,
+            "head_dim": 128,
+            "lower_bound": -5.0,
+            "output_gate": "sigmoid",
+            "conv_kernel": 4,
+            "recurrent_layers": 34,
+            "parameters_per_layer": 137732288,
+            "state_per_layer": [
+              {
+                "name": "convolution",
+                "owner": "layer-local causal conv",
+                "shape": [
+                  1,
+                  24576,
+                  4
+                ],
+                "dtype": "bfloat16",
+                "lifetime": "sequence",
+                "access": "read/write",
+                "bytes": 196608
+              },
+              {
+                "name": "recurrent",
+                "owner": "layer-local recurrence",
+                "shape": [
+                  1,
+                  64,
+                  128,
+                  128
+                ],
+                "dtype": "float32",
+                "lifetime": "sequence",
+                "access": "read/write",
+                "bytes": 4194304
+              }
+            ],
+            "state_bytes_per_layer_batch1_bf16_conv_fp32_recurrence": 4390912,
+            "state_bytes_all_layers_batch1_bf16_conv_fp32_recurrence": 149291008,
+            "linear_conv_flops_per_token_per_layer": 275447808,
+            "recurrence_arithmetic_estimate_per_token_per_layer": 7340032,
+            "shape_check": "real configuration, Meta BF16 x[B=1,T=2,D] and cached T=1; state FP32",
+            "source_path": "data/upstream/sources/ae1346cc65049a5e/modeling_glm5_next.py",
+            "source_sha256": "ae1346cc65049a5e10707e3a4a8db6cc2a04f47c4d73d2ab4c56cdf9a29a7044",
+            "source_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/glm5_next/modeling_glm5_next.py",
+            "source_revision": null,
+            "config_path": "data/models/glm_5_3_flash/config.json",
+            "config_revision": "46a050bec13002ad29ee795c16e61cf4fa3c4a9c"
+          }
+        }
+      },
+      "source_paths": [
+        "data/models/glm_5_3_flash/config.json",
+        "data/upstream/sources/ae1346cc65049a5e/modeling_glm5_next.py"
+      ],
+      "test_paths": [
+        "src/llm_architecture_diagrams/reference/recurrent_validation.py",
+        "tests/test_reference_recurrent.py"
+      ],
+      "scope": "GLM's source-backed KDA wrapper: key-channel safe decay, packed convolution, two low-rank gate projections and sigmoid gated norm.",
+      "limitations": "Sequential reference on reduced contiguous CPU inputs and real-config Meta shape checks; no checkpoint load, fused kernel parity/performance, speculative rollback, packed or ragged batch. Kimi-Linear uses separate ShortConvolution and external FLA fused_kda_gate/chunk/recurrent kernels; its wrapper is not yet source-parity bound.",
+      "validation": {
+        "status": "source-parity-reduced",
+        "cases": 4,
+        "passed": 4,
+        "max_abs_error": 1.1920928955078125e-07,
+        "report": "data/reference/recurrent_validation.json",
+        "details": "Original source fallback class forward, output/state and FP32 parameter/input gradients; selected BF16 cases."
+      },
+      "example": {
+        "target": "recurrent:KimiDeltaAttention",
+        "args": [
+          10,
+          3,
+          4,
+          3,
+          1e-05
+        ],
+        "kwargs": {
+          "lower_bound": -5.0
+        },
+        "inputs": [
+          {
+            "name": "x",
+            "shape": [
+              2,
+              3,
+              10
+            ],
+            "fill": "randn"
+          },
+          {
+            "name": "conv_state",
+            "shape": [
+              2,
+              36,
+              3
+            ],
+            "fill": "randn"
+          },
+          {
+            "name": "recurrent_state",
+            "shape": [
+              2,
+              3,
+              4,
+              4
+            ],
+            "fill": "randn"
+          },
+          {
+            "name": "padding_mask",
+            "shape": [
+              2,
+              3
+            ],
+            "fill": "ones"
+          }
+        ],
+        "leaf_types": [
+          "recurrent:CausalDepthwiseConv1d",
+          "recurrent:GatedDeltaRule",
+          "recurrent:GatedRMSNorm"
+        ],
+        "state_names": [
+          "conv_state",
+          "recurrent_state",
+          "output.1",
+          "output.2"
+        ]
+      }
+    },
+    {
+      "id": "mamba2_state_step",
+      "family": "mamba2",
+      "title": "Mamba2 · selective state step",
+      "module": "recurrent.py",
+      "symbols": [
+        "Mamba2StateStep",
+        "Mamba2SelectiveScan"
+      ],
+      "models": [
+        "nemotron_3_5_lightning",
+        "nemotron_3_ultra",
+        "nemotron_3_nano",
+        "nemotron_3_5_super_vl"
+      ],
+      "parameters": {
+        "state_layout": "[B,H,P,N]",
+        "dt": "positive; bias/softplus/clamp applied upstream",
+        "A": "negative scalar per head"
+      },
+      "source_paths": [
+        "data/models/nemotron_3_5_lightning/config.json",
+        "data/models/nemotron_3_5_super_vl/config.json",
+        "data/models/nemotron_3_nano/config.json",
+        "data/models/nemotron_3_ultra/config.json",
+        "data/upstream/sources/a49ac88809f5935d/modeling_nemotron_h.py",
+        "data/upstream/sources/e469efaf59df2a3a/modeling_nemotron_h.py"
+      ],
+      "test_paths": [
+        "src/llm_architecture_diagrams/reference/recurrent_validation.py",
+        "tests/test_reference_recurrent.py"
+      ],
+      "scope": "One selective SSM update after grouped B/C expansion; exp(dt*A) decay, dt*B*x write, C read, D skip.",
+      "limitations": "Sequential reference on reduced contiguous CPU inputs and real-config Meta shape checks; no checkpoint load, fused kernel parity/performance, speculative rollback, packed or ragged batch.",
+      "validation": {
+        "status": "source-parity-reduced",
+        "cases": 9,
+        "passed": 9,
+        "max_abs_error": 1.1920928955078125e-07,
+        "report": "data/reference/recurrent_validation.json",
+        "details": "Original source fallback class forward, output/state and FP32 parameter/input gradients; selected BF16 cases."
+      },
+      "example": {
+        "target": "recurrent:Mamba2StateStep",
+        "inputs": [
+          {
+            "name": "x",
+            "shape": [
+              2,
+              4,
+              3
+            ],
+            "fill": "randn"
+          },
+          {
+            "name": "dt",
+            "shape": [
+              2,
+              4
+            ],
+            "fill": "positive"
+          },
+          {
+            "name": "A",
+            "shape": [
+              4
+            ],
+            "fill": "negatives"
+          },
+          {
+            "name": "B",
+            "shape": [
+              2,
+              4,
+              3
+            ],
+            "fill": "randn"
+          },
+          {
+            "name": "C",
+            "shape": [
+              2,
+              4,
+              3
+            ],
+            "fill": "randn"
+          },
+          {
+            "name": "D",
+            "shape": [
+              4
+            ],
+            "fill": "randn"
+          },
+          {
+            "name": "state",
+            "shape": [
+              2,
+              4,
+              3,
+              3
+            ],
+            "fill": "randn"
+          }
+        ],
+        "leaf_operations": [
+          "recurrent:mamba2_forget",
+          "recurrent:mamba2_write",
+          "recurrent:mamba2_read"
+        ],
+        "state_names": [
+          "state",
+          "output.1"
+        ]
+      }
+    },
+    {
+      "id": "nemotron_mamba2_mixer",
+      "family": "mamba2",
+      "title": "Nemotron-H · selective SSM mixer",
+      "module": "recurrent.py",
+      "symbols": [
+        "Mamba2Mixer",
+        "Mamba2SelectiveScan",
+        "Mamba2StateStep"
+      ],
+      "models": [
+        "nemotron_3_5_lightning",
+        "nemotron_3_ultra",
+        "nemotron_3_nano",
+        "nemotron_3_5_super_vl"
+      ],
+      "parameters": {
+        "state_layout": "layer-owned convolution state(s) and one FP32 recurrent state; no growth with sequence length",
+        "flop_scope": "2 FLOPs/MAC; linear+conv count excludes gates, norm, exp, padding and kernels; recurrence count is elementary arithmetic estimate",
+        "normalization": "SiLU gate before grouped RMSNorm",
+        "model_specs": {
+          "nemotron_3_5_lightning": {
+            "hidden_size": 2688,
+            "heads": 64,
+            "head_dim": 64,
+            "groups": 8,
+            "state_dim": 128,
+            "dt_limit": [
+              0.0,
+              "inf"
+            ],
+            "conv_kernel": 4,
+            "recurrent_layers": 23,
+            "parameters_per_layer": 38742208,
+            "state_per_layer": [
+              {
+                "name": "convolution",
+                "owner": "layer-local causal conv",
+                "shape": [
+                  1,
+                  6144,
+                  4
+                ],
+                "dtype": "bfloat16",
+                "lifetime": "sequence",
+                "access": "read/write",
+                "bytes": 49152
+              },
+              {
+                "name": "recurrent",
+                "owner": "layer-local recurrence",
+                "shape": [
+                  1,
+                  64,
+                  64,
+                  128
+                ],
+                "dtype": "float32",
+                "lifetime": "sequence",
+                "access": "read/write",
+                "bytes": 2097152
+              }
+            ],
+            "state_bytes_per_layer_batch1_bf16_conv_fp32_recurrence": 2146304,
+            "state_bytes_all_layers_batch1_bf16_conv_fp32_recurrence": 49364992,
+            "linear_conv_flops_per_token_per_layer": 77463552,
+            "recurrence_arithmetic_estimate_per_token_per_layer": 3149824,
+            "shape_check": "real configuration, Meta BF16 x[B=1,T=2,D] and cached T=1; state FP32",
+            "source_path": "data/upstream/sources/a49ac88809f5935d/modeling_nemotron_h.py",
+            "source_sha256": "a49ac88809f5935d2a25224e0f38c808dfb82a7d5129a8f5e41e6866b3d0a133",
+            "source_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/nemotron_h/modeling_nemotron_h.py",
+            "source_revision": null,
+            "config_path": "data/models/nemotron_3_5_lightning/config.json",
+            "config_revision": "434456c9a6753f29d24e23c95d622aaf17111b3b"
+          },
+          "nemotron_3_ultra": {
+            "hidden_size": 8192,
+            "heads": 256,
+            "head_dim": 64,
+            "groups": 8,
+            "state_dim": 128,
+            "dt_limit": [
+              0.0,
+              "inf"
+            ],
+            "conv_kernel": 4,
+            "recurrent_layers": 48,
+            "parameters_per_layer": 421636864,
+            "state_per_layer": [
+              {
+                "name": "convolution",
+                "owner": "layer-local causal conv",
+                "shape": [
+                  1,
+                  18432,
+                  4
+                ],
+                "dtype": "bfloat16",
+                "lifetime": "sequence",
+                "access": "read/write",
+                "bytes": 147456
+              },
+              {
+                "name": "recurrent",
+                "owner": "layer-local recurrence",
+                "shape": [
+                  1,
+                  256,
+                  64,
+                  128
+                ],
+                "dtype": "float32",
+                "lifetime": "sequence",
+                "access": "read/write",
+                "bytes": 8388608
+              }
+            ],
+            "state_bytes_per_layer_batch1_bf16_conv_fp32_recurrence": 8536064,
+            "state_bytes_all_layers_batch1_bf16_conv_fp32_recurrence": 409731072,
+            "linear_conv_flops_per_token_per_layer": 843202560,
+            "recurrence_arithmetic_estimate_per_token_per_layer": 12599296,
+            "shape_check": "real configuration, Meta BF16 x[B=1,T=2,D] and cached T=1; state FP32",
+            "source_path": "data/upstream/sources/a49ac88809f5935d/modeling_nemotron_h.py",
+            "source_sha256": "a49ac88809f5935d2a25224e0f38c808dfb82a7d5129a8f5e41e6866b3d0a133",
+            "source_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/nemotron_h/modeling_nemotron_h.py",
+            "source_revision": null,
+            "config_path": "data/models/nemotron_3_ultra/config.json",
+            "config_revision": "02462641f13d3af838b904f48195b9bb8a1e4ebc"
+          },
+          "nemotron_3_nano": {
+            "hidden_size": 2688,
+            "heads": 64,
+            "head_dim": 64,
+            "groups": 8,
+            "state_dim": 128,
+            "dt_limit": [
+              0.0,
+              "inf"
+            ],
+            "conv_kernel": 4,
+            "recurrent_layers": 23,
+            "parameters_per_layer": 38742208,
+            "state_per_layer": [
+              {
+                "name": "convolution",
+                "owner": "layer-local causal conv",
+                "shape": [
+                  1,
+                  6144,
+                  4
+                ],
+                "dtype": "bfloat16",
+                "lifetime": "sequence",
+                "access": "read/write",
+                "bytes": 49152
+              },
+              {
+                "name": "recurrent",
+                "owner": "layer-local recurrence",
+                "shape": [
+                  1,
+                  64,
+                  64,
+                  128
+                ],
+                "dtype": "float32",
+                "lifetime": "sequence",
+                "access": "read/write",
+                "bytes": 2097152
+              }
+            ],
+            "state_bytes_per_layer_batch1_bf16_conv_fp32_recurrence": 2146304,
+            "state_bytes_all_layers_batch1_bf16_conv_fp32_recurrence": 49364992,
+            "linear_conv_flops_per_token_per_layer": 77463552,
+            "recurrence_arithmetic_estimate_per_token_per_layer": 3149824,
+            "shape_check": "real configuration, Meta BF16 x[B=1,T=2,D] and cached T=1; state FP32",
+            "source_path": "data/upstream/sources/e469efaf59df2a3a/modeling_nemotron_h.py",
+            "source_sha256": "e469efaf59df2a3a3d2b373fac5fb09cc3e9298a523c793bf650c54bedb05894",
+            "source_url": "https://github.com/luhao-lab/llm-architecture-diagrams/blob/ec9fd15da16b732438520fad3acdf891c33ea282/examples/sources/modeling_nemotron_h.py",
+            "source_revision": null,
+            "config_path": "data/models/nemotron_3_nano/config.json",
+            "config_revision": null
+          },
+          "nemotron_3_5_super_vl": {
+            "hidden_size": 4096,
+            "heads": 128,
+            "head_dim": 64,
+            "groups": 8,
+            "state_dim": 128,
+            "dt_limit": [
+              0.0,
+              "inf"
+            ],
+            "conv_kernel": 4,
+            "recurrent_layers": 40,
+            "parameters_per_layer": 109635968,
+            "state_per_layer": [
+              {
+                "name": "convolution",
+                "owner": "layer-local causal conv",
+                "shape": [
+                  1,
+                  10240,
+                  4
+                ],
+                "dtype": "bfloat16",
+                "lifetime": "sequence",
+                "access": "read/write",
+                "bytes": 81920
+              },
+              {
+                "name": "recurrent",
+                "owner": "layer-local recurrence",
+                "shape": [
+                  1,
+                  128,
+                  64,
+                  128
+                ],
+                "dtype": "float32",
+                "lifetime": "sequence",
+                "access": "read/write",
+                "bytes": 4194304
+              }
+            ],
+            "state_bytes_per_layer_batch1_bf16_conv_fp32_recurrence": 4276224,
+            "state_bytes_all_layers_batch1_bf16_conv_fp32_recurrence": 171048960,
+            "linear_conv_flops_per_token_per_layer": 219234304,
+            "recurrence_arithmetic_estimate_per_token_per_layer": 6299648,
+            "shape_check": "real configuration, Meta BF16 x[B=1,T=2,D] and cached T=1; state FP32",
+            "source_path": "data/upstream/sources/a49ac88809f5935d/modeling_nemotron_h.py",
+            "source_sha256": "a49ac88809f5935d2a25224e0f38c808dfb82a7d5129a8f5e41e6866b3d0a133",
+            "source_url": "https://github.com/huggingface/transformers/blob/a8007138aa16822b56ed839c3dfbc0e578250328/src/transformers/models/nemotron_h/modeling_nemotron_h.py",
+            "source_revision": null,
+            "config_path": "data/models/nemotron_3_5_super_vl/config.json",
+            "config_revision": "fb0ee0bc6b3f70342afd8d84cb80dbadbaa8a1fe"
+          }
+        }
+      },
+      "source_paths": [
+        "data/models/nemotron_3_5_lightning/config.json",
+        "data/models/nemotron_3_5_super_vl/config.json",
+        "data/models/nemotron_3_nano/config.json",
+        "data/models/nemotron_3_ultra/config.json",
+        "data/upstream/sources/a49ac88809f5935d/modeling_nemotron_h.py",
+        "data/upstream/sources/e469efaf59df2a3a/modeling_nemotron_h.py"
+      ],
+      "test_paths": [
+        "src/llm_architecture_diagrams/reference/recurrent_validation.py",
+        "tests/test_reference_recurrent.py"
+      ],
+      "scope": "Nemotron-H text mixer: projected gate/x/B/C/dt; depthwise conv; selective SSM and D skip; gated grouped norm.",
+      "limitations": "Sequential reference on reduced contiguous CPU inputs and real-config Meta shape checks; no checkpoint load, fused kernel parity/performance, speculative rollback, packed or ragged batch. Default unbounded positive dt tested. Pinned one-token selective fallback omits finite dt clamp; no finite-bound cached decode equivalence claim. Older Bolt external path not verified.",
+      "validation": {
+        "status": "source-parity-reduced",
+        "cases": 9,
+        "passed": 9,
+        "max_abs_error": 1.1920928955078125e-07,
+        "report": "data/reference/recurrent_validation.json",
+        "details": "Original source fallback class forward, output/state and FP32 parameter/input gradients; selected BF16 cases."
+      },
+      "example": {
+        "target": "recurrent:Mamba2Mixer",
+        "args": [
+          10,
+          4,
+          3,
+          2,
+          3,
+          4,
+          1e-05
+        ],
+        "inputs": [
+          {
+            "name": "x",
+            "shape": [
+              2,
+              3,
+              10
+            ],
+            "fill": "randn"
+          },
+          {
+            "name": "conv_state",
+            "shape": [
+              2,
+              24,
+              4
+            ],
+            "fill": "randn"
+          },
+          {
+            "name": "recurrent_state",
+            "shape": [
+              2,
+              4,
+              3,
+              3
+            ],
+            "fill": "randn"
+          },
+          {
+            "name": "padding_mask",
+            "shape": [
+              2,
+              3
+            ],
+            "fill": "ones"
+          }
+        ],
+        "leaf_types": [
+          "recurrent:CausalDepthwiseConv1d",
+          "recurrent:Mamba2SelectiveScan",
+          "recurrent:GatedRMSNorm"
+        ],
+        "leaf_operations": [
+          "recurrent:cast_mamba_decode"
+        ],
+        "state_names": [
+          "conv_state",
+          "recurrent_state",
+          "output.1",
+          "output.2"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "variants": [
+    {
+      "id": "sensenova-loop-virtual-schedule",
+      "family": "Loop transformer",
+      "title": "SenseNova Loop 9B · sequential shared-weight visits",
+      "module": "sensenova_components.py",
+      "symbols": ["sensenova_loop_plan", "sensenova_execution_plan", "SenseNovaVisitLoop"],
+      "models": ["sensenova_loop_9b"],
+      "coverage": "component",
+      "parameters": {
+        "parameter_layers": 32,
+        "execution_layers": 56,
+        "loop_interval": [4, 28],
+        "loop_passes": 2,
+        "distinct_virtual_cache_slots": 56,
+        "gqa_parameter_layers": 8,
+        "gdn_parameter_layers": 24,
+        "gqa_execution_visits": 14,
+        "gdn_execution_visits": 42,
+        "logical_kv_bytes_per_token_bf16": 57344,
+        "constant_conv_and_recurrent_state_bytes_per_sequence": 90832896,
+        "parameter_sharing": "Physical layer weights reused, virtual cache slots assigned by execution order (not reused)"
+      },
+      "source_paths": ["data/upstream/sources/26e11d3522aa730c/modeling_sensenova_loop.py", "data/models/sensenova_loop_9b/config.raw.json"],
+      "test_paths": ["tests/test_reference_sensenova_components.py"],
+      "scope": "Original source execution_plan and _VisitCache mapping checked at all 56 real-config visits; same parameter-layer identity and independent KV/recurrent state ownership, independently checked logical bytes. Injected-state synthetic loop fixture executes, returns states and matches source schedule with FP32 output/state/parameter gradients.",
+      "limitations": "Schedule and virtual cache component only. Figure is a four-parameter-layer six-visit fixture with toy linear stateful branches, not the complete SenseNova model, actual Qwen attention/GDN, real checkpoint or Transformers DynamicCache runtime.",
+      "validation": {"passed": true, "actual_config": "32 physical layers and 56 ordered virtual visits, distinct slot IDs; all original cache mappings and logical state plan checked", "fp32": "Injected synthetic branch output, states and gradients match original source schedule"},
+      "example": {"factory": "sensenova_components:loop_example", "input_names": ["hidden", "states"], "state_names": ["states", "output.1"], "leaf_types": ["sensenova_components:SenseNovaVisitLoop"]}
+    },
+    {
+      "id": "sensenova-mhc-prepost-log-sinkhorn",
+      "family": "Hyper-connections",
+      "title": "SenseNova Loop 9B · FP32 mHC router and log-Sinkhorn",
+      "module": "sensenova_components.py",
+      "symbols": ["SenseNovaMHCRouter", "SenseNovaMHCSublayer", "log_sinkhorn", "enter_streams", "leave_streams"],
+      "models": ["sensenova_loop_9b"],
+      "coverage": "component",
+      "parameters": {
+        "hidden_size": 4096,
+        "streams": 2,
+        "physical_layer_range": [4, 28],
+        "sinkhorn_iterations": 20,
+        "fixed_identity": false,
+        "pre_scale": 1.0,
+        "projection_layout": "FP32 flattened-stream RMS, biased linear [8192→8]",
+        "pre": "sigmoid",
+        "post": "2×sigmoid",
+        "mix": "FP32 log-space row and column Sinkhorn; cast before native-dtype residual matmul",
+        "one_router_parameters": 65544,
+        "independent_router_modules": 48,
+        "execution_router_calls": 96
+      },
+      "source_paths": ["data/upstream/sources/26e11d3522aa730c/modeling_sensenova_loop.py", "data/models/sensenova_loop_9b/config.raw.json"],
+      "test_paths": ["tests/test_reference_sensenova_components.py"],
+      "scope": "Pinned original MHCRouter class and merge independently executed with synthetic weights, including exact initialization and FP32 parameter retention, FP32/BF16 (CPU autocast), input/weight/bias gradients; stream enter/leave and actual-config router shapes verified. Tested 2/4 streams, learned and fixed-identity mix, and nonunit pre_scale. Real checkpoint selects two streams and learned mix.",
+      "limitations": "One router/sublayer only; injected linear branch in the graph rather than full GDN/GQA or MLP. Does not validate full Loop model inference, multimodal processing, training loss, optimized or distributed serving kernels.",
+      "validation": {"passed": true, "source_scenarios": 8, "dtype": ["float32", "bfloat16"], "covers": ["original routing outputs", "stream merge", "input gradient", "weight and bias gradients", "meta real-config projection shape", "fixed identity and pre_scale", "enter/leave"]},
+      "example": {"factory": "sensenova_components:mhc_example", "input_names": ["residual"], "leaf_operations": ["sensenova_components:log_sinkhorn"]}
+    }
+  ]
+}

@@ -186,6 +186,39 @@ def bound_reconstructions(directory, specs, runner_name="heldout_contracts", rep
 
 def build_staged(output, previous, only, web_only, incremental):
     catalog,specs=load_catalog_specs()
+    from llm_architecture_diagrams.reference.publication import load_decoder as load_references, publish as publish_references
+    dense_reference, reference_report = load_references()
+    reference_models = {binding["model"] for binding in reference_report["bindings"]}
+    pilot_model_views = {}
+    for row in dense_reference["models"]:
+        slug = row["model"]
+        dims = row["dimensions"]
+        layers = row["parameter_layers"]
+        state_bytes = layers * 2 * dims["kv_heads"] * dims["head_dim"] * 2
+        pilot_model_views[slug] = {
+            "title": "Shared dense DecoderLM · Token-to-logits",
+            "href": f"../../reference/mechanisms/full-attention-decoder/#pilot-{slug}-{slug}",
+            "svg": f"../../reference/{slug}-model.svg",
+            "parameters": {"parameter_layers":layers,"execution_layers":layers,
+                           "hidden_size":dims["hidden"],"num_attention_heads":dims["heads"],
+                           "num_key_value_heads":dims["kv_heads"],"head_dim":dims["head_dim"],
+                           "vocab_size":dims["vocab"],"logical_kv_bytes_per_token_bf16":state_bytes,
+                           "tied_embeddings":row["tied_embeddings"]},
+            "scope":"Complete text token-to-logits, logical per-layer KV, reference eager arithmetic.",
+            "limitations":"Reduced synthetic source-check weights; actual-config Meta shape graph. No checkpoint or serving-kernel validation.",
+            "trace_scope":"Actual model configuration on Meta Tensor; decoder stack shown as a repeated semantic module.",
+            "trace_scope_zh":"真实模型配置的 Meta Tensor 图；Decoder Stack 以重复语义模块显示。",
+            "ir_href":"../../reference/decoder.json",
+        }
+    from llm_architecture_diagrams.reference.sparse_publication import load_sparse
+    _, sparse_report = load_sparse()
+    sparse_refs = {kind: {binding["model"] for binding in bindings}
+                   for kind, bindings in sparse_report["bindings"].items()}
+    from llm_architecture_diagrams.reference.extended_publication import (
+        load as load_extended, model_links, publish as publish_extended,
+    )
+    extended = load_extended()
+    extended_refs = model_links(extended)
     runtime_path=BENCHMARKS/'runtime/report.json'
     expanded_path=BENCHMARKS/'expanded/report.json'
     expanded=bound_benchmark(expanded_path,specs,'expanded').get('models',{})
@@ -283,11 +316,13 @@ def build_staged(output, previous, only, web_only, incremental):
         if parity.get('passed') and parity.get('source_sha256')==item.get('source_sha256'):
             row['source_parity']=True
         row=localize_model(row)
-        write(destination/'index.html',model_page(row,spec,manifest,destination));models.append(row)
+        standard_view = next((link for link in extended_refs.get(slug,()) if link["coverage"]=="full_reference" and link.get("svg")),pilot_model_views.get(slug))
+        write(destination/'index.html',model_page(row,spec,manifest,destination,reference_models=reference_models,sparse_refs=sparse_refs,extended_refs=extended_refs.get(slug,()),standard_view=standard_view));models.append(row)
         checks.append({'id':slug,'views':len(manifest['reviews']),'reviews':{k:v['quality'] for k,v in manifest['reviews'].items()}})
         print(f'{slug}: {row["views"]} reviewed views',flush=True)
     if not models:raise ValueError('No catalog models selected')
-    write(output/'index.html',home(models));write(output/'compare.html',compare_page(models));write(output/'mechanisms.html',mechanisms_page(models));write(output/'catalog.json',json.dumps(models,ensure_ascii=False,indent=2)+'\n')
+    reference_panel = publish_extended(output, models, extended) + publish_references(output, models)
+    write(output/'index.html',home(models));write(output/'compare.html',compare_page(models));write(output/'mechanisms.html',mechanisms_page(models, reference_panel));write(output/'catalog.json',json.dumps(models,ensure_ascii=False,indent=2)+'\n')
     write(output/'quality.json',json.dumps({'models':checks,'total_views':sum(m['views'] for m in models),'scope':'Rendered geometry; runtime and blind-test evidence recorded separately'},indent=2)+'\n')
     verify(output,expected_ids=set(specs),expected_specs=specs,expected_renderer=environment['renderer'])
     print(f'{len(models)} models, {sum(m["views"] for m in models)} views',flush=True)

@@ -1,0 +1,807 @@
+{
+  "schema_version": 1,
+  "variants": [
+    {
+      "id": "model_minicpm5_2b",
+      "family": "full_attention_decoder",
+      "title": "MiniCPM5-2B · Token-to-logits",
+      "module": "model_families.py",
+      "symbols": [
+        "build_full_attention_model",
+        "normalized_config",
+        "OutputDropoutGQA",
+        "OutputDropoutSwiGLU",
+        "ScaledResidualDecoderLayer",
+        "ScaledEmbedding",
+        "ScaledLMHead"
+      ],
+      "models": [
+        "minicpm5_2b"
+      ],
+      "coverage": "full_reference",
+      "builder": "model_families:build_full_attention_model",
+      "parameters": {
+        "model_type": "llama",
+        "hidden_size": 2048,
+        "num_attention_heads": 16,
+        "num_key_value_heads": 2,
+        "head_dim": 128,
+        "intermediate_size": 6144,
+        "vocab_size": 130560,
+        "rope_theta": 5000000,
+        "attention_bias": false,
+        "attention_dropout": 0.0,
+        "mode": "real-config eager Meta forward",
+        "logits_shape": [
+          1,
+          2,
+          130560
+        ],
+        "cache_shape_per_tensor": [
+          1,
+          2,
+          5,
+          128
+        ],
+        "unique_parameters": 2516756480,
+        "parameter_layers": 42,
+        "execution_layers": 42,
+        "logical_kv_bytes_per_token_bf16": 43008,
+        "tie_word_embeddings": false
+      },
+      "source_paths": [
+        "data/upstream/sources/372c7cbc56a0d265/modeling_llama.py",
+        "data/models/minicpm5_2b/config.json",
+        "src/llm_architecture_diagrams/reference/family_validation.py"
+      ],
+      "test_paths": [
+        "tests/test_reference_families.py"
+      ],
+      "scope": "Executable full text backbone from token IDs to all logits, with logical per-layer KV state. Shared GQA, RMSNorm, RoPE, DecoderStack, SwiGLU or routed expert bank. Pinned original eager Forward method parity.",
+      "limitations": "Reduced synthetic FP32/BF16 CPU weights; original source model and LM methods exercised with explicit cache/mask fixtures. No real checkpoint, padding, serving kernels or auxiliary router-loss validation. Meta dynamic-expert shape check uses labelled stack contract.",
+      "validation": {
+        "torch_version": "2.6.0.dev20241112",
+        "source_sha256": "372c7cbc56a0d265b43ab5acf96b0e3bc4cdd01010ef64106558206e51258432",
+        "cases": [
+          {
+            "model": "minicpm5_2b",
+            "case": "prefill_fp32_gradient",
+            "passed": true,
+            "max_abs_error": 0.0
+          },
+          {
+            "model": "minicpm5_2b",
+            "case": "cached_chunk_fp32_gradient",
+            "passed": true,
+            "max_abs_error": 0.0
+          },
+          {
+            "model": "minicpm5_2b",
+            "case": "decode_bf16",
+            "passed": true,
+            "max_abs_error": 0.0
+          },
+          {
+            "model": "minicpm5_2b",
+            "case": "training_fp32_gradient",
+            "passed": true,
+            "max_abs_error": 0.0
+          },
+          {
+            "model": "minicpm5_2b",
+            "case": "chunk_consistency",
+            "passed": true,
+            "max_abs_error": 2.384185791015625e-07
+          }
+        ],
+        "meta": {
+          "mode": "real-config eager Meta forward",
+          "logits_shape": [
+            1,
+            2,
+            130560
+          ],
+          "cache_shape_per_tensor": [
+            1,
+            2,
+            5,
+            128
+          ],
+          "unique_parameters": 2516756480,
+          "parameter_layers": 42,
+          "execution_layers": 42,
+          "logical_kv_bytes_per_token_bf16": 43008,
+          "tie_word_embeddings": false
+        }
+      },
+      "example": {
+        "factory": "model_families:minicpm5_example",
+        "input_names": [
+          "input_ids",
+          "position_ids",
+          "attention_mask",
+          "caches"
+        ],
+        "leaf_types": [
+          "decoder:DecoderStack",
+          "primitives:RotaryEmbedding",
+          "primitives:RMSNorm"
+        ],
+        "state_names": [
+          "caches",
+          "output.1"
+        ]
+      }
+    },
+    {
+      "id": "model_mistral_7b_v03",
+      "family": "full_attention_decoder",
+      "title": "Mistral 7B Instruct v0.3 · Token-to-logits",
+      "module": "model_families.py",
+      "symbols": [
+        "build_full_attention_model",
+        "normalized_config",
+        "OutputDropoutGQA",
+        "OutputDropoutSwiGLU",
+        "ScaledResidualDecoderLayer",
+        "ScaledEmbedding",
+        "ScaledLMHead"
+      ],
+      "models": [
+        "mistral_7b_v03"
+      ],
+      "coverage": "full_reference",
+      "builder": "model_families:build_full_attention_model",
+      "parameters": {
+        "model_type": "mistral",
+        "hidden_size": 4096,
+        "num_attention_heads": 32,
+        "num_key_value_heads": 8,
+        "head_dim": 128,
+        "intermediate_size": 14336,
+        "vocab_size": 32768,
+        "rope_theta": 1000000.0,
+        "attention_bias": false,
+        "attention_dropout": 0.0,
+        "mode": "real-config eager Meta forward",
+        "logits_shape": [
+          1,
+          2,
+          32768
+        ],
+        "cache_shape_per_tensor": [
+          1,
+          8,
+          5,
+          128
+        ],
+        "unique_parameters": 7248023552,
+        "parameter_layers": 32,
+        "execution_layers": 32,
+        "logical_kv_bytes_per_token_bf16": 131072,
+        "tie_word_embeddings": false
+      },
+      "source_paths": [
+        "data/upstream/sources/28da84fbf15a182e/modeling_mistral.py",
+        "data/models/mistral_7b_v03/config.json",
+        "src/llm_architecture_diagrams/reference/family_validation.py"
+      ],
+      "test_paths": [
+        "tests/test_reference_families.py"
+      ],
+      "scope": "Executable full text backbone from token IDs to all logits, with logical per-layer KV state. Shared GQA, RMSNorm, RoPE, DecoderStack, SwiGLU or routed expert bank. Pinned original eager Forward method parity.",
+      "limitations": "Reduced synthetic FP32/BF16 CPU weights; original source model and LM methods exercised with explicit cache/mask fixtures. No real checkpoint, padding, serving kernels or auxiliary router-loss validation. Meta dynamic-expert shape check uses labelled stack contract.",
+      "validation": {
+        "torch_version": "2.6.0.dev20241112",
+        "source_sha256": "28da84fbf15a182ed8dd0288035678d77ba0cdb263269f876e7c809e3f57d265",
+        "cases": [
+          {
+            "model": "mistral_7b_v03",
+            "case": "prefill_fp32_gradient",
+            "passed": true,
+            "max_abs_error": 0.0
+          },
+          {
+            "model": "mistral_7b_v03",
+            "case": "cached_chunk_fp32_gradient",
+            "passed": true,
+            "max_abs_error": 0.0
+          },
+          {
+            "model": "mistral_7b_v03",
+            "case": "decode_bf16",
+            "passed": true,
+            "max_abs_error": 0.0
+          },
+          {
+            "model": "mistral_7b_v03",
+            "case": "training_fp32_gradient",
+            "passed": true,
+            "max_abs_error": 0.0
+          },
+          {
+            "model": "mistral_7b_v03",
+            "case": "chunk_consistency",
+            "passed": true,
+            "max_abs_error": 2.384185791015625e-07
+          }
+        ],
+        "meta": {
+          "mode": "real-config eager Meta forward",
+          "logits_shape": [
+            1,
+            2,
+            32768
+          ],
+          "cache_shape_per_tensor": [
+            1,
+            8,
+            5,
+            128
+          ],
+          "unique_parameters": 7248023552,
+          "parameter_layers": 32,
+          "execution_layers": 32,
+          "logical_kv_bytes_per_token_bf16": 131072,
+          "tie_word_embeddings": false
+        }
+      },
+      "example": {
+        "factory": "model_families:mistral_example",
+        "input_names": [
+          "input_ids",
+          "position_ids",
+          "attention_mask",
+          "caches"
+        ],
+        "leaf_types": [
+          "decoder:DecoderStack",
+          "primitives:RotaryEmbedding",
+          "primitives:RMSNorm"
+        ],
+        "state_names": [
+          "caches",
+          "output.1"
+        ]
+      }
+    },
+    {
+      "id": "model_mixtral_8x7b",
+      "family": "full_attention_decoder",
+      "title": "Mixtral 8×7B · Token-to-logits",
+      "module": "model_families.py",
+      "symbols": [
+        "build_full_attention_model",
+        "normalized_config",
+        "OutputDropoutGQA",
+        "OutputDropoutSwiGLU",
+        "ScaledResidualDecoderLayer",
+        "ScaledEmbedding",
+        "ScaledLMHead"
+      ],
+      "models": [
+        "mixtral_8x7b"
+      ],
+      "coverage": "full_reference",
+      "builder": "model_families:build_full_attention_model",
+      "parameters": {
+        "model_type": "mixtral",
+        "hidden_size": 4096,
+        "num_attention_heads": 32,
+        "num_key_value_heads": 8,
+        "head_dim": 128,
+        "intermediate_size": 14336,
+        "vocab_size": 32000,
+        "rope_theta": 1000000.0,
+        "attention_bias": false,
+        "attention_dropout": 0.0,
+        "num_local_experts": 8,
+        "num_experts_per_tok": 2,
+        "mode": "real-config FX Meta; CPU-validated stack boundary for dynamic experts",
+        "logits_shape": [
+          1,
+          2,
+          32000
+        ],
+        "cache_shape_per_tensor": [
+          1,
+          8,
+          5,
+          128
+        ],
+        "unique_parameters": 46702792704,
+        "parameter_layers": 32,
+        "execution_layers": 32,
+        "logical_kv_bytes_per_token_bf16": 131072,
+        "tie_word_embeddings": false
+      },
+      "source_paths": [
+        "data/upstream/sources/fd6f8d14ccbf4913/modeling_mixtral.py",
+        "data/models/mixtral_8x7b/config.json",
+        "src/llm_architecture_diagrams/reference/family_validation.py"
+      ],
+      "test_paths": [
+        "tests/test_reference_families.py"
+      ],
+      "scope": "Executable full text backbone from token IDs to all logits, with logical per-layer KV state. Shared GQA, RMSNorm, RoPE, DecoderStack, SwiGLU or routed expert bank. Pinned original eager Forward method parity.",
+      "limitations": "Reduced synthetic FP32/BF16 CPU weights; original source model and LM methods exercised with explicit cache/mask fixtures. No real checkpoint, padding, serving kernels or auxiliary router-loss validation. Meta dynamic-expert shape check uses labelled stack contract.",
+      "validation": {
+        "torch_version": "2.6.0.dev20241112",
+        "source_sha256": "fd6f8d14ccbf491387ebc04a850821a7fbc069c3f5edd30a8e4a6da6be9429b9",
+        "cases": [
+          {
+            "model": "mixtral_8x7b",
+            "case": "prefill_fp32_gradient",
+            "passed": true,
+            "max_abs_error": 1.1920928955078125e-07
+          },
+          {
+            "model": "mixtral_8x7b",
+            "case": "cached_chunk_fp32_gradient",
+            "passed": true,
+            "max_abs_error": 1.1920928955078125e-07
+          },
+          {
+            "model": "mixtral_8x7b",
+            "case": "decode_bf16",
+            "passed": true,
+            "max_abs_error": 0.0
+          },
+          {
+            "model": "mixtral_8x7b",
+            "case": "training_fp32_gradient",
+            "passed": true,
+            "max_abs_error": 1.1920928955078125e-07
+          },
+          {
+            "model": "mixtral_8x7b",
+            "case": "chunk_consistency",
+            "passed": true,
+            "max_abs_error": 2.384185791015625e-07
+          }
+        ],
+        "meta": {
+          "mode": "real-config FX Meta; CPU-validated stack boundary for dynamic experts",
+          "logits_shape": [
+            1,
+            2,
+            32000
+          ],
+          "cache_shape_per_tensor": [
+            1,
+            8,
+            5,
+            128
+          ],
+          "unique_parameters": 46702792704,
+          "parameter_layers": 32,
+          "execution_layers": 32,
+          "logical_kv_bytes_per_token_bf16": 131072,
+          "tie_word_embeddings": false
+        }
+      },
+      "example": {
+        "factory": "model_families:mixtral_7b_example",
+        "input_names": [
+          "input_ids",
+          "position_ids",
+          "attention_mask",
+          "caches"
+        ],
+        "leaf_types": [
+          "decoder:DecoderStack",
+          "primitives:RotaryEmbedding",
+          "primitives:RMSNorm"
+        ],
+        "state_names": [
+          "caches",
+          "output.1"
+        ]
+      }
+    },
+    {
+      "id": "model_mixtral_8x22b",
+      "family": "full_attention_decoder",
+      "title": "Mixtral 8×22B · Token-to-logits",
+      "module": "model_families.py",
+      "symbols": [
+        "build_full_attention_model",
+        "normalized_config",
+        "OutputDropoutGQA",
+        "OutputDropoutSwiGLU",
+        "ScaledResidualDecoderLayer",
+        "ScaledEmbedding",
+        "ScaledLMHead"
+      ],
+      "models": [
+        "mixtral_8x22b"
+      ],
+      "coverage": "full_reference",
+      "builder": "model_families:build_full_attention_model",
+      "parameters": {
+        "model_type": "mixtral",
+        "hidden_size": 6144,
+        "num_attention_heads": 48,
+        "num_key_value_heads": 8,
+        "head_dim": 128,
+        "intermediate_size": 16384,
+        "vocab_size": 32768,
+        "rope_theta": 1000000.0,
+        "attention_bias": false,
+        "attention_dropout": 0.0,
+        "num_local_experts": 8,
+        "num_experts_per_tok": 2,
+        "mode": "real-config FX Meta; CPU-validated stack boundary for dynamic experts",
+        "logits_shape": [
+          1,
+          2,
+          32768
+        ],
+        "cache_shape_per_tensor": [
+          1,
+          8,
+          5,
+          128
+        ],
+        "unique_parameters": 140630071296,
+        "parameter_layers": 56,
+        "execution_layers": 56,
+        "logical_kv_bytes_per_token_bf16": 229376,
+        "tie_word_embeddings": false
+      },
+      "source_paths": [
+        "data/upstream/sources/fd6f8d14ccbf4913/modeling_mixtral.py",
+        "data/models/mixtral_8x22b/config.json",
+        "src/llm_architecture_diagrams/reference/family_validation.py"
+      ],
+      "test_paths": [
+        "tests/test_reference_families.py"
+      ],
+      "scope": "Executable full text backbone from token IDs to all logits, with logical per-layer KV state. Shared GQA, RMSNorm, RoPE, DecoderStack, SwiGLU or routed expert bank. Pinned original eager Forward method parity.",
+      "limitations": "Reduced synthetic FP32/BF16 CPU weights; original source model and LM methods exercised with explicit cache/mask fixtures. No real checkpoint, padding, serving kernels or auxiliary router-loss validation. Meta dynamic-expert shape check uses labelled stack contract.",
+      "validation": {
+        "torch_version": "2.6.0.dev20241112",
+        "source_sha256": "fd6f8d14ccbf491387ebc04a850821a7fbc069c3f5edd30a8e4a6da6be9429b9",
+        "cases": [
+          {
+            "model": "mixtral_8x22b",
+            "case": "prefill_fp32_gradient",
+            "passed": true,
+            "max_abs_error": 1.1920928955078125e-07
+          },
+          {
+            "model": "mixtral_8x22b",
+            "case": "cached_chunk_fp32_gradient",
+            "passed": true,
+            "max_abs_error": 1.1920928955078125e-07
+          },
+          {
+            "model": "mixtral_8x22b",
+            "case": "decode_bf16",
+            "passed": true,
+            "max_abs_error": 0.0
+          },
+          {
+            "model": "mixtral_8x22b",
+            "case": "training_fp32_gradient",
+            "passed": true,
+            "max_abs_error": 1.1920928955078125e-07
+          },
+          {
+            "model": "mixtral_8x22b",
+            "case": "chunk_consistency",
+            "passed": true,
+            "max_abs_error": 2.384185791015625e-07
+          }
+        ],
+        "meta": {
+          "mode": "real-config FX Meta; CPU-validated stack boundary for dynamic experts",
+          "logits_shape": [
+            1,
+            2,
+            32768
+          ],
+          "cache_shape_per_tensor": [
+            1,
+            8,
+            5,
+            128
+          ],
+          "unique_parameters": 140630071296,
+          "parameter_layers": 56,
+          "execution_layers": 56,
+          "logical_kv_bytes_per_token_bf16": 229376,
+          "tie_word_embeddings": false
+        }
+      },
+      "example": {
+        "factory": "model_families:mixtral_22b_example",
+        "input_names": [
+          "input_ids",
+          "position_ids",
+          "attention_mask",
+          "caches"
+        ],
+        "leaf_types": [
+          "decoder:DecoderStack",
+          "primitives:RotaryEmbedding",
+          "primitives:RMSNorm"
+        ],
+        "state_names": [
+          "caches",
+          "output.1"
+        ]
+      }
+    },
+    {
+      "id": "model_seed_oss_36b",
+      "family": "full_attention_decoder",
+      "title": "Seed-OSS-36B-Instruct · Token-to-logits",
+      "module": "model_families.py",
+      "symbols": [
+        "build_full_attention_model",
+        "normalized_config",
+        "OutputDropoutGQA",
+        "OutputDropoutSwiGLU",
+        "ScaledResidualDecoderLayer",
+        "ScaledEmbedding",
+        "ScaledLMHead"
+      ],
+      "models": [
+        "seed_oss_36b"
+      ],
+      "coverage": "full_reference",
+      "builder": "model_families:build_full_attention_model",
+      "parameters": {
+        "model_type": "seed_oss",
+        "hidden_size": 5120,
+        "num_attention_heads": 80,
+        "num_key_value_heads": 8,
+        "head_dim": 128,
+        "intermediate_size": 27648,
+        "vocab_size": 155136,
+        "rope_theta": 10000000.0,
+        "attention_bias": true,
+        "attention_dropout": 0.1,
+        "attention_out_bias": false,
+        "residual_dropout": 0.1,
+        "mode": "real-config eager Meta forward",
+        "logits_shape": [
+          1,
+          2,
+          155136
+        ],
+        "cache_shape_per_tensor": [
+          1,
+          8,
+          5,
+          128
+        ],
+        "unique_parameters": 36151104512,
+        "parameter_layers": 64,
+        "execution_layers": 64,
+        "logical_kv_bytes_per_token_bf16": 262144,
+        "tie_word_embeddings": false
+      },
+      "source_paths": [
+        "data/upstream/sources/ed84b1377162f471/modeling_seed_oss.py",
+        "data/models/seed_oss_36b/config.json",
+        "src/llm_architecture_diagrams/reference/family_validation.py"
+      ],
+      "test_paths": [
+        "tests/test_reference_families.py"
+      ],
+      "scope": "Executable full text backbone from token IDs to all logits, with logical per-layer KV state. Shared GQA, RMSNorm, RoPE, DecoderStack, SwiGLU or routed expert bank. Pinned original eager Forward method parity.",
+      "limitations": "Reduced synthetic FP32/BF16 CPU weights; original source model and LM methods exercised with explicit cache/mask fixtures. No real checkpoint, padding, serving kernels or auxiliary router-loss validation. Meta dynamic-expert shape check uses labelled stack contract.",
+      "validation": {
+        "torch_version": "2.6.0.dev20241112",
+        "source_sha256": "ed84b1377162f471d367654933fd8cefbcaba79ae6532c337fa83a375c9cac2f",
+        "cases": [
+          {
+            "model": "seed_oss_36b",
+            "case": "prefill_fp32_gradient",
+            "passed": true,
+            "max_abs_error": 0.0
+          },
+          {
+            "model": "seed_oss_36b",
+            "case": "cached_chunk_fp32_gradient",
+            "passed": true,
+            "max_abs_error": 0.0
+          },
+          {
+            "model": "seed_oss_36b",
+            "case": "decode_bf16",
+            "passed": true,
+            "max_abs_error": 0.0
+          },
+          {
+            "model": "seed_oss_36b",
+            "case": "training_fp32_gradient",
+            "passed": true,
+            "max_abs_error": 0.0
+          },
+          {
+            "model": "seed_oss_36b",
+            "case": "chunk_consistency",
+            "passed": true,
+            "max_abs_error": 2.384185791015625e-07
+          }
+        ],
+        "meta": {
+          "mode": "real-config eager Meta forward",
+          "logits_shape": [
+            1,
+            2,
+            155136
+          ],
+          "cache_shape_per_tensor": [
+            1,
+            8,
+            5,
+            128
+          ],
+          "unique_parameters": 36151104512,
+          "parameter_layers": 64,
+          "execution_layers": 64,
+          "logical_kv_bytes_per_token_bf16": 262144,
+          "tie_word_embeddings": false
+        }
+      },
+      "example": {
+        "factory": "model_families:seed_oss_example",
+        "input_names": [
+          "input_ids",
+          "position_ids",
+          "attention_mask",
+          "caches"
+        ],
+        "leaf_types": [
+          "decoder:DecoderStack",
+          "primitives:RotaryEmbedding",
+          "primitives:RMSNorm"
+        ],
+        "state_names": [
+          "caches",
+          "output.1"
+        ]
+      }
+    },
+    {
+      "id": "model_granite_4_1_30b",
+      "family": "full_attention_decoder",
+      "title": "Granite-4.1-30B-Base · Token-to-logits",
+      "module": "model_families.py",
+      "symbols": [
+        "build_full_attention_model",
+        "normalized_config",
+        "OutputDropoutGQA",
+        "OutputDropoutSwiGLU",
+        "ScaledResidualDecoderLayer",
+        "ScaledEmbedding",
+        "ScaledLMHead"
+      ],
+      "models": [
+        "granite_4_1_30b"
+      ],
+      "coverage": "full_reference",
+      "builder": "model_families:build_full_attention_model",
+      "parameters": {
+        "model_type": "granite",
+        "hidden_size": 4096,
+        "num_attention_heads": 32,
+        "num_key_value_heads": 8,
+        "head_dim": 128,
+        "intermediate_size": 32768,
+        "vocab_size": 100352,
+        "rope_theta": 50000000,
+        "attention_bias": false,
+        "attention_dropout": 0.0,
+        "residual_multiplier": 0.175,
+        "embedding_multiplier": 12.0,
+        "logits_scaling": 16.0,
+        "attention_multiplier": 0.0078125,
+        "mode": "real-config eager Meta forward",
+        "logits_shape": [
+          1,
+          2,
+          100352
+        ],
+        "cache_shape_per_tensor": [
+          1,
+          8,
+          5,
+          128
+        ],
+        "unique_parameters": 28865728512,
+        "parameter_layers": 64,
+        "execution_layers": 64,
+        "logical_kv_bytes_per_token_bf16": 262144,
+        "tie_word_embeddings": true
+      },
+      "source_paths": [
+        "data/upstream/sources/a3a2cf9347e9e73b/modeling_granite.py",
+        "data/models/granite_4_1_30b/config.json",
+        "src/llm_architecture_diagrams/reference/family_validation.py"
+      ],
+      "test_paths": [
+        "tests/test_reference_families.py"
+      ],
+      "scope": "Executable full text backbone from token IDs to all logits, with logical per-layer KV state. Shared GQA, RMSNorm, RoPE, DecoderStack, SwiGLU or routed expert bank. Pinned original eager Forward method parity.",
+      "limitations": "Reduced synthetic FP32/BF16 CPU weights; original source model and LM methods exercised with explicit cache/mask fixtures. No real checkpoint, padding, serving kernels or auxiliary router-loss validation. Meta dynamic-expert shape check uses labelled stack contract.",
+      "validation": {
+        "torch_version": "2.6.0.dev20241112",
+        "source_sha256": "a3a2cf9347e9e73b132309eda39dc03f6819a5f9699b59b8983702ac1f01baf5",
+        "cases": [
+          {
+            "model": "granite_4_1_30b",
+            "case": "prefill_fp32_gradient",
+            "passed": true,
+            "max_abs_error": 0.0
+          },
+          {
+            "model": "granite_4_1_30b",
+            "case": "cached_chunk_fp32_gradient",
+            "passed": true,
+            "max_abs_error": 0.0
+          },
+          {
+            "model": "granite_4_1_30b",
+            "case": "decode_bf16",
+            "passed": true,
+            "max_abs_error": 0.0
+          },
+          {
+            "model": "granite_4_1_30b",
+            "case": "training_fp32_gradient",
+            "passed": true,
+            "max_abs_error": 0.0
+          },
+          {
+            "model": "granite_4_1_30b",
+            "case": "chunk_consistency",
+            "passed": true,
+            "max_abs_error": 5.960464477539063e-08
+          }
+        ],
+        "meta": {
+          "mode": "real-config eager Meta forward",
+          "logits_shape": [
+            1,
+            2,
+            100352
+          ],
+          "cache_shape_per_tensor": [
+            1,
+            8,
+            5,
+            128
+          ],
+          "unique_parameters": 28865728512,
+          "parameter_layers": 64,
+          "execution_layers": 64,
+          "logical_kv_bytes_per_token_bf16": 262144,
+          "tie_word_embeddings": true
+        }
+      },
+      "example": {
+        "factory": "model_families:granite_example",
+        "input_names": [
+          "input_ids",
+          "position_ids",
+          "attention_mask",
+          "caches"
+        ],
+        "leaf_types": [
+          "decoder:DecoderStack",
+          "primitives:RotaryEmbedding",
+          "primitives:RMSNorm"
+        ],
+        "state_names": [
+          "caches",
+          "output.1"
+        ]
+      }
+    }
+  ]
+}
