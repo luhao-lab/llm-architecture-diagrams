@@ -12,6 +12,7 @@ from .ports import key, verify_expansion
 
 DIRECTORY = "reference/composition"
 CATALOG = "dense_composition.json"
+ACCEPTANCE = "composition_acceptance.json"
 LABELS = {
     "model": ("Token to logits", "Token 到 Logits"),
     "stack": ("Decoder stack", "Decoder 层序列"),
@@ -52,6 +53,19 @@ def load(root=ROOT):
         if program["asset"] is not None and program["asset"] not in assets:
             raise ValueError("Dense composition call has no published asset")
     return catalog
+
+
+def load_acceptance(root=ROOT):
+    report = json.loads((root / "data/reference" / ACCEPTANCE).read_text())
+    if report["version"] != 1 or len({row["model"] for row in report["models"]}) != 10:
+        raise ValueError("Invalid composition acceptance report")
+    for path, sha in report["sources"].items():
+        if digest(root / path) != sha:
+            raise ValueError(f"Composition acceptance is stale: {path}")
+    for row in report["models"]:
+        if digest(root / "data/models" / row["model"] / "config.json") != row["config_sha256"]:
+            raise ValueError(f"Composition acceptance config is stale: {row['model']}")
+    return report
 
 
 def target(program_id):
@@ -179,12 +193,15 @@ def publish(output, models, catalog):
     _write(folder / "index.html", _index(catalog, {model["id"]: model["name"] for model in models}))
     _write(folder / "workbench.html", render(catalog, ROOT))
     _write(folder / CATALOG, (ROOT / "data/reference" / CATALOG).read_text())
+    _write(folder / ACCEPTANCE, (ROOT / "data/reference" / ACCEPTANCE).read_text())
 
 
 def verify(root, catalog):
     directory = root / DIRECTORY
     if digest(directory / CATALOG) != digest(ROOT / "data/reference" / CATALOG):
         raise AssertionError("Published Dense call graph differs from reviewed input")
+    if digest(directory / ACCEPTANCE) != digest(ROOT / "data/reference" / ACCEPTANCE):
+        raise AssertionError("Published acceptance report differs from its reviewed snapshot")
     from .workbench import render
 
     if (directory / "workbench.html").read_text() != render(catalog, ROOT):

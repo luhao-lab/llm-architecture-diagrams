@@ -38,6 +38,8 @@ The composition tests reproduce the catalog, verify the SVGs, run the frozen onb
 
 ## Frozen onboarding and sparse extension
 
+The workbench has a separate acceptance section for the published sample report. The concrete sparse cases show their source, typed boundaries, and recorded ATen graph code.
+
 The ten-model sample is fixed in `composition/acceptance.py` and intentionally spans dense, MoE, SWA, DSA, GDN, and SSM families. Each model must construct on Meta at its pinned configuration and provide an executable traced fixture. The table records the route rather than treating an expanded fixture as a finished interactive model.
 
 | Model | Path | Gate used | Workbench |

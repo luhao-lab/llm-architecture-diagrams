@@ -9,7 +9,7 @@ TEMPLATE_LEVELS = {"rmsnorm", "rope", "rope_factors", "core", "swiglu"}
 
 def render(catalog, root):
     """Build a standalone, offline-capable HTML page. No PyTorch on the reader."""
-    from .publication import LABELS, render_asset
+    from .publication import LABELS, digest, load_acceptance, render_asset
     from .study import GROUPS, render_study
 
     definitions = catalog["definitions"]
@@ -51,13 +51,29 @@ def render(catalog, root):
             "settings": program["invocation"]["module"].get("controls", [])[:1],
             "aliases": program["invocation"]["parameter_aliases"],
         }
+    snapshots = {}
+    for model in catalog["models"]:
+        metadata = json.loads((root / "data/models" / model / "model.json").read_text())
+        path = metadata["source_file"]
+        if digest(root / path) != metadata["source_sha256"]:
+            raise ValueError(f"{model}: upstream source snapshot changed")
+        snapshots[model] = {"path": path, "sha256": metadata["source_sha256"]}
+        files[path] = (root / path).read_text(encoding="utf-8").splitlines()
+
+    acceptance = load_acceptance(root)
+    for cases in acceptance["sparse_fixtures"].values():
+        for case in cases.values():
+            path = case["source"]["path"]
+            if path not in files:
+                files[path] = (root / path).read_text(encoding="utf-8").splitlines()
     model_picker = "".join(
         f'<option value="{escape(model)}">{escape(MODEL_NAMES.get(model, model))}</option>'
         for model in catalog["models"]
     )
     data = json.dumps({
         "models": catalog["models"], "definitions": definitions,
-        "programs": programs, "graphs": graphs, "files": files,
+        "programs": programs, "graphs": graphs, "files": files, "snapshots": snapshots,
+        "acceptance": acceptance,
     }, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     return PAGE.replace("<!--MODEL_OPTIONS-->", model_picker).replace("/*CATALOG*/", data)
 
@@ -73,6 +89,10 @@ PAGE = r"""<!doctype html>
 main{max-width:108rem;margin:auto;padding:clamp(.8rem,2.4vw,2rem);padding-bottom:5rem}
 header{margin-bottom:1rem}h1,h2,p,figure{margin:0}h1{font-size:clamp(1.6rem,3.5vw,2.55rem)}
 .muted,figcaption{color:#45626b}details{margin:.5rem 0}
+.supplement{margin-top:1rem;background:#fff;border:1px solid #ccdcdf;border-radius:.6rem;padding:.65rem .8rem}
+.supplement table{border-collapse:collapse;width:100%;font-size:.9rem}
+.supplement th,.supplement td{padding:.35rem .4rem;border-bottom:1px solid #e2eaea;text-align:left}
+.supplement pre{max-height:65vh}
 .layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:.8rem;align-items:start}
 .diagram,aside{min-width:0;background:#fff;border:1px solid #ccdcdf;border-radius:.75rem;padding:.8rem}
 aside{position:sticky;top:.5rem;max-height:calc(100vh - 1rem);overflow:auto}
@@ -122,6 +142,8 @@ code{overflow-wrap:anywhere}
 <details id="binding-details" hidden><summary data-text="bindings" data-zh="父节点调用绑定"></summary><div id="bindings"></div></details>
 </aside>
 </div>
+<details class="supplement"><summary data-text="fullSource" data-zh="完整源码"></summary><div id="source-library"></div></details>
+<details class="supplement"><summary data-text="acceptance" data-zh="十模型与稀疏验收"></summary><div id="acceptance-report"></div></details>
 </main>
 <script>
 const catalog = /*CATALOG*/;
@@ -133,6 +155,12 @@ const strings = {
  ports:['Tensor ports and configuration','张量端口与构造参数'],
  bindings:['Parent call bindings','父节点调用绑定'], inputs:['Inputs','输入'],
  returns:['Returns','返回值'], repeated:['calls','次调用'],
+ fullSource:['Complete source','完整源码'],
+ acceptance:['Ten-model and sparse acceptance','十模型与稀疏验收'],
+ upstream:['Pinned upstream file','上游固定版本'],
+ denseGate:['Workbench','图码工作台'], fixtureGate:['Fixture gate','测试件验收'],
+ snapshotNote:['Recorded CPU / Meta acceptance. A fixture gate does not imply a complete workbench.',
+ '已归档的 CPU / Meta 验收。测试件通过的模型保留其独立覆盖范围。'],
  selected:['Selected operation','当前算子'], template:['Shared layout. The inspector shows this call’s actual shapes.',
  '此图复用共享布局，右侧显示当前调用的实际形状。'],
 };
@@ -246,6 +274,52 @@ function draw(program) {
  if (['rmsnorm','rope','rope_factors','core','swiglu'].includes(catalog.definitions[program.definition].level))
   figure.append(node('figcaption',wording('template')));
 }
+function supplements() {
+ const lib = get('source-library');
+ lib.replaceChildren();
+ const reference = new Set(Object.values(catalog.definitions).map(def => def.source.path));
+ function file(path,label) {
+  const details = node('details');
+  const pre = node('pre');
+  pre.append(node('code',catalog.files[path].join('\n')));
+  details.append(node('summary',label),pre);
+  lib.append(details);
+ }
+ for (const path of reference) file(path,path.split('/').at(-1));
+ const snapshot = catalog.snapshots[modelPicker.value];
+ file(snapshot.path,wording('upstream')+' · '+snapshot.path.split('/').at(-1)+' · '+snapshot.sha256.slice(0,12));
+
+ const report = catalog.acceptance;
+ const dest = get('acceptance-report');
+ const table = node('table');
+ for (const row of report.models) {
+  const tr = node('tr');
+  tr.append(node('th',row.model),node('td',row.family),node('td',row.mode),
+            node('td',wording(row.workbench ? 'denseGate' : 'fixtureGate')));
+  table.append(tr);
+ }
+ const sparse = node('div');
+ for (const [name,phases] of Object.entries(report.sparse_fixtures)) {
+  const mechanism = node('details');
+  mechanism.append(node('summary',name));
+  for (const [phase,item] of Object.entries(phases)) {
+   const trace = node('details');
+   const src = item.source;
+   const forward = node('pre');
+   forward.append(node('code',catalog.files[src.path].slice(src.start-1,src.end).join('\n')));
+   const graph = node('details');
+   const lowered = node('pre');
+   lowered.append(node('code',item.fx_code));
+   graph.append(node('summary','ATen FX · '+item.operators+' ops'),lowered);
+   trace.append(node('summary',phase+' · '+item.replays+' replays'),
+                node('p',src.symbol+' · '+src.path.split('/').at(-1)+':'+src.start),
+                forward,ports(wording('inputs'),item.inputs),ports(wording('returns'),item.outputs),graph);
+   mechanism.append(trace);
+  }
+  sparse.append(mechanism);
+ }
+ dest.replaceChildren(node('p',wording('snapshotNote')),table,sparse);
+}
 function callLinks(program) {
  const root = get('calls');
  root.replaceChildren();
@@ -283,13 +357,14 @@ function render() {
  inspect(program);
 }
 function reset() {
+ supplements();
  stack = [{id:catalog.models[modelPicker.value].phases[phasePicker.value],label:modelPicker.selectedOptions[0].text}];
  render();
 }
 modelPicker.addEventListener('change',reset);
 phasePicker.addEventListener('change',reset);
 for (const button of document.querySelectorAll('[data-language]'))
- button.addEventListener('click',() => {language=Number(button.dataset.language === 'zh');localize();render();});
+ button.addEventListener('click',() => {language=Number(button.dataset.language === 'zh');localize();supplements();render();});
 localize();reset();
 </script>
 </body></html>

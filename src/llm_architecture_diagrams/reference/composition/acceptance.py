@@ -6,6 +6,7 @@ input values, runtime kernels, a full sparse checkpoint, or layout reuse.
 """
 
 import argparse
+import inspect
 from collections import Counter
 import json
 from pathlib import Path
@@ -53,11 +54,17 @@ def replay(module, examples):
         altered = (examples[0] + .17, *examples[1:])
         torch.testing.assert_close(tree_flatten(graph(*altered))[0], tree_flatten(module(*altered))[0])
     operations = Counter(str(node.target) for node in graph.graph.nodes if node.op == "call_function")
+    lines, start = inspect.getsourcelines(module.forward)
+    source = Path(inspect.getsourcefile(module.forward)).resolve().relative_to(ROOT)
     return {
         "mode": "concrete-aten-fx-replay",
         "operators": sum(operations.values()),
+        "inputs": signature(examples),
         "outputs": signature(baseline),
         "replays": 2,
+        "source": {"path": source.as_posix(), "start": start, "end": start + len(lines) - 1,
+                   "symbol": type(module).__name__ + ".forward"},
+        "fx_code": graph.code,
     }
 
 
@@ -119,7 +126,13 @@ def main():
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     torch.set_num_threads(1)
-    result = {"models": onboarding(), "sparse_fixtures": sparse_fixtures()}
+    paths = ("qsa.py", "deepseek_v41_attention.py", "composition/acceptance.py")
+    prefix = Path("src/llm_architecture_diagrams/reference")
+    result = {
+        "version": 1, "torch": torch.__version__, "models": onboarding(),
+        "sparse_fixtures": sparse_fixtures(),
+        "sources": {str(prefix / path): digest(ROOT / prefix / path) for path in paths},
+    }
     serialized = json.dumps(result, indent=2) + "\n"
     if args.output:
         args.output.write_text(serialized, encoding="utf-8")
