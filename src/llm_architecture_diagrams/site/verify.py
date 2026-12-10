@@ -61,8 +61,10 @@ def verify(root, expected_ids=None, expected_specs=None, expected_renderer=None)
     from llm_architecture_diagrams.reference.extended_publication import (
         load as load_extended, expected_pages as extended_pages, verify as verify_extended,
     )
+    from llm_architecture_diagrams.reference.composition import publication as composition
     extended = load_extended()
-    expected_pages |= extended_pages(root, extended)
+    linked = composition.load()
+    expected_pages |= extended_pages(root, extended) | composition.expected_pages(root, linked)
     assert set(pages)=={path.resolve() for path in expected_pages}, 'Missing or unexpected website pages'
     for p,parser in pages.items():
         for link in parser.links:
@@ -108,6 +110,7 @@ def verify(root, expected_ids=None, expected_specs=None, expected_renderer=None)
         total+=len(views)
     from llm_architecture_diagrams.reference.publication import verify as verify_references
     verify_references(root)
+    composition.verify(root, linked)
     verify_extended(root, extended)
     assert total==q['total_views']
     print(f'{len(catalog)} models, {total} views, {len(pages)} HTML pages, all local links and fixed vector PDF formats valid')

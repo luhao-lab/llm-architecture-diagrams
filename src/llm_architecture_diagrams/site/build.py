@@ -187,6 +187,8 @@ def bound_reconstructions(directory, specs, runner_name="heldout_contracts", rep
 def build_staged(output, previous, only, web_only, incremental):
     catalog,specs=load_catalog_specs()
     from llm_architecture_diagrams.reference.publication import load_decoder as load_references, publish as publish_references
+    from llm_architecture_diagrams.reference.composition import publication as composition
+    linked = composition.load()
     dense_reference, reference_report = load_references()
     reference_models = {binding["model"] for binding in reference_report["bindings"]}
     pilot_model_views = {}
@@ -317,10 +319,21 @@ def build_staged(output, previous, only, web_only, incremental):
             row['source_parity']=True
         row=localize_model(row)
         standard_view = next((link for link in extended_refs.get(slug,()) if link["coverage"]=="full_reference" and link.get("svg")),pilot_model_views.get(slug))
+        if slug in linked["models"] and standard_view:
+            program = linked["models"][slug]["phases"]["prefill"]
+            from_root = "../../" + composition.DIRECTORY + "/"
+            standard_view = {**standard_view,
+                             "composition_href": from_root + composition.target(program),
+                             "composition_svg": from_root + composition.image(linked["programs"][program]["asset"]),
+                             "composition_decode_href": from_root + composition.target(linked["models"][slug]["phases"]["decode"]),
+                             "trace_scope": "Actual-config Meta Tensor prefill. Click the stack or open the decode trace.",
+                             "trace_scope_zh": "实际配置的 Meta Tensor Prefill 图。可展开 Decoder Stack，也可打开 Decode 图。",
+                             "ir_href": from_root + composition.CATALOG}
         write(destination/'index.html',model_page(row,spec,manifest,destination,reference_models=reference_models,sparse_refs=sparse_refs,extended_refs=extended_refs.get(slug,()),standard_view=standard_view));models.append(row)
         checks.append({'id':slug,'views':len(manifest['reviews']),'reviews':{k:v['quality'] for k,v in manifest['reviews'].items()}})
         print(f'{slug}: {row["views"]} reviewed views',flush=True)
     if not models:raise ValueError('No catalog models selected')
+    composition.publish(output, models, linked)
     reference_panel = publish_extended(output, models, extended) + publish_references(output, models)
     write(output/'index.html',home(models));write(output/'compare.html',compare_page(models));write(output/'mechanisms.html',mechanisms_page(models, reference_panel));write(output/'catalog.json',json.dumps(models,ensure_ascii=False,indent=2)+'\n')
     write(output/'quality.json',json.dumps({'models':checks,'total_views':sum(m['views'] for m in models),'scope':'Rendered geometry; runtime and blind-test evidence recorded separately'},indent=2)+'\n')

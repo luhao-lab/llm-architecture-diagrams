@@ -269,9 +269,13 @@ def standard_model_reference(view):
             rendered=f"{value:,}" if isinstance(value,(int,float)) else h(value)
             selected.append(f'<div><b>{h(rendered)}</b><span>{translated(label,label_zh)}</span></div>')
     facts=f'<div class="standard-model-facts">{"".join(selected)}</div>' if selected else ""
+    composition = ""
+    if "composition_href" in view:
+        composition = f'<a class="action" data-page-link href="{h(view["composition_href"])}">{translated("Open prefill diagram","打开 Prefill 图")}</a><a class="action" data-page-link href="{h(view["composition_decode_href"])}">{translated("Open decode diagram","打开 Decode 图")}</a>'
+    svg = view.get("composition_svg", view["svg"])
     return f'''<section class="standard-full-model" id="standard-model-reference"><p class="standard-model-kicker">{translated("Executable reference · primary learning view","可执行标准实现 · 主学习视图")}</p><h2>{translated("Token → Logits: standard PyTorch composition","Token → Logits：标准 PyTorch 组合")}</h2><p>{translated(view["trace_scope"],view["trace_scope_zh"])}</p>
-{facts}<a class="standard-model-image" href="{h(view["svg"])}" target="_blank" rel="noopener"><img loading="lazy" src="{h(view["svg"])}" {translation_attr("alt", "Generated token-to-logits graph", "自动生成的 Token 到 Logits 计算图")}></a>
-<p class="reference-note">{h(view["scope"])} · {h(view["limitations"])}</p><div class="actions"><a class="action primary" data-page-link href="{h(view["href"])}">{translated("Learn source / compare variants","学习共享源码 / 对比变体")}</a><a class="action" href="{h(view["ir_href"])}">{translated("Graph IR","计算图 IR")}</a><a class="action" href="#architecture">{translated("Source-reviewed atlas","原始源码图册")}</a></div><p class="reference-note">{translated("The legacy source-reviewed diagram and atlas remain below for detailed evidence and cost analysis.","下方保留原始源码图册、详细证据与成本分析；本节提供可执行定义的学习入口。")}</p></section>'''
+{facts}<a class="standard-model-image" href="{h(view.get("composition_href", svg))}" target="_blank" rel="noopener"><img loading="lazy" src="{h(svg)}" {translation_attr("alt", "Generated token-to-logits graph", "自动生成的 Token 到 Logits 计算图")}></a>
+<p class="reference-note">{h(view["scope"])} · {h(view["limitations"])}</p><div class="actions">{composition}<a class="action primary" data-page-link href="{h(view["href"])}">{translated("Learn source / compare variants","学习共享源码 / 对比变体")}</a><a class="action" href="{h(view["ir_href"])}">{translated("Graph IR","计算图 IR")}</a><a class="action" href="#architecture">{translated("Source-reviewed atlas","原始源码图册")}</a></div><p class="reference-note">{translated("The legacy source-reviewed diagram and atlas remain below for detailed evidence and cost analysis.","下方保留原始源码图册、详细证据与成本分析；本节提供可执行定义的学习入口。")}</p></section>'''
 
 
 def model_page(item,spec,manifest,destination,reference_models=(),sparse_refs=None,extended_refs=(),standard_view=None):
