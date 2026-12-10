@@ -13,13 +13,17 @@ from llm_architecture_diagrams.rendering.primitives import LINE, MUTED, TEAL
 # Present connected runs as one block. The graph projection derives edges
 # and rejects groups that would introduce dependencies between visible ports.
 GROUPS = {
+    'model': [
+        ('stack', ['stack', 'getitem_2'], None, None),
+        ('rope', ['rope', 'getitem', 'getitem_1'], 'RoPE factors', 'cos / sin'),
+    ],
     'block': [
         ('attention', ['attention','getitem'], 'GQA', 'Attention update'),
     ],
     'gqa': [
-        ('q_proj', ['q_proj','split_heads'], 'Q projection', '32 heads × 128'),
-        ('k_proj', ['k_proj','split_heads_1'], 'K projection', '8 heads × 128'),
-        ('v_proj', ['v_proj','split_heads_2'], 'V projection', '8 heads × 128'),
+        ('q_proj', ['q_proj','split_heads'], 'Q projection', None),
+        ('k_proj', ['k_proj','split_heads_1'], 'K projection', None),
+        ('v_proj', ['v_proj','split_heads_2'], 'V projection', None),
         ('append_cache', ['getitem_1','append_cache'], 'Append K cache', None),
         ('o_proj', ['getitem_2','merge_heads','o_proj'], 'Output projection', 'Merge heads → linear'),
     ],
@@ -39,13 +43,16 @@ def render_study(original, route, title, component_name):
         'add':'+','add_1':'+','getitem':'Rotated Q','weighted_values':'Weighted sum AV',
         'attention_probabilities':'Softmax','attention_mask':'Mask','repeat_kv':'Broadcast K', 'repeat_kv_1':'Broadcast V',
     }
-    visible = {node['id'] for node in items}
-    groups = [{ 'id':id, 'members':members, 'label':label, 'sub':sub }
+    by_id = {node['id']: node for node in items}
+    visible = by_id.keys()
+    groups = [{'id': id, 'members': members, 'label': label or by_id[id]['label'],
+               'sub': sub}
               for id, members, label, sub in GROUPS[route]]
     assert all(set(group['members']) <= visible for group in groups), (route, visible)
     for node in items:
-        node['label'] = aliases.get(node['id'],node['label'])
-        node.pop('sub',None)
+        node['label'] = aliases.get(node['id'], node['label']) if route != 'model' else node['label']
+        if route != 'model' or node['id'] not in {'input_ids', 'embedding', 'output_0_lm_head'}:
+            node.pop('sub', None)
         node['role'] = 'normal'
         if node['id'] in ('attention','core','weighted_values','attention_probabilities','q_norm','k_norm','apply_rotary_pair'):
             node['kind'] = 'attention'
@@ -61,7 +68,23 @@ def render_study(original, route, title, component_name):
             edge.pop(hint,None)
     projected = project_graph(raw, {'groups':groups})
     nodes = {node['id']:node for node in projected['nodes']}
-    if route == 'gqa':
+    if route == 'model':
+        positions = {node: (.31, .40) for node in nodes}
+        positions.update({
+            'position_ids': (.60, .17), 'rope': (.60, .16),
+            'attention_mask': (.76, .13), 'caches': (.91, .16),
+        })
+        # RoPE uses the embedding dtype and runs beside the token stream.
+        ranks = {
+            'input_ids': 0, 'position_ids': 0, 'embedding': 1,
+            'rope': 2, 'attention_mask': 2, 'caches': 2,
+            'stack': 3, 'final_norm': 4, 'lm_head': 5, 'output_0_lm_head': 6,
+        }
+        for node in nodes.values():
+            node['rank'] = ranks[node['id']]
+            if node['id'] in {'stack', 'rope'}:
+                node.update(kind='attention', role='strong')
+    elif route == 'gqa':
         positions = {
             'x':(.50,.62),'q_proj':(.20,.22),'q_norm':(.20,.23),'k_norm':(.47,.23),
             'k_proj':(.47,.22),'v_proj':(.80,.23),'apply_rotary_pair':(.34,.48),
@@ -103,12 +126,15 @@ def render_study(original, route, title, component_name):
     for node in nodes.values():
         lane,width = positions.get(node['id'],(.50,.38))
         node.update(lane=lane,width=width)
+    model_ports = {'rope': .2, 'attention_mask': .5, 'caches': .8}
     block_ports = dict(zip(('cos','sin','attention_mask','past_key','past_value'),(.18,.34,.50,.66,.82)))
     gqa_ports = {'getitem':.12,'append_cache':.36,'attention_mask':.62,'append_cache_1':.89}
     rotary_ports = {'q_proj':.16,'q_norm':.16,'k_proj':.42,'k_norm':.42,'cos':.70,'sin':.88}
     for edge in projected['edges']:
         origin,target = edge['from'],edge['to']
         assert nodes[origin]['rank'] < nodes[target]['rank'], (route,origin,target)
+        if route == 'model' and target == 'stack' and origin in model_ports:
+            edge.update(to_port='right', to_frac=model_ports[origin])
         if route == 'block' and target == 'attention' and origin in block_ports:
             edge.update(to_port='right',to_frac=block_ports[origin])
         if route == 'gqa' and target == 'core' and origin in gqa_ports:

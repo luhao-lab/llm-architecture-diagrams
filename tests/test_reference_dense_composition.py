@@ -2,6 +2,7 @@
 
 from copy import deepcopy
 from importlib.util import find_spec
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -113,6 +114,21 @@ class DenseCompositionTests(unittest.TestCase):
             workbench = (folder / "workbench.html").read_text()
             for symbol in ("RMSNorm.forward", "SwiGLU.forward", "apply_rotary_pair", "AttentionCore.forward"):
                 self.assertIn(symbol, workbench)
+            payload = workbench.split("const catalog = ", 1)[1].split(";\n", 1)[0]
+            workbench_catalog = json.loads(payload)
+            for model, count in (("llama_3_1_8b", 32), ("qwen3_8b", 36)):
+                for phase in ("prefill", "decode"):
+                    root = follow(c, model, phase)["model"][0]
+                    program = workbench_catalog["programs"][root]
+                    graph = workbench_catalog["graphs"][program["image"]]
+                    self.assertIn(f"DecoderStack × {count}", graph["svg"])
+                    self.assertIn("cos / sin", graph["svg"])
+                    boxes = graph["boxes"]
+                    spine = ("input_ids", "embedding", "stack", "final_norm", "lm_head", "output_0_lm_head")
+                    self.assertEqual(len({boxes[id][0] + boxes[id][2] / 2 for id in spine}), 1)
+                    for id in ("stack", "rope", "final_norm"):
+                        self.assertIn("child", program["operations"][id])
+                        self.assertIn(id, boxes)
             self.assertEqual(geometry(folder / publication.image(a)), geometry(folder / publication.image(b)))
             routes = [follow(c, model, "decode") for model in ("llama_3_1_8b", "qwen3_8b")]
             for route in routes:

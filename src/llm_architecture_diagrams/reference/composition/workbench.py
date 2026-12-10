@@ -85,44 +85,64 @@ PAGE = r"""<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dense Attention · Architecture and code</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#eef4f4;color:#1d343d;font:16px/1.52 system-ui,sans-serif}
-main{max-width:108rem;margin:auto;padding:clamp(.8rem,2.4vw,2rem);padding-bottom:5rem}
-header{margin-bottom:1rem}h1,h2,p,figure{margin:0}h1{font-size:clamp(1.6rem,3.5vw,2.55rem)}
-.muted,figcaption{color:#45626b}details{margin:.5rem 0}
-.supplement{margin-top:1rem;background:#fff;border:1px solid #ccdcdf;border-radius:.6rem;padding:.65rem .8rem}
-.supplement table{border-collapse:collapse;width:100%;font-size:.9rem}
-.supplement th,.supplement td{padding:.35rem .4rem;border-bottom:1px solid #e2eaea;text-align:left}
-.supplement pre{max-height:65vh}
-.layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:.8rem;align-items:start}
-.diagram,aside{min-width:0;background:#fff;border:1px solid #ccdcdf;border-radius:.75rem;padding:.8rem}
-aside{position:sticky;top:.5rem;max-height:calc(100vh - 1rem);overflow:auto}
-.toolbar,nav{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem;margin:0 0 .65rem}
-.toolbar{justify-content:space-between}
-button,select{font:inherit;color:#15494c;background:#eef6f5;padding:.35rem .58rem;border:1px solid #c9dcdc;border-radius:.35rem}
-button:hover{background:#d7eeee}button,select,summary{cursor:pointer}
-button:focus-visible,select:focus-visible,.target:focus-visible{outline:2px solid #227980;outline-offset:2px}
-figure{overflow:auto}svg{display:block;width:100%;height:auto}
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#142733;--muted:#495f6d;--line:#dce5e9;--accent:#126d72;--paper:#fff}
+body{margin:0;background:#f6f8fa;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:91rem;margin:auto;padding:clamp(.85rem,3vw,2.5rem)}
+header{margin-bottom:1.2rem}h1,h2,p,figure{margin:0}h1{font-size:clamp(1.55rem,3vw,2.25rem);letter-spacing:-.035em}
+h2{font-size:1.1rem;overflow-wrap:anywhere}
+.muted,figcaption{color:var(--muted)}details{margin:.5rem 0}
+.layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(19rem,1fr);gap:1rem;align-items:start}
+.diagram,aside,.supplement{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:.75rem}
+.diagram,aside{padding:clamp(.7rem,1.55vw,1.25rem)}
+aside{position:sticky;top:.75rem;max-height:calc(100vh - 1.5rem);overflow:auto}
+.toolbar,nav,.language,.phases{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem}
+.toolbar{justify-content:space-between;margin-bottom:.75rem}
+.toolbar label{font-weight:650}
+nav{border-block:1px solid var(--line);padding:.5rem 0;margin-bottom:.7rem;font-size:.86rem;color:var(--muted)}
+nav button{border:0;padding:.25rem .4rem;background:none}
+nav strong{padding:.25rem .4rem;color:var(--ink)}
+.crumb-divider{color:#6e828d}
+button,select{font:inherit;color:var(--accent);background:var(--paper);padding:.35rem .55rem;border:1px solid var(--line);border-radius:.35rem}
+button:hover{background:#eef7f6}
+button[aria-pressed=true]{background:#e5f3f2;border-color:#9bc6c4;color:#104e53}
+button,select,summary{cursor:pointer}
+button:focus-visible,select:focus-visible,.target:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+figure{overflow:auto}
+figure[hidden],#calls[hidden],details[hidden]{display:none}
+svg{display:block;width:100%;height:auto}
+figcaption{font-size:.85rem;padding:.35rem .1rem}
 .target{fill:transparent;stroke:transparent;stroke-width:2.5;cursor:pointer;rx:4}
 .target:hover,.target:focus-visible,.target[aria-pressed=true]{fill:#137b7b22;stroke:#137b7b}
 .corner{fill:none;stroke:#12676e;stroke-width:1.6;pointer-events:none}
-pre{overflow:auto;background:#f1f7f7;border-radius:.4rem;font-size:.87rem;padding:.65rem 0}
+#source-name{font-size:.85rem;margin:.15rem 0 .7rem}
+pre{overflow:auto;background:#edf3f5;border-radius:.4rem;font-size:.84rem;padding:.65rem 0}
 pre span{display:inline-block;min-width:100%;padding-right:.6rem}
 pre span::before{content:attr(data-line);display:inline-block;text-align:right;width:4ch;margin:0 1ch;color:#527077}
-.focus{background:#d9eeee}
+.focus{background:#cfe8e7}
 code{overflow-wrap:anywhere}
-.calls{padding-left:1.2rem}.calls li{margin:.22rem 0}
-.port-list{padding-left:1.2rem}.port-list li{margin:.18rem 0}
-@media(max-width:900px){.layout{display:block}aside{position:static;max-height:none;margin-top:.65rem}}
-@media(max-width:520px){figure svg{min-width:400px}}
+.calls,.port-list{padding-left:1.2rem;margin:.45rem 0}
+.calls li,.port-list li{margin:.25rem 0}
+.call-row{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.supplement{margin-top:1rem;padding:.6rem .85rem;overflow:auto}
+.supplement table{border-collapse:collapse;width:100%;font-size:.9rem}
+.supplement th,.supplement td{padding:.35rem .4rem;border-bottom:1px solid var(--line);text-align:left}
+.supplement pre{max-height:65vh}
+@media(max-width:880px){.layout{display:block}aside{position:static;max-height:none;margin-top:.7rem}}
+@media(max-width:480px){figure svg{min-width:360px}.toolbar{row-gap:.65rem}}
 </style>
 </head>
 <body><main>
-<header><h1 data-text="title" data-zh="Dense Attention · 架构与代码"></h1><p class="muted" data-text="intro" data-zh="点击图中的模块，查看实际调用的 forward 和张量绑定。"></p></header>
+<header><h1 data-text="title" data-zh="Dense Attention · 架构与代码"></h1></header>
 <div class="layout">
 <section class="diagram">
 <div class="toolbar">
-<label><span data-text="model" data-zh="模型"></span><select id="model"><!--MODEL_OPTIONS--></select></label>
-<div aria-label="Language / 语言">
+<label><span data-text="model"></span><select id="model"><!--MODEL_OPTIONS--></select></label>
+<div class="phases" role="group" aria-label="Prefill / Decode">
+<button type="button" data-phase="prefill" aria-pressed="true">Prefill</button>
+<button type="button" data-phase="decode" aria-pressed="false">Decode</button>
+</div>
+<div class="language" role="group" aria-label="Language / 语言">
 <button type="button" data-language="en" aria-pressed="true">EN</button>
 <button type="button" data-language="zh" aria-pressed="false">中文</button>
 </div>
@@ -130,9 +150,6 @@ code{overflow-wrap:anywhere}
 <nav id="breadcrumbs" aria-label="Navigation"></nav>
 <figure id="diagram"></figure>
 <div id="calls"></div>
-<details id="scenarios"><summary data-text="trace" data-zh="追踪设置"></summary>
-<label><span data-text="scenario" data-zh="执行场景"></span><select id="phase"><option value="prefill">Prefill</option><option value="decode">Decode</option></select></label>
-</details>
 </section>
 <aside id="inspector" aria-live="polite">
 <h2 id="component"></h2>
@@ -149,9 +166,9 @@ code{overflow-wrap:anywhere}
 const catalog = /*CATALOG*/;
 const strings = {
  title:['Dense Attention · Architecture and code','Dense Attention · 架构与代码'],
- intro:['Open a module in the graph to see its forward and the tensors bound by this call.',
-        '点击图中的模块，查看实际调用的 forward 和张量绑定。'],
- model:['Model ','模型 '], trace:['Trace settings','追踪设置'], scenario:['Scenario ','执行场景 '],
+ model:['Model ','模型 '], layer:['Layer (0-based)','层索引'], openLayer:['Open layer','查看该层'],
+ chooseLayer:['Decoder layers','Decoder 层序列'], calls:['Module calls','模块调用'],
+ parameters:['Parameters','构造参数'], aliases:['Shared parameters','共享参数'],
  ports:['Tensor ports and configuration','张量端口与构造参数'],
  bindings:['Parent call bindings','父节点调用绑定'], inputs:['Inputs','输入'],
  returns:['Returns','返回值'], repeated:['calls','次调用'],
@@ -170,13 +187,15 @@ let language = params.get('lang') === 'zh' ? 1 : 0;
 const wording = key => strings[key][language];
 const modelPicker = get('model');
 if (Object.hasOwn(catalog.models, params.get('model'))) modelPicker.value = params.get('model');
-const phasePicker = get('phase');
+let phase = params.get('phase') === 'decode' ? 'decode' : 'prefill';
 let stack = [];
 function localize() {
  for (const leaf of document.querySelectorAll('[data-text]')) leaf.textContent = wording(leaf.dataset.text);
  document.documentElement.lang = language ? 'zh-CN' : 'en';
  for (const button of document.querySelectorAll('[data-language]'))
   button.setAttribute('aria-pressed',String(button.dataset.language === (language ? 'zh' : 'en')));
+ for (const button of document.querySelectorAll('[data-phase]'))
+  button.setAttribute('aria-pressed',String(button.dataset.phase === phase));
 }
 function node(type, content) {
  const el = document.createElement(type);
@@ -223,8 +242,8 @@ function inspect(program, operation) {
  get('source-name').textContent = source.path.split('/').at(-1) + ':' + source.start + '–' + source.end;
  get('ports').replaceChildren(ports(wording('inputs'),program.inputs),ports(wording('returns'),program.returns));
  if (program.settings.length && Object.keys(program.settings[0][2]).length)
-  get('ports').append(ports('Parameters',program.settings[0][2]));
- if (program.aliases.length) get('ports').append(ports('Shared parameters',program.aliases));
+  get('ports').append(ports(wording('parameters'),program.settings[0][2]));
+ if (program.aliases.length) get('ports').append(ports(wording('aliases'),program.aliases));
  const caller = stack.at(-1).edge;
  get('binding-details').hidden = !caller;
  get('bindings').replaceChildren(...(caller ? [node('p',caller.target),ports(wording('inputs'),caller.inputs)] : []));
@@ -242,6 +261,7 @@ function openOp(program, op, rect) {
 function draw(program) {
  const figure = get('diagram');
  figure.replaceChildren();
+ figure.hidden = !program.image;
  if (!program.image) return;
  const graph = catalog.graphs[program.image];
  const parsed = new DOMParser().parseFromString(graph.svg,'image/svg+xml');
@@ -329,6 +349,24 @@ function callLinks(program) {
   if (!groups.has(op.child)) groups.set(op.child,[]);
   groups.get(op.child).push(op);
  }
+ root.hidden = groups.size === 0;
+ if (!groups.size) return;
+ if (!program.image && groups.size === 1) {
+  const ops = [...groups.values()][0];
+  const row = node('div');
+  row.className = 'call-row';
+  const label = node('label',wording('layer') + ' ');
+  const select = node('select');
+  ops.forEach((op,index) => {
+   const option = node('option',String(index));
+   option.value = String(index);
+   select.append(option);
+  });
+  label.append(select);
+  row.append(label,button(wording('openLayer'),() => enter(ops[Number(select.value)])));
+  root.append(node('h2',wording('chooseLayer')+' × '+ops.length),row);
+  return;
+ }
  const items = node('ul');
  items.className = 'calls';
  for (const [child,ops] of groups) {
@@ -343,29 +381,51 @@ function callLinks(program) {
   }
   items.append(li);
  }
- root.append(items);
+ const details = node('details');
+ details.append(node('summary',wording('calls')),items);
+ root.append(details);
 }
 function render() {
  const program = catalog.programs[stack.at(-1).id];
  const crumbs = get('breadcrumbs');
  crumbs.replaceChildren();
- stack.forEach((frame,index) => crumbs.append(index === stack.length-1
-  ? node('strong',frame.label)
-  : button(frame.label,() => {stack = stack.slice(0,index+1);render();})));
+ stack.forEach((frame,index) => {
+  if (index) {
+   const divider = node('span','›');
+   divider.className = 'crumb-divider';
+   divider.setAttribute('aria-hidden','true');
+   crumbs.append(divider);
+  }
+  const current = index === stack.length-1;
+  const crumb = current ? node('strong',frame.label)
+      : button(frame.label,() => {stack = stack.slice(0,index+1);render();});
+  if (current) crumb.setAttribute('aria-current','page');
+  crumbs.append(crumb);
+ });
  draw(program);
  callLinks(program);
  inspect(program);
 }
-function reset() {
- supplements();
- stack = [{id:catalog.models[modelPicker.value].phases[phasePicker.value],label:modelPicker.selectedOptions[0].text}];
+function reset(path = []) {
+ stack = [{id:catalog.models[modelPicker.value].phases[phase],label:modelPicker.selectedOptions[0].text}];
+ for (const target of path) {
+  const program = catalog.programs[stack.at(-1).id];
+  const op = Object.values(program.operations).find(op => op.child && op.target === target);
+  if (!op) break;
+  stack.push({id:op.child,label:op.target,edge:op});
+ }
+ localize();
  render();
 }
-modelPicker.addEventListener('change',reset);
-phasePicker.addEventListener('change',reset);
+modelPicker.addEventListener('change',() => {supplements();reset();});
+for (const button of document.querySelectorAll('[data-phase]'))
+ button.addEventListener('click',() => {
+  phase = button.dataset.phase;
+  reset(stack.slice(1).map(frame => frame.edge.target));
+ });
 for (const button of document.querySelectorAll('[data-language]'))
  button.addEventListener('click',() => {language=Number(button.dataset.language === 'zh');localize();supplements();render();});
-localize();reset();
+localize();supplements();reset();
 </script>
 </body></html>
 """
