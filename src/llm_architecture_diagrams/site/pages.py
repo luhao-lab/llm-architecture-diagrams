@@ -271,7 +271,7 @@ def standard_model_reference(view):
     facts=f'<div class="standard-model-facts">{"".join(selected)}</div>' if selected else ""
     composition = ""
     if "composition_href" in view:
-        composition = f'<a class="action" data-page-link href="{h(view["composition_href"])}">{translated("Open prefill diagram","打开 Prefill 图")}</a><a class="action" data-page-link href="{h(view["composition_decode_href"])}">{translated("Open decode diagram","打开 Decode 图")}</a>'
+        composition = f'<a class="action" data-page-link href="{h(view["composition_href"])}">{translated("Open architecture and code","打开架构与代码")}</a><a class="action" data-page-link href="{h(view["composition_decode_href"])}">{translated("Open decode diagram","打开 Decode 图")}</a>'
     svg = view.get("composition_svg", view["svg"])
     return f'''<section class="standard-full-model" id="standard-model-reference"><p class="standard-model-kicker">{translated("Executable reference · primary learning view","可执行标准实现 · 主学习视图")}</p><h2>{translated("Token → Logits: standard PyTorch composition","Token → Logits：标准 PyTorch 组合")}</h2><p>{translated(view["trace_scope"],view["trace_scope_zh"])}</p>
 {facts}<a class="standard-model-image" href="{h(view.get("composition_href", svg))}" target="_blank" rel="noopener"><img loading="lazy" src="{h(svg)}" {translation_attr("alt", "Generated token-to-logits graph", "自动生成的 Token 到 Logits 计算图")}></a>

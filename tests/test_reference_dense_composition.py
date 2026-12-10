@@ -15,14 +15,15 @@ def follow(catalog, model, phase):
     programs = catalog["programs"]
     pid = catalog["models"][model]["phases"][phase]
     result = {}
-    for level in ("model", "stack", "block", "gqa", "core"):
+    levels = ("model", "stack", "block", "gqa", "core")
+    for index, level in enumerate(levels):
         graph = programs[pid]
         if graph["level"] != level:
             raise AssertionError(f"Expected {level}, got {graph['level']}")
         result[level] = (pid, graph)
-        children = publication.children(graph)
-        if children:
-            pid = children[0]["child"]
+        if index < len(levels) - 1:
+            pid = next(op["child"] for op in publication.children(graph)
+                       if programs[op["child"]]["level"] == levels[index + 1])
     return result
 
 
@@ -44,11 +45,38 @@ class DenseCompositionTests(unittest.TestCase):
                     self.assertEqual(child["inputs"]['["past_key"]'], f'["caches",{index},0]')
                     self.assertEqual(child["inputs"]['["past_value"]'], f'["caches",{index},1]')
 
+    def test_primitive_definitions_layouts_and_calls_remain_independent(self):
+        catalog = publication.load()
+        programs = catalog["programs"]
+        assets = catalog["assets"]
+        llama = follow(catalog, "llama_3_1_8b", "prefill")
+        qwen = follow(catalog, "qwen3_8b", "prefill")
+
+        def child(path, level, name):
+            operation = next(op for op in publication.children(path[level][1]) if op["target"] == name)
+            self.assertIn("source", operation)
+            return programs[operation["child"]]
+
+        norm = [child(qwen, "model", "final_norm"),
+                child(qwen, "block", "attention_norm"),
+                child(qwen, "gqa", "q_norm"), child(qwen, "gqa", "k_norm")]
+        self.assertEqual(len({p["definition"] for p in norm}), 1)
+        self.assertEqual(len({assets[p["asset"]]["template"] for p in norm}), 1)
+        self.assertEqual({p["inputs"]['["x"]']["shape"][-1] for p in norm}, {128, 4096})
+        self.assertEqual([p["inputs"]['["x"]']["shape"][1] for p in norm[2:]], [32, 8])
+        self.assertNotEqual(norm[2]["asset"], norm[3]["asset"])
+        self.assertFalse({"q_norm", "k_norm"} & {o["id"] for o in llama["gqa"][1]["operations"]})
+        self.assertEqual(child(qwen, "gqa", "apply_rotary_pair")["level"], "rope")
+        self.assertEqual(child(qwen, "model", "rope")["level"], "rope_factors")
+        self.assertEqual(child(qwen, "block", "ffn")["level"], "swiglu")
+        self.assertNotEqual(child(llama, "model", "rope")["invocation"]["module"],
+                            child(qwen, "model", "rope")["invocation"]["module"])
+
     def test_same_shape_cache_swap_fails_the_direct_forward_gate(self):
         c = publication.load()
         _, block = follow(c, "qwen3_8b", "decode")["block"]
         broken = deepcopy(block)
-        call = publication.children(broken)[0]
+        call = next(op for op in publication.children(broken) if op["target"] == "attention")
         a, b = '["past_key"]', '["past_value"]'
         self.assertEqual(block["inputs"][call["inputs"][a]], block["inputs"][call["inputs"][b]])
         call["inputs"][a], call["inputs"][b] = call["inputs"][b], call["inputs"][a]
@@ -82,6 +110,9 @@ class DenseCompositionTests(unittest.TestCase):
             root = Path(scratch)
             publication.publish(root, [], c)
             folder = root / publication.DIRECTORY
+            workbench = (folder / "workbench.html").read_text()
+            for symbol in ("RMSNorm.forward", "SwiGLU.forward", "apply_rotary_pair", "AttentionCore.forward"):
+                self.assertIn(symbol, workbench)
             self.assertEqual(geometry(folder / publication.image(a)), geometry(folder / publication.image(b)))
             routes = [follow(c, model, "decode") for model in ("llama_3_1_8b", "qwen3_8b")]
             for route in routes:
@@ -90,6 +121,22 @@ class DenseCompositionTests(unittest.TestCase):
                 self.assertIn(href, [node.get("href") for node in parent.iter("{http://www.w3.org/2000/svg}a")])
                 page = folder / publication.target(route["core"][0])
                 self.assertIn("../" + publication.image(route["core"][1]["asset"]), page.read_text())
+
+    @unittest.skipUnless(find_spec("torch"), "optional numerical dependency")
+    def test_frozen_onboarding_and_sparse_replay(self):
+        from llm_architecture_diagrams.reference.composition.acceptance import onboarding, sparse_fixtures
+
+        rows = onboarding()
+        self.assertEqual(len({row["model"] for row in rows}), 10)
+        self.assertTrue(all(row["meta_parameters"] and row["output_ports"] for row in rows))
+        self.assertTrue(all(row["mode"] != "runtime-verified-boundary" for row in rows))
+        self.assertEqual([row["model"] for row in rows if row["workbench"]],
+                         ["llama_3_1_8b", "qwen3_8b"])
+        fixtures = sparse_fixtures()
+        self.assertEqual(len(fixtures), 2)
+        for phases in fixtures.values():
+            self.assertEqual(set(phases), {"prefill", "decode"})
+            self.assertTrue(all(item["replays"] == 2 for item in phases.values()))
 
     @unittest.skipUnless(find_spec("torch"), "optional numerical dependency")
     def test_composed_ir_regenerates_from_native_forwards(self):

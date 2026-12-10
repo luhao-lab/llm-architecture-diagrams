@@ -18,13 +18,17 @@ LABELS = {
     "block": ("Decoder block", "Decoder Block"),
     "gqa": ("Grouped-query attention", "分组查询注意力"),
     "core": ("Attention core", "Attention 核心"),
+    "swiglu": ("SwiGLU", "SwiGLU"),
+    "rmsnorm": ("RMSNorm", "RMSNorm"),
+    "rope_factors": ("RoPE factors", "RoPE 频率因子"),
+    "rope": ("RoPE rotation", "RoPE 旋转"),
 }
 PHASE_LABELS = {"prefill": ("Prefill", "预填充"), "decode": ("Decode", "逐 token 解码")}
 
 
 def load(root=ROOT):
     catalog = json.loads((root / "data/reference" / CATALOG).read_text())
-    if catalog["version"] != 1:
+    if catalog["version"] != 2:
         raise ValueError("Unknown Dense composition manifest")
     for name, sha in catalog["source"].items():
         if digest(root / "src/llm_architecture_diagrams/reference" / name) != sha:
@@ -33,9 +37,17 @@ def load(root=ROOT):
         if digest(root / "data/models" / model / "config.json") != item["config_sha256"]:
             raise ValueError(f"Dense model binding is stale: {model}")
     programs, assets = catalog["programs"], catalog["assets"]
+    definitions = catalog["definitions"]
+    for definition_id, definition in definitions.items():
+        source = definition["source"]
+        if key(definition) != definition_id or digest(root / source["path"]) != source["sha256"]:
+            raise ValueError("Component source binding differs from its definition")
     for program_id, program in programs.items():
         if key(program["invocation"]) != program_id:
             raise ValueError("Dense composition call identity is invalid")
+        definition = definitions[program["definition"]]
+        if definition["level"] != program["level"] or program["definition"] != program["invocation"]["definition"]:
+            raise ValueError("Invocation does not match its component definition")
         verify_expansion(program, programs, program["dependencies"])
         if program["asset"] is not None and program["asset"] not in assets:
             raise ValueError("Dense composition call has no published asset")
@@ -59,15 +71,28 @@ def _write(path, text):
     path.write_text(text, encoding="utf-8")
 
 
-def _render(asset_id, asset, program, folder):
-    from llm_architecture_diagrams.rendering.atlas import render_mechanism, save_view
+def render_asset(asset_id, asset, source, *, template=False):
+    from copy import deepcopy
+    from llm_architecture_diagrams.rendering.atlas import render_mechanism
+
+    graph = deepcopy(asset["graph"])
+    if template:
+        for node in graph["nodes"]:
+            node.pop("sub", None)
+    spec = {"title": "Standard PyTorch · composed Dense reference",
+            "sources": [{"label": source["symbol"], "sha256": source["sha256"]}]}
+    module = {"id": asset_id, "title": LABELS[asset["level"]][0],
+              "kind": "attention" if asset["level"] in {"core", "gqa", "rope", "rope_factors"} else "dense",
+              "graph": graph}
+    svg, audit, _ = render_mechanism(spec, module)
+    return svg, audit
+
+
+def _render(asset_id, asset, program, source, folder):
+    from llm_architecture_diagrams.rendering.atlas import save_view
     from llm_architecture_diagrams.site.pages import h
 
-    spec = {"title": "Standard PyTorch · composed Dense reference",
-            "sources": [{"label": "Native PyTorch FX", "sha256": program["invocation"]["source"]["attention.py"]}]}
-    graph = {"id": asset_id, "title": LABELS[asset["level"]][0],
-             "kind": "attention" if asset["level"] in {"core", "gqa"} else "dense", "graph": asset["graph"]}
-    svg, audit, _ = render_mechanism(spec, graph)
+    svg, audit = render_asset(asset_id, asset, source)
     boxes = {item["id"]: item["box"] for item in audit["nodes"]}
     links = []
     for op in children(program):
@@ -127,7 +152,9 @@ def _index(catalog, models):
         picks.append(f"<li><strong>{h(models.get(model, model))}</strong> · {links}</li>")
     variants = "".join(f'<li><a href="{image(asset)}">{h(label)}</a></li>'
                        for label, asset in catalog["comparison"].items())
+    entry = translated("Open model and code workbench", "打开架构与代码工作台")
     body = (f'<h1>{translated("Dense Attention composition", "Dense Attention 图组件")}</h1>'
+            f'<p><a href="workbench.html">{entry}</a></p>' 
             f'<ul>{"".join(picks)}</ul><h2>{translated("Same layout, different head counts", "相同布局，不同头数")}</h2>'
             f'<ul>{variants}</ul><p><a href="{CATALOG}">{translated("Download typed call graph", "下载带端口的调用图")}</a></p>')
     return page("Dense Attention composition", body, relative="../../")
@@ -135,18 +162,22 @@ def _index(catalog, models):
 
 def expected_pages(root, catalog):
     folder = root / DIRECTORY
-    return {folder / "index.html", *(folder / target(p) for p in catalog["programs"])}
+    return {folder / "index.html", folder / "workbench.html", *(folder / target(p) for p in catalog["programs"])}
 
 
 def publish(output, models, catalog):
+    from .workbench import render
+
     folder = output / DIRECTORY
     programs = catalog["programs"]
     owners = {program["asset"]: program for program in programs.values() if program["asset"]}
     for asset_id, asset in catalog["assets"].items():
-        _render(asset_id, asset, owners[asset_id], folder)
+        owner = owners[asset_id]
+        _render(asset_id, asset, owner, catalog["definitions"][owner["definition"]]["source"], folder)
     for program_id, program in programs.items():
         _write(folder / target(program_id), _calls_page(program, catalog))
     _write(folder / "index.html", _index(catalog, {model["id"]: model["name"] for model in models}))
+    _write(folder / "workbench.html", render(catalog, ROOT))
     _write(folder / CATALOG, (ROOT / "data/reference" / CATALOG).read_text())
 
 
@@ -154,6 +185,10 @@ def verify(root, catalog):
     directory = root / DIRECTORY
     if digest(directory / CATALOG) != digest(ROOT / "data/reference" / CATALOG):
         raise AssertionError("Published Dense call graph differs from reviewed input")
+    from .workbench import render
+
+    if (directory / "workbench.html").read_text() != render(catalog, ROOT):
+        raise AssertionError("Workbench differs from the traced component catalog")
     for program_id, program in catalog["programs"].items():
         path = directory / target(program_id)
         if not path.is_file():
@@ -166,6 +201,6 @@ def verify(root, catalog):
                 raise AssertionError("Published SVG links differ from the traced child calls")
     for model, record in catalog["models"].items():
         html = (root / "models" / model / "index.html").read_text()
-        path = "../../" + DIRECTORY + "/" + target(record["phases"]["prefill"])
+        path = "../../" + DIRECTORY + "/workbench.html?model=" + model
         if f'href="{path}"' not in html:
             raise AssertionError(f"{model} has no public composed graph entry")

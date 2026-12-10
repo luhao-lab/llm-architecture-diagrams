@@ -77,7 +77,9 @@ def compile_fx(module, examples, *, leaf_operations=(), leaf_modules=(), shape_r
     and inputs are constructed on the meta device.
     """
     display, pin_inputs, edge_display = display or {}, pin_inputs or {}, edge_display or {}
-    traced = GraphModule(module, ReferenceTracer(leaf_modules, leaf_operations).trace(module))
+    tracer = ReferenceTracer(leaf_modules, leaf_operations)
+    graph = tracer.trace(module)
+    traced = GraphModule(tracer.root, graph)
     order = {node: position for position, node in enumerate(traced.graph.nodes)}
     for node in traced.graph.nodes:
         if node.op == "call_module" and not node.users:

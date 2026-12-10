@@ -323,11 +323,11 @@ def build_staged(output, previous, only, web_only, incremental):
             program = linked["models"][slug]["phases"]["prefill"]
             from_root = "../../" + composition.DIRECTORY + "/"
             standard_view = {**standard_view,
-                             "composition_href": from_root + composition.target(program),
+                             "composition_href": from_root + "workbench.html?model=" + slug,
                              "composition_svg": from_root + composition.image(linked["programs"][program]["asset"]),
                              "composition_decode_href": from_root + composition.target(linked["models"][slug]["phases"]["decode"]),
-                             "trace_scope": "Actual-config Meta Tensor prefill. Click the stack or open the decode trace.",
-                             "trace_scope_zh": "实际配置的 Meta Tensor Prefill 图。可展开 Decoder Stack，也可打开 Decode 图。",
+                             "trace_scope": "Actual-config Meta Tensor trace. Open any supported component to inspect its forward and call bindings.",
+                             "trace_scope_zh": "实际配置的 Meta Tensor 图。点击组件可查看 forward 和调用绑定。",
                              "ir_href": from_root + composition.CATALOG}
         write(destination/'index.html',model_page(row,spec,manifest,destination,reference_models=reference_models,sparse_refs=sparse_refs,extended_refs=extended_refs.get(slug,()),standard_view=standard_view));models.append(row)
         checks.append({'id':slug,'views':len(manifest['reviews']),'reviews':{k:v['quality'] for k,v in manifest['reviews'].items()}})
