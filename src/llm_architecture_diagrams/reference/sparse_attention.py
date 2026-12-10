@@ -61,7 +61,7 @@ def topk_additive_mask(indices, kv_length, dtype):
     slots = indices.long().masked_fill(~valid, kv_length)
     allowed = torch.zeros(*indices.shape[:-1], kv_length + 1,
                           device=indices.device, dtype=torch.bool)
-    allowed.scatter_(-1, slots, True)
+    allowed = allowed.scatter(-1, slots, True)
     return torch.zeros_like(allowed[..., :kv_length], dtype=dtype).masked_fill(
         ~allowed[..., :kv_length], -torch.inf).unsqueeze(1)
 

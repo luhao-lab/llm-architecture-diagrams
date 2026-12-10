@@ -31,6 +31,10 @@ def output_nodes(value):
     raise ValueError("Reference graph output must be a tensor or collection of tensors")
 
 
+class UnrepresentedMutationError(ValueError):
+    """Expanded FX dataflow cannot show this mutation as an explicit edge."""
+
+
 class ReferenceTracer(Tracer):
     """Preserve reusable semantic module boundaries, such as GQA or DecoderStack."""
 
@@ -74,6 +78,23 @@ def compile_fx(module, examples, *, leaf_operations=(), leaf_modules=(), shape_r
     """
     display, pin_inputs, edge_display = display or {}, pin_inputs or {}, edge_display or {}
     traced = GraphModule(module, ReferenceTracer(leaf_modules, leaf_operations).trace(module))
+    order = {node: position for position, node in enumerate(traced.graph.nodes)}
+    for node in traced.graph.nodes:
+        if node.op == "call_module" and not node.users:
+            raise UnrepresentedMutationError(f"Unused opaque call may write hidden state: {node.name}")
+        name = getattr(node.target, "__name__", node.target)
+        if node.op not in {"call_function", "call_method"} or not isinstance(name, str):
+            continue
+        inplace = (name.endswith("_") and not name.endswith("__")) or name in {"setitem", "__setitem__"}
+        mutated = node.kwargs.get("out")
+        if inplace and node.args:
+            mutated = node.args[0]
+        if inplace or mutated is not None:
+            reads_old_node = isinstance(mutated, Node) and any(
+                order[user] > order[node] for user in mutated.users
+            )
+            if not node.users or reads_old_node:
+                raise UnrepresentedMutationError(f"Possible mutation without an explicit edge: {node.name}")
     traced.graph.eliminate_dead_code()
     traced.recompile()
     ContractShapeProp(traced, shape_rules or {}).propagate(*examples)

@@ -8,13 +8,19 @@ def compressed_attention_plan(config, phase="decode", *, dtype="bfloat16"):
 
     Accepts the pinned text config, excluding MTP, local rings, compressor
     tails and production quantization storage. C1/C2 bind compressed positions
-    for each compression ratio. The dtype is a logical storage assumption. K1/K2 bind active selection widths, which may
-    be smaller than index_topk early in a sequence. Account for sequence and
+    for each compression ratio. The dtype is a logical storage assumption.
+    K1/K2 bind active selection widths, which may be smaller than index_topk early in a sequence. Account for sequence and
     step lifetimes separately. This schedule describes inter-layer data flow,
-    not the order of tensor operations inside a layer.
+    not the order of tensor operations inside a layer. Reads and writes are
+    logical routes. Before a group completes, the actual indexer can be skipped.
     """
     if phase not in {"prefill", "decode"}:
         raise ValueError("This inference schedule supports prefill and decode")
+
+    depth = config["num_hidden_layers"]
+    ratios = config["compress_ratios"][:depth]
+    if len(ratios) != depth:
+        raise ValueError("Compression schedule must cover the text backbone")
 
     kv_sources = set(config["kv_source_layer_ids"])
     index_sources = set(config["index_source_layer_ids"])
@@ -22,7 +28,7 @@ def compressed_attention_plan(config, phase="decode", *, dtype="bfloat16"):
     slots, steps = [], []
     banks, selections, candidates = None, None, None
     bank_ratio = None
-    for layer, ratio in enumerate(config["compress_ratios"][:config["num_hidden_layers"]]):
+    for layer, ratio in enumerate(ratios):
         name = f"layer_{layer}"
         reads, writes = [], []
         if ratio:
