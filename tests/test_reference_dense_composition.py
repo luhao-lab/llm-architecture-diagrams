@@ -65,6 +65,7 @@ class DenseCompositionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "direct forward"):
             verify_expansion(broken, c["programs"], gqa["dependencies"])
 
+    @unittest.skipUnless(find_spec("fitz"), "site rendering dependency")
     def test_rendered_heads_only_variants_keep_geometry_and_link_real_asset(self):
         c = publication.load()
         a, b = c["comparison"].values()
