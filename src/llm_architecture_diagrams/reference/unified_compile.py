@@ -26,9 +26,10 @@ from pathlib import Path
 
 import torch
 from torch import nn
+from torch.utils._pytree import tree_leaves
 
 from llm_architecture_diagrams.paths import ROOT
-from .fx_ir import compile_fx
+from .fx_ir import UnrepresentedMutationError, compile_fx
 
 PACKAGE = Path(__file__).parent
 METADATA_PATTERN = "*_extended.json"
@@ -158,7 +159,17 @@ def _meta(value):
     return value
 
 
-def _capture(module, inputs, leaf_types):
+def _tensor_versions(values):
+    return [(value, value._version) for value in tree_leaves(values)
+            if torch.is_tensor(value) and not torch.is_inference(value)]
+
+
+def _check_tensor_versions(versions, where):
+    if any(value._version != version for value, version in versions):
+        raise UnrepresentedMutationError(f"Observed input or registered state mutation at {where}")
+
+
+def _capture(module, inputs, leaf_types, *, boundary_only=False):
     """Capture verified leaf result signatures using this exact CPU execution."""
     traces = {}
     handles = []
@@ -168,7 +179,16 @@ def _capture(module, inputs, leaf_types):
             continue
         traces[path] = {}
 
-        def record(_module, args, kwargs, out, path=path):
+        snapshots = []
+        if not boundary_only:
+            def snapshot(leaf, args, kwargs, stack=snapshots):
+                stack.append(_tensor_versions((args, kwargs, list(leaf.buffers()), list(leaf.parameters()))))
+
+            handles.append(child.register_forward_pre_hook(snapshot, with_kwargs=True))
+
+        def record(_module, args, kwargs, out, path=path, stack=snapshots):
+            if not boundary_only:
+                _check_tensor_versions(stack.pop(), path or "root")
             key = (_signature(args), _signature(kwargs))
             known = traces[path].get(key)
             result = _meta(out)
@@ -178,8 +198,12 @@ def _capture(module, inputs, leaf_types):
 
         handles.append(child.register_forward_hook(record, with_kwargs=True))
     try:
+        versions = [] if boundary_only else _tensor_versions(
+            (inputs, list(module.buffers()), list(module.parameters()))
+        )
         with torch.no_grad():
             output = module(*inputs)
+        _check_tensor_versions(versions, "root")
     finally:
         for handle in handles:
             handle.remove()
@@ -194,10 +218,11 @@ def _shape_rule(module, *args, **kwargs):
     return contracts[key]
 
 
-def _trace(module, inputs, names, leaf_types, leaf_operations=(), constant_inputs=()):
+def _trace(module, inputs, names, leaf_types, leaf_operations=(), constant_inputs=(),
+           *, boundary_only=False):
     # Work on copies: some reference cache implementations update tensors.
     cpu = copy.deepcopy(module)
-    output, traces = _capture(cpu, copy.deepcopy(inputs), leaf_types)
+    output, traces = _capture(cpu, copy.deepcopy(inputs), leaf_types, boundary_only=boundary_only)
     meta = copy.deepcopy(module).to("meta")
     for path, child in meta.named_modules():
         if path in traces:
@@ -239,7 +264,7 @@ def _trace(module, inputs, names, leaf_types, leaf_operations=(), constant_input
 
 
 def _boundary_graph(module, inputs, names):
-    return _trace(module, inputs, names, (type(module),))
+    return _trace(module, inputs, names, (type(module),), boundary_only=True)
 
 
 def _drawability(graph):

@@ -93,6 +93,99 @@ class UnifiedCompilerTests(unittest.TestCase):
         self.assertIn(("mechanism_layers_0", "getitem_4"), edges)
         self.assertIn(("getitem_4", "mechanism_layers_1"), edges)
 
+    def test_mutating_leaf_falls_back_to_runtime_boundary(self):
+        from unittest.mock import patch
+
+        import torch
+        from torch import nn
+        from llm_architecture_diagrams.reference.unified_compile import compile_example
+
+        class Writer(nn.Module):
+            def forward(self, state, value):
+                return state.copy_(value)
+
+        class Pair(nn.Module):
+            def __init__(self):
+                super().__init__()
+                self.writer = Writer()
+
+            def forward(self, state, value):
+                self.writer(state, value)
+                return state + 1
+
+        model = Pair()
+        with patch("llm_architecture_diagrams.reference.unified_compile.sample",
+                   return_value=(model, (torch.zeros(1), torch.full((1,), 8.)), ("state", "value"))), \
+             patch("llm_architecture_diagrams.reference.unified_compile.resolve", return_value=Writer):
+            result = compile_example({"leaf_types": ["fixture:Writer"]})
+        self.assertEqual(result["mode"], "runtime-verified-boundary")
+        self.assertEqual(result["fallback_error_type"], "UnrepresentedMutationError")
+        self.assertIn(("value", "mechanism"),
+                      {(edge["from"], edge["to"]) for edge in result["graph"]["edges"]})
+
+    def test_hidden_opaque_writes_cannot_disappear_from_expanded_graph(self):
+        import torch
+        from torch import nn
+        from llm_architecture_diagrams.reference.fx_ir import UnrepresentedMutationError
+        from llm_architecture_diagrams.reference.unified_compile import _trace
+
+        class Writer(nn.Module):
+            def __init__(self, box):
+                super().__init__()
+                self.box = box
+
+            def forward(self, value):
+                self.box["key"] = value.clone()
+                return value
+
+        class Reader(nn.Module):
+            def __init__(self, box):
+                super().__init__()
+                self.box = box
+
+            def forward(self, value):
+                return self.box["key"] + value
+
+        class Pair(nn.Module):
+            def __init__(self):
+                super().__init__()
+                box = {}
+                self.writer, self.reader = Writer(box), Reader(box)
+
+            def forward(self, value, probe):
+                self.writer(value)
+                return self.reader(probe)
+
+        with self.assertRaises(UnrepresentedMutationError):
+            _trace(Pair(), (torch.full((1,), 8.), torch.ones(1)), ("value", "probe"), (Reader, Writer))
+
+    def test_functional_updated_state_produces_writer_reader_edge(self):
+        import torch
+        from torch import nn
+        from llm_architecture_diagrams.reference.unified_compile import _trace
+
+        class Writer(nn.Module):
+            def forward(self, state, value):
+                return state + value
+
+        class Reader(nn.Module):
+            def forward(self, state):
+                return state + 1
+
+        class Pair(nn.Module):
+            def __init__(self):
+                super().__init__()
+                self.writer, self.reader = Writer(), Reader()
+
+            def forward(self, state, value):
+                return self.reader(self.writer(state, value))
+
+        graph, _, output = _trace(Pair(), (torch.zeros(1), torch.full((1,), 8.)),
+                                  ("state", "value"), (Reader, Writer))
+        self.assertEqual(output.item(), 9.)
+        self.assertIn(("mechanism_writer", "mechanism_reader"),
+                      {(edge["from"], edge["to"]) for edge in graph["edges"]})
+
     def test_frozen_catalog_matches_current_executable_contracts(self):
         from llm_architecture_diagrams.reference.extended_publication import load
         from llm_architecture_diagrams.reference.unified_compile import generate
