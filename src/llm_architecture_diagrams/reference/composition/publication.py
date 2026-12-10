@@ -19,6 +19,7 @@ LABELS = {
     "gqa": ("Grouped-query attention", "分组查询注意力"),
     "core": ("Attention core", "Attention 核心"),
 }
+PHASE_LABELS = {"prefill": ("Prefill", "预填充"), "decode": ("Decode", "逐 token 解码")}
 
 
 def load(root=ROOT):
@@ -109,9 +110,9 @@ def _calls_page(program, catalog):
                           for p, v in op["outputs"].items())
         rows.append(f"<details><summary>{index + 1}. {h(op['target'])}</summary>"
                     f"<ul>{inputs}{outputs}</ul></details>")
-    phase = program["invocation"]["phase"]
+    phase = translated(*PHASE_LABELS[program["invocation"]["phase"]])
     body = (f'<p><a data-page-link href="../index.html">{translated("Dense composition", "Dense 图组件")}</a></p>'
-            f'<h1>{title}</h1><p>{h(phase)} · {translated("Logical Meta Tensor trace", "Meta Tensor 逻辑执行图")}</p>'
+            f'<h1>{title}</h1><p>{phase} · {translated("Logical Meta Tensor trace", "Meta Tensor 逻辑执行图")}</p>'
             f'{asset}<ul>{"".join(links)}</ul>{"".join(rows)}')
     return page(en, body, relative="../../../")
 
@@ -121,7 +122,7 @@ def _index(catalog, models):
 
     picks = []
     for model, record in catalog["models"].items():
-        links = " · ".join(f'<a data-page-link href="{target(program)}">{h(phase)}</a>'
+        links = " · ".join(f'<a data-page-link href="{target(program)}">{translated(*PHASE_LABELS[phase])}</a>'
                            for phase, program in record["phases"].items())
         picks.append(f"<li><strong>{h(models.get(model, model))}</strong> · {links}</li>")
     variants = "".join(f'<li><a href="{image(asset)}">{h(label)}</a></li>'

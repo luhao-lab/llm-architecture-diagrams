@@ -44,11 +44,13 @@ class SiteI18nTests(unittest.TestCase):
 
     def test_every_html_page_has_english_default_and_both_languages(self):
         pages = list((DIST).rglob('*.html'))
+        from llm_architecture_diagrams.reference.composition import publication as composition
         from llm_architecture_diagrams.reference.extended_publication import load, expected_pages
         catalog = json.loads((DIST/'catalog.json').read_text())
         expected = {DIST/'index.html', DIST/'compare.html', DIST/'mechanisms.html'}
         expected |= {DIST/'models'/row['id']/'index.html' for row in catalog}
         expected |= expected_pages(DIST, load())
+        expected |= composition.expected_pages(DIST, composition.load())
         self.assertEqual(set(pages), expected)
         for path in pages:
             with self.subTest(page=path.relative_to(ROOT)):
