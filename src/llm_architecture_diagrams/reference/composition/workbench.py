@@ -7,6 +7,49 @@ MODEL_NAMES = {"llama_3_1_8b": "Llama 3.1 8B", "qwen3_8b": "Qwen3 8B"}
 TEMPLATE_LEVELS = {"rmsnorm", "rope", "rope_factors", "core", "swiglu"}
 
 
+# Bind reviewed atlas nodes to the corresponding operations in the FX workbench.
+LAYER = ("stack", "stack_layers_0")
+ATTENTION = (*LAYER, "attention")
+OVERVIEW_ROUTES = {
+    "tokens": ("input_ids",), "embed": ("embedding",),
+    "final": ("final_norm",), "head": ("lm_head",),
+    "norm1": (*LAYER, "attention_norm"), "norm2": (*LAYER, "ffn_norm"),
+    "sum1": (*LAYER, "add"), "sum2": (*LAYER, "add_1"),
+    "Attention": ATTENTION, "SwiGLU FFN": (*LAYER, "ffn"),
+    "qproj": (*ATTENTION, "q_proj"), "kproj": (*ATTENTION, "k_proj"),
+    "vproj": (*ATTENTION, "v_proj"), "qk": (*ATTENTION, "apply_rotary_pair"),
+    "attn": (*ATTENTION, "core"), "out": (*ATTENTION, "o_proj"),
+}
+
+
+def _overview(metadata, root, model, programs):
+    from llm_architecture_diagrams.registry.catalog import load_model_spec
+    from llm_architecture_diagrams.rendering.figure import render_figure
+
+    audit = {}
+    svg = render_figure(load_model_spec(metadata, root), audit=audit)
+    boxes = {}
+    labels = {}
+    for item in audit["nodes"]:
+        key = item["id"] or item["label"]
+        if key in OVERVIEW_ROUTES:
+            boxes[key] = item["box"]
+            labels[key] = item["label"]
+    if boxes.keys() != OVERVIEW_ROUTES.keys():
+        raise ValueError(f"{metadata['id']}: missing reviewed overview targets")
+    for phase in model["phases"].values():
+        for route in OVERVIEW_ROUTES.values():
+            program = programs[phase]
+            if route == ("input_ids",) and '["input_ids"]' in program["inputs"]:
+                continue
+            for id in route[:-1]:
+                program = programs[program["operations"][id]["child"]]
+            op = program["operations"][route[-1]]
+            if not (op.get("child") or op.get("source")):
+                raise ValueError(f"{metadata['id']}: overview target has no binding: {route}")
+    return {"svg": svg, "boxes": boxes, "labels": labels, "routes": OVERVIEW_ROUTES}
+
+
 def render(catalog, root):
     """Build a standalone, offline-capable HTML page. No PyTorch on the reader."""
     from .publication import LABELS, digest, load_acceptance, render_asset
@@ -52,11 +95,13 @@ def render(catalog, root):
             "aliases": program["invocation"]["parameter_aliases"],
         }
     snapshots = {}
+    overviews = {}
     for model in catalog["models"]:
         metadata = json.loads((root / "data/models" / model / "model.json").read_text())
         path = metadata["source_file"]
         if digest(root / path) != metadata["source_sha256"]:
             raise ValueError(f"{model}: upstream source snapshot changed")
+        overviews[model] = _overview(metadata, root, catalog["models"][model], programs)
         snapshots[model] = {"path": path, "sha256": metadata["source_sha256"]}
         files[path] = (root / path).read_text(encoding="utf-8").splitlines()
 
@@ -73,9 +118,11 @@ def render(catalog, root):
     data = json.dumps({
         "models": catalog["models"], "definitions": definitions,
         "programs": programs, "graphs": graphs, "files": files, "snapshots": snapshots,
-        "acceptance": acceptance,
+        "acceptance": acceptance, "overviews": overviews,
     }, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
-    return PAGE.replace("<!--MODEL_OPTIONS-->", model_picker).replace("/*CATALOG*/", data)
+    return (PAGE.replace("<!--MODEL_OPTIONS-->", model_picker)
+            .replace("<!--INITIAL_OVERVIEW-->", next(iter(overviews.values()))["svg"])
+            .replace("/*CATALOG*/", data))
 
 
 PAGE = r"""<!doctype html>
@@ -109,7 +156,11 @@ button[aria-pressed=true]{background:#e5f3f2;border-color:#9bc6c4;color:#104e53}
 button,select,summary{cursor:pointer}
 button:focus-visible,select:focus-visible,.target:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 figure{overflow:auto}
-figure[hidden],#calls[hidden],details[hidden]{display:none}
+#view-switch{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.6rem}
+.layout:has(.overview-figure) .diagram{grid-column:1/-1}
+.layout:has(.overview-figure) aside{grid-column:1/-1;position:static;max-height:none}
+.overview-figure svg{min-width:665px;max-width:74rem;margin:auto}
+[hidden]{display:none!important}
 svg{display:block;width:100%;height:auto}
 figcaption{font-size:.85rem;padding:.35rem .1rem}
 .target{fill:transparent;stroke:transparent;stroke-width:2.5;cursor:pointer;rx:4}
@@ -133,12 +184,12 @@ code{overflow-wrap:anywhere}
 </style>
 </head>
 <body><main>
-<header><h1 data-text="title" data-zh="Dense Attention · 架构与代码"></h1></header>
+<header><h1 data-text="title">Dense Attention · Architecture and code</h1></header>
 <div class="layout">
 <section class="diagram">
 <div class="toolbar">
 <label><span data-text="model"></span><select id="model"><!--MODEL_OPTIONS--></select></label>
-<div class="phases" role="group" aria-label="Prefill / Decode">
+<div id="phases" class="phases" role="group" hidden aria-label="Prefill / Decode">
 <button type="button" data-phase="prefill" aria-pressed="true">Prefill</button>
 <button type="button" data-phase="decode" aria-pressed="false">Decode</button>
 </div>
@@ -148,7 +199,11 @@ code{overflow-wrap:anywhere}
 </div>
 </div>
 <nav id="breadcrumbs" aria-label="Navigation"></nav>
-<figure id="diagram"></figure>
+<div id="view-switch" role="group" aria-label="Diagram view / 图视图" hidden>
+<button type="button" data-view="overview" data-text="overview"></button>
+<button type="button" data-view="forward" data-text="forward"></button>
+</div>
+<figure id="diagram" class="overview-figure"><!--INITIAL_OVERVIEW--></figure>
 <div id="calls"></div>
 </section>
 <aside id="inspector" aria-live="polite">
@@ -166,6 +221,8 @@ code{overflow-wrap:anywhere}
 const catalog = /*CATALOG*/;
 const strings = {
  title:['Dense Attention · Architecture and code','Dense Attention · 架构与代码'],
+ overview:['Architecture overview','整机总览'], forward:['Forward graph','Forward 执行图'],
+ browseLayers:['Browse decoder layers','查看 Decoder 层'],
  model:['Model ','模型 '], layer:['Layer (0-based)','层索引'], openLayer:['Open layer','查看该层'],
  chooseLayer:['Decoder layers','Decoder 层序列'], calls:['Module calls','模块调用'],
  parameters:['Parameters','构造参数'], aliases:['Shared parameters','共享参数'],
@@ -189,6 +246,7 @@ const modelPicker = get('model');
 if (Object.hasOwn(catalog.models, params.get('model'))) modelPicker.value = params.get('model');
 let phase = params.get('phase') === 'decode' ? 'decode' : 'prefill';
 let stack = [];
+let rootView = "overview";
 function localize() {
  for (const leaf of document.querySelectorAll('[data-text]')) leaf.textContent = wording(leaf.dataset.text);
  document.documentElement.lang = language ? 'zh-CN' : 'en';
@@ -258,32 +316,54 @@ function openOp(program, op, rect) {
  inspect(program,op);
  if (matchMedia('(max-width:900px)').matches) get('inspector').scrollIntoView({block:'nearest'});
 }
-function draw(program) {
+function openOverviewTarget(route, rect) {
+ if (route.length === 1 && route[0] === 'input_ids') {
+  inspect(catalog.programs[stack[0].id]);
+  return;
+ }
+ for (const id of route.slice(0,-1)) {
+  const current = catalog.programs[stack.at(-1).id];
+  const op = current.operations[id];
+  stack.push({id:op.child,label:op.target,edge:op});
+ }
+ const program = catalog.programs[stack.at(-1).id];
+ const op = program.operations[route.at(-1)];
+ if (op.child) enter(op);
+ else {
+  if (stack.length > 1) render();
+  inspect(program,op);
+  rect.setAttribute('aria-pressed','true');
+  if (matchMedia('(max-width:900px)').matches) get('inspector').scrollIntoView({block:'nearest'});
+ }
+}
+function draw(program, overview) {
  const figure = get('diagram');
  figure.replaceChildren();
+ figure.classList.toggle('overview-figure',Boolean(overview));
  figure.hidden = !program.image;
  if (!program.image) return;
- const graph = catalog.graphs[program.image];
+ const graph = overview || catalog.graphs[program.image];
  const parsed = new DOMParser().parseFromString(graph.svg,'image/svg+xml');
  const svg = document.importNode(parsed.documentElement,true);
  const svgNS = 'http://www.w3.org/2000/svg';
  for (const [id,box] of Object.entries(graph.boxes)) {
   const op = program.operations[id];
-  if (!op || (!op.child && !op.source)) continue;
+  const route = overview && overview.routes[id];
+  if (!route && (!op || (!op.child && !op.source))) continue;
   const rect = document.createElementNS(svgNS,'rect');
   ['x','y','width','height'].forEach((attr,i) => rect.setAttribute(attr,box[i]));
   rect.setAttribute('class','target');
   rect.setAttribute('data-op',id);
   rect.setAttribute('role','button');
   rect.setAttribute('tabindex','0');
-  rect.setAttribute('aria-label',op.target || id);
-  const activate = () => openOp(program,op,rect);
+  rect.setAttribute('aria-label',route ? overview.labels[id] : op.target || id);
+  const activate = () => route ? openOverviewTarget(route,rect) : openOp(program,op,rect);
   rect.addEventListener('click',activate);
   rect.addEventListener('keydown',e => {
    if (e.key === 'Enter' || e.key === ' ') {e.preventDefault();activate();}
   });
   svg.append(rect);
-  if (op.child) {
+  if (route || op.child) {
    const corner = document.createElementNS(svgNS,'path');
    corner.setAttribute('class','corner');
    corner.setAttribute('d','M'+(box[0]+box[2]-16)+','+(box[1]+7)+'h8v8m-8,0 8,-8');
@@ -291,8 +371,13 @@ function draw(program) {
   }
  }
  figure.append(svg);
- if (['rmsnorm','rope','rope_factors','core','swiglu'].includes(catalog.definitions[program.definition].level))
+ if (overview) {
+  const caption = node('figcaption');
+  caption.append(button(wording('browseLayers'),() => enter(program.operations.stack)));
+  figure.append(caption);
+ } else if (['rmsnorm','rope','rope_factors','core','swiglu'].includes(catalog.definitions[program.definition].level)) {
   figure.append(node('figcaption',wording('template')));
+ }
 }
 function supplements() {
  const lib = get('source-library');
@@ -402,7 +487,12 @@ function render() {
   if (current) crumb.setAttribute('aria-current','page');
   crumbs.append(crumb);
  });
- draw(program);
+ const overview = stack.length === 1 && rootView === 'overview';
+ get('view-switch').hidden = stack.length !== 1;
+ get('phases').hidden = overview;
+ for (const button of get('view-switch').querySelectorAll('button'))
+  button.setAttribute('aria-pressed',String(button.dataset.view === rootView));
+ draw(program,overview ? catalog.overviews[modelPicker.value] : null);
  callLinks(program);
  inspect(program);
 }
@@ -418,6 +508,8 @@ function reset(path = []) {
  render();
 }
 modelPicker.addEventListener('change',() => {supplements();reset();});
+for (const button of get('view-switch').querySelectorAll('button'))
+ button.addEventListener('click',() => {rootView = button.dataset.view;render();});
 for (const button of document.querySelectorAll('[data-phase]'))
  button.addEventListener('click',() => {
   phase = button.dataset.phase;
