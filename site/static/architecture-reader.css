@@ -1,6 +1,5 @@
 #architecture-reader { padding: .65rem .8rem .9rem; min-width: 0 }
 #architecture-reader [hidden] { display: none !important }
-#architecture-reader .reader-toolbar,
 #architecture-reader .detail-nav,
 #architecture-reader .diagram-parts,
 #architecture-reader .call-row { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; margin-bottom: .55rem }
@@ -48,4 +47,32 @@
   #architecture-reader figure.overview-figure svg { max-height:none }
   #architecture-reader figure.overview-figure[data-region=backbone] svg { aspect-ratio:655/691 }
   #architecture-reader figure.overview-figure[data-region=attention] svg { aspect-ratio:524/481 }
+}
+
+.focused-model { max-width: 73rem; margin-inline: auto }
+main:has(> .focused-model) { padding-top: 1.25rem }
+.focused-model-intro {
+  padding: 0 0 .3rem; display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  gap: .25rem .65rem; align-items: center;
+}
+.focused-model-intro h1 { font-size: clamp(1.85rem, 4vw, 2.7rem); margin: 0 }
+.focused-model-intro p { grid-column: 1 / -1; color: var(--text); margin-bottom: .5rem }
+.focused-architecture #architecture-reader { padding: .65rem .85rem }
+.focused-architecture #architecture-reader .reader-diagram:has(.overview-figure) { border: 0 }
+.focused-architecture #architecture-reader .overview-figure svg { max-height: min(74vh, 48rem) }
+#browse-layers {
+  border: 1px solid #bcd4c8; border-radius: .4rem; background: #eaf4ee; color: #234b48;
+  padding: .4rem .6rem; font-weight: 650; font-size: .9rem; cursor: pointer;
+}
+#browse-layers:hover { background: #d8ebe2 }
+#browse-layers:focus-visible { outline: 2px solid #247e73 }
+.focused-extras { margin-top: 1.25rem; border-block: 1px solid var(--line) }
+.focused-disclosure + .focused-disclosure { border-top: 1px solid var(--line) }
+.focused-disclosure > summary { cursor: pointer; padding: .7rem .2rem; font-weight: 650 }
+.focused-disclosure-body { padding: 0 .2rem .55rem }
+.focused-downloads { display: flex; flex-wrap: wrap; gap: .4rem 1rem }
+.focused-model #sources { padding: .7rem .8rem; border: 0 }
+@media(max-width:760px) {
+  .focused-architecture #architecture-reader { padding: .55rem }
+  .focused-architecture #architecture-reader .overview-figure svg { max-height: none }
 }

@@ -4,7 +4,6 @@ const catalog = JSON.parse(host.querySelector('#reader-data').textContent);
 const model = catalog.model;
 const strings = {
  title:['Dense Attention','Dense Attention'],
- browseLayers:['Explore decoder layer','展开 Decoder 层'],
  chooseLayerIndex:['Layer index (0-based)','层索引（从 0 开始）'],
  attentionStep:['RMSNorm feeds GQA. Add its output back to the incoming x.',
                 '先做 RMSNorm，再把 GQA 的输出加回输入 x。'],
@@ -18,13 +17,13 @@ const strings = {
  selectNode:['Highlight corresponding diagram nodes','高亮对应图节点'],
 
  modelsLabel:['Models','模型'], sourceLabel:['PyTorch source','PyTorch 源码'],
- flowLabel:['Model dataflow','整机主干'], fullDiagram:['Full figure','完整图'],
+ flowLabel:['Model dataflow','整机主干'],
 
 
  model:['Model ','模型 '], layer:['Layer (0-based)','层索引'], openLayer:['Open layer','查看该层'],
  chooseLayer:['Decoder layers','Decoder 层序列'], calls:['Module calls','模块调用'],
  parameters:['Parameters','构造参数'], aliases:['Shared parameters','共享参数'],
- ports:['Tensor ports and configuration','张量端口与构造参数'],
+ details:['Tensors and bindings','张量与调用绑定'],
  bindings:['Parent call bindings','父节点调用绑定'], inputs:['Inputs','输入'],
  returns:['Returns','返回值'], repeated:['calls','次调用'],
  fullSource:['Complete source','完整源码'],
@@ -33,6 +32,7 @@ const strings = {
  '此图复用共享布局，右侧显示当前调用的实际形状。'],
 };
 const get = id => host.querySelector('#' + id);
+const browseLayers = document.getElementById('browse-layers');
 const params = new URLSearchParams(location.search);
 const currentLanguage = () => document.documentElement.lang.startsWith('zh') ? 1 : 0;
 let language = currentLanguage();
@@ -120,7 +120,8 @@ function inspect(program, operation) {
  const download = node('a',source.path.split('/').at(-1));
  download.href = '../../reference/' + source.path.split('/').at(-1);
  download.setAttribute('aria-label',wording('downloadCode') + ' · ' + download.textContent);
- links.replaceChildren(shared,download);
+ links.replaceChildren(shared);
+ get('reader-source-file').replaceChildren(download);
  const nodesByLine = new Map();
  const targets = [...get('diagram').querySelectorAll('.target')];
  for (const rect of targets) {
@@ -356,15 +357,15 @@ function render() {
  get('detail-nav').hidden = root;
  layerOptions();
  get('diagram-parts').hidden = !overview;
- get('browse-layers').hidden = !root;
+ browseLayers.hidden = !root;
  get('inspector').hidden = overview && !showSource;
  draw(program,overview ? catalog.overviews[model] : null);
  blockContext(program);
- callLinks(program);
- if (overview) get('calls').hidden = true;
+ if (!program.image && !overview) callLinks(program);
+ else get('calls').hidden = true;
  inspect(program);
 }
-get('browse-layers').addEventListener('click',exploreLayer);
+browseLayers.addEventListener('click',exploreLayer);
 for (const button of host.querySelectorAll('[data-region]'))
  button.addEventListener('click',() => {
   mobileRegion = button.dataset.region;
@@ -383,7 +384,6 @@ new MutationObserver(() => {
 }).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 
 stack = [{id:catalog.root,label:document.querySelector('main h1').textContent}];
-get('browse-layers').hidden = false;
 localize();
 const requestedCall = params.get('call');
 const restored = requestedCall && restoreCall(requestedCall);

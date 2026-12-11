@@ -271,6 +271,20 @@ if (typeof document !== 'undefined') {
   }
 
   const languageButtons = Array.from(document.querySelectorAll('[data-language]'));
+  function revealFocusedChapter() {
+    const id = location.hash.slice(1);
+    const target = document.getElementById(id);
+    const drawer = target?.closest('.focused-disclosure');
+    if (drawer && !drawer.open) {
+      drawer.open = true;
+      requestAnimationFrame(() => target.scrollIntoView());
+    }
+  }
+  if (document.querySelector('.focused-model')) {
+    window.addEventListener('hashchange', revealFocusedChapter);
+    revealFocusedChapter();
+  }
+
   const libraryQuery = new URLSearchParams(location.search);
   const selectedCall = libraryQuery.get('call');
   const selectedCallModel = libraryQuery.get('model');
