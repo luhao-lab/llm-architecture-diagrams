@@ -1,0 +1,51 @@
+#architecture-reader { padding: .65rem .8rem .9rem; min-width: 0 }
+#architecture-reader [hidden] { display: none !important }
+#architecture-reader .reader-toolbar,
+#architecture-reader .detail-nav,
+#architecture-reader .diagram-parts,
+#architecture-reader .call-row { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; margin-bottom: .55rem }
+#architecture-reader .detail-nav { justify-content: space-between }
+#architecture-reader .detail-nav nav { margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem; min-width: 0; align-items: center }
+#architecture-reader button, #architecture-reader select {
+  background: white; color: #234b48; border: 1px solid #d3e0db; border-radius: .35rem;
+  padding: .35rem .5rem; font: inherit; font-size: .9rem;
+}
+#architecture-reader button { cursor: pointer }
+#architecture-reader button:hover, #architecture-reader button[aria-pressed=true] { background: #e7f3ee }
+#architecture-reader button:focus-visible, #architecture-reader select:focus-visible, #architecture-reader .target:focus-visible { outline: 2px solid #247e73; outline-offset: 2px }
+#architecture-reader .reader-layout { display: grid; grid-template-columns: minmax(0,1.4fr) minmax(0,1fr); gap: .65rem; align-items:start }
+#architecture-reader .reader-layout:has(.overview-figure), #architecture-reader .reader-layout:has(#inspector[hidden]) { grid-template-columns: minmax(0,1fr) }
+#architecture-reader .reader-diagram, #architecture-reader #inspector { min-width: 0; border: 1px solid #dce6df; background: #fff; border-radius: .4rem }
+#architecture-reader figure { margin: 0; overflow: auto }
+#architecture-reader figure svg { display:block; width:100%; height:auto }
+#architecture-reader figure.overview-figure svg { max-height: min(76vh, 54rem) }
+#architecture-reader figure figcaption, #architecture-reader #calls { padding: .5rem .65rem }
+#architecture-reader .target { fill: transparent; stroke: transparent; stroke-width: 2; cursor: pointer; rx: 4 }
+#architecture-reader .target:hover, #architecture-reader .target:focus-visible, #architecture-reader .target[aria-pressed=true] { fill:#16928022;stroke:#137a70 }
+#architecture-reader .corner { fill:none;stroke:#12665b;stroke-width:1.4;pointer-events:none }
+#architecture-reader #inspector { padding: .7rem; position: sticky; top: .75rem; overflow:auto; max-height: calc(100vh - 1.5rem) }
+#architecture-reader .reader-layout:has(.overview-figure) #inspector { position: static; max-height: none }
+#architecture-reader #inspector h4, #architecture-reader #inspector p { margin: 0 0 .4rem }
+#architecture-reader #reader-links { display:flex; flex-wrap:wrap; gap:.3rem .8rem; font-size:.84rem }
+#architecture-reader pre { margin:.5rem 0; padding:.45rem; background:#f1f7f4; border-radius:.3rem; overflow:auto; font-size:.8rem }
+#architecture-reader pre span { display:inline-block; width:max-content; min-width:100%; font-family:monospace }
+#architecture-reader pre span:not(.has-line-link)::before { content:attr(data-line); display:inline-block; width:5ch; text-align:right; margin-right:1ch; color:#516962 }
+#architecture-reader .line-link { width:5ch; margin-right:1ch; padding:0; text-align:right; border:0; background:transparent; font:inherit; text-decoration:underline; color:#126761 }
+#architecture-reader .focus { background:#cdebe0 }
+#architecture-reader .layer-summary { padding:.62rem; background:#f3f8f5; font-size:.87rem }
+#architecture-reader .layer-summary ol { margin:0 0 .45rem; padding-left:1.2rem }
+#architecture-reader .layer-summary p { margin:0; font-weight:650 }
+#architecture-reader .layer-summary dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.35rem; margin:.3rem 0 0 }
+#architecture-reader .layer-summary dd { margin:0; overflow-wrap:anywhere }
+#architecture-reader .port-list code { overflow-wrap:anywhere }
+#architecture-reader .diagram-parts { display:none }
+@media(max-width:950px) {
+  #architecture-reader .reader-layout { display:block }
+  #architecture-reader #inspector { position:static; max-height:none; margin-top:.55rem }
+}
+@media(max-width:760px) {
+  #architecture-reader .diagram-parts { display:flex }
+  #architecture-reader figure.overview-figure svg { max-height:none }
+  #architecture-reader figure.overview-figure[data-region=backbone] svg { aspect-ratio:655/691 }
+  #architecture-reader figure.overview-figure[data-region=attention] svg { aspect-ratio:524/481 }
+}

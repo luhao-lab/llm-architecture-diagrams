@@ -292,6 +292,19 @@ if (typeof document !== 'undefined') {
     right.addEventListener('change', update);
     // Model pages deep-link to specific registered bindings rather than the
     // default pair. Make/select that binding before navigating its anchor.
+    if (leftId === 'reference-left') {
+      const model = new URLSearchParams(location.search).get('model');
+      if ([...left.options].some(option => option.value === model)) {
+        left.value = model;
+        if (right.value === model) right.value = [...right.options].find(option => option.value !== model).value;
+        const active = document.getElementById(location.hash.slice(1));
+        if (active?.tagName === 'DETAILS') {
+          active.open = true;
+        } else if (active?.classList.contains('reference-mechanism')) {
+          active.querySelector('details').open = true;
+        }
+      }
+    }
     if (leftId === 'extended-left') {
       const selectHash = () => {
         const anchor = decodeURIComponent(window.location.hash.slice(1));

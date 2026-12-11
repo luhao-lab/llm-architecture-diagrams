@@ -50,9 +50,9 @@ def _overview(metadata, root, model, programs):
     return {"svg": svg, "boxes": boxes, "labels": labels, "routes": OVERVIEW_ROUTES}
 
 
-def render(catalog, root):
-    """Build a standalone, offline-capable HTML page. No PyTorch on the reader."""
-    from .publication import LABELS, digest, load_acceptance, render_asset
+def reader_data(catalog, root):
+    """Resolve the reviewed diagrams, calls, and immutable source excerpts."""
+    from .publication import LABELS, digest, render_asset
     from .study import GROUPS, render_study
 
     definitions = catalog["definitions"]
@@ -105,6 +105,19 @@ def render(catalog, root):
         snapshots[model] = {"path": path, "sha256": metadata["source_sha256"]}
         files[path] = (root / path).read_text(encoding="utf-8").splitlines()
 
+    return {
+        "models": catalog["models"], "definitions": definitions,
+        "programs": programs, "graphs": graphs, "files": files,
+        "snapshots": snapshots, "overviews": overviews,
+    }
+
+
+def render(catalog, root):
+    """Build a standalone, offline-capable HTML page."""
+    from .publication import load_acceptance
+
+    payload = reader_data(catalog, root)
+    files = payload["files"]
     acceptance = load_acceptance(root)
     for cases in acceptance["sparse_fixtures"].values():
         for case in cases.values():
@@ -115,13 +128,10 @@ def render(catalog, root):
         f'<option value="{escape(model)}">{escape(MODEL_NAMES.get(model, model))}</option>'
         for model in catalog["models"]
     )
-    data = json.dumps({
-        "models": catalog["models"], "definitions": definitions,
-        "programs": programs, "graphs": graphs, "files": files, "snapshots": snapshots,
-        "acceptance": acceptance, "overviews": overviews,
-    }, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    payload["acceptance"] = acceptance
+    data = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     return (PAGE.replace("<!--MODEL_OPTIONS-->", model_picker)
-            .replace("<!--INITIAL_OVERVIEW-->", next(iter(overviews.values()))["svg"])
+            .replace("<!--INITIAL_OVERVIEW-->", next(iter(payload["overviews"].values()))["svg"])
             .replace("/*CATALOG*/", data))
 
 

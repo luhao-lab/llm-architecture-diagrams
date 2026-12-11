@@ -22,6 +22,7 @@ ROOT = repository_root()
 DATA = ROOT/'data'
 MODELS = DATA/'models'
 STATIC = ROOT/'site/static'
+SITE_ASSETS = ('style.css', 'app.js', 'architecture-reader.css', 'architecture-reader.js')
 DIST = ROOT/'dist'
 BENCHMARKS = ROOT/'benchmarks'
 FIXTURES = ROOT/'examples/fixtures'

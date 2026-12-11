@@ -10,7 +10,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from llm_architecture_diagrams.paths import ROOT, STATIC, DIST, BENCHMARKS
+from llm_architecture_diagrams.paths import ROOT, STATIC, DIST, BENCHMARKS, SITE_ASSETS
 from llm_architecture_diagrams.registry.catalog import load_catalog_specs, read_json
 from llm_architecture_diagrams.rendering.atlas import publish_learning, make_index
 from llm_architecture_diagrams.rendering.overview import publish_overview
@@ -188,7 +188,10 @@ def build_staged(output, previous, only, web_only, incremental):
     catalog,specs=load_catalog_specs()
     from llm_architecture_diagrams.reference.publication import load_decoder as load_references, publish as publish_references
     from llm_architecture_diagrams.reference.composition import publication as composition
+    from llm_architecture_diagrams.reference.composition.embedded import model_reader
+    from llm_architecture_diagrams.reference.composition.workbench import reader_data
     linked = composition.load()
+    reader = reader_data(linked, ROOT)
     dense_reference, reference_report = load_references()
     reference_models = {binding["model"] for binding in reference_report["bindings"]}
     pilot_model_views = {}
@@ -252,7 +255,7 @@ def build_staged(output, previous, only, web_only, incremental):
     blind_by_model.update(bound_reconstructions(BENCHMARKS/'diagram_to_code/v41',specs,'heldout_v41','results_round2.json'))
     backbone=read(cross_family/'backbone.json').get('models',{}) if (cross_family/'backbone.json').is_file() else {}
     output.mkdir(parents=True,exist_ok=True)
-    for asset in ['style.css','app.js']:shutil.copy2(STATIC/asset,output/asset)
+    for asset in SITE_ASSETS:shutil.copy2(STATIC/asset,output/asset)
     write(output/'.nojekyll','')
     selected=set(only or specs)
     if not selected <= specs.keys():
@@ -319,23 +322,18 @@ def build_staged(output, previous, only, web_only, incremental):
             row['source_parity']=True
         row=localize_model(row)
         standard_view = next((link for link in extended_refs.get(slug,()) if link["coverage"]=="full_reference" and link.get("svg")),pilot_model_views.get(slug))
-        if slug in linked["models"] and standard_view:
-            program = linked["models"][slug]["phases"]["prefill"]
-            from_root = "../../" + composition.DIRECTORY + "/"
-            standard_view = {**standard_view,
-                             "composition_href": from_root + "workbench.html?model=" + slug,
-                             "composition_svg": from_root + composition.image(linked["programs"][program]["asset"]),
-                             "composition_decode_href": from_root + composition.target(linked["models"][slug]["phases"]["decode"]),
-                             "trace_scope": "Actual-config Meta Tensor trace. Open any supported component to inspect its forward and call bindings.",
-                             "trace_scope_zh": "实际配置的 Meta Tensor 图。点击组件可查看 forward 和调用绑定。",
-                             "ir_href": from_root + composition.CATALOG}
-        write(destination/'index.html',model_page(row,spec,manifest,destination,reference_models=reference_models,sparse_refs=sparse_refs,extended_refs=extended_refs.get(slug,()),standard_view=standard_view));models.append(row)
+        embedded = model_reader(reader, slug) if slug in linked["models"] else ""
+        write(destination/'index.html',model_page(
+            row,spec,manifest,destination,reference_models=reference_models,
+            sparse_refs=sparse_refs,extended_refs=extended_refs.get(slug,()),
+            standard_view=standard_view,architecture_reader=embedded,
+        ));models.append(row)
         checks.append({'id':slug,'views':len(manifest['reviews']),'reviews':{k:v['quality'] for k,v in manifest['reviews'].items()}})
         print(f'{slug}: {row["views"]} reviewed views',flush=True)
     if not models:raise ValueError('No catalog models selected')
     composition.publish(output, models, linked)
     reference_panel = publish_extended(output, models, extended) + publish_references(output, models)
-    write(output/'index.html',home(models));write(output/'compare.html',compare_page(models));write(output/'mechanisms.html',mechanisms_page(models, reference_panel));write(output/'catalog.json',json.dumps(models,ensure_ascii=False,indent=2)+'\n')
+    write(output/'index.html',home(models));write(output/'compare.html',compare_page(models));write(output/'mechanisms.html',mechanisms_page(models, reference_panel, linked["models"]));write(output/'catalog.json',json.dumps(models,ensure_ascii=False,indent=2)+'\n')
     write(output/'quality.json',json.dumps({'models':checks,'total_views':sum(m['views'] for m in models),'scope':'Rendered geometry; runtime and blind-test evidence recorded separately'},indent=2)+'\n')
     verify(output,expected_ids=set(specs),expected_specs=specs,expected_renderer=environment['renderer'])
     print(f'{len(models)} models, {sum(m["views"] for m in models)} views',flush=True)

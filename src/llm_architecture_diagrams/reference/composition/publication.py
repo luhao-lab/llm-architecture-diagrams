@@ -216,8 +216,21 @@ def verify(root, catalog):
             expected = ["../" + target(op["child"]) for op in children(program)]
             if uris != expected:
                 raise AssertionError("Published SVG links differ from the traced child calls")
-    for model, record in catalog["models"].items():
+    from .embedded import LIBRARY_ANCHORS
+
+    mechanism_page = (root / "mechanisms.html").read_text()
+    for anchor in set(LIBRARY_ANCHORS.values()):
+        if f'id="{anchor}"' not in mechanism_page:
+            raise AssertionError(f"Shared-library section missing: {anchor}")
+    for model in catalog["models"]:
         html = (root / "models" / model / "index.html").read_text()
-        path = "../../" + DIRECTORY + "/workbench.html?model=" + model
-        if f'href="{path}"' not in html:
-            raise AssertionError(f"{model} has no public composed graph entry")
+        marker = '<script type="application/json" id="reader-data">'
+        if marker not in html:
+            raise AssertionError(f"{model} has no in-page composed graph entry")
+        payload = json.loads(html.split(marker, 1)[1].split("</script>", 1)[0])
+        if payload["model"] != model or payload["library"] != LIBRARY_ANCHORS:
+            raise AssertionError(f"{model} has incorrect reader bindings")
+        for path, lines in payload["files"].items():
+            published = root / "reference" / Path(path).name
+            if published.read_text().splitlines() != lines:
+                raise AssertionError(f"{model} reader and shared library source differ: {path}")

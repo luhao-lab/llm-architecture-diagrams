@@ -278,14 +278,14 @@ def standard_model_reference(view):
 <p class="reference-note">{h(view["scope"])} · {h(view["limitations"])}</p><div class="actions">{composition}<a class="action primary" data-page-link href="{h(view["href"])}">{translated("Learn source / compare variants","学习共享源码 / 对比变体")}</a><a class="action" href="{h(view["ir_href"])}">{translated("Graph IR","计算图 IR")}</a><a class="action" href="#architecture">{translated("Source-reviewed atlas","原始源码图册")}</a></div><p class="reference-note">{translated("The legacy source-reviewed diagram and atlas remain below for detailed evidence and cost analysis.","下方保留原始源码图册、详细证据与成本分析；本节提供可执行定义的学习入口。")}</p></section>'''
 
 
-def model_page(item,spec,manifest,destination,reference_models=(),sparse_refs=None,extended_refs=(),standard_view=None):
+def model_page(item,spec,manifest,destination,reference_models=(),sparse_refs=None,extended_refs=(),standard_view=None,architecture_reader=""):
     cards=[];lookup={m['id']:m for m in spec['modules']+spec.get('learning_scopes',[])}
     for section,views in manifest['views'].items():
         for v in views:
             file=Path(v['file']).with_suffix('.svg').as_posix();anchor=view_anchor(v);label=v['label'];module=lookup.get(Path(file).stem)
             links=source_evidence(module) if module and section in {'mechanisms','additional scopes'} else ''
             caption=links+(claim_evidence(module) if module and section=='mechanisms' else '')
-            if standard_view and section=="architecture":
+            if standard_view and section=="architecture" and not architecture_reader:
                 caption+=f'<p class="reference-note">{translated("Source-reviewed legacy atlas; compare the generated executable reference above.","此为已有源码核对图册；上方为可执行标准定义生成的计算图。")}</p>'
             if item["id"] in reference_models:
                 reference = None
@@ -308,6 +308,14 @@ def model_page(item,spec,manifest,destination,reference_models=(),sparse_refs=No
             alt=translation_attr('alt',spec['title']+' — '+label,spec['title']+' — '+zh(label))
             svg=ElementTree.parse(destination/file).getroot()
             dimensions=f'width="{h(svg.attrib["width"])}" height="{h(svg.attrib["height"])}"'
+            if section == "architecture" and architecture_reader:
+                cards.append(f'<section class="diagram-card" id="{h(anchor)}">'
+                             f'<div class="diagram-head"><h3>{translated(label)}</h3>'
+                             f'<a class="action" href="{h(file)}" target="_blank" rel="noopener">'
+                             f'{translated("Full-size SVG")}</a></div>'
+                             f'<div id="standard-model-reference">{architecture_reader}</div>'
+                             f'{caption}</section>')
+                continue
             cards.append(f'<section class="diagram-card" id="{h(anchor)}"><div class="diagram-head"><h3>{translated(label)}</h3><a class="action" href="{h(file)}" target="_blank" rel="noopener">{translated("Full-size SVG")}</a></div><a class="diagram-image" href="{h(file)}" target="_blank" rel="noopener"><img loading="{"eager" if section=="architecture" else "lazy"}" src="{h(file)}" {dimensions} {alt}></a>{caption}</section>')
     if item.get('coverage')!='overview':
         panel=state_scenario_panel(spec)
@@ -337,11 +345,33 @@ def model_page(item,spec,manifest,destination,reference_models=(),sparse_refs=No
         evidence_links+=f' · <a href="execution.json">{translated("Execution contracts")}</a> · <a href="comparison.json">{translated("Analytical comparison data")}</a>'
     viewer=f'''<dialog id="diagram-viewer" aria-label="Diagram viewer"><div class="viewer-toolbar"><button type="button" data-zoom="fit">{translated('Fit width')}</button><button type="button" data-zoom="out" aria-label="Zoom out">−</button><button type="button" data-zoom="in" aria-label="Zoom in">+</button><output id="zoom-value">100%</output><button type="button" data-viewer-close>{translated('Close')}</button></div><div class="viewer-scroll"><img id="viewer-image" alt=""></div></dialog>'''
     return page(item['name'],f'''<div class="model-nav"><a data-page-link href="../../index.html">{translated('← All models')}</a></div>
-{preview}{standard_model_reference(standard_view)}{standard_links}<div class="model-layout">{chapter_navigation(manifest)}
+{preview}{standard_model_reference(standard_view) if not architecture_reader else ""}{standard_links}<div class="model-layout">{chapter_navigation(manifest)}
 <div>{''.join(cards)}<section class="sources" id="sources"><h3>{translated('Sources & scope')}</h3><ul>{''.join(sources)}</ul><p>{evidence_links}</p><p>{translated(item['scope'],item['scope_zh'])}</p></section></div></div>{viewer}''','../../')
 
 
-def mechanisms_page(models, reference_panel=""):
+def mechanisms_page(models, reference_panel="", reader_models=()):
+    if reader_models:
+        groups = {
+            "standard-gqa": "attn", "standard-full-gqa": "Attention",
+            "standard-swiglu": "SwiGLU FFN", "standard-primitives": "norm1",
+            "standard-token-to-logits": "",
+        }
+        from urllib.parse import quote
+        for anchor, node in groups.items():
+            links = "".join(
+                f'<a data-page-link href="models/{h(model["id"])}/'
+                f'{("?node=" + quote(node)) if node else ""}#architecture">{h(model["name"])}</a>'
+                for model in models if model["id"] in reader_models
+            )
+            marker = f'id="{anchor}"'
+            if marker not in reference_panel:
+                raise ValueError(f"Missing shared PyTorch section: {anchor}")
+            start = reference_panel.index(marker)
+            header = "</summary>" if anchor == "standard-primitives" else "</h3>"
+            end = reference_panel.index(header, start) + len(header)
+            examples = f'<p class="actions">{translated("View model calls", "查看模型中的调用")} {links}</p>'
+            reference_panel = reference_panel[:end] + examples + reference_panel[end:]
+
     names=sorted({tag for model in models for tag in model['mechanisms']},key=str.casefold)
     groups=[]
     for name in names:
