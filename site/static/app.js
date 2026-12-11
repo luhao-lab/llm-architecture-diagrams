@@ -271,7 +271,20 @@ if (typeof document !== 'undefined') {
   }
 
   const languageButtons = Array.from(document.querySelectorAll('[data-language]'));
-  const pageLinks = Array.from(document.querySelectorAll('[data-page-link]'), element => ({element, href:element.getAttribute('href')}));
+  const libraryQuery = new URLSearchParams(location.search);
+  const selectedCall = libraryQuery.get('call');
+  const selectedCallModel = libraryQuery.get('model');
+  const pageLinks = Array.from(document.querySelectorAll('[data-page-link]'), element => {
+    const href = element.getAttribute('href');
+    if (selectedCall && element.dataset.readerModel === selectedCallModel &&
+        element.closest('section,details')?.id === location.hash.slice(1)) {
+      const returnURL = new URL(href, location.href);
+      returnURL.searchParams.delete('node');
+      returnURL.searchParams.set('call',selectedCall);
+      return {element, href:returnURL.href};
+    }
+    return {element,href};
+  });
   function bindReferenceComparison(leftId, rightId, groupSelector, variantAttribute) {
     const left = document.getElementById(leftId);
     const right = document.getElementById(rightId);

@@ -74,5 +74,9 @@ def model_reader(data, slug):
       <details id="binding-details" hidden><summary data-text="bindings">Parent call bindings</summary><div id="bindings"></div></details>
     </aside>
   </div>
+  <details class="reader-evidence">
+    <summary><span data-zh="图与源码的校验范围">Diagram and source checks</span></summary>
+    <p><span data-zh="整机版式经人工审阅。构建检查两组参考执行中的主干端口、逐层 KV、残差绑定及 GQA 插图的连线端点与重数。">The full-model layout is source-reviewed. The build checks the backbone ports, per-layer KV, residual bindings, and the GQA inset's edge endpoints and multiplicity against the scoped review contract for the two reference traces.</span></p>
+  </details>
   <script defer src="../../architecture-reader.js"></script>
 </div>'''

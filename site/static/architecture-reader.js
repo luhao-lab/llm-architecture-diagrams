@@ -75,6 +75,31 @@ function revealSource() {
  get('inspector').hidden = false;
  if (stack.length === 1 || phone.matches) get('inspector').scrollIntoView({block:'nearest'});
 }
+function callPath() {
+ return stack.slice(1).map(frame => frame.edge.target).join('/');
+}
+function restoreCall(path) {
+ const targets = path.split('/');
+ if (targets.length > 6 || path.length > 256) return false;
+ const frames = [stack[0]];
+ for (const target of targets) {
+  const caller = catalog.programs[frames.at(-1).id];
+  const matches = Object.values(caller.operations).filter(op => op.child && op.target === target);
+  if (matches.length !== 1) return false;
+  const op = matches[0];
+  frames.push({id:op.child,label:op.target,edge:op});
+ }
+ stack = frames;
+ return true;
+}
+function syncCallLocation() {
+ const url = new URL(location.href);
+ const call = callPath();
+ url.searchParams.delete('node');
+ if (call) url.searchParams.set('call',call);
+ else url.searchParams.delete('call');
+ if (url.href !== location.href) history.replaceState(null,'',url);
+}
 function inspect(program, operation) {
  const def = catalog.definitions[program.definition];
  const selected = operation && operation.source;
@@ -86,8 +111,12 @@ function inspect(program, operation) {
  const links = get('reader-links');
  const shared = node('a',wording('sharedCode'));
  const anchor = catalog.library[def.level];
- shared.href = '../../mechanisms.html?model=' + encodeURIComponent(model) +
-   (language ? '&lang=zh' : '&lang=en') + '#' + anchor;
+ const library = new URL('../../mechanisms.html',location.href);
+ library.searchParams.set('model',model);
+ library.searchParams.set('lang',language ? 'zh' : 'en');
+ if (callPath()) library.searchParams.set('call',callPath());
+ library.hash = anchor;
+ shared.href = library;
  const download = node('a',source.path.split('/').at(-1));
  download.href = '../../reference/' + source.path.split('/').at(-1);
  download.setAttribute('aria-label',wording('downloadCode') + ' · ' + download.textContent);
@@ -303,6 +332,7 @@ function callLinks(program) {
  root.append(details);
 }
 function render() {
+ syncCallLocation();
  const program = catalog.programs[stack.at(-1).id];
  const crumbs = get('breadcrumbs');
  crumbs.replaceChildren();
@@ -355,9 +385,11 @@ new MutationObserver(() => {
 stack = [{id:catalog.root,label:document.querySelector('main h1').textContent}];
 get('browse-layers').hidden = false;
 localize();
+const requestedCall = params.get('call');
+const restored = requestedCall && restoreCall(requestedCall);
 render();
 const target = params.get('node');
-if (Object.hasOwn(catalog.overviews[model].routes,target)) {
+if (!restored && Object.hasOwn(catalog.overviews[model].routes,target)) {
  const button = [...get('diagram').querySelectorAll('[data-op]')].find(item => item.dataset.op === target);
  button?.dispatchEvent(new Event('click'));
 }

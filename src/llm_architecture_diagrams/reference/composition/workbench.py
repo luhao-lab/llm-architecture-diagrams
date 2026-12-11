@@ -25,9 +25,12 @@ OVERVIEW_ROUTES = {
 def _overview(metadata, root, model, programs):
     from llm_architecture_diagrams.registry.catalog import load_model_spec
     from llm_architecture_diagrams.rendering.figure import render_figure
+    from .dense_review import verify_dense_overview
 
     audit = {}
-    svg = render_figure(load_model_spec(metadata, root), audit=audit)
+    spec = load_model_spec(metadata, root)
+    svg = render_figure(spec, audit=audit)
+    verify_dense_overview(spec, model, programs, audit)
     boxes = {}
     labels = {}
     for item in audit["nodes"]:
@@ -43,8 +46,8 @@ def _overview(metadata, root, model, programs):
             if route == ("input_ids",) and '["input_ids"]' in program["inputs"]:
                 continue
             for id in route[:-1]:
-                program = programs[program["operations"][id]["child"]]
-            op = program["operations"][route[-1]]
+                program = programs[next(op["child"] for op in program["operations"] if op["id"] == id)]
+            op = next(op for op in program["operations"] if op["id"] == route[-1])
             if not (op.get("child") or op.get("source")):
                 raise ValueError(f"{metadata['id']}: overview target has no binding: {route}")
     return {"svg": svg, "boxes": boxes, "labels": labels, "routes": OVERVIEW_ROUTES}
@@ -101,7 +104,8 @@ def reader_data(catalog, root):
         path = metadata["source_file"]
         if digest(root / path) != metadata["source_sha256"]:
             raise ValueError(f"{model}: upstream source snapshot changed")
-        overviews[model] = _overview(metadata, root, catalog["models"][model], programs)
+        overviews[model] = _overview(
+            metadata, root, catalog["models"][model], catalog["programs"])
         snapshots[model] = {"path": path, "sha256": metadata["source_sha256"]}
         files[path] = (root / path).read_text(encoding="utf-8").splitlines()
 

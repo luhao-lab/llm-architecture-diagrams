@@ -354,12 +354,13 @@ def mechanisms_page(models, reference_panel="", reader_models=()):
         groups = {
             "standard-gqa": "attn", "standard-full-gqa": "Attention",
             "standard-swiglu": "SwiGLU FFN", "standard-primitives": "norm1",
+            "standard-decoder-layer": "",
             "standard-token-to-logits": "",
         }
         from urllib.parse import quote
         for anchor, node in groups.items():
             links = "".join(
-                f'<a data-page-link href="models/{h(model["id"])}/'
+                f'<a data-page-link data-reader-model="{h(model["id"])}" href="models/{h(model["id"])}/'
                 f'{("?node=" + quote(node)) if node else ""}#architecture">{h(model["name"])}</a>'
                 for model in models if model["id"] in reader_models
             )
