@@ -271,7 +271,34 @@ if (typeof document !== 'undefined') {
   }
 
   const languageButtons = Array.from(document.querySelectorAll('[data-language]'));
-  const pageLinks = Array.from(document.querySelectorAll('[data-page-link]'), element => ({element, href:element.getAttribute('href')}));
+  function revealFocusedChapter() {
+    const id = location.hash.slice(1);
+    const target = document.getElementById(id);
+    const drawer = target?.closest('.focused-disclosure');
+    if (drawer && !drawer.open) {
+      drawer.open = true;
+      requestAnimationFrame(() => target.scrollIntoView());
+    }
+  }
+  if (document.querySelector('.focused-model')) {
+    window.addEventListener('hashchange', revealFocusedChapter);
+    revealFocusedChapter();
+  }
+
+  const libraryQuery = new URLSearchParams(location.search);
+  const selectedCall = libraryQuery.get('call');
+  const selectedCallModel = libraryQuery.get('model');
+  const pageLinks = Array.from(document.querySelectorAll('[data-page-link]'), element => {
+    const href = element.getAttribute('href');
+    if (selectedCall && element.dataset.readerModel === selectedCallModel &&
+        element.closest('section,details')?.id === location.hash.slice(1)) {
+      const returnURL = new URL(href, location.href);
+      returnURL.searchParams.delete('node');
+      returnURL.searchParams.set('call',selectedCall);
+      return {element, href:returnURL.href};
+    }
+    return {element,href};
+  });
   function bindReferenceComparison(leftId, rightId, groupSelector, variantAttribute) {
     const left = document.getElementById(leftId);
     const right = document.getElementById(rightId);
@@ -292,6 +319,19 @@ if (typeof document !== 'undefined') {
     right.addEventListener('change', update);
     // Model pages deep-link to specific registered bindings rather than the
     // default pair. Make/select that binding before navigating its anchor.
+    if (leftId === 'reference-left') {
+      const model = new URLSearchParams(location.search).get('model');
+      if ([...left.options].some(option => option.value === model)) {
+        left.value = model;
+        if (right.value === model) right.value = [...right.options].find(option => option.value !== model).value;
+        const active = document.getElementById(location.hash.slice(1));
+        if (active?.tagName === 'DETAILS') {
+          active.open = true;
+        } else if (active?.classList.contains('reference-mechanism')) {
+          active.querySelector('details').open = true;
+        }
+      }
+    }
     if (leftId === 'extended-left') {
       const selectHash = () => {
         const anchor = decodeURIComponent(window.location.hash.slice(1));

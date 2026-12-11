@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit,unquote
-from llm_architecture_diagrams.paths import ROOT, DIST, STATIC
+from llm_architecture_diagrams.paths import ROOT, DIST, STATIC, SITE_ASSETS
 
 
 class PageLinks(HTMLParser):
@@ -52,7 +52,7 @@ def verify(root, expected_ids=None, expected_specs=None, expected_renderer=None)
     assert ids=={path.name for path in (root/'models').iterdir() if path.is_dir()}, 'Catalog and model directories differ'
     quality={row['id']:row for row in q['models']}
     assert len(quality)==len(q['models']) and set(quality)==ids, 'Catalog and quality manifest differ'
-    for asset in ('style.css','app.js'):
+    for asset in SITE_ASSETS:
         assert (root/asset).read_bytes()==(STATIC/asset).read_bytes(), (asset,'published asset differs from source')
     pages={}
     for path in root.rglob('*.html'):
@@ -61,8 +61,10 @@ def verify(root, expected_ids=None, expected_specs=None, expected_renderer=None)
     from llm_architecture_diagrams.reference.extended_publication import (
         load as load_extended, expected_pages as extended_pages, verify as verify_extended,
     )
+    from llm_architecture_diagrams.reference.composition import publication as composition
     extended = load_extended()
-    expected_pages |= extended_pages(root, extended)
+    linked = composition.load()
+    expected_pages |= extended_pages(root, extended) | composition.expected_pages(root, linked)
     assert set(pages)=={path.resolve() for path in expected_pages}, 'Missing or unexpected website pages'
     for p,parser in pages.items():
         for link in parser.links:
@@ -84,7 +86,11 @@ def verify(root, expected_ids=None, expected_specs=None, expected_renderer=None)
         assert ("standard-model-reference" in model_page.ids) == (slug in full_reference_ids), (slug, "executable primary model view mismatch")
         if slug in full_reference_ids:
             markup = model_path.read_text()
-            assert markup.index('id="standard-model-reference"') < markup.index('id="architecture"'), (slug, "generated primary graph must precede the preserved legacy atlas")
+            if slug in linked["models"]:
+                assert "architecture-reader" in model_page.ids, (slug, "missing embedded reader")
+                assert markup.index('id="architecture"') < markup.index('id="standard-model-reference"'), (slug, "reader must be inside the architecture section")
+            else:
+                assert markup.index('id="standard-model-reference"') < markup.index('id="architecture"'), (slug, "generated primary graph must precede the preserved legacy atlas")
     for model in catalog:
         folder=root/'models'/model['id'];m=json.loads((folder/'manifest.json').read_text())
         views=[v for group in m['views'].values() for v in group];assert len(views)==model['views']
@@ -108,6 +114,7 @@ def verify(root, expected_ids=None, expected_specs=None, expected_renderer=None)
         total+=len(views)
     from llm_architecture_diagrams.reference.publication import verify as verify_references
     verify_references(root)
+    composition.verify(root, linked)
     verify_extended(root, extended)
     assert total==q['total_views']
     print(f'{len(catalog)} models, {total} views, {len(pages)} HTML pages, all local links and fixed vector PDF formats valid')

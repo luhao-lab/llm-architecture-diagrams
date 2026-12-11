@@ -15,3 +15,16 @@ The current release supports 76 models across 27 families, including 69 full sou
 ## Model coverage backlog (2026-12-04)
 
 The [December 4, 2026 model coverage backlog](docs/history/ROADMAP-2026-12-04.md#model-coverage-backlog-2026-12-04) records the original intake and its evidence boundaries. GLM-5.4 and Qwen4-Max remain on release watch based on that review.
+
+## Composed PyTorch diagrams
+
+The project goal is a single executable PyTorch source for operator, mechanism,
+block and model graphs. Repeated calls to the same versioned operator with the
+same input contract should link to one diagram asset. Parameter-only variants
+reuse the same topology and local layout, while structural changes compose or
+replace the affected child. Rendering controls layout and presentation.
+Calculation dependencies and explicit state ports come from execution.
+
+The first tracked milestone is the [Llama and Qwen Dense Attention path](docs/dense-composed-diagrams.md).
+Follow it with QSA and DeepSeek V4.1, then a frozen ten-model onboarding sample
+and an independent diagram-to-code comparison.

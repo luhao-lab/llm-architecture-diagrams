@@ -180,7 +180,7 @@ class FigureCanvas(Canvas):
         font_scale=min(scale,1.12)
         if self.audit is not None and shape != "text":
             self.audit["nodes"].append({
-                "panel":self.panel, "label":label,
+                "panel":self.panel, "label":label, "id":item.get("id"),
                 "box":[box.x,box.y,box.w,box.h], "font_scale":font_scale,
             })
         accent,tint,_=colors

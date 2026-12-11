@@ -47,6 +47,7 @@ class RotaryEmbedding(nn.Module):
 
     def __init__(self, head_dim, theta, *, scaling=None, device=None):
         super().__init__()
+        self.frequency_policy = {"head_dim": head_dim, "theta": theta, "scaling": dict(scaling or {})}
         freq = inverse_frequencies(head_dim, theta, device=device)
         if scaling is not None:
             if scaling.get("rope_type") != "llama3":

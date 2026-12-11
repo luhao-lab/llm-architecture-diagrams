@@ -269,21 +269,63 @@ def standard_model_reference(view):
             rendered=f"{value:,}" if isinstance(value,(int,float)) else h(value)
             selected.append(f'<div><b>{h(rendered)}</b><span>{translated(label,label_zh)}</span></div>')
     facts=f'<div class="standard-model-facts">{"".join(selected)}</div>' if selected else ""
+    composition = ""
+    if "composition_href" in view:
+        composition = f'<a class="action" data-page-link href="{h(view["composition_href"])}">{translated("Open architecture and code","打开架构与代码")}</a><a class="action" data-page-link href="{h(view["composition_decode_href"])}">{translated("Open decode diagram","打开 Decode 图")}</a>'
+    svg = view.get("composition_svg", view["svg"])
     return f'''<section class="standard-full-model" id="standard-model-reference"><p class="standard-model-kicker">{translated("Executable reference · primary learning view","可执行标准实现 · 主学习视图")}</p><h2>{translated("Token → Logits: standard PyTorch composition","Token → Logits：标准 PyTorch 组合")}</h2><p>{translated(view["trace_scope"],view["trace_scope_zh"])}</p>
-{facts}<a class="standard-model-image" href="{h(view["svg"])}" target="_blank" rel="noopener"><img loading="lazy" src="{h(view["svg"])}" {translation_attr("alt", "Generated token-to-logits graph", "自动生成的 Token 到 Logits 计算图")}></a>
-<p class="reference-note">{h(view["scope"])} · {h(view["limitations"])}</p><div class="actions"><a class="action primary" data-page-link href="{h(view["href"])}">{translated("Learn source / compare variants","学习共享源码 / 对比变体")}</a><a class="action" href="{h(view["ir_href"])}">{translated("Graph IR","计算图 IR")}</a><a class="action" href="#architecture">{translated("Source-reviewed atlas","原始源码图册")}</a></div><p class="reference-note">{translated("The legacy source-reviewed diagram and atlas remain below for detailed evidence and cost analysis.","下方保留原始源码图册、详细证据与成本分析；本节提供可执行定义的学习入口。")}</p></section>'''
+{facts}<a class="standard-model-image" href="{h(view.get("composition_href", svg))}" target="_blank" rel="noopener"><img loading="lazy" src="{h(svg)}" {translation_attr("alt", "Generated token-to-logits graph", "自动生成的 Token 到 Logits 计算图")}></a>
+<p class="reference-note">{h(view["scope"])} · {h(view["limitations"])}</p><div class="actions">{composition}<a class="action primary" data-page-link href="{h(view["href"])}">{translated("Learn source / compare variants","学习共享源码 / 对比变体")}</a><a class="action" href="{h(view["ir_href"])}">{translated("Graph IR","计算图 IR")}</a><a class="action" href="#architecture">{translated("Source-reviewed atlas","原始源码图册")}</a></div><p class="reference-note">{translated("The legacy source-reviewed diagram and atlas remain below for detailed evidence and cost analysis.","下方保留原始源码图册、详细证据与成本分析；本节提供可执行定义的学习入口。")}</p></section>'''
 
 
-def model_page(item,spec,manifest,destination,reference_models=(),sparse_refs=None,extended_refs=(),standard_view=None):
-    cards=[];lookup={m['id']:m for m in spec['modules']+spec.get('learning_scopes',[])}
+def focused_model_page(item, spec, architecture, sections, sources, evidence_links, standard_links, viewer):
+    """Place the interactive architecture first and preserve the atlas anchors below it."""
+    gh_model = h(item["id"])
+    metrics = (
+        translated(f'{spec["main"]["layers"]} layers', f'{spec["main"]["layers"]} 层'),
+        translated(f'Hidden {spec["main"]["hidden"]:,}', f'隐藏维度 {spec["main"]["hidden"]:,}'),
+    )
+    def disclosure(title, chinese, body):
+        return (f'<details class="focused-disclosure"><summary>{translated(title, chinese)}</summary>'
+                f'<div class="focused-disclosure-body">{body}</div></details>')
+
+    diagrams = "".join(sections["mechanisms"])
+    execution = "".join(sections["execution"])
+    resources = f'<p class="focused-downloads"><a href="learning_atlas.pdf">{translated("Download atlas PDF", "下载图册 PDF")}</a>'
+    resources += f'<a href="architecture.svg">{translated("Full-size SVG", "查看原始 SVG")}</a>'
+    resources += f'<a href="spec.json">{translated("JSON architecture specification", "JSON 架构规范")}</a>'
+    resources += f'<a data-page-link href="../../compare.html?a={gh_model}">{translated("Compare models", "模型对比")}</a></p>'
+    resources += standard_links
+    resources += f'<p>{translated("The full-model layout is source-reviewed. The build checks the backbone ports, per-layer KV, residual bindings, and the GQA inset across two reference traces.", "整机版式经人工审阅。构建检查两组参考执行中的主干端口、逐层 KV、残差绑定及 GQA 插图连线。")}</p>'
+    resources += f'<section id="sources"><h3>{translated("Sources & scope", "来源与范围")}</h3>'
+    resources += f'<ul>{"".join(sources)}</ul><p>{evidence_links}</p><p>{translated(item["scope"],item["scope_zh"])}</p></section>'
+    return page(item["name"], f'''<article class="focused-model">
+<div id="model-preview" class="focused-model-intro">
+<h1>{h(item["name"])}</h1>
+<button type="button" id="browse-layers" hidden>{translated("Explore decoder layer", "展开 Decoder 层")}</button>
+<p>{translated(item["architecture"], item["architecture_zh"])} <span aria-hidden="true">·</span> {" · ".join(metrics)}</p>
+</div>
+{architecture}
+<div class="focused-extras">
+{disclosure("Mechanism diagrams", "机制详图", diagrams)}
+{disclosure("Execution and costs", "执行与成本", execution)}
+{disclosure("Sources and downloads", "来源与下载", resources)}
+</div></article>{viewer}''', "../../")
+
+
+def model_page(item,spec,manifest,destination,reference_models=(),sparse_refs=None,extended_refs=(),standard_view=None,architecture_reader=""):
+    cards = []
+    architecture = ""
+    focused_sections = {"mechanisms": [], "execution": []}
+    lookup={m['id']:m for m in spec['modules']+spec.get('learning_scopes',[])}
     for section,views in manifest['views'].items():
         for v in views:
             file=Path(v['file']).with_suffix('.svg').as_posix();anchor=view_anchor(v);label=v['label'];module=lookup.get(Path(file).stem)
             links=source_evidence(module) if module and section in {'mechanisms','additional scopes'} else ''
             caption=links+(claim_evidence(module) if module and section=='mechanisms' else '')
-            if standard_view and section=="architecture":
+            if standard_view and section=="architecture" and not architecture_reader:
                 caption+=f'<p class="reference-note">{translated("Source-reviewed legacy atlas; compare the generated executable reference above.","此为已有源码核对图册；上方为可执行标准定义生成的计算图。")}</p>'
-            if item["id"] in reference_models:
+            if item["id"] in reference_models and not (architecture_reader and section == "architecture"):
                 reference = None
                 if section == "architecture":
                     reference = ("standard-token-to-logits", "Executable PyTorch decoder", "可执行标准 PyTorch Decoder")
@@ -304,12 +346,28 @@ def model_page(item,spec,manifest,destination,reference_models=(),sparse_refs=No
             alt=translation_attr('alt',spec['title']+' — '+label,spec['title']+' — '+zh(label))
             svg=ElementTree.parse(destination/file).getroot()
             dimensions=f'width="{h(svg.attrib["width"])}" height="{h(svg.attrib["height"])}"'
-            cards.append(f'<section class="diagram-card" id="{h(anchor)}"><div class="diagram-head"><h3>{translated(label)}</h3><a class="action" href="{h(file)}" target="_blank" rel="noopener">{translated("Full-size SVG")}</a></div><a class="diagram-image" href="{h(file)}" target="_blank" rel="noopener"><img loading="{"eager" if section=="architecture" else "lazy"}" src="{h(file)}" {dimensions} {alt}></a>{caption}</section>')
+            if section == "architecture" and architecture_reader:
+                architecture = (f'<section class="diagram-card focused-architecture" id="{h(anchor)}" '
+                                f'{translation_attr("aria-label", label, "模型主干数据流")}>'
+                                f'<div id="standard-model-reference">{architecture_reader}</div></section>')
+                continue
+            card = (f'<section class="diagram-card" id="{h(anchor)}"><div class="diagram-head">'
+                    f'<h3>{translated(label)}</h3><a class="action" href="{h(file)}" target="_blank" rel="noopener">'
+                    f'{translated("Full-size SVG")}</a></div><a class="diagram-image" href="{h(file)}" target="_blank" '
+                    f'rel="noopener"><img loading="{"eager" if section=="architecture" else "lazy"}" src="{h(file)}" '
+                    f'{dimensions} {alt}></a>{caption}</section>')
+            cards.append(card)
+            if architecture_reader:
+                group = "execution" if section in {"execution", "comparison"} else "mechanisms"
+                focused_sections[group].append(card)
     if item.get('coverage')!='overview':
         panel=state_scenario_panel(spec)
-        execution_index=next((i for i,card in enumerate(cards) if 'id="execution"' in card),None)
-        if execution_index is not None and panel:
-            cards.insert(execution_index+1,panel)
+        if panel and architecture_reader:
+            focused_sections["execution"].insert(1, panel)
+        elif panel:
+            execution_index = next((i for i, card in enumerate(cards) if 'id="execution"' in card), None)
+            if execution_index is not None:
+                cards.insert(execution_index + 1, panel)
     sources=[]
     for s in spec['sources']:
         label=translated(s['label'],source_zh(s['label']));url=s.get('url','');link=f'<a href="{h(url)}">{label}</a>' if url.startswith('https://') else label
@@ -320,7 +378,6 @@ def model_page(item,spec,manifest,destination,reference_models=(),sparse_refs=No
     configuration=spec.get('evidence_contract',{}).get('configuration',{})
     if configuration.get('path'):
         sources.append(f'<li><a href="{REPO}/blob/main/{h(configuration["path"])}">{translated("Included configuration snapshot")}</a> · {translated(configuration["status"], "原始配置" if configuration["status"]=="exact" else "整理后的配置")}</li>')
-    preview=model_preview(item,spec,manifest,len(cards))
     standard_links=""
     if extended_refs:
         rows="".join(
@@ -332,12 +389,39 @@ def model_page(item,spec,manifest,destination,reference_models=(),sparse_refs=No
     if item.get('coverage')!='overview':
         evidence_links+=f' · <a href="execution.json">{translated("Execution contracts")}</a> · <a href="comparison.json">{translated("Analytical comparison data")}</a>'
     viewer=f'''<dialog id="diagram-viewer" aria-label="Diagram viewer"><div class="viewer-toolbar"><button type="button" data-zoom="fit">{translated('Fit width')}</button><button type="button" data-zoom="out" aria-label="Zoom out">−</button><button type="button" data-zoom="in" aria-label="Zoom in">+</button><output id="zoom-value">100%</output><button type="button" data-viewer-close>{translated('Close')}</button></div><div class="viewer-scroll"><img id="viewer-image" alt=""></div></dialog>'''
+    if architecture:
+        return focused_model_page(item, spec, architecture, focused_sections, sources,
+                                  evidence_links, standard_links.replace(' open>', '>', 1), viewer)
+    preview = model_preview(item, spec, manifest, len(cards))
     return page(item['name'],f'''<div class="model-nav"><a data-page-link href="../../index.html">{translated('← All models')}</a></div>
 {preview}{standard_model_reference(standard_view)}{standard_links}<div class="model-layout">{chapter_navigation(manifest)}
 <div>{''.join(cards)}<section class="sources" id="sources"><h3>{translated('Sources & scope')}</h3><ul>{''.join(sources)}</ul><p>{evidence_links}</p><p>{translated(item['scope'],item['scope_zh'])}</p></section></div></div>{viewer}''','../../')
 
 
-def mechanisms_page(models, reference_panel=""):
+def mechanisms_page(models, reference_panel="", reader_models=()):
+    if reader_models:
+        groups = {
+            "standard-gqa": "attn", "standard-full-gqa": "Attention",
+            "standard-swiglu": "SwiGLU FFN", "standard-primitives": "norm1",
+            "standard-decoder-layer": "",
+            "standard-token-to-logits": "",
+        }
+        from urllib.parse import quote
+        for anchor, node in groups.items():
+            links = "".join(
+                f'<a data-page-link data-reader-model="{h(model["id"])}" href="models/{h(model["id"])}/'
+                f'{("?node=" + quote(node)) if node else ""}#architecture">{h(model["name"])}</a>'
+                for model in models if model["id"] in reader_models
+            )
+            marker = f'id="{anchor}"'
+            if marker not in reference_panel:
+                raise ValueError(f"Missing shared PyTorch section: {anchor}")
+            start = reference_panel.index(marker)
+            header = "</summary>" if anchor == "standard-primitives" else "</h3>"
+            end = reference_panel.index(header, start) + len(header)
+            examples = f'<p class="actions">{translated("View model calls", "查看模型中的调用")} {links}</p>'
+            reference_panel = reference_panel[:end] + examples + reference_panel[end:]
+
     names=sorted({tag for model in models for tag in model['mechanisms']},key=str.casefold)
     groups=[]
     for name in names:

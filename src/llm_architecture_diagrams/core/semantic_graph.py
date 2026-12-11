@@ -28,11 +28,11 @@ def validate_tensors(tensors):
     if not isinstance(tensors,list) or any(
         not isinstance(t,dict) or not isinstance(t.get("name"),str)
         or not isinstance(t.get("shape"),list)
-        or any(not ((type(d) is int and d>0) or (isinstance(d,str) and d))
+        or any(not ((type(d) is int and d>=0) or (isinstance(d,str) and d))
                for d in t["shape"])
         for t in tensors
     ):
-        raise SpecError("Tensor annotations require a name and positive or symbolic dimensions")
+        raise SpecError("Tensor annotations require a name and nonnegative or symbolic dimensions")
 
 
 def ranks_for(ids, edges):
