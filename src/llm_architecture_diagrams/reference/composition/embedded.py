@@ -1,6 +1,9 @@
 """Embed the verified Dense reader in the standard model-page diagram section."""
 
 import json
+from hashlib import sha256
+
+from llm_architecture_diagrams.paths import STATIC
 
 # Shared code pages are indexed by implementation, independent of a model's call path.
 LIBRARY_ANCHORS = {
@@ -41,8 +44,10 @@ def model_reader(data, slug):
         "overviews": {slug: overview}, "library": LIBRARY_ANCHORS,
     }
     serialized = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    css_version = sha256((STATIC / "architecture-reader.css").read_bytes()).hexdigest()[:12]
+    js_version = sha256((STATIC / "architecture-reader.js").read_bytes()).hexdigest()[:12]
     return f'''<div id="architecture-reader">
-  <link rel="stylesheet" href="../../architecture-reader.css">
+  <link rel="stylesheet" href="../../architecture-reader.css?v={css_version}">
   <script type="application/json" id="reader-data">{serialized}</script>
   <div id="detail-nav" class="detail-nav" hidden>
     <nav id="breadcrumbs" aria-label="Architecture navigation"></nav>
@@ -73,5 +78,5 @@ def model_reader(data, slug):
       </details>
     </aside>
   </div>
-  <script defer src="../../architecture-reader.js"></script>
+  <script defer src="../../architecture-reader.js?v={js_version}"></script>
 </div>'''
